@@ -64,6 +64,9 @@ jobs:
           test -s ../site/dev.html
           test -s ../site/pack-dev.js
           test -s ../site/pack-dev.css
+          test -s ../site/test-lab.html
+          test -s ../site/pack-test-lab.js
+          test -s ../site/pack-test-lab.css
           grep -Fq 'pack-install-guide.js' ../site/index.html
           printf 'Published Pack source: %s\n' "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
       - name: Configure Pages
