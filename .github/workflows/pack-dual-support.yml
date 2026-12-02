@@ -61,6 +61,9 @@ jobs:
           touch ../site/.nojekyll
           test -s ../site/pack-install-guide.js
           test -s ../site/pack-install-guide.css
+          test -s ../site/dev.html
+          test -s ../site/pack-dev.js
+          test -s ../site/pack-dev.css
           grep -Fq 'pack-install-guide.js' ../site/index.html
           printf 'Published Pack source: %s\n' "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
       - name: Configure Pages
