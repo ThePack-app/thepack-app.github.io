@@ -43,7 +43,7 @@ jobs:
           git ls-files -z | python3 -c '
           import pathlib, shutil, sys
           allowed = {".html",".htm",".css",".js",".mjs",".json",".webmanifest",".svg",".png",".jpg",".jpeg",".webp",".gif",".ico",".avif",".woff",".woff2",".ttf",".mp3",".wav",".ogg",".mp4",".webm",".wasm",".txt",".glb",".gltf",".bin"}
-          blocked = {"supabase","scripts","tests","test","docs","migrations","node_modules","vendor-tools"}
+          blocked = {"supabase","scripts","tests","test","docs","migrations","node_modules","vendor-tools","benchmarks"}
           for raw in sys.stdin.buffer.read().split(b"\0"):
               if not raw: continue
               p = pathlib.Path(raw.decode())
@@ -67,6 +67,8 @@ jobs:
           test -s ../site/test-lab.html
           test -s ../site/pack-test-lab.js
           test -s ../site/pack-test-lab.css
+          test -s ../site/benchmark.html
+          test -s ../site/pack-benchmark.js
           grep -Fq 'pack-install-guide.js' ../site/index.html
           printf 'Published Pack source: %s\n' "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
       - name: Configure Pages
@@ -88,7 +90,8 @@ jobs:
             if curl -fsSL --max-time 12 "$base/pack-source-commit.txt?rev=$expected" -o /tmp/pack-live-revision && [ "$(tr -d '\r\n' </tmp/pack-live-revision)" = "$expected" ] &&
                curl -fsSL --max-time 12 "$base/test-lab.html?rev=$expected" -o /tmp/pack-live-lab && grep -Fq 'Dual-site Test Lab' /tmp/pack-live-lab &&
                curl -fsSL --max-time 12 "$base/pack-test-lab.js?rev=$expected" -o /tmp/pack-live-js && grep -Fq 'pack_test_lab151' /tmp/pack-live-js &&
-               curl -fsSL --max-time 12 "$base/dev.html?rev=$expected" -o /tmp/pack-live-dev && grep -Fq 'Command Center' /tmp/pack-live-dev; then
+               curl -fsSL --max-time 12 "$base/dev.html?rev=$expected" -o /tmp/pack-live-dev && grep -Fq 'Command Center' /tmp/pack-live-dev &&
+               curl -fsSL --max-time 12 "$base/benchmark.html?rev=$expected" -o /tmp/pack-live-bench && grep -Fq 'Performance &amp; capacity' /tmp/pack-live-bench; then
               echo "Live public website verified at $expected" | tee -a "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
