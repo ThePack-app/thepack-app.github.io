@@ -59,6 +59,10 @@ jobs:
           grep -Fq 'https://thepack-app.github.io' ../site/config.js
           git rev-parse HEAD > ../site/pack-source-commit.txt
           touch ../site/.nojekyll
+          test -s ../site/pack-install-guide.js
+          test -s ../site/pack-install-guide.css
+          grep -Fq 'pack-install-guide.js' ../site/index.html
+          printf 'Published Pack source: %s\n' "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload website
