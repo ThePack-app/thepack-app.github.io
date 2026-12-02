@@ -1,0 +1,70 @@
+name: Sync and publish The Pack
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pack-dual-support.yml'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pack-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Fetch official Pack source
+        uses: actions/checkout@v4
+        with:
+          repository: Wyattggg2009/connecthub
+          ref: main
+          persist-credentials: false
+          path: source
+      - name: Stage website files only
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p site
+          cd source
+          git ls-files -z | python3 -c '
+          import pathlib, shutil, sys
+          allowed = {".html",".htm",".css",".js",".mjs",".json",".webmanifest",".svg",".png",".jpg",".jpeg",".webp",".gif",".ico",".avif",".woff",".woff2",".ttf",".mp3",".wav",".ogg",".mp4",".webm",".wasm",".txt",".glb",".gltf",".bin"}
+          blocked = {"supabase","scripts","tests","test","docs","migrations","node_modules","vendor-tools"}
+          for raw in sys.stdin.buffer.read().split(b"\0"):
+              if not raw: continue
+              p = pathlib.Path(raw.decode())
+              if any(x.startswith(".") or x.lower() in blocked for x in p.parts): continue
+              if p.suffix.lower() not in allowed or p.is_symlink() or not p.is_file(): continue
+              if any(x in p.name.lower() for x in ("secret","credential","private-key","service-role")): continue
+              target = pathlib.Path("../site") / p
+              target.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copyfile(p,target)
+          '
+          test -s ../site/index.html
+          test -s ../site/config.js
+          grep -Fq 'https://thepack-app.github.io' ../site/config.js
+          git rev-parse HEAD > ../site/pack-source-commit.txt
+          touch ../site/.nojekyll
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy public Pack
+        id: deployment
+        uses: actions/deploy-pages@v4
