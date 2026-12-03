@@ -15,3 +15,6 @@ CI uses disposable PostgreSQL, not hosted Supabase. It creates a custom-format p
 
 ## Free staging constraint
 The connected organization has two active projects, connecthub and Boron OS. Supabase free allowance is two active projects; no third project, paid branching, pausing or reuse of Boron OS was authorized. Continue isolated CI and require a dedicated approved free staging slot for full hosted Auth/Realtime/Storage/device validation.
+
+## Candidate feature switch design (dev.19)
+`supabase/genesis-drafts/feature-gates.sql` adds two default-off flags in a non-exposed schema and restrictive RLS to the nine new tables. Changes require database owner privileges, not browser or member access. CI verifies independent shutdown, data preservation and re-enable on the populated fixture, including after restore. Do not run the CI enable script on production. Actual live promotion requires a reviewed operational access path, operator audit, hosted RLS verification and explicit release approval.

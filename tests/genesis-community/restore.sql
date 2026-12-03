@@ -3,6 +3,8 @@
 do $$begin
  if (select count(*) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and c.relname like 'pack_gen_%' and c.relrowsecurity)<>9 then raise exception 'RLS missing on restored tables';end if;
  if exists(select 1 from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and c.relname like 'pack_gen_%' and has_table_privilege('anon',c.oid,'SELECT')) then raise exception 'Anonymous grant restored';end if;
+ if (select count(*) from pack_genesis_private.feature_flags where enabled)<>2 then raise exception 'Fixture feature settings lost';end if;
+ if (select count(*) from pg_policies where schemaname='public' and policyname='genesis_feature_gate' and permissive='RESTRICTIVE')<>9 then raise exception 'Restrictive feature policies lost';end if;
  if (select count(*) from public.pack_gen_messages where body like 'Synthetic benchmark message %')<>300 then raise exception 'Synthetic messages lost';end if;
 end$$;
 select id as sid from public.pack_gen_servers where name='HTTP fixture server' \gset

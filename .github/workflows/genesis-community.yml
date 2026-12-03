@@ -25,7 +25,7 @@ jobs:
       - name: Test candidate schema with simulated accounts and no production credentials
         run: |
           set -euo pipefail
-          for file in tests/genesis-community/fixture.sql supabase/genesis-drafts/community.sql tests/genesis-community/permissions.sql supabase/genesis-drafts/profile-privacy.sql supabase/genesis-drafts/moderation.sql; do
+          for file in tests/genesis-community/fixture.sql supabase/genesis-drafts/community.sql supabase/genesis-drafts/profile-privacy.sql supabase/genesis-drafts/moderation.sql supabase/genesis-drafts/feature-gates.sql tests/genesis-community/gates-initial.sql tests/genesis-community/permissions.sql; do
             docker exec -i ${{ job.services.postgres.id }} psql -v ON_ERROR_STOP=1 -U postgres -d genesis < "$file"
           done
       - name: Start isolated PostgREST gateway
@@ -55,6 +55,8 @@ jobs:
         run: npm install --no-save --no-package-lock playwright@1.51.1 && npx playwright install --with-deps chromium
       - name: Exercise actual workspaces with isolated HTTP database
         run: node tests/genesis-community/browser.cjs
+      - name: Verify independent feature switches on populated fixture
+        run: docker exec -i ${{ job.services.postgres.id }} psql -X -v ON_ERROR_STOP=1 -U postgres -d genesis < tests/genesis-community/gates-regression.sql
       - name: Verify disposable backup and restore
         shell: bash
         run: |
@@ -72,6 +74,7 @@ jobs:
           test -s "$work/genesis.digest"
           diff -u "$work/genesis.digest" "$work/genesis_restore.digest"
           docker exec -i "$pg" psql -X -v ON_ERROR_STOP=1 -U postgres -d genesis_restore < tests/genesis-community/restore.sql
+          docker exec -i "$pg" psql -X -v ON_ERROR_STOP=1 -U postgres -d genesis_restore < tests/genesis-community/gates-regression.sql
           echo "GENESIS FIXTURE BACKUP RESTORE PASSED"
           docker exec "$pg" dropdb -U postgres genesis_restore
       - name: Remove isolated gateway

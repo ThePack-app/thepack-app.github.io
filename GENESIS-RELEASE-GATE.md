@@ -23,3 +23,6 @@ Reviewed production main f0133e6196e8e014fa741b99874157b5bffe5f0e and retained i
 
 ## Recovery evidence
 See GENESIS-RECOVERY.md. Dev.18 adds an automated disposable database backup/restore exercise. Actual production export, hosted restore, device testing and final release approval remain required. Do not label as RC.1 until gates pass.
+
+## Dev.19 evidence and rollback safeguards
+Dev.18 isolated integration and recovery succeeded in both repositories (runs 47183817611 and 47183840171); 2455 requests per repo, no failures, p95 at 500 concurrency 2221/2265 ms. Original responsive audit: 24 pages, 735 views, 7 skipped, 0 issues. New candidate-only restrictive RLS flags default OFF. Verify exact dev.19 results before any promotion. No hosted integration, real-device checks, production backup, logo approval or launch approval yet.
