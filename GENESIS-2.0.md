@@ -88,3 +88,6 @@ Both dev.25 database jobs stopped at a SQL delimiter syntax error in the new tri
 
 ## Build 27 — final audit repair and administrator handoff
 Dev.26 original schema, HTTP invitation/moderation regression, browser workspaces and feature switches passed; catalog audit failed because the PL/pgSQL record p shadowed a catalog table alias. Rename both identifiers unambiguously. Add account-retention and free staging gates to evidence policy and provide administrator handoff instructions. No production release or migration authorized.
+
+## Build 28 — final development baseline and tree parity
+Dev.27 full recursive comparison found 162 identical files and 24 expected differences (original-only operational tooling/docs, official publishing files and README). Add an offline exact Git tree comparator with a narrow reviewed exception list; differences outside it fail closed, including file mode changes and incomplete trees. Added four regression tests to existing static workflow. Freeze new feature scope; exact candidate CI and external gates remain mandatory. Do not promote or claim RC.1 until they pass.

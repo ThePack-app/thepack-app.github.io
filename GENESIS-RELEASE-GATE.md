@@ -50,3 +50,6 @@ Dev.25 database jobs 47187979460 and 47187984322 failed before the new tests cou
 
 ## Dev.27 audit correction and handoff
 Dev.26 original run 47188403620 reached the schema catalog audit after successful HTTP and browser checks, but failed on record p shadowing pg_proc alias p. Corrected query identifiers; all audit and restored checks must be rerun. See GENESIS-HANDOFF.md. Hosted staging, physical devices, retention, backup and approval remain open.
+
+## Dev.28 final baseline
+Tree comparison script `node scripts/genesis-tree-audit.cjs original-tree.json official-tree.json` accepts full recursive Git tree responses for exact candidate commits and fails on unexpected missing or modified files. No deploy or automatic approval. Final development baseline remains NOT READY until exact tests and external gates pass; do not assign RC.1 solely by completing development numbering.

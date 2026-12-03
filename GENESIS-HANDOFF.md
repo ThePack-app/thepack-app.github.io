@@ -23,3 +23,6 @@ Development branch: project-genesis-2.0. This document is not release authorizat
 
 ## Current limitations
 No physical device or hosted staging verification is recorded. No production backup has been created by this work. CI artifacts and timings describe disposable synthetic data, not hosted capacity. The developer cannot certify final readiness based on CI alone.
+
+## Final code baseline
+Dev.28 freezes feature scope for final verification. Use the offline tree comparison script with untruncated recursive trees from the exact candidate heads. The checked exception list permits only existing repository-specific files. All shared website and test files must agree. This does not bypass any manual gate.
