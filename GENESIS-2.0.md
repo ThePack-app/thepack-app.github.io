@@ -73,3 +73,6 @@ Dev.20 all five CI suites passed at both branch heads. Normalize malformed push 
 
 ## Build 22 — notification account isolation
 Guard worker preparation, permission completion, repair, disable, logout and notification test against stale owner/login generations. Prevent old initialization from clearing a new pending initialization, reject mismatched cached worker scopes, and recheck identity during notification routing and confirmation. Added isolated session-race regressions. Dev.21 worker tests passed in both repositories; browser matrix and exact dev.22 results must be checked separately. Existing push protocol and database unchanged; no hosted operations.
+
+## Build 23 — browser test harness follow-up
+Dev.21 official Chromium Chromebook and Samsung-UA tests passed both hosting paths. Firefox activated the worker but timed out waiting for controller after reload. Remove Playwright page interception from the isolated allowlisted local fixture (which has no hosted configuration or push events), assert that page requests are loopback-only, and test a fresh navigation with explicit scope/controller diagnostics. This is a test-harness hypothesis, not confirmed Firefox repair. Exact candidate results still required.

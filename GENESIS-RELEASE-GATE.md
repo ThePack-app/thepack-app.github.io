@@ -35,3 +35,6 @@ Dev.20 passed five workflows per repository (media 47185387784 / 47185409032). N
 
 ## Dev.22 notification session boundaries
 Both dev.21 worker jobs passed. Added account-generation regression tests; verify dev.22 exact-SHA CI, hosted multi-account push ownership, physical device background/lock screen behavior and all previously listed gates. No production promotion.
+
+## Dev.23 browser follow-up
+Dev.21 official PWA run 47186364388 failed on Firefox controller acquisition after Chromium passed both UA/path pairs. Dev.23 changes the isolated test harness to use ordinary local navigation and provides failure diagnostics; no browser pass is claimed until CI proves it. Preserve physical-device and hosted gates.
