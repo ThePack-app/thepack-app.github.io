@@ -303,3 +303,22 @@ html[data-pack-skin] body #genesisServers{width:min(900px,calc(100vw - 24px))!im
 .genesisServerMessages article p{white-space:pre-wrap;overflow-wrap:anywhere}
 #genesisServersStatus:empty{display:none}
 @media(max-width:720px){.genesisServerLayout{grid-template-columns:minmax(0,1fr)}.genesisServerSidebar{border-right:0;border-bottom:1px solid var(--ps-line);padding:0 0 10px}}
+
+/* Genesis profile and notification center. */
+#genesisProfileBio{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+#genesisProfileForm{display:grid;gap:9px;border:1px solid var(--ps-line);border-radius:12px;padding:12px}
+#genesisProfileForm label{display:grid;gap:4px}
+#genesisProfileForm :is(input,textarea,select){min-width:0;width:100%;font-size:16px}
+#genesisProfileForm button{min-height:44px}
+#genesisProfileStatus:empty,#genesisAlertStatus:empty{display:none}
+.genesisProfileBanner[data-banner=moon]{background:linear-gradient(135deg,#087f83,#2859d6,#b83280)}
+.genesisProfileBanner[data-banner=forest]{background:linear-gradient(135deg,#0b3325,#15774b,#087f83)}
+.genesisProfileBanner[data-banner=snow]{background:linear-gradient(135deg,#e8f4fc,#83b3d9,#bfcde8)}
+.genesisProfileBanner[data-banner=night]{background:linear-gradient(135deg,#101820,#26345d,#522d61)}
+.genesisNoticeMetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+.genesisNoticeMetrics div{display:grid;gap:3px;padding:9px;border:1px solid var(--ps-line);border-radius:10px;background:var(--ps-raised);min-width:0}
+.genesisNoticeMetrics strong{font-size:21px;color:var(--ps-green)}
+.genesisNoticeMetrics small{font-size:11px;overflow-wrap:anywhere}
+.genesisNotificationActions{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.genesisNotificationActions button{min-height:40px;flex:1 1 100px;white-space:normal}
+#genesisAlertStatus,#genesisProfileStatus{font-size:13px;overflow-wrap:anywhere}
