@@ -66,6 +66,8 @@ jobs:
           grep -Fq 'packRingbackTest' ../site/index.html
           node --check ../site/pack-benchmark.js
           grep -Fq 'benchConcurrentFile' ../site/benchmark.html
+          grep -Fq 'pack-benchmark.js?v=saturation1' ../site/benchmark.html
+          grep -Fq 'Saturation result:' ../site/pack-benchmark.js
           grep -Fq 'pack-concurrent-simulator-v1' ../site/pack-benchmark.js
           grep -Fq 'HyperLink Auto (recommended)' ../site/index.html
           grep -Fq 'benchHyperExport' ../site/benchmark.html
