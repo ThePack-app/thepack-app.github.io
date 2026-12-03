@@ -26,7 +26,7 @@ jobs:
       - name: Test candidate schema with simulated accounts and no production credentials
         run: |
           set -euo pipefail
-          for file in tests/genesis-community/fixture.sql supabase/genesis-drafts/community.sql tests/genesis-community/permissions.sql supabase/genesis-drafts/profile-privacy.sql; do
+          for file in tests/genesis-community/fixture.sql supabase/genesis-drafts/community.sql tests/genesis-community/permissions.sql supabase/genesis-drafts/profile-privacy.sql supabase/genesis-drafts/moderation.sql; do
             docker exec -i ${{ job.services.postgres.id }} psql -v ON_ERROR_STOP=1 -U postgres -d genesis < "$file"
           done
       - name: Start isolated PostgREST gateway

@@ -10,7 +10,7 @@ function createDemo(){
  const servers=[{id:'s1',owner_id:'demo-owner',name:'Genesis community',description:'An example invite-only community.'}];
  const members=[{server_id:'s1',user_id:'demo-member',role:'member'}];
  const channels=[{id:'c1',server_id:'s1',name:'general',private:false,announcement_only:false},{id:'c2',server_id:'s1',name:'announcements',private:false,announcement_only:true},{id:'c3',server_id:'s1',name:'private-team',private:true,announcement_only:false}];
- const invites=[{server_id:'s1',invitee:'demo-guest',inviter:'demo-owner'}],acl=[];
+ const invites=[{server_id:'s1',invitee:'demo-guest',inviter:'demo-owner'}],acl=[],reports=[];
  const messages=[{id:'m1',server_id:'s1',channel_id:'c1',sender:'demo-owner',body:'Welcome to the Genesis preview. All data here is simulated.',created_at:new Date().toISOString()},{id:'m2',server_id:'s1',channel_id:'c3',sender:'demo-owner',body:'This example is visible only to authorized members.',created_at:new Date().toISOString()}];
  const getServer=id=>need(servers.find(x=>x.id===id),'Server unavailable.');
  const role=id=>{const s=getServer(id);return s.owner_id===me?'owner':members.find(x=>x.server_id===id&&x.user_id===me)?.role||null};
@@ -35,6 +35,10 @@ function createDemo(){
  async setAcl(sid,cid,id,allow){owner(sid);getChannel(sid,cid);need(members.some(x=>x.server_id===sid&&x.user_id===id),'Member unavailable.');const i=acl.findIndex(x=>x.server_id===sid&&x.channel_id===cid&&x.user_id===id);if(allow&&i<0)acl.push({server_id:sid,channel_id:cid,user_id:id});if(!allow&&i>=0)acl.splice(i,1)},
  async send(sid,cid,body){const c=read(sid,cid);need(canPost(c),'Only moderators can post here.');messages.push({id:'demo-m'+(++seq),server_id:sid,channel_id:cid,sender:me,body:clean(body,4000),created_at:new Date().toISOString()})},
  async remove(sid,cid,id){read(sid,cid);const i=messages.findIndex(m=>m.server_id===sid&&m.channel_id===cid&&m.id===id);need(i>=0&&(messages[i].sender===me||['owner','moderator'].includes(role(sid))),'Not allowed.');messages.splice(i,1)},
+ async report(sid,cid,id,reason){read(sid,cid);need(['harassment','spam','unsafe','other'].includes(reason),'Choose a reason.');need(messages.some(m=>m.id===id&&m.server_id===sid&&m.channel_id===cid&&m.sender!==me),'Message unavailable.');need(!reports.some(r=>r.reporter===me&&r.message_id===id),'Already reported.');need(reports.filter(r=>r.reporter===me).length<20,'Report limit reached.');reports.push({id:'demo-r'+(++seq),server_id:sid,channel_id:cid,message_id:id,reporter:me,reason,status:'open',created_at:new Date().toISOString()})},
+ async reports(sid){member(sid);return clone(reports.filter(r=>r.server_id===sid&&canRead(getChannel(sid,r.channel_id))&&(r.reporter===me||['owner','moderator'].includes(role(sid)))))},
+ async review(sid,id,status){need(['owner','moderator'].includes(role(sid)),'Moderator required.');const r=need(reports.find(r=>r.server_id===sid&&r.id===id&&r.status==='open'),'Report unavailable.');read(sid,r.channel_id);need(['resolved','dismissed'].includes(status),'Invalid resolution.');r.status=status},
+ async kick(sid,id){owner(sid);const i=members.findIndex(m=>m.server_id===sid&&m.user_id===id);need(i>=0,'Member unavailable.');members.splice(i,1);for(let j=acl.length-1;j>=0;j--)if(acl[j].server_id===sid&&acl[j].user_id===id)acl.splice(j,1)},
  async leave(sid){need(role(sid)&&role(sid)!=='owner','Owners cannot leave.');members.splice(members.findIndex(m=>m.server_id===sid&&m.user_id===me),1);for(let i=acl.length-1;i>=0;i--)if(acl[i].server_id===sid&&acl[i].user_id===me)acl.splice(i,1)}
  };
 }
@@ -62,12 +66,17 @@ async function createStagingAdapter(client,expectedOrigin,people=[]){
  async setAcl(sid,cid,id,allow){const fields={server_id:sid,channel_id:cid,user_id:id};if(allow)await write(from('channel_acl').insert(fields));else await write(from('channel_acl').delete().eq('server_id',sid).eq('channel_id',cid).eq('user_id',id))},
  async send(sid,cid,body){await write(from('messages').insert({server_id:sid,channel_id:cid,body:clean(body,4000)}))},
  async remove(sid,cid,id){await write(from('messages').delete().eq('server_id',sid).eq('channel_id',cid).eq('id',id))},
+ async report(sid,cid,id,reason){need(['harassment','spam','unsafe','other'].includes(reason),'Choose a reason.');await write(from('reports').insert({server_id:sid,channel_id:cid,message_id:id,reason}))},
+ async reports(sid){return result(from('reports').select('id,server_id,channel_id,message_id,reporter,reason,status,created_at').eq('server_id',sid).order('created_at',{ascending:false}).limit(100))},
+ async review(sid,id,status){need(['resolved','dismissed'].includes(status),'Invalid resolution.');await write(from('reports').update({status}).eq('server_id',sid).eq('id',id).select('id').single())},
+ async kick(sid,id){await write(from('members').delete().eq('server_id',sid).eq('user_id',id).select('user_id').single())},
  async leave(sid){await write(from('members').delete().eq('server_id',sid).eq('user_id',me))}
  };
 }
-function openDemo(){
+function openWorkspace(api=createDemo()){
+ const demo=api.mode==='demo';
  const $=id=>document.getElementById(id),dialog=$('genesisServers'),mount=$('genesisServersContent'),status=$('genesisServersStatus');if(!dialog||dialog.open)return;
- const api=createDemo();let sid='',cid='',busy=false,gen=0;
+ let sid='',cid='',busy=false,gen=0;
  const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
  const name=id=>api.people.find(p=>p.id===id)?.display_name||'Member';
  const action=(label,fn,cls)=>{const b=node('button',label,cls);b.type='button';b.onclick=()=>run(fn);return b};
@@ -77,25 +86,26 @@ function openDemo(){
  const form=(title,children,fn)=>{const f=node('form',undefined,'genesisServerForm');f.append(node('strong',title),...children);const b=node('button',title);b.type='submit';f.append(b);f.onsubmit=e=>{e.preventDefault();run(fn)};return f};
  const run=async fn=>{if(busy||!dialog.open)return;busy=true;status.textContent='';mount.setAttribute('aria-busy','true');try{await fn();if(dialog.open)await render()}catch(e){if(dialog.open)status.textContent=e.message||'Action failed.'}finally{busy=false;mount.removeAttribute('aria-busy')}};
  const render=async()=>{const ticket=++gen,rows=await api.list();if(!dialog.open||ticket!==gen)return;const root=node('div',undefined,'genesisServerLayout'),side=node('section',undefined,'genesisServerSidebar'),main=node('section',undefined,'genesisServerMain');
- const actor=select(api.people.map(p=>[p.id,p.display_name]),'Simulated account');actor.value=api.identity();actor.onchange=()=>run(()=>{api.as(actor.value);sid=cid=''});side.append(label('Demo account',actor),node('h3','Servers'));
+ if(demo){const actor=select(api.people.map(p=>[p.id,p.display_name]),'Simulated account');actor.value=api.identity();actor.onchange=()=>run(()=>{api.as(actor.value);sid=cid=''});side.append(label('Demo account',actor))}side.append(node('h3','Servers'));
  for(const s of rows){const b=action(s.name+(s.invited&&!s.role?' · invited':''),()=>{sid=s.id;cid=''});b.setAttribute('aria-pressed',String(s.id===sid));side.append(b)}
- const serverName=input('Server name',64);side.append(form('Create demo server',[serverName],async()=>{sid=await api.createServer(serverName.value,'');cid=''}));root.append(side,main);
+ const serverName=input('Server name',64);side.append(form(demo?'Create demo server':'Create server',[serverName],async()=>{sid=await api.createServer(serverName.value,'');cid=''}));root.append(side,main);
  if(!sid||!rows.some(s=>s.id===sid)){main.append(node('h3','Choose a server'),node('p','Select a server to explore its channels or create a demo server.'));mount.replaceChildren(root);return}
  const selected=rows.find(s=>s.id===sid);main.append(node('h3',selected.name),node('p',selected.description||'Invite-only community.'));
  if(!selected.role){main.append(node('p','You have an invitation. Accept it to see the community.'),action('Accept invitation',()=>api.accept(sid)),action('Decline invitation',async()=>{await api.decline(sid);sid=cid=''}));mount.replaceChildren(root);return}
  const d=await api.details(sid);if(!dialog.open||ticket!==gen)return;main.append(node('small','Your role: '+d.role));const channelList=node('div',undefined,'genesisServerChannelList');
  for(const c of d.channels){const b=action((c.private?'Private · ':'# ')+c.name,()=>{cid=c.id});b.setAttribute('aria-pressed',String(c.id===cid));channelList.append(b)}main.append(channelList);if(!d.channels.some(c=>c.id===cid))cid=d.channels[0]?.id||'';
  if(d.role==='owner'){const ownerPanel=node('details');ownerPanel.append(node('summary','Manage server'));const cn=input('Channel name',64),priv=node('input'),announce=node('input');priv.type=announce.type='checkbox';ownerPanel.append(form('Create channel',[cn,label('Private channel',priv),label('Announcement only',announce)],async()=>{cid=await api.createChannel(sid,cn.value,priv.checked,announce.checked)}));
- const possible=api.people.filter(p=>p.id!==api.identity()&&!d.members.some(m=>m.user_id===p.id)&&!d.invites.some(i=>i.invitee===p.id));if(possible.length){const to=select(possible.map(p=>[p.id,p.display_name]),'Invite contact');ownerPanel.append(form('Invite demo contact',[to],()=>api.invite(sid,to.value)))}
- for(const m of d.members){const r=select([['member','Member'],['moderator','Moderator']],'Role for '+name(m.user_id));r.value=m.role;ownerPanel.append(form('Save role for '+name(m.user_id),[r],()=>api.setRole(sid,m.user_id,r.value)))}
+ const possible=api.people.filter(p=>p.id!==api.identity()&&!d.members.some(m=>m.user_id===p.id)&&!d.invites.some(i=>i.invitee===p.id));if(possible.length){const to=select(possible.map(p=>[p.id,p.display_name]),'Invite contact');ownerPanel.append(form(demo?'Invite demo contact':'Invite contact',[to],()=>api.invite(sid,to.value)))}
+ for(const m of d.members){const r=select([['member','Member'],['moderator','Moderator']],'Role for '+name(m.user_id));r.value=m.role;ownerPanel.append(form('Save role for '+name(m.user_id),[r],()=>api.setRole(sid,m.user_id,r.value)));ownerPanel.append(action('Remove member: '+name(m.user_id),()=>{if(window.confirm('Remove this member from the server?'))return api.kick(sid,m.user_id)}))}
  const channel=d.channels.find(c=>c.id===cid);if(channel?.private)for(const m of d.members){const granted=d.acl.some(a=>a.channel_id===cid&&a.user_id===m.user_id);ownerPanel.append(action((granted?'Revoke':'Grant')+' private access: '+name(m.user_id),()=>api.setAcl(sid,cid,m.user_id,!granted)))}
  main.append(ownerPanel);
- }else main.append(action('Leave demo server',async()=>{await api.leave(sid);sid=cid=''}));
- if(cid){const c=d.channels.find(x=>x.id===cid),rows=await api.messages(sid,cid);if(!dialog.open||ticket!==gen)return;main.append(node('h4','# '+c.name));const log=node('div',undefined,'genesisServerMessages');log.setAttribute('role','log');for(const m of rows){const card=node('article');card.append(node('strong',name(m.sender)),node('p',m.body));if(m.sender===api.identity()||['owner','moderator'].includes(d.role))card.append(action('Remove demo message',()=>api.remove(sid,cid,m.id)));log.append(card)}if(!rows.length)log.append(node('p','No messages yet.'));main.append(log);
- if(!c.announcement_only||['owner','moderator'].includes(d.role)){const msg=node('textarea');msg.maxLength=4000;msg.placeholder='Message #'+c.name;msg.setAttribute('aria-label','Channel message');main.append(form('Send demo message',[msg],()=>api.send(sid,cid,msg.value)))}else main.append(node('p','Only moderators can post announcements.'))}
- mount.replaceChildren(root);};
- $('genesisServersClose').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{gen++;mount.replaceChildren();status.textContent=''}, {once:true});dialog.showModal();run(()=>{});
+ }else main.append(action(demo?'Leave demo server':'Leave server',async()=>{await api.leave(sid);sid=cid=''}));
+ if(cid){const c=d.channels.find(x=>x.id===cid),rows=await api.messages(sid,cid);if(!dialog.open||ticket!==gen)return;main.append(node('h4','# '+c.name));const log=node('div',undefined,'genesisServerMessages');log.setAttribute('role','log');for(const m of rows){const card=node('article');card.append(node('strong',name(m.sender)),node('p',m.body));if(m.sender===api.identity()||['owner','moderator'].includes(d.role))card.append(action(demo?'Remove demo message':'Remove message',()=>api.remove(sid,cid,m.id)));if(m.sender!==api.identity()){const reason=select([['harassment','Harassment'],['spam','Spam'],['unsafe','Unsafe content'],['other','Other']],'Report reason');card.append(form('Report message',[reason],()=>api.report(sid,cid,m.id,reason.value)))}log.append(card)}if(!rows.length)log.append(node('p','No messages yet.'));main.append(log);
+ if(!c.announcement_only||['owner','moderator'].includes(d.role)){const msg=node('textarea');msg.maxLength=4000;msg.placeholder='Message #'+c.name;msg.setAttribute('aria-label','Channel message');main.append(form(demo?'Send demo message':'Send message',[msg],()=>api.send(sid,cid,msg.value)))}else main.append(node('p','Only moderators can post announcements.'))}
+ const queue=node('details');queue.append(node('summary',['owner','moderator'].includes(d.role)?'Moderation reports':'My reports'));const rr=await api.reports(sid);if(!dialog.open||ticket!==gen)return;for(const r of rr){const card=node('article');card.append(node('p',r.reason+' · '+r.status),node('small','Message reference: '+r.message_id));if(r.status==='open'&&['owner','moderator'].includes(d.role)){card.append(action('Resolve report',()=>api.review(sid,r.id,'resolved')),action('Dismiss report',()=>api.review(sid,r.id,'dismissed')))}queue.append(card)}if(!rr.length)queue.append(node('p','No reports.'));main.append(queue);mount.replaceChildren(root);};
+ $('genesisServersClose').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{gen++;mount.replaceChildren();status.textContent=''}, {once:true});dialog.querySelector('.genesisDemoNotice').textContent=demo?'Development preview — simulated data only. Nothing is saved to the live service.':'Isolated staging workspace — not production.';dialog.showModal();run(()=>{});
 }
-const exported={createDemo,createStagingAdapter,openDemo};
+const openDemo=()=>openWorkspace(createDemo());
+const exported={createDemo,createStagingAdapter,openDemo,openWorkspace};
 if(typeof module==='object'&&module.exports)module.exports=exported;else root.packGenesisCommunity=exported;
 })(typeof window==='object'?window:globalThis);

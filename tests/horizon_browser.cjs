@@ -65,6 +65,9 @@ const server=http.createServer((req,res)=>{
   await page.getByLabel('Channel message').fill('Fixture message');
   await page.getByRole('button',{name:'Send demo message',exact:true}).click();
   await page.locator('#genesisServersContent').getByText('Fixture message',{exact:true}).waitFor();
+  await page.getByRole('button',{name:'Report message',exact:true}).first().click();
+  await page.locator('#genesisServersContent').getByText('My reports',{exact:true}).click();
+  await page.locator('#genesisServersContent').getByText('harassment · open',{exact:true}).waitFor();
   await page.locator('#genesisServersClose').click();
   await page.locator('#genesisGroupsBtn').click();
   await page.locator('#genesisCommunityGroups').click();
