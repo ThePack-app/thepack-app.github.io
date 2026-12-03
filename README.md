@@ -1,3 +1,15 @@
+# The Pack — Project Genesis 2.0 (development preview)
+
+**Built for Everyone. Connected Anywhere.**
+
+This branch is not deployed or release-approved. The build identifier is in `pack-boot.js`. See [development history](GENESIS-2.0.md), [release gates](GENESIS-RELEASE-GATE.md), [device checks](GENESIS-DEVICE-TESTS.md), [recovery](GENESIS-RECOVERY.md), and [administrator handoff](GENESIS-HANDOFF.md).
+
+Communities and extended privacy fields remain simulated previews until hosted integration is verified. No production data changes or deployments are authorized.
+
+---
+
+## Historical repository documentation (not live status)
+
 # The Pack — Project Horizon 1.52 (development preview)
 
 **Built for Everyone. Connected Anywhere.**

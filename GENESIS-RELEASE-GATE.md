@@ -47,3 +47,6 @@ New catalog and invitation lifecycle audit must pass at the exact candidate in b
 
 ## Dev.26 follow-up
 Dev.25 database jobs 47187979460 and 47187984322 failed before the new tests could run. The corrected candidate must pass schema, HTTP, permissions and recovery checks in both repositories. No production operation.
+
+## Dev.27 audit correction and handoff
+Dev.26 original run 47188403620 reached the schema catalog audit after successful HTTP and browser checks, but failed on record p shadowing pg_proc alias p. Corrected query identifiers; all audit and restored checks must be rerun. See GENESIS-HANDOFF.md. Hosted staging, physical devices, retention, backup and approval remain open.

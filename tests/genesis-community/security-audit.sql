@@ -2,7 +2,7 @@
 -- Local PostgreSQL fixture only. All test mutations are rolled back.
 begin;
 do $$
-declare t text; p record; f record; qualified text;
+declare t text; policy_row record; f record; qualified text;
 begin
  foreach t in array array['servers','members','invites','channels','channel_acl','messages','reports','profile_fields','profile_shares'] loop
   qualified:='public.pack_gen_'||t;
@@ -11,11 +11,11 @@ begin
   if has_table_privilege('anon',qualified,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER') or has_any_column_privilege('anon',qualified,'SELECT,INSERT,UPDATE,REFERENCES') then raise exception 'Anonymous grant on %',qualified; end if;
   if has_table_privilege('authenticated',qualified,'TRUNCATE,REFERENCES,TRIGGER') then raise exception 'Excess table privilege on %',qualified; end if;
  end loop;
- for p in select * from pg_policies where schemaname='public' and tablename like 'pack_gen_%' loop
-  if p.roles<>array['authenticated']::name[] then raise exception 'Unexpected policy role on %',p.tablename; end if;
-  if p.cmd='UPDATE' and (p.qual is null or p.with_check is null) then raise exception 'Incomplete update policy on %',p.tablename; end if;
+ for policy_row in select * from pg_policies where schemaname='public' and tablename like 'pack_gen_%' loop
+  if policy_row.roles<>array['authenticated']::name[] then raise exception 'Unexpected policy role on %',policy_row.tablename; end if;
+  if policy_row.cmd='UPDATE' and (policy_row.qual is null or policy_row.with_check is null) then raise exception 'Incomplete update policy on %',policy_row.tablename; end if;
  end loop;
- for f in select p.oid,p.proname,p.proconfig,p.prosecdef from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='pack_genesis_private' loop
+ for f in select proc.oid,proc.proname,proc.proconfig,proc.prosecdef from pg_proc proc join pg_namespace n on n.oid=proc.pronamespace where n.nspname='pack_genesis_private' loop
   if has_function_privilege('anon',f.oid,'EXECUTE') then raise exception 'Anonymous helper execution: %',f.proname; end if;
   if f.prosecdef and not exists(select 1 from unnest(f.proconfig) x where x in ('search_path=""','search_path=')) then raise exception 'Unpinned privileged search path: %',f.proname; end if;
   if f.proname in ('consume_invite','report_limit','revoke_member_invite') and has_function_privilege('authenticated',f.oid,'EXECUTE') then raise exception 'Trigger callable directly: %',f.proname; end if;

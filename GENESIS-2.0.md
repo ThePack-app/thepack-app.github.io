@@ -85,3 +85,6 @@ Dev.24 static safety suites passed in both repositories. Reject invitations to e
 
 ## Build 26 — isolated database repair
 Both dev.25 database jobs stopped at a SQL delimiter syntax error in the new trigger. Correct both delimiters and retain the original security checks. Exact candidate tests still required.
+
+## Build 27 — final audit repair and administrator handoff
+Dev.26 original schema, HTTP invitation/moderation regression, browser workspaces and feature switches passed; catalog audit failed because the PL/pgSQL record p shadowed a catalog table alias. Rename both identifiers unambiguously. Add account-retention and free staging gates to evidence policy and provide administrator handoff instructions. No production release or migration authorized.
