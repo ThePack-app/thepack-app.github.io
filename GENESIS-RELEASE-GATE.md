@@ -17,3 +17,6 @@ Only development branches are authorized. No workflow in this document deploys o
 
 ## Rollback plan (not executed)
 Record both production main SHAs and their Pages deployments, preserve old icons and manifest identity, create rollback refs before promotion. Review actual backup availability and export schema/data using authorized free methods; test restore in isolation. Avoid dropping existing tables or reversing additive changes destructively. If release fails, revert code via reviewed commits and disable new features server-side. Database rollback is a separate reviewed operation; never blindly restore an old snapshot over new member activity. Keep production maintenance controls intact.
+
+## Production reconciliation (development only)
+Reviewed production main f0133e6196e8e014fa741b99874157b5bffe5f0e and retained its maintenance concept, preview and existing RPC names/confirmation phrases. Candidate uses neutral maintenance wording for future use. Admin controls disable during refresh and require authorized loaded status; no live lock/unlock or recipient save was invoked. Production SHAs at start: original f0133e6196e8e014fa741b99874157b5bffe5f0e, official f44261a0f59640d5d8a51575d4a631e9491570d8. Recheck actual status and verify backend gate before promotion.

@@ -52,3 +52,6 @@ Added a CI-only browser bridge to exercise real staging adapters and RLS through
 
 ## Build 15 — regression repair and bounded mixed workload
 Dev.14 browser-to-HTTP test failed waiting for the invitation. Workspaces now disable interaction during asynchronous rendering, show pending invitations and recheck staging session before reads. Integration test verifies the actual recipient can see the server before switching pages and prints fixture-only DOM on failure. Mixed permitted/denied channel reads and owner message reads tested at 1/5/10/25/50/100 concurrent requests, five rounds each; isolated runner only, not real-user capacity. No production operations.
+
+## Build 16 — maintenance reconciliation
+Ported the production coming-soon concept, preview and administrator controls without replacing the existing authentication or RPC gate. Prevented overlapping refreshes and disabled recipient/lock actions when authorization is unknown. Kept the original confirmation phrases and selective notifications. No actual maintenance setting changed. Release still requires approval and hosted verification.

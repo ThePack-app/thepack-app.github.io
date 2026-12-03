@@ -1,1 +1,28 @@
 #auroraMaintenance[hidden]{display:none!important}#auroraMaintenance{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;z-index:2147483000;background:#eef1f6;color:#243044;font:16px Arial,sans-serif;overflow:auto;padding:20px;text-align:center}#auroraMaintenance .auroraGateCard{max-width:520px;margin:7vh auto 20px;padding:34px 24px;border:1px solid #d6dce6;background:#fff;border-radius:24px;box-shadow:0 16px 50px #24304418}#auroraMaintenance img{width:88px;height:88px;object-fit:contain;background:#33425c;border-radius:24px;padding:10px}#auroraMaintenance h1{font-size:clamp(27px,5vw,38px);letter-spacing:-.04em;margin:18px 0;color:#243044}#auroraMaintenance p,#auroraMaintenance small{color:#59677b;line-height:1.5}#auroraMaintenance small{display:block;font-size:12px;letter-spacing:.12em;font-weight:bold;margin:20px 0 8px}#auroraMaintenance button{display:block;width:100%;max-width:320px;margin:12px auto;padding:14px;border-radius:12px;border:1px solid #51668b;background:#51668b;color:white;font:600 16px Arial;cursor:pointer}#auroraMaintenance button:focus{outline:3px solid #a6b8e1;outline-offset:3px}#auroraMaintenance .auroraGateNote{background:#f1f4f8;padding:14px;border-radius:12px;margin:20px 0}
+/* Genesis maintenance concept: isolated from the live application. */
+#auroraMaintenance{box-sizing:border-box;background:radial-gradient(ellipse at 8% 0%,#0a5361 0%,transparent 48%),radial-gradient(ellipse at 96% 12%,#53234f 0%,transparent 45%),#080f1e;color:#f2f7ff;padding:24px 12px}
+#auroraMaintenance .auroraGateCard{box-sizing:border-box;max-width:760px;margin:2vh auto 20px;padding:clamp(18px,4vw,36px);background:#101b2c;border:1px solid #3c6578;box-shadow:0 12px 60px #03061080;border-radius:26px}
+#auroraMaintenance img{background:#0b1524;width:76px;height:76px;padding:0}
+#auroraMaintenance h1{color:#f1f8ff;font-size:clamp(36px,7vw,68px);line-height:1.02;margin:14px 0}
+#auroraMaintenance h1 span{color:#66f2da}
+#auroraMaintenance p,#auroraMaintenance small{color:#b9c9dd}
+#auroraMaintenance .auroraGateNote{background:#15283b;border:1px solid #36596b;margin:16px 0}
+#auroraMaintenance button{background:#176b77;color:white;border-color:#53c9cb}
+#auroraMaintenance .genesisProgress{height:5px;border-radius:9px;background:#253247;overflow:hidden;margin:22px auto;max-width:440px}
+#auroraMaintenance .genesisProgress i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#2de2d0,#478eff,#62e88e,#ff65c1);opacity:.85}
+#auroraMaintenance .genesisPreview{border:1px solid #456980;border-radius:18px;background:#0b1423;text-align:left;overflow:hidden}
+#auroraMaintenance .genesisMockTop{display:flex;justify-content:space-between;padding:12px 15px;background:#172638;color:#a9f4e8;font:700 11px Arial;letter-spacing:.13em}
+#auroraMaintenance .genesisMockBody{display:grid;grid-template-columns:104px minmax(0,1fr);min-height:190px}
+#auroraMaintenance .genesisMockNav{display:grid;align-content:start;gap:15px;border-right:1px solid #26394e;padding:16px 10px;color:#adbed5;font-size:12px}
+#auroraMaintenance .genesisMockNav b{color:#64e6d6}
+#auroraMaintenance .genesisMockMain{padding:16px;background:radial-gradient(ellipse at top right,#293354,transparent 60%)}
+#auroraMaintenance .genesisMockMain small{margin:0;color:#71e4d3;letter-spacing:.1em}
+#auroraMaintenance .genesisMockMain h2{margin:8px 0 16px;color:#f1f8ff;font-size:clamp(19px,4vw,30px);line-height:1.1}
+#auroraMaintenance .genesisMockChat{display:grid;gap:8px;font-size:12px}
+#auroraMaintenance .genesisMockChat span{justify-self:start;background:#25394c;border-radius:10px;padding:9px 12px;color:#edf7ff}
+#auroraMaintenance .genesisMockChat span+span{justify-self:end;background:#174f62}
+#auroraMaintenance .genesisMockTiles,#auroraMaintenance .genesisFeatures{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;justify-content:center}
+#auroraMaintenance .genesisMockTiles span,#auroraMaintenance .genesisFeatures span{font-size:12px;border:1px solid #3e627a;border-radius:9px;padding:8px;color:#c5e8f6;background:#182b3d}
+#auroraMaintenance .genesisMockTiles span:nth-child(2){border-color:#418dff}#auroraMaintenance .genesisMockTiles span:nth-child(3){border-color:#e86eb9}
+#auroraMaintenance .genesisConcept{font-size:12px;text-align:center;padding:0 8px}
+@media(max-width:390px){#auroraMaintenance .genesisMockBody{grid-template-columns:70px minmax(0,1fr)}#auroraMaintenance .genesisMockNav{font-size:10px;padding:12px 6px}#auroraMaintenance .genesisMockMain{padding:12px}}
