@@ -55,3 +55,6 @@ Dev.14 browser-to-HTTP test failed waiting for the invitation. Workspaces now di
 
 ## Build 16 — maintenance reconciliation
 Ported the production coming-soon concept, preview and administrator controls without replacing the existing authentication or RPC gate. Prevented overlapping refreshes and disabled recipient/lock actions when authorization is unknown. Kept the original confirmation phrases and selective notifications. No actual maintenance setting changed. Release still requires approval and hosted verification.
+
+## Build 17 — exact candidate test coverage
+Dev.15 HTTP permissions, moderation and 955-request mixed workload succeeded. Browser diagnostics showed correct persisted invitation but mojibake (UTF-8 interpreted as legacy encoding) in the CI bridge. Added explicit UTF-8 headers and HTML charset. Removed the integration workflow path filter on Genesis so every candidate SHA gets the same database/browser checks, including maintenance-only changes. No production changes.
