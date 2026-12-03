@@ -27,7 +27,7 @@ async function login(){const btn=$('loginForm').querySelector('button');btn.disa
 async function openSession(u){packLoginStage='Account verification';if(!u?.id)throw Error('Your session is missing. Sign in again.');const gate=check(await db.rpc('pack_aurora_status'));if(!gate||typeof gate.locked!=='boolean')throw Error('Maintenance status unavailable. Please retry.');if(gate.locked&&gate.allowed!==true){await db.auth.signOut();window.packAuroraDeny?.();throw Error('The Pack is updating. Administrator access only.')}window.packAuroraAdmit?.();packBootStage('Verifying your account…');const a=check(await db.from('ch_accounts').select('role,active').eq('id',u.id).maybeSingle());if(!a?.active){await db.auth.signOut();throw Error('This account is not approved or has been suspended. Contact your administrator.')}show('adminLink',a.role==='admin');user=u;profile=check(await db.from('ch_profiles').select('*').eq('id',u.id).maybeSingle());show('auth',false);if(!profile){show('profileSetup');await packBootDone();return}await startApp()}
 async function startApp(){packLoginStage='Loading workspace';packBootName(profile.display_name);packBootStage('Loading your contacts and chats…');photoSession(user.id);$('myAvatar').textContent=initials(profile.display_name);photoAvatar($('myAvatar'),profile);show('auth',false);show('profileSetup',false);show('app');$('me').textContent=profile.display_name;ngInit(user.id);eclipseAccess();packLoginStage='Loading contacts';await loadContacts();packLoginStage='Starting workspace';await packOptionalStartup('Location',()=>locInit(user.id,contacts));await packOptionalStartup('Live updates',()=>subscribe());await packOptionalStartup('Notifications and audio',()=>hubStart());await packOptionalStartup('Dashboard',()=>window.auroraStart?.());await packBootDone();if(new URLSearchParams(location.search).get('location')==='1')locOpen();if(new URLSearchParams(location.search).get('voice')==='1'){$('vaCommand').focus();notice('Tap Voice command to activate the microphone.')}clearInterval(timer);timer=setInterval(poll,3500);clearInterval(callSignalTimer);callSignalTimer=setInterval(packSignalFallback,650);packFastSignal();poll();await packRouteDirect();const consolePeer=new URLSearchParams(location.search).get('consolepeer');if(consolePeer&&/^[0-9a-f-]{36}$/i.test(consolePeer)&&!call){const target=contacts.find(c=>c.id===consolePeer);if(target){await selectPeer(target);notice('Console handoff: tap Voice or Video to start your call.')}const clean=new URL(location.href);clean.searchParams.delete('consolepeer');history.replaceState(null,'',clean.href)}if(new URLSearchParams(location.search).get('watch')==='1')await wpOpen();if(new URLSearchParams(location.search).get('music')==='1')$('musicOpen').click();if(new URLSearchParams(location.search).get('radio')==='1')await prOpen()}
 async function saveProfile(){const display_name=$('displayName').value.trim();if(!display_name)return;profile=check(await db.from('ch_profiles').insert({display_name}).select().single());await startApp()}
-async function loadContacts(){const me=user?.id;if(!me)return;const [profilesResult,friendsResult]=await Promise.all([db.from('ch_profiles').select('id,display_name,last_seen,availability,avatar_path').neq('id',me).order('display_name'),db.rpc('pack_friend50',{p_action:'list'})]);const friendData=check(friendsResult),profileData=check(profilesResult);if(!friendData||!Array.isArray(friendData.contacts)||!Array.isArray(profileData))throw Error('Contact service returned an incomplete response. Please retry.');const accepted=new Set(friendData.contacts.filter(x=>x?.state==='accepted').map(x=>x.id));const list=packSupportProfiles(profileData.filter(x=>x&&accepted.has(x.id)),friendData);if(user?.id!==me)return;contacts=list;if(locOwner===me)locSetContacts(contacts);photoPrune('pack-avatars',[profile?.avatar_path,...contacts.map(c=>c.avatar_path)]);if(peer&&contacts.some(c=>c.id===peer.id)){const fresh=contacts.find(c=>c.id===peer.id);if(peer.avatar_path!==fresh.avatar_path||peer.display_name!==fresh.display_name||peer.support_contact!==fresh.support_contact){peer=fresh;$('peerName').textContent=ngName(fresh);$('peerAvatar').textContent=initials(fresh.display_name);photoAvatar($('peerAvatar'),fresh)}}if(peer&&!contacts.some(c=>c.id===peer.id)){ngSaveDraft();ngDraftPeer=null;$('message').value='';extraStopRecord();extraReset();peer=null;messages.clear();extraReactions=[];$('messages').replaceChildren();$('app').classList.remove('chatOpen');show('chat',false);show('welcome');packForgetChatHistory();notice('This contact is no longer available.')}if(call&&!contacts.some(c=>c.id===call.other)){cleanup(call);notice('Contact access changed. Call ended.')}renderContacts()}
+async function loadContacts(){const me=user?.id;if(!me)return;const [profilesResult,friendsResult]=await Promise.all([db.from('ch_profiles').select('id,display_name,last_seen,availability,avatar_path').neq('id',me).order('display_name'),db.rpc('pack_friend50',{p_action:'list'})]);const friendData=check(friendsResult),profileData=check(profilesResult);if(!friendData||!Array.isArray(friendData.contacts)||!Array.isArray(profileData))throw Error('Contact service returned an incomplete response. Please retry.');const accepted=new Set(friendData.contacts.filter(x=>x?.state==='accepted').map(x=>x.id));const list=packSupportProfiles(profileData.filter(x=>x&&accepted.has(x.id)),friendData);if(user?.id!==me)return;contacts=list;if(locOwner===me)locSetContacts(contacts);photoPrune('pack-avatars',[profile?.avatar_path,...contacts.map(c=>c.avatar_path)]);if(peer&&contacts.some(c=>c.id===peer.id)){const fresh=contacts.find(c=>c.id===peer.id);if(peer.avatar_path!==fresh.avatar_path||peer.display_name!==fresh.display_name||peer.support_contact!==fresh.support_contact){peer=fresh;$('peerName').textContent=ngName(fresh);$('peerAvatar').textContent=initials(fresh.display_name);photoAvatar($('peerAvatar'),fresh)}}if(peer&&!contacts.some(c=>c.id===peer.id)){ngSaveDraft();ngDraftPeer=null;$('message').value='';extraStopRecord();extraReset();peer=null;resetMessageHistory();messages.clear();extraReactions=[];$('messages').replaceChildren();$('app').classList.remove('chatOpen');show('chat',false);show('welcome');packForgetChatHistory();notice('This contact is no longer available.')}if(call&&!contacts.some(c=>c.id===call.other)){cleanup(call);notice('Contact access changed. Call ended.')}renderContacts()}
 function renderContacts(){const box=$('contacts'),list=ngFilterContacts(contacts),sig=ngContactSignature(list);ngRenderSummary();if(sig===ngContactsSignature&&box.children.length)return;ngContactsSignature=sig;const scroll=box.scrollTop,focused=box.contains(document.activeElement)?document.activeElement.closest('button[data-contact-id]')?.dataset.contactId:null;box.replaceChildren();for(const c of list){const b=document.createElement('button');b.type='button';b.className='contact genesisContact'+(peer?.id===c.id?' selected':'');b.dataset.contactId=c.id;b.setAttribute('aria-current',peer?.id===c.id?'true':'false');const av=document.createElement('div');av.className='avatar';av.textContent=initials(c.display_name);photoAvatar(av,c);const name=document.createElement('span');name.textContent=ngName(c);const wrap=hubContactDecor(c,av,name);b.append(av,wrap);ngContactDetails(c,wrap,b);if(unread.get(c.id)){const badge=document.createElement('span');badge.className='unread';badge.textContent=unread.get(c.id)>99?'99+':String(unread.get(c.id));badge.setAttribute('aria-label',unread.get(c.id)+' unread messages');(b.querySelector('.genesisContactMeta')||b).append(badge)}b.onclick=safe(()=>selectPeer(c));box.append(b)}if(!box.children.length){const p=document.createElement('p');p.className='genesisEmptyChats';p.textContent=contacts.length?'No conversations in this view.':'Start by adding an approved contact.';box.append(p);if(!contacts.length){const action=document.createElement('button');action.type='button';action.textContent='Find friends';action.onclick=()=>$('friend50Open').click();box.append(action)}}box.scrollTop=scroll;if(focused){const next=[...box.querySelectorAll('button[data-contact-id]')].find(b=>b.dataset.contactId===focused);next?.focus({preventScroll:true})}}
 // Phone navigation: keep the browser's Back action inside an open conversation.
 const packPhoneView=()=>window.matchMedia('(max-width: 720px)').matches;
@@ -43,7 +43,7 @@ function packForgetChatHistory(){
 }
 function packCloseChat(fromHistory=false){
  if(!$('app').classList.contains('chatOpen'))return;
- genesisChatGeneration++;$('genesisSendStatus').hidden=true;ngSaveDraft();ngDraftPeer=null;$('message').value='';extraStopRecord();extraReset();
+ genesisChatGeneration++;resetMessageHistory();$('genesisSendStatus').hidden=true;ngSaveDraft();ngDraftPeer=null;$('message').value='';extraStopRecord();extraReset();
  peer=null;bgClear();messages.clear();$('messages').replaceChildren();$('messages').dataset.peer='';
  $('app').classList.remove('chatOpen');show('chat',false);show('welcome');renderContacts();
  if(!fromHistory&&history.state?.[packChatHistoryKey]&&!packBackPending){
@@ -59,9 +59,141 @@ window.addEventListener('popstate',()=>{
  else if(history.state?.[packChatHistoryKey]&&!$('app').classList.contains('chatOpen'))packForgetChatHistory();
 });
 let genesisChatGeneration=0,genesisMessageRequest=0,genesisMessageRevision=0;
-async function selectPeer(c){if(!user||!contacts.some(x=>x.id===c.id))return;const gen=++genesisChatGeneration;$('app').classList.remove('auroraHome');$('genesisSendStatus').hidden=true;ngSaveDraft();extraStopRecord();extraReset();extraReactions=[];extraAt=0;peer=c;ngLoadDraft(c.id);bgApply();$('packTTL').value='';$('ngSilent').checked=false;messages.clear();$('chatSearch').value='';$('typingLine').textContent='';renderContacts();$('peerName').textContent=ngName(c);$('peerAvatar').textContent=initials(c.display_name);photoAvatar($('peerAvatar'),c);show('welcome',false);show('chat');$('app').classList.add('chatOpen');packEnterChatHistory();hubPeerStatus();renderMessages();await loadMessages();if(gen!==genesisChatGeneration||peer?.id!==c.id)return;await hubMarkRead();if(gen!==genesisChatGeneration||peer?.id!==c.id)return;await hubTyping();if(gen===genesisChatGeneration&&peer?.id===c.id)await extraLoad(true)}
-async function loadMessages(){if(!peer||!user)return;const id=peer.id,me=user.id,request=++genesisMessageRequest,revision=genesisMessageRevision,gen=genesisChatGeneration;const filter='and(sender.eq.'+me+',recipient.eq.'+id+'),and(sender.eq.'+id+',recipient.eq.'+me+')';const rows=check(await db.from('ch_messages').select('*').or(filter).order('created_at',{ascending:false}).limit(100));if(peer?.id!==id||user?.id!==me||request!==genesisMessageRequest||gen!==genesisChatGeneration||revision!==genesisMessageRevision)return;let changed=false;const available=new Set(rows.map(m=>m.id));for(const key of messages.keys())if(!available.has(key)){messages.delete(key);changed=true}for(const m of rows){if(!messages.has(m.id)||messages.get(m.id).read_at!==m.read_at||messages.get(m.id).edited_at!==m.edited_at||messages.get(m.id).removed!==m.removed){messages.set(m.id,m);changed=true}seenMessages.add(m.id)}photoPrune('ch-media',rows.filter(m=>!m.removed).map(m=>m.attachment_path));if(changed){const sorted=[...messages.values()].sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at));messages=new Map(sorted.slice(-100).map(m=>[m.id,m]));renderMessages()}}
-function renderMessages(){const box=$('messages'),same=box.dataset.peer===peer?.id,oldBottom=box.scrollHeight-box.scrollTop-box.clientHeight,oldTop=box.scrollTop,existing=new Set([...box.querySelectorAll('[data-message-id]')].map(r=>r.dataset.messageId)),expanded=new Set([...box.querySelectorAll('.ngActions')].map(r=>r.dataset.messageId));box.dataset.peer=peer?.id||'';box.replaceChildren();let lastDate='';const query=$('chatSearch').value.toLowerCase();const sorted=[...messages.values()].filter(m=>extraSummary(m).toLowerCase().includes(query)).sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at));for(const m of sorted){const day=new Date(m.created_at).toLocaleDateString([], {weekday:'short',month:'short',day:'numeric',year:'numeric'});if(day!==lastDate){const d=document.createElement('div');d.className='ngDate';d.textContent=day;box.append(d);lastDate=day}const row=document.createElement('div');row.className='bubbleRow'+(m.sender===user.id?' mine':'');if(same&&!existing.has(m.id)&&oldBottom<150&&!query)row.classList.add('ngNewBubble');if(expanded.has(m.id))row.classList.add('ngActions');const b=document.createElement('div');b.className='bubble';b.textContent=m.removed?'Message removed':(m.attachment_path&&m.body==='Attachment'?'':m.body);if(!m.removed){const sticker=eclipseRenderSticker(m.body),invite=wpInviteRender(m.body),gif=gifRender(m.body),music=musicCard(m.body),radio=prInviteRender(m.body),world=packWorldInvite(m.body);if(sticker||invite||gif||music||radio||world)b.replaceChildren(sticker||invite||gif||music||radio||world)}const t=document.createElement('div');t.className='stamp';t.textContent=new Date(m.created_at).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+(m.sender===user.id?(m.read_at?' · Read ✓✓':' · Sent ✓'):'')+(m.silent?' · Silent':'');row.append(b,t);extraDecorate(m,row,b,t);ngMessageRow(m,row,t);box.append(row)}if(!sorted.length){const p=document.createElement('p');p.textContent=query?'No matching messages.':'Start the conversation with a hello!';box.append(p)}if(!same||oldBottom<140||query)box.scrollTop=box.scrollHeight;else box.scrollTop=oldTop;genesisUpdateJump()}
+const messagePageSize = 100;
+let messageHistory = newMessageHistory();
+
+function newMessageHistory() {
+  return {before: null, newer: [], earlier: null, loading: false, latestArrivals: null};
+}
+
+function resetMessageHistory() {
+  messageHistory = newMessageHistory();
+  paintMessageHistory();
+}
+
+function paintMessageHistory() {
+  const {before, newer, earlier, loading} = messageHistory;
+  $('messageHistory').hidden = !before && !earlier && !loading;
+  $('messageHistoryEarlier').hidden = !earlier;
+  $('messageHistoryNewer').hidden = newer.length < 2;
+  $('messageHistoryLatest').hidden = !before;
+  for (const id of ['messageHistoryEarlier','messageHistoryNewer','messageHistoryLatest']) $(id).disabled = loading;
+  $('messageHistoryStatus').textContent = loading ? 'Loading messages…' : before ? 'Viewing earlier messages' : '';
+  const search = $('chatSearch');
+  const label = before ? 'Search this page' : 'Search recent messages';
+  search.placeholder = label + '…';
+  search.setAttribute('aria-label', label);
+}
+
+function compareMessageOrder(a, b) {
+  return Date.parse(a.created_at) - Date.parse(b.created_at)
+    || a.created_at.localeCompare(b.created_at)
+    || a.id.localeCompare(b.id);
+}
+
+function messagePageFilter(owner, contact, before, inclusive) {
+  const participants = `or(and(sender.eq.${owner},recipient.eq.${contact}),and(sender.eq.${contact},recipient.eq.${owner}))`;
+  const active = `or(expires_at.is.null,expires_at.gt.${new Date().toISOString()})`;
+  if (!before) return `and(${participants},${active})`;
+  const comparison = inclusive ? 'lte' : 'lt';
+  const cursor = `or(created_at.lt.${before.created_at},and(created_at.eq.${before.created_at},id.${comparison}.${before.id}))`;
+  return `and(${participants},${active},${cursor})`;
+}
+async function selectPeer(c){if(!user||!contacts.some(x=>x.id===c.id))return;const gen=++genesisChatGeneration;resetMessageHistory();$('app').classList.remove('auroraHome');$('genesisSendStatus').hidden=true;ngSaveDraft();extraStopRecord();extraReset();extraReactions=[];extraAt=0;peer=c;ngLoadDraft(c.id);bgApply();$('packTTL').value='';$('ngSilent').checked=false;messages.clear();$('chatSearch').value='';$('typingLine').textContent='';renderContacts();$('peerName').textContent=ngName(c);$('peerAvatar').textContent=initials(c.display_name);photoAvatar($('peerAvatar'),c);show('welcome',false);show('chat');$('app').classList.add('chatOpen');packEnterChatHistory();hubPeerStatus();renderMessages();await loadMessages();if(gen!==genesisChatGeneration||peer?.id!==c.id)return;await hubMarkRead();if(gen!==genesisChatGeneration||peer?.id!==c.id)return;await hubTyping();if(gen===genesisChatGeneration&&peer?.id===c.id)await extraLoad(true)}
+async function loadMessages(page) {
+  const history = messageHistory;
+  if (!peer || !user || (!page && history.loading)) return false;
+  const contact = peer.id;
+  const owner = user.id;
+  const request = ++genesisMessageRequest;
+  const revision = genesisMessageRevision;
+  const generation = genesisChatGeneration;
+  let before = page ? page.before : history.before;
+  if (page?.match) before = {...before, inclusive: true};
+  const result = await db.from('ch_messages').select('*')
+    .or(messagePageFilter(owner, contact, before, before?.inclusive))
+    .order('created_at', {ascending: false}).order('id', {ascending: false})
+    .limit(messagePageSize + 1);
+  if (history !== messageHistory || peer?.id !== contact || user?.id !== owner || request !== genesisMessageRequest || generation !== genesisChatGeneration || (!page && revision !== genesisMessageRevision)) return false;
+  let rows = check(result);
+  const arrivals = page && !before ? history.latestArrivals : null;
+  if (arrivals?.size) {
+    const merged = new Map(arrivals);
+    for (const row of rows) merged.set(row.id, row);
+    rows = [...merged.values()].sort((a, b) => compareMessageOrder(b, a));
+  }
+  if (page?.match && !rows.some(row => row.id === page.match && !row.removed && (!row.expires_at || Date.parse(row.expires_at) > Date.now()))) {
+    throw Error('This message is no longer available.');
+  }
+  if (page?.before && !rows.length && page.before === history.earlier) {
+    history.earlier = null;
+    return false;
+  }
+  const windowRows = rows.slice(0, messagePageSize);
+  let changed = !!page || messages.size !== windowRows.length;
+  for (const row of windowRows) {
+    const existing = messages.get(row.id);
+    if (!existing || existing.read_at !== row.read_at || existing.edited_at !== row.edited_at || existing.removed !== row.removed) changed = true;
+    seenMessages.add(row.id);
+  }
+  history.earlier = rows.length > messagePageSize ? windowRows[windowRows.length - 1] : null;
+  if (page) {
+    history.before = before;
+    history.newer = page.newer;
+    $('messages').dataset.peer = '';
+    $('chatSearch').value = '';
+    extraReactions = [];
+    extraAt = 0;
+  }
+  photoPrune('ch-media', windowRows.filter(row => !row.removed).map(row => row.attachment_path));
+  if (changed) {
+    messages = new Map(windowRows.reverse().map(row => [row.id, row]));
+    renderMessages();
+  }
+  paintMessageHistory();
+  return true;
+}
+
+async function openMessagePage(page) {
+  const history = messageHistory;
+  if (history.loading) return false;
+  history.loading = true;
+  history.latestArrivals = page.before ? null : new Map();
+  paintMessageHistory();
+  try {
+    const opened = await loadMessages(page);
+    if (!opened || history !== messageHistory) return false;
+    if (!page.before) hubMarkRead().catch(report);
+    extraLoad(true).catch(report);
+    return true;
+  } finally {
+    if (history === messageHistory) {
+      history.loading = false;
+      history.latestArrivals = null;
+      paintMessageHistory();
+    }
+  }
+}
+
+async function openMessageMatch(contact, match) {
+  const owner = user;
+  if (peer?.id !== contact.id) await selectPeer(contact);
+  if (user !== owner || peer?.id !== contact.id) return;
+  const current = messages.get(match.id);
+  if (current?.removed || (current?.expires_at && Date.parse(current.expires_at) <= Date.now())) throw Error('This message is no longer available.');
+  if (!current && !await openMessagePage({before: match, match: match.id, newer: [null]})) return;
+  if (user !== owner || peer?.id !== contact.id) return;
+  if ($('chatSearch').value) {
+    $('chatSearch').value = '';
+    renderMessages();
+  }
+  const row = [...$('messages').querySelectorAll('[data-message-id]')].find(element => element.dataset.messageId === match.id);
+  if (!row) return;
+  row.tabIndex = -1;
+  row.focus({preventScroll: true});
+  row.scrollIntoView({block: 'center'});
+}
+function renderMessages(){const box=$('messages'),same=box.dataset.peer===peer?.id,oldBottom=box.scrollHeight-box.scrollTop-box.clientHeight,oldTop=box.scrollTop,existing=new Set([...box.querySelectorAll('[data-message-id]')].map(r=>r.dataset.messageId)),expanded=new Set([...box.querySelectorAll('.ngActions')].map(r=>r.dataset.messageId));box.dataset.peer=peer?.id||'';box.replaceChildren();let lastDate='';const query=$('chatSearch').value.toLowerCase();const sorted=[...messages.values()].filter(m=>extraSummary(m).toLowerCase().includes(query)).sort(compareMessageOrder);for(const m of sorted){const day=new Date(m.created_at).toLocaleDateString([], {weekday:'short',month:'short',day:'numeric',year:'numeric'});if(day!==lastDate){const d=document.createElement('div');d.className='ngDate';d.textContent=day;box.append(d);lastDate=day}const row=document.createElement('div');row.className='bubbleRow'+(m.sender===user.id?' mine':'');if(same&&!existing.has(m.id)&&oldBottom<150&&!query)row.classList.add('ngNewBubble');if(expanded.has(m.id))row.classList.add('ngActions');const b=document.createElement('div');b.className='bubble';b.textContent=m.removed?'Message removed':(m.attachment_path&&m.body==='Attachment'?'':m.body);if(!m.removed){const sticker=eclipseRenderSticker(m.body),invite=wpInviteRender(m.body),gif=gifRender(m.body),music=musicCard(m.body),radio=prInviteRender(m.body),world=packWorldInvite(m.body);if(sticker||invite||gif||music||radio||world)b.replaceChildren(sticker||invite||gif||music||radio||world)}const t=document.createElement('div');t.className='stamp';t.textContent=new Date(m.created_at).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+(m.sender===user.id?(m.read_at?' · Read ✓✓':' · Sent ✓'):'')+(m.silent?' · Silent':'');row.append(b,t);extraDecorate(m,row,b,t);ngMessageRow(m,row,t);box.append(row)}if(!sorted.length){const p=document.createElement('p');p.textContent=query?'No matching messages.':'Start the conversation with a hello!';box.append(p)}if(!same||oldBottom<140||query)box.scrollTop=box.scrollHeight;else box.scrollTop=oldTop;genesisUpdateJump()}
 function applyMessageUpdate(message) {
   if (!messages.has(message.id)) return;
   genesisMessageRevision++;
@@ -69,7 +201,34 @@ function applyMessageUpdate(message) {
   renderMessages();
 }
 function genesisUpdateJump(){const box=$('messages'),button=$('genesisJumpLatest');if(button)button.hidden=$('chat').hidden||box.scrollHeight-box.scrollTop-box.clientHeight<160}
-function onMessage(m){if(m.removed)return;if(m.expires_at&&Date.parse(m.expires_at)<=Date.now())return;if(!user||![m.sender,m.recipient].includes(user.id))return;ngRecentMessage(m);hubOnIncoming(m);const other=m.sender===user.id?m.recipient:m.sender;if(peer?.id===other){if(!messages.has(m.id)){genesisMessageRevision++;messages.set(m.id,m);while(messages.size>100){const oldest=[...messages.values()].reduce((a,b)=>Date.parse(a.created_at)<=Date.parse(b.created_at)?a:b);messages.delete(oldest.id)}renderMessages()}if(hubVisible())hubMarkRead().catch(()=>{})}if(!(peer?.id===other&&hubVisible())&&m.sender!==user.id&&!m.read_at&&!seenMessages.has(m.id)){unread.set(other,(unread.get(other)||0)+1);renderContacts()}seenMessages.add(m.id);hubBadge();renderContacts()}
+function onMessage(message) {
+  if (message.removed || (message.expires_at && Date.parse(message.expires_at) <= Date.now())) return;
+  if (!user || ![message.sender, message.recipient].includes(user.id)) return;
+  ngRecentMessage(message);
+  hubOnIncoming(message);
+  const other = message.sender === user.id ? message.recipient : message.sender;
+  const sameChat = peer?.id === other;
+  if (sameChat) messageHistory.latestArrivals?.set(message.id, message);
+  const reading = sameChat && !messageHistory.before && hubVisible();
+  if (sameChat && !messageHistory.before && !messages.has(message.id)) {
+    genesisMessageRevision++;
+    messages.set(message.id, message);
+    if (messages.size > messagePageSize) {
+      const ordered = [...messages.values()].sort(compareMessageOrder);
+      messages.delete(ordered[0].id);
+      messageHistory.earlier = ordered[1];
+      paintMessageHistory();
+    }
+    renderMessages();
+  }
+  if (reading) hubMarkRead().catch(() => {});
+  if (!reading && message.sender !== user.id && !message.read_at && !seenMessages.has(message.id)) {
+    unread.set(other, (unread.get(other) || 0) + 1);
+  }
+  seenMessages.add(message.id);
+  hubBadge();
+  renderContacts();
+}
 async function send(){if(extraRecord)throw Error('Stop recording before sending.');return extraSend()}
 async function subscribe(){if(channel)await db.removeChannel(channel);channel=db.channel('ch-'+user.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'ch_messages'},p=>onMessage(p.new)).on('postgres_changes',{event:'INSERT',schema:'public',table:'ch_calls'},p=>{if(user&&p.new?.recipient===user.id)findIncoming(p.new).catch(()=>packFastSignal())}).on('postgres_changes',{event:'INSERT',schema:'public',table:'ch_call_events'},p=>{if(call?.id===p.new.call_id)readEvents(call,p.new).catch(()=>stableSignalPoll(call));else if(!call)packFastSignal()}).subscribe(s=>{$('status').textContent=s==='SUBSCRIBED'?'● Live connection':'Syncing via polling…'})}
 async function poll(){if(!user||!profile||polling)return;const e=epoch;polling=true;try{if(call?.saved)await readEvents(call);if(e!==epoch)return;const a=check(await db.from('ch_accounts').select('active').eq('id',user.id).maybeSingle());if(!a?.active){await logout();notice('Your account is suspended or no longer approved.');return}if(e!==epoch)return;const own=check(await db.from('ch_profiles').select('display_name,avatar_path').eq('id',user.id).maybeSingle());if(e!==epoch)return;if(own&&(own.display_name!==profile.display_name||own.avatar_path!==profile.avatar_path)){profile={...profile,...own};$('me').textContent=profile.display_name;$('myAvatar').textContent=initials(profile.display_name);photoAvatar($('myAvatar'),profile)}await loadContacts();if(e!==epoch)return;await findIncoming();if(e!==epoch)return;await loadMessages();await hubTyping();locRefresh();hubTick();ngRefreshRecents().catch(()=>{});ngAnnouncements().catch(()=>{});extraLoad().catch(()=>{})}catch(e){if(e?.code==='PT503'||/administrator access only/i.test(e?.message||'')){if(call)cleanup(call);window.packAuroraDeny?.();location.reload();return}$('status').textContent='Sync interrupted';console.warn(e)}finally{polling=false}}
@@ -117,9 +276,19 @@ async function accept(){const c=call;if(!c||c.phase!=='ringing')return;ngStopTes
 async function endCall(label='Call ended',kind='end'){const c=call;if(!c)return;cleanup(c);notice(label);if(c.saved)try{await event(c,kind)}catch(e){report(e)}}
 function cleanup(c){hyperSave(c);hyperStop(c);stableClear(c);if(call===c){funCallReset();pcReset()}if(c.share)c.share.getTracks().forEach(t=>t.stop());stopRing(c);clearTimeout(c.timeout);if(c.pc){c.pc.onconnectionstatechange=null;c.pc.ontrack=null;c.pc.close()}c.stream?.getTracks().forEach(t=>t.stop());packBgCleanup(c);if(call===c){call=null;for(const id of ['localVideo','remoteVideo'])$(id).srcObject=null;show('callPanel',false);packCallMinimize(false)}}
 function toggleTrack(kind){const tracks=call?.stream?.getTracks().filter(t=>t.kind===kind)||[];if(!tracks.length)return;if(tracks[0].readyState==='ended'){notice('Device disconnected. Open Devices and select it again.');return}const enabled=!tracks[0].enabled;tracks.forEach(t=>t.enabled=enabled);const control=$(kind==='audio'?'mute':'camera');control.textContent=kind==='audio'?(enabled?'Mute mic':'Unmute mic'):(enabled?'Camera off':'Camera on');control.setAttribute('aria-pressed',String(!enabled))}
-async function logout(){hyperPeers.clear();try{sessionStorage.removeItem('pack-hyperlink-last-call')}catch{};packTurnReset();packForgetChatHistory();window.packAuroraReset?.();window.packFriend50?.close();window.packLion403?.reset();eclipseReset();ngReset();$('message').value='';prStop();bgClear();if($('musicDialog').open)$('musicDialog').close();packBootFail();wpStop();packWorkspaceClose();vaMediaRelease();vaCancel();locAutoOff();locStopSession();photoSession(null);$('photoDialog').close();$('photoEditor').replaceChildren();$('myAvatar').replaceChildren();$('peerAvatar').replaceChildren();await chPushLogout();extraStopRecord();extraReset();extraReactions=[];extraSaved.clear();for(const id of ['libraryDialog','mediaDialog','reactionDialog','editMessageDialog','forwardDialog','notificationActionDialog'])if($(id).open)$(id).close();hubStop();if(call)await endCall();epoch++;clearInterval(timer);clearInterval(callSignalTimer);if(channel)await db.removeChannel(channel);channel=null;try{sessionStorage.removeItem('pack-hyperlink-last-call')}catch{}check(await db.auth.signOut());user=profile=peer=null;contacts=[];messages.clear();seenMessages.clear();seenCalls.clear();unread.clear();$('app').classList.remove('chatOpen');show('chat',false);show('welcome');show('app',false);show('profileSetup',false);show('auth');$('authError').textContent=''}
+async function logout(){hyperPeers.clear();try{sessionStorage.removeItem('pack-hyperlink-last-call')}catch{};packTurnReset();packForgetChatHistory();resetMessageHistory();window.packAuroraReset?.();window.packFriend50?.close();window.packLion403?.reset();eclipseReset();ngReset();$('message').value='';prStop();bgClear();if($('musicDialog').open)$('musicDialog').close();packBootFail();wpStop();packWorkspaceClose();vaMediaRelease();vaCancel();locAutoOff();locStopSession();photoSession(null);$('photoDialog').close();$('photoEditor').replaceChildren();$('myAvatar').replaceChildren();$('peerAvatar').replaceChildren();await chPushLogout();extraStopRecord();extraReset();extraReactions=[];extraSaved.clear();for(const id of ['libraryDialog','mediaDialog','reactionDialog','editMessageDialog','forwardDialog','notificationActionDialog'])if($(id).open)$(id).close();hubStop();if(call)await endCall();epoch++;clearInterval(timer);clearInterval(callSignalTimer);if(channel)await db.removeChannel(channel);channel=null;try{sessionStorage.removeItem('pack-hyperlink-last-call')}catch{}check(await db.auth.signOut());user=profile=peer=null;contacts=[];messages.clear();seenMessages.clear();seenCalls.clear();unread.clear();$('app').classList.remove('chatOpen');show('chat',false);show('welcome');show('app',false);show('profileSetup',false);show('auth');$('authError').textContent=''}
 async function init(){packLoginStage='Session check';packBootStage('Checking your session…');const session=check(await packClient().auth.getSession())?.session;if(session){const data=check(await db.auth.getUser());await openSession(data?.user)}}
-form('loginForm',login);form('profileForm',saveProfile);form('messageForm',send);button('refresh',loadContacts);button('changePassword',()=>{$('passwordForm').reset();$('passwordDialog').showModal()});button('cancelPassword',()=>$('passwordDialog').close());$('passwordDialog').addEventListener('close',()=>$('passwordForm').reset());form('passwordForm',async()=>{const p=$('newOwnPassword').value;if(p!==$('confirmOwnPassword').value)throw Error('Passwords do not match');if(Array.from(p).length<8||new TextEncoder().encode(p).length>72)throw Error('Use at least 8 characters and no more than 72 UTF-8 bytes');const b=$('passwordForm').querySelector('button');if(b.disabled)return;b.disabled=true;try{check(await db.auth.updateUser({password:p}));$('passwordDialog').close();notice('Password changed')}finally{b.disabled=false}});button('logout',logout);button('setupLogout',logout);button('voice',()=>dial(false));button('video',()=>dial(true));button('accept',accept);button('decline',()=>endCall('Call declined','decline'));button('hangup',()=>endCall());button('mute',()=>toggleTrack('audio'));button('camera',()=>toggleTrack('video'));button('back',()=>packCloseChat());button('editName',async()=>{const display_name=prompt('Change your display name',profile.display_name)?.trim();if(!display_name||display_name.length>40)return;profile=check(await db.from('ch_profiles').update({display_name}).eq('id',user.id).select().single());$('me').textContent=profile.display_name});$('search').addEventListener('input',renderContacts);$('genesisNewChat').onclick=()=>$('friend50Open').click();$('genesisChatRefresh').onclick=safe(async()=>{await loadContacts();await ngRefreshRecents(true);await hubInbox()});$('messages').addEventListener('scroll',genesisUpdateJump,{passive:true});$('genesisJumpLatest').onclick=()=>{$('messages').scrollTop=$('messages').scrollHeight;genesisUpdateJump()};$('message').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();safe(send)()}});$('callPanel').addEventListener('click',()=>{if(call)packBgPlay(call)});window.addEventListener('pagehide',e=>{if(call&&!e.persisted)cleanup(call)});if(!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'')&&!(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))window.addEventListener('beforeunload',e=>{if(call){e.preventDefault();e.returnValue=''}});button('editPhoto',()=>{$('photoEditor').replaceChildren(photoEditor(profile,async p=>{if(!user||p.id!==user.id)return;profile.avatar_path=p.avatar_path;photoAvatar($('myAvatar'),profile)}));$('photoDialog').showModal()});button('photoClose',()=>$('photoDialog').close());hubWire();extraWire();chPushWire();packWire();locWire();vaWire({canReply:m=>!!user&&m.recipient===user.id&&contacts.some(c=>c.id===m.sender),send:async(m,body,run)=>{const uid=user?.id;if(!vaValid(run)||!uid||!contacts.some(c=>c.id===m.sender))throw Error('Contact unavailable');const current=check(await db.from('ch_messages').select('id,sender,recipient,removed').eq('id',m.id).maybeSingle());if(!vaValid(run)||user?.id!==uid||!current||current.removed||current.recipient!==uid)throw Error('Original message no longer available');const msg=check(await db.from('ch_messages').insert({recipient:current.sender,body,reply_to:current.id}).select().single());onMessage(msg)},dial:async(id,video)=>{if(!user||call)return;await loadContacts();const c=contacts.find(x=>x.id===id);if(!c)throw Error('Contact unavailable');await selectPeer(c);if(peer?.id===id&&!call)await dial(video)}});gifWire({context:()=>user&&peer?{uid:user.id,id:peer.id}:null,send:async(c,body)=>{if(user?.id!==c.uid||peer?.id!==c.id||!contacts.some(p=>p.id===c.id))throw Error('Conversation changed');const m=check(await db.from('ch_messages').insert({recipient:c.id,body,...($('packTTL').value?{ttl_seconds:Number($('packTTL').value)}:{})}).select().single());onMessage(m)}});bgWire({context:()=>user&&peer?{uid:user.id,id:peer.id,type:'direct'}:null,target:()=>$('messages')});musicWire({context:()=>user?{uid:user.id,id:peer?.id}:null,contacts:()=>contacts,send:async(uid,id,body)=>{if(user?.id!==uid||!contacts.some(c=>c.id===id))throw Error('Contact unavailable');const m=check(await db.from('ch_messages').insert({recipient:id,body}).select().single());onMessage(m)}});prWire();$('prPreset').onchange=()=>{if($('prPreset').value)$('prLink').value='https://www.iheart.com/live/'+$('prPreset').value+'/'};$('watchOpen').addEventListener('click',prStop,true);wpWire();packCallWire();ngWire();eclipseWire();init().then(()=>packBootDone()).catch(packLoginError);
+form('loginForm',login);form('profileForm',saveProfile);form('messageForm',send);button('refresh',loadContacts);button('changePassword',()=>{$('passwordForm').reset();$('passwordDialog').showModal()});button('cancelPassword',()=>$('passwordDialog').close());$('passwordDialog').addEventListener('close',()=>$('passwordForm').reset());form('passwordForm',async()=>{const p=$('newOwnPassword').value;if(p!==$('confirmOwnPassword').value)throw Error('Passwords do not match');if(Array.from(p).length<8||new TextEncoder().encode(p).length>72)throw Error('Use at least 8 characters and no more than 72 UTF-8 bytes');const b=$('passwordForm').querySelector('button');if(b.disabled)return;b.disabled=true;try{check(await db.auth.updateUser({password:p}));$('passwordDialog').close();notice('Password changed')}finally{b.disabled=false}});button('logout',logout);button('setupLogout',logout);button('voice',()=>dial(false));button('video',()=>dial(true));button('accept',accept);button('decline',()=>endCall('Call declined','decline'));button('hangup',()=>endCall());button('mute',()=>toggleTrack('audio'));button('camera',()=>toggleTrack('video'));button('back',()=>packCloseChat());
+button('messageHistoryEarlier', () => {
+  if (messageHistory.earlier) return openMessagePage({before: messageHistory.earlier, newer: [...messageHistory.newer, messageHistory.before]});
+});
+button('messageHistoryNewer', () => {
+  const newer = messageHistory.newer.slice();
+  const before = newer.pop();
+  return openMessagePage({before, newer});
+});
+button('messageHistoryLatest', () => openMessagePage({before: null, newer: []}));
+button('editName',async()=>{const display_name=prompt('Change your display name',profile.display_name)?.trim();if(!display_name||display_name.length>40)return;profile=check(await db.from('ch_profiles').update({display_name}).eq('id',user.id).select().single());$('me').textContent=profile.display_name});$('search').addEventListener('input',renderContacts);$('genesisNewChat').onclick=()=>$('friend50Open').click();$('genesisChatRefresh').onclick=safe(async()=>{await loadContacts();await ngRefreshRecents(true);await hubInbox()});$('messages').addEventListener('scroll',genesisUpdateJump,{passive:true});$('genesisJumpLatest').onclick=()=>{$('messages').scrollTop=$('messages').scrollHeight;genesisUpdateJump()};$('message').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();safe(send)()}});$('callPanel').addEventListener('click',()=>{if(call)packBgPlay(call)});window.addEventListener('pagehide',e=>{if(call&&!e.persisted)cleanup(call)});if(!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'')&&!(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))window.addEventListener('beforeunload',e=>{if(call){e.preventDefault();e.returnValue=''}});button('editPhoto',()=>{$('photoEditor').replaceChildren(photoEditor(profile,async p=>{if(!user||p.id!==user.id)return;profile.avatar_path=p.avatar_path;photoAvatar($('myAvatar'),profile)}));$('photoDialog').showModal()});button('photoClose',()=>$('photoDialog').close());hubWire();extraWire();chPushWire();packWire();locWire();vaWire({canReply:m=>!!user&&m.recipient===user.id&&contacts.some(c=>c.id===m.sender),send:async(m,body,run)=>{const uid=user?.id;if(!vaValid(run)||!uid||!contacts.some(c=>c.id===m.sender))throw Error('Contact unavailable');const current=check(await db.from('ch_messages').select('id,sender,recipient,removed').eq('id',m.id).maybeSingle());if(!vaValid(run)||user?.id!==uid||!current||current.removed||current.recipient!==uid)throw Error('Original message no longer available');const msg=check(await db.from('ch_messages').insert({recipient:current.sender,body,reply_to:current.id}).select().single());onMessage(msg)},dial:async(id,video)=>{if(!user||call)return;await loadContacts();const c=contacts.find(x=>x.id===id);if(!c)throw Error('Contact unavailable');await selectPeer(c);if(peer?.id===id&&!call)await dial(video)}});gifWire({context:()=>user&&peer?{uid:user.id,id:peer.id}:null,send:async(c,body)=>{if(user?.id!==c.uid||peer?.id!==c.id||!contacts.some(p=>p.id===c.id))throw Error('Conversation changed');const m=check(await db.from('ch_messages').insert({recipient:c.id,body,...($('packTTL').value?{ttl_seconds:Number($('packTTL').value)}:{})}).select().single());onMessage(m)}});bgWire({context:()=>user&&peer?{uid:user.id,id:peer.id,type:'direct'}:null,target:()=>$('messages')});musicWire({context:()=>user?{uid:user.id,id:peer?.id}:null,contacts:()=>contacts,send:async(uid,id,body)=>{if(user?.id!==uid||!contacts.some(c=>c.id===id))throw Error('Contact unavailable');const m=check(await db.from('ch_messages').insert({recipient:id,body}).select().single());onMessage(m)}});prWire();$('prPreset').onchange=()=>{if($('prPreset').value)$('prLink').value='https://www.iheart.com/live/'+$('prPreset').value+'/'};$('watchOpen').addEventListener('click',prStop,true);wpWire();packCallWire();ngWire();eclipseWire();init().then(()=>packBootDone()).catch(packLoginError);
 
 function packCallMinimize(min){const panel=$('callPanel');panel.classList.toggle('callMini',!!min);$('callMinimize').textContent=min?'↗ Expand':'− Minimize';panel.querySelector('.callWindow').setAttribute('aria-modal',min?'false':'true');document.body.classList.toggle('packCallDocked',!!min&&!!call)}
 function packWorkspaceClose(){const f=$('packWorkspaceFrame');$('packWorkspace').hidden=true;f.removeAttribute('src')}
