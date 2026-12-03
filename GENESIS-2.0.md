@@ -12,3 +12,6 @@ Original abstract Genesis mark in gradient blue/violet, SVG, 180/192/512 PNG and
 
 ## Build 4
 Added explicit installed-app update check (no forced reload during calls), expanded regression coverage to the intro flow, embedded route restrictions, three navigation presets, PNG decoding and unchanged PWA identity. Corrected the narrowest mobile composer to allocate a separate full-width input row. Existing account data and production remain unchanged. No browser is guaranteed to refresh installed launcher icons without user approval.
+
+## Candidate community backend
+Draft SQL is intentionally outside the migration directory. It adds new namespaced invite-only server, membership, channel, private-channel ACL, and message tables with RLS, limited column grants, one-use invitations and maintenance/account feature gates. It does not alter existing conversations or profiles. The isolated CI fixture models Auth and existing gate helpers and tests owner, moderator, invited, removed, anonymous and outsider behavior. This is not a deployable production migration yet: review actual gate behavior and invitation limits, moderation/reporting, membership privacy and ACLs, test in a staging Supabase environment, and implement the real server UI/voice features before release. No automatic hosted database migration is configured.

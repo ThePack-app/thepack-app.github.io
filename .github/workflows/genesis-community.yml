@@ -1,0 +1,31 @@
+name: Genesis isolated community permissions
+on:
+  push:
+    branches: [project-genesis-2.0]
+    paths: ['supabase/genesis-drafts/**','tests/genesis-community/**','.github/workflows/genesis-community.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolated-postgres:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: genesis_fixture_only
+          POSTGRES_DB: genesis
+        options: >-
+          --health-cmd "pg_isready -U postgres -d genesis"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test candidate schema with simulated accounts and no production credentials
+        run: |
+          set -euo pipefail
+          for file in tests/genesis-community/fixture.sql supabase/genesis-drafts/community.sql tests/genesis-community/permissions.sql; do
+            docker exec -i ${{ job.services.postgres.id }} psql -v ON_ERROR_STOP=1 -U postgres -d genesis < "$file"
+          done
