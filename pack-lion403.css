@@ -1,0 +1,18 @@
+/* Small anniversary entrance, accessible across TV and touch browsers. */
+#lionEntrance{position:fixed;bottom:18px;right:18px;z-index:1200;width:44px;height:44px;min-height:0;padding:6px;margin:0;border:1px solid #8eaa87;border-radius:50%;background:#19362d;box-shadow:0 2px 10px #0006;cursor:pointer;touch-action:manipulation}
+#lionEntrance img{width:30px;height:30px;display:block;margin:auto}
+#lionRoom[hidden],#lionEntrance[hidden]{display:none!important}
+#lionRoom{position:fixed;top:0;left:0;right:0;bottom:0;z-index:1300;background:rgba(5,16,13,.96);padding:12px;overflow:auto;color:#edf9ef;font:16px Arial,sans-serif}
+#lionRoom .lionWindow{max-width:760px;margin:10px auto;padding:18px;background:#142c25;border:1px solid #6c9e7d;border-radius:18px;box-shadow:0 8px 36px #0008}
+#lionRoom h2{margin:5px 0 8px;font-size:28px;color:#f1df9f}
+#lionRoom .lionKicker{font-size:11px;letter-spacing:3px;color:#aed9ae}
+#lionRoom button{font:inherit;color:#edf9ef;background:#315b45;border:1px solid #8eb398;border-radius:8px;padding:9px 13px;margin:4px;min-height:40px;cursor:pointer}
+#lionRoom button:focus,#lionEntrance:focus{outline:3px solid #eccc83;outline-offset:3px}
+#lionRoom .lionTop{overflow:hidden}#lionLock{float:right}
+#lionMessages{height:42vh;min-height:150px;overflow:auto;background:#0d211b;border-radius:12px;padding:10px;margin:10px 0}
+.lionBubble{background:#244439;padding:10px;border-radius:12px;margin:8px 0;max-width:82%;white-space:pre-wrap;word-wrap:break-word}
+.lionBubble.lionMine{background:#386347;margin-left:auto}.lionBubble small{display:block;font-size:12px;color:#c1d9c8}
+#lionRoom .lionBubble button{font-size:12px;min-height:26px;padding:3px 6px}
+#lionInput{display:block;width:100%;box-sizing:border-box;background:#e9f5e9;color:#142c25;border:1px solid #6c9e7d;border-radius:9px;min-height:66px;padding:10px;font:inherit}
+#lionStatus{min-height:18px;font-size:12px;color:#b0d1bb}#lionRoom .lionFoot{font-size:12px;color:#b0d1bb}
+@media(max-width:700px){#lionEntrance{bottom:82px;right:12px;width:40px;height:40px}#lionEntrance img{width:26px;height:26px}#lionRoom .lionWindow{padding:12px;margin:0 auto}#lionRoom h2{font-size:23px}#lionMessages{height:38vh}}

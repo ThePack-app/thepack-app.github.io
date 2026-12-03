@@ -1,0 +1,2 @@
+/* Theme preference for all Pack pages. No account or message information is stored here. */
+(function(){var root=document.documentElement;var tone='dark';try{tone=localStorage.getItem('pack-surface-tone151')==='light'?'light':'dark'}catch(e){}root.setAttribute('data-pack-tone',tone);window.packSurfaceTone=function(t){tone=t==='light'?'light':'dark';root.setAttribute('data-pack-tone',tone);try{localStorage.setItem('pack-surface-tone151',tone)}catch(e){}};window.packSurfaceToneCurrent=function(){return tone}})();

@@ -1,0 +1,57 @@
+/* Aurora 1.51 — progressive visual layer; existing feature IDs and logic retained. */
+html[data-aurora]{color-scheme:light;--au-bg:#f0f2f6;--au-panel:#fff;--au-raised:#e8ecf3;--au-text:#222c3d;--au-muted:#5d6b80;--au-line:#d5dce8;--au-accent:#0759b3;--au-accent-text:#fff;--au-radius:16px;--au-scale:1;--accent:var(--au-accent);--border:var(--au-line);--ng-bg:var(--au-bg);--ng-panel:var(--au-panel);--ng-raised:var(--au-raised);--ng-line:var(--au-line);--ng-muted:var(--au-muted);--ng-accent:var(--au-accent);--ng-radius:var(--au-radius);background:var(--au-bg);color:var(--au-text);font-family:system-ui,Arial,sans-serif}
+html[data-aurora][data-aurora-tone=dark]{color-scheme:dark;--au-bg:#151c29;--au-panel:#202a3a;--au-raised:#2a3648;--au-text:#ecf0f7;--au-muted:#b5c2d7;--au-line:#3c4a60}
+html[data-aurora] body{background:var(--au-bg);color:var(--au-text)}
+html[data-aurora] #auth.center,html[data-aurora] #profileSetup.center{background:var(--au-bg)}
+html[data-aurora] #loginForm.panel,html[data-aurora] #profileForm.panel{background:var(--au-panel);color:var(--au-text);border:1px solid var(--au-line);box-shadow:0 12px 50px #29374f14;backdrop-filter:none}
+html[data-aurora] #loginForm input,html[data-aurora] #profileForm input,html[data-aurora] #app input:not([type=checkbox]):not([type=radio]),html[data-aurora] #app textarea,html[data-aurora] #app select{background:var(--au-panel);color:var(--au-text);border-color:var(--au-line)}
+html[data-aurora] #app,html[data-aurora] #app>aside,html[data-aurora] #app .desktopContacts,html[data-aurora] #app .desktopRail,html[data-aurora] #app #welcome,html[data-aurora] #app #chat>header,html[data-aurora] #app #chat>.chatTools,html[data-aurora] #app #messageForm,html[data-aurora] #app .packMobileNav{background:var(--au-panel)!important;color:var(--au-text)!important;border-color:var(--au-line)!important}
+html[data-aurora] #app .desktopRail{background:var(--au-raised)!important}
+html[data-aurora] #app #welcome{background:var(--au-bg)!important;justify-content:flex-start;align-items:stretch;text-align:left;overflow:auto;padding:clamp(18px,3vw,42px);gap:18px}
+html[data-aurora] #app #welcome>.logo,html[data-aurora] #welcome>.ngWelcomeSubtitle,html[data-aurora] #welcome>h1,html[data-aurora] #welcome>p,html[data-aurora] #welcome>.ngQuickLinks,html[data-aurora] #welcome>.desktopWelcomeActions,html[data-aurora] #welcome>.adminLink,html[data-aurora] #welcome>.desktopKeyHint{display:none!important}
+html[data-aurora] #app small,html[data-aurora] #app .sectionTitle,html[data-aurora] #app .desktopSectionLabel,html[data-aurora] #app .desktopRelease,html[data-aurora] #app .ngConnection,html[data-aurora] #app p,html[data-aurora] #app .stamp,html[data-aurora] #loginForm small,html[data-aurora] #loginForm p{color:var(--au-muted)!important}
+html[data-aurora] #app button,html[data-aurora] #app .adminLink,html[data-aurora] #loginForm button:not(.primary),html[data-aurora] #profileForm button:not(.primary){background:var(--au-raised);color:var(--au-text);border-color:var(--au-line)}
+html[data-aurora] #app button:hover,html[data-aurora] #app .contact.selected{background:var(--au-panel);border-color:var(--au-accent)}
+html[data-aurora] #app button.primary,html[data-aurora] #loginForm .primary,html[data-aurora] #profileForm .primary{background:var(--au-accent);color:var(--au-accent-text);border-color:var(--au-accent)}
+html[data-aurora] #app .avatar,html[data-aurora] #app .unread{background:var(--au-accent);color:var(--au-accent-text)}
+html[data-aurora] #messages:not([data-wallpaper]),html[data-aurora] #messages[data-wallpaper=default]{background:var(--au-bg)!important}
+html[data-aurora] #messages:not([data-wallpaper]) .bubble,html[data-aurora] #messages[data-wallpaper=default] .bubble{background:var(--au-panel);color:var(--au-text);border:1px solid var(--au-line);border-radius:var(--au-radius);font-size:calc(1rem * var(--au-scale))}
+html[data-aurora] #messages:not([data-wallpaper]) .mine .bubble,html[data-aurora] #messages[data-wallpaper=default] .mine .bubble{background:var(--au-accent);color:var(--au-accent-text);border:0;border-radius:var(--au-radius)}
+html[data-aurora] #app .ngWelcomeStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;max-width:none;margin:0}
+html[data-aurora] #app .ngWelcomeStats>div{background:var(--au-panel);border:1px solid var(--au-line);border-radius:var(--au-radius);padding:18px;color:var(--au-text)}
+#auroraHeader h1{font-size:clamp(25px,4vw,40px);letter-spacing:-.045em;margin:4px 0 10px}#auroraHeader p{margin:0}#auroraHeader small{letter-spacing:.12em;font-weight:700}
+.auroraDashGrid,.auroraAppGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}
+.auroraDashGrid button,.auroraAppGrid button{min-width:0;display:flex;flex-direction:column;text-align:left;align-items:flex-start;gap:8px;min-height:100px;padding:16px!important;border-radius:var(--au-radius);background:var(--au-panel)!important;border:1px solid var(--au-line)!important;color:var(--au-text)!important;white-space:normal}
+.auroraDashGrid button:hover,.auroraAppGrid button:hover{border-color:var(--au-accent)!important}
+.auroraIcon{display:grid;place-items:center;width:38px;height:38px;background:var(--au-raised);border-radius:12px;font-size:22px}
+.auroraDashGrid strong,.auroraAppGrid strong{font-size:15px}.auroraDashGrid small,.auroraAppGrid small{font-size:12px;color:var(--au-muted)}
+.auroraDashTitle{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.auroraDashTitle h2{font-size:19px;margin:8px 0}
+#auroraLauncher,#auroraTheme{color:var(--au-text);background:var(--au-panel);border:1px solid var(--au-line);border-radius:20px;max-height:85vh;overflow:auto;width:min(680px,94vw);padding:22px;z-index:1000}
+#auroraLauncher::backdrop,#auroraTheme::backdrop{background:#151c2977}
+#auroraLauncher h2,#auroraTheme h2{margin:8px 0}
+#auroraLauncher p,#auroraTheme p{color:var(--au-muted)}
+#auroraLauncher button,#auroraTheme button,#auroraTheme input,#auroraTheme select,#auroraLauncher input{color:var(--au-text);background:var(--au-raised);border:1px solid var(--au-line);border-radius:10px;padding:10px}
+#auroraTheme label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0}
+#auroraTheme input[type=color]{width:60px;height:38px;padding:3px}
+#auroraTheme input[type=range]{max-width:180px}
+.auroraPinRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--au-line);padding:9px 0}.auroraPinRow strong{flex:1}
+#auroraRail{display:flex;flex-direction:column;gap:8px}#auroraRail button{min-height:46px}
+#auroraLegacyTools{font-size:12px;display:block;padding:8px;border:1px solid var(--au-line);border-radius:10px}
+#auroraLegacyTools>summary{cursor:pointer}
+html[data-aurora] #callPanel .callWindow{background:#142033;color:#eef3ff;border:1px solid #52698d;border-radius:25px;box-shadow:0 12px 65px #10182a88}
+html[data-aurora] #callPanel .stage{background:#0b1527;border-radius:20px;min-height:140px}
+html[data-aurora] #callPanel .controls button{border-radius:24px;min-height:42px}
+html[data-aurora] #callPanel small{color:#b3c5de}
+html[data-aurora] #lionRoom{background:#14291f;color:#f4efdf}
+html[data-aurora] #lionRoom .lionWindow{background:#203d2e;border:1px solid #c4ad74;box-shadow:0 16px 65px #06160c88}
+html[data-aurora] #lionRoom h2{font-size:32px;color:#f0d693}
+html[data-aurora] #lionMessages{background:#10251a}
+html[data-aurora] #lionRoom .lionBubble{border-radius:18px}
+html[data-aurora] #app .packMobileNav button,html[data-aurora] #app .packMobileNav a{background:transparent;border:0;color:var(--au-text)}
+@media(min-width:721px){html[data-aurora]{--pack-rail:116px;--pack-contacts:clamp(200px,23vw,285px)}html[data-aurora] #app .desktopRail{padding:12px 8px}#auroraRail .brand{flex-direction:column;text-align:center}#auroraRail button{font-size:12px;padding:8px}html[data-aurora] #app #welcome{max-width:none}}
+@media(max-width:720px){html[data-aurora] #app.auroraHome>main{display:block;min-height:0}html[data-aurora] #app.auroraHome>aside{display:none}html[data-aurora] #app.auroraHome .packMobileNav{display:grid}html[data-aurora] #app #welcome{padding:18px 14px}html[data-aurora] #app .ngWelcomeStats>div{padding:10px}.auroraDashGrid,.auroraAppGrid{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-aurora] #app .desktopRail{display:none}html[data-aurora] #app #chat>header{padding:8px}html[data-aurora] #app #messageForm{flex-wrap:wrap}html[data-aurora] #app #messageForm textarea{min-width:100px}}
+@media(prefers-reduced-motion:reduce){html[data-aurora] *,html[data-aurora] *:before,html[data-aurora] *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* 1.51 Chromebook tools repair: full-width searchable launcher, no cramped nested rail. */
+#auroraLauncher .auroraLauncherFilters{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,.55fr);gap:10px;margin:12px 0;align-items:center}#auroraLauncher .auroraLauncherFilters input,#auroraLauncher .auroraLauncherFilters select{width:100%;min-width:0;color:var(--ps-text,var(--au-text));background:var(--ps-panel,var(--au-panel));border:1px solid var(--ps-line,var(--au-line));border-radius:10px;padding:12px}#auroraLauncher .auroraDashTitle{position:sticky;top:-22px;background:var(--ps-panel,var(--au-panel));padding:12px 0;z-index:2}#auroraLauncher label{display:flex;align-items:center;gap:8px;margin:10px 0}#auroraLauncher label input{width:auto}#auroraLauncher .auroraAppGrid button{overflow-wrap:anywhere;min-width:0}#auroraLauncher .auroraPinRow button{min-height:36px}#auroraLauncher h3{margin:20px 0 10px}#auroraLegacyTools.auroraToolsReady>summary{display:block;text-align:left;font-weight:650;padding:8px 4px;list-style:none}#auroraLegacyTools.auroraToolsReady>summary::-webkit-details-marker{display:none}#auroraLegacyTools.auroraToolsReady>summary:after{content:' ↗'}#auroraLegacyTools.auroraToolsReady>*:not(summary){display:none!important}@media(min-width:721px){#auroraLauncher{width:min(980px,92vw);max-height:88dvh}#auroraLauncher .auroraAppGrid{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}#app .desktopContacts .packAccountMenu{overflow:visible;max-height:none}#app .desktopContacts .packAccountMenu summary{padding:12px 8px;white-space:normal;overflow-wrap:anywhere;cursor:pointer}#app .desktopContacts .packAccountMenu summary:after{content:' ↗'}}@media(max-width:480px){#auroraLauncher .auroraLauncherFilters{grid-template-columns:1fr}}

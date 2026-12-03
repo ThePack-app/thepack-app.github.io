@@ -1,0 +1,69 @@
+/* Read-only owner operations dashboard. No user telemetry is collected. */
+(function(){'use strict';
+const $=id=>document.getElementById(id), fmt=n=>Number(n??0).toLocaleString(), bytes=n=>{n=Number(n)||0;return n>=1e9?(n/1e9).toFixed(2)+' GB':n>=1e6?(n/1e6).toFixed(2)+' MB':(n/1e3).toFixed(1)+' KB'};
+let db,busy=false,last=null,history=[],timer=null,deployBusy=false,authorized=false;
+const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+function detail(parent,label,value,cls){const d=node('div',undefined,'detail');d.append(node('span',label),node('strong',value,cls));parent.append(d)}
+function metric(parent,label,val,sub,cls){const d=node('div',undefined,'metric');d.append(node('small',label),node('strong',val,cls),node('small',sub));parent.append(d)}
+function clear(id){const e=$(id);e.replaceChildren();return e}
+function badge(text,cls){$('connectionStatus').textContent=text;$('connectionStatus').className='pill '+cls}
+function gate(message){authorized=false;last=null;history=[];$('workspace').hidden=true;$('gate').hidden=false;$('gateText').textContent=message;badge('Access unavailable','warn')}
+function render(d,latency){
+ const a=d.accounts,p=d.presence,s=d.database,t=d.traffic,n=d.notifications,k=d.security,st=d.storage;
+ const max=Number(s.max_connections),pct=max>0?100*Number(s.connections)/max:0,fail=Number(n.push.failed||0),alerts=clear('alerts');
+ function alert(text){alerts.append(node('div',text,'alert'))}
+ if(fail>0)alert(fmt(fail)+' failed push jobs in the last 24 hours — check delivery diagnostics.');
+ if(pct>=75)alert('Connection pressure is above 75% of configured PostgreSQL capacity.');
+ if(k.rls_missing||k.public_buckets)alert('Review database RLS or storage visibility immediately.');
+ if(d.maintenance?.locked)alert('Maintenance mode is enabled.');
+ const box=clear('overview');
+ metric(box,'Approved accounts',fmt(a.approved),fmt(a.total)+' registered');
+ metric(box,'Recently active',fmt(p.recent),'Visible presence · 2 min','good');
+ metric(box,'Messages · 24h',fmt(Number(t.direct_day)+Number(t.group_day)),'Direct + group');
+ metric(box,'Calls started · 24h',fmt(t.calls_day),fmt(t.video_day)+' video calls');
+ metric(box,'Database connections',fmt(s.connections)+' / '+fmt(max),pct.toFixed(1)+'% of configured max',pct>=75?'warn':'good');
+ metric(box,'Snapshot round trip',fmt(latency)+' ms','Browser + network + query');
+ metric(box,'Failed push jobs',fmt(fail),'Last 24 hours',fail?'warn':'good');
+ metric(box,'New accounts',fmt(a.new24h),'Last 24 hours');
+ const v=clear('database');detail(v,'Connection capacity',pct.toFixed(1)+'%',pct>=75?'warn':'good');const meter=node('progress',undefined,'meter');meter.max=max||1;meter.value=Number(s.connections)||0;meter.setAttribute('aria-label','PostgreSQL connection usage');v.append(meter);
+ detail(v,'Active queries',fmt(s.active_queries));detail(v,'Lock waits',fmt(s.lock_waits),s.lock_waits?'warn':'good');detail(v,'Deadlocks (cumulative)',fmt(s.deadlocks),s.deadlocks?'warn':'good');detail(v,'Commits (cumulative)',fmt(s.commits));detail(v,'Rollbacks (cumulative)',fmt(s.rollbacks));
+ const blocks=Number(s.blocks_hit)+Number(s.blocks_read);detail(v,'Buffer cache hit ratio',blocks?(100*Number(s.blocks_hit)/blocks).toFixed(2)+'%':'Unavailable');detail(v,'Statistics reset',s.stats_reset?new Date(s.stats_reset).toLocaleString():'Not reported');
+ const m=clear('members');detail(m,'Seen within 1 hour',fmt(p.hour));detail(m,'Seen within 24 hours',fmt(p.day));detail(m,'Suspended accounts',fmt(a.suspended));if(!d.members.length)m.append(node('p','No visible recent presence.','muted'));d.members.forEach(member=>{const row=node('div',undefined,'member');row.append(node('strong',member.display_name||'Member'),node('small',(member.availability||'Unknown')+' · '+new Date(member.last_seen).toLocaleTimeString()));m.append(row)});
+ const chart=clear('trafficChart'),peak=Math.max(1,...d.hourly.map(x=>Number(x.direct)+Number(x.groups)+Number(x.calls)));chart.setAttribute('aria-label','Hourly traffic; peak '+peak+' recorded events in a bucket');d.hourly.forEach(h=>{const col=node('div',undefined,'bar');col.title=new Date(h.slot).toLocaleString()+' · Direct '+h.direct+' · Groups '+h.groups+' · Calls '+h.calls;['direct','groups','calls'].forEach((key,i)=>{const b=node('div',undefined,['direct','group','call'][i]);b.style.height=(100*Number(h[key])/peak)+'%';col.append(b)});chart.append(col)});
+ const tt=clear('trafficTotals');detail(tt,'Direct messages · 1h / 24h',fmt(t.direct_hour)+' / '+fmt(t.direct_day));detail(tt,'Group messages · 1h / 24h',fmt(t.group_hour)+' / '+fmt(t.group_day));detail(tt,'Calls started · 1h / 24h',fmt(t.calls_hour)+' / '+fmt(t.calls_day));
+ const nt=clear('notifications');detail(nt,'Registered push subscriptions',fmt(n.devices));detail(nt,'Browser display receipts · 24h',fmt(n.receipts));for(const [label,obj] of [['Push',n.push],['Email',n.mail],['Backup',n.backup]]){nt.append(node('h3',label+' jobs · 24h'));const states=Object.entries(obj||{});if(!states.length)nt.append(node('p','No recorded jobs','muted'));states.forEach(([state,count])=>detail(nt,state,fmt(count),state==='failed'?'warn':''))}
+ const sec=clear('security');detail(sec,'Public-schema RLS enabled',fmt(k.tables-k.rls_missing)+' / '+fmt(k.tables),k.rls_missing?'bad':'good');detail(sec,'Private buckets',fmt(k.buckets-k.public_buckets)+' / '+fmt(k.buckets),k.public_buckets?'bad':'good');detail(sec,'Message rate-limit triggers',fmt(k.rate_triggers)+' / 2',k.rate_triggers===2?'good':'warn');detail(sec,'Audit events · 24h',fmt(k.audit_day));detail(sec,'Maintenance',d.maintenance?.locked?'Locked':'Open',d.maintenance?.locked?'warn':'good');
+ const ss=clear('storage');detail(ss,'Database size',bytes(s.bytes));detail(ss,'Object storage (reported metadata)',bytes(st.bytes));detail(ss,'Stored objects',fmt(st.objects));
+ history.push({at:d.at,connections:Number(s.connections),latency,commits:Number(s.commits),rollbacks:Number(s.rollbacks)});history=history.slice(-120);const tr=clear('trend');detail(tr,'Samples in this tab',fmt(history.length));detail(tr,'Round-trip average',Math.round(history.reduce((v,x)=>v+x.latency,0)/history.length)+' ms');detail(tr,'Peak connections',fmt(Math.max(...history.map(x=>x.connections))));if(history.length>1){const old=history[history.length-2];const seconds=(Date.parse(d.at)-Date.parse(old.at))/1000;if(seconds>0&&Number(s.commits)>=old.commits)detail(tr,'Commit rate since last sample',((Number(s.commits)-old.commits)/seconds).toFixed(2)+' / s');}
+}
+async function refresh(){
+ if(busy)return;busy=true;$('refresh').disabled=true;
+ try{if(!db){if(!window.CONNECTHUB||!window.supabase)throw Error('Client unavailable. Reload the official Pack website.');db=window.supabase.createClient(CONNECTHUB.url,CONNECTHUB.key);}
+ const {data:auth,error:ae}=await db.auth.getSession();if(ae||!auth.session){gate('Sign into your designated Pack owner account first.');return}
+ const start=performance.now(),r=await db.rpc('pack_dev_snapshot151'),latency=Math.round(performance.now()-start);
+ if(r.error){if(r.error.code==='42501'||r.error.code==='PGRST301'){gate('Developer owner access required. Ordinary members cannot view this page.');return}throw Error(r.error.message)}
+ const d=r.data;if(!d?.database||!d?.accounts||!Array.isArray(d.hourly))throw Error('Incomplete monitoring response.');
+ authorized=true;last={snapshot:d,roundTripMs:latency};render(d,latency);$('workspace').hidden=false;$('gate').hidden=true;badge('Live snapshot','good');$('updated').textContent='Updated '+new Date(d.at).toLocaleTimeString()+' · shared database';
+ if(!$('deployment').dataset.checked)checkDeploy();
+ }catch(e){if(!authorized)gate('Monitoring unavailable: '+e.message);else{badge('Snapshot stale','warn');$('updated').textContent='Refresh failed: '+e.message+' · displaying previous snapshot';}}
+ finally{busy=false;$('refresh').disabled=false}
+}
+async function marker(base){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);try{const r=await fetch(base+'pack-source-commit.txt?t='+Date.now(),{cache:'no-store',signal:controller.signal});const text=r.ok?(await r.text()).trim():'';return /^[a-f0-9]{40}$/i.test(text)?{revision:text}:{error:'Revision marker unavailable ('+r.status+')'};}catch(e){return {error:'Not reachable from this browser (network/CORS)'}}finally{clearTimeout(timer)}}
+async function readPublic(url){const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),8000);try{const r=await fetch(url,{cache:'no-store',signal:controller.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.text()}finally{clearTimeout(timeout)}}
+async function checkDeploy(){
+ if(!authorized||deployBusy)return;deployBusy=true;$('checkDeploy').disabled=true;const box=clear('deployment');box.append(node('p','Checking sites and source revision…','muted'));
+ try{
+ const bases=['https://wyattggg2009.github.io/connecthub/','https://thepack-app.github.io/'];
+ const checks=await Promise.allSettled([readPublic(bases[0]+'pack-dev.js'),readPublic(bases[1]+'pack-dev.js'),marker(bases[1]),readPublic('https://api.github.com/repos/Wyattggg2009/connecthub/commits/main')]);
+ if(!authorized)return;box.replaceChildren();const a=checks[0],b=checks[1],m=checks[2],g=checks[3];const ok=x=>x.status==='fulfilled'&&x.value.includes('pack_dev_snapshot151');
+ detail(box,'Legacy dashboard asset',ok(a)?'Reachable':'Not verified',ok(a)?'good':'warn');detail(box,'Public dashboard asset',ok(b)?'Reachable':'Not verified',ok(b)?'good':'warn');
+ detail(box,'Dashboard file comparison',ok(a)&&ok(b)?(a.value===b.value?'Identical':'Different'):'Not verifiable',ok(a)&&ok(b)&&a.value===b.value?'good':'warn');
+ const published=m.status==='fulfilled'?m.value.revision:null;let master=null;try{if(g.status==='fulfilled')master=JSON.parse(g.value).sha}catch(e){}
+ detail(box,'Public source revision',published?published.slice(0,12):'Unavailable');detail(box,'Master branch revision',master?master.slice(0,12):'Unavailable');
+ detail(box,'Public sync against master',published&&master?(published===master?'Matched':'Update pending'):'Not verifiable',published&&master&&published===master?'good':'warn');$('deployment').dataset.checked='yes';
+ }finally{deployBusy=false;$('checkDeploy').disabled=false}
+}
+function exportData(){if(!authorized||!last)return;const d={...last.snapshot};delete d.members;const b=new Blob([JSON.stringify({snapshot:d,roundTripMs:last.roundTripMs,localSamples:history},null,2)],{type:'application/json'}),url=URL.createObjectURL(b),a=node('a');a.href=url;a.download='pack-dev-diagnostics-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('refresh').onclick=refresh;$('retry').onclick=refresh;$('export').onclick=exportData;$('checkDeploy').onclick=checkDeploy;
+timer=setInterval(()=>{if(authorized&&$('auto').checked&&!document.hidden)refresh()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&authorized&&$('auto').checked)refresh()});window.addEventListener('pagehide',()=>clearInterval(timer));refresh();
+})();
