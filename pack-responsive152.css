@@ -114,3 +114,10 @@ html[data-pack-skin] body #editDialog[open]{position:fixed;inset:0;margin:auto;m
 .labTableWrap{display:block;width:100%;min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
 .labTableWrap table{width:max-content;min-width:100%}
 @media(max-width:480px){html[data-pack-skin] body .adminShell{padding:10px!important}html[data-pack-skin] body .adminCard{padding:12px!important}html[data-pack-skin] body #adminContent .adminLink{display:block;width:auto!important;max-width:100%!important}}
+
+/* Tablet-sized pointer targets: wrap rather than compress action buttons. */
+@media(min-width:721px) and (max-width:1050px){
+ html[data-aurora] body #app #messageForm>button[type=button]{flex:0 0 auto;min-width:44px!important;min-height:44px;padding:8px!important}
+ html[data-aurora] body #app #messageForm>button[type=submit]{flex:0 0 auto;min-width:60px;min-height:44px}
+ html[data-pack-skin] body #groupSend>button{min-width:44px;min-height:44px}
+}

@@ -84,4 +84,5 @@ const server=http.createServer((req,res)=>{
  console.log('AUDIT SUMMARY '+JSON.stringify({pages:pages.length,views:rows.length,skipped:rows.filter(r=>r.skipped).length,issues:issues.length}));
  const groups={};for(const r of issues){const k=r.name+' / '+r.state;const a=groups[k]||(groups[k]={widths:[],maxOverflow:0,examples:[]});a.widths.push(r.width);a.maxOverflow=Math.max(a.maxOverflow,r.overflow,r.targetOverflow);if(a.examples.length<2)a.examples.push({children:r.children,checks:r.checks})}
  for(const [k,v] of Object.entries(groups))console.log('ISSUE '+k+' '+JSON.stringify(v));
+ if(issues.length)process.exitCode=1;
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}})().catch(e=>{console.error(e);process.exitCode=1});
