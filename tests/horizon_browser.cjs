@@ -9,14 +9,15 @@ const type = {'.html':'text/html; charset=utf-8','.js':'application/javascript; 
 const fixture = fs.readFileSync(path.join(root,'index.html'),'utf8')
   .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'')
   .replace('</body>',`<script>
-    let user={id:'horizon-smoke'},profile={display_name:'Test account'},call=null;
+    let user={id:'horizon-smoke'},profile={display_name:'Test account'},call=null,peer=null,contacts=[],unread=new Map(),hubPrefs={};
+    function renderContacts(){}
     function notice(message){document.documentElement.dataset.testNotice=message}
     function packWorkspaceClose(){const f=document.getElementById('packWorkspaceFrame');document.getElementById('packWorkspace').hidden=true;f.removeAttribute('src')}
     document.getElementById('packWorkspaceClose').onclick=packWorkspaceClose;
     for(const id of ['auth','packBoot','auroraMaintenance','adminLink']){const e=document.getElementById(id);if(e)e.hidden=true}
     document.getElementById('app').hidden=false;
     document.querySelectorAll('[data-bond-access]').forEach(e=>e.hidden=true);
-  </script><script src="pack-surface151.js"></script><script src="aurora-ui.js"></script></body>`);
+  </script><script src="pack-surface151.js"></script><script src="pack-nextgen.js"></script><script src="aurora-ui.js"></script></body>`);
 const server=http.createServer((req,res)=>{
   const url=new URL(req.url,'http://localhost');
   if(url.pathname==='/'){res.writeHead(200,{'Content-Type':type['.html']});return res.end(fixture)}
@@ -37,6 +38,12 @@ const server=http.createServer((req,res)=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(origin+'/');
   await page.locator('#genesisWelcome').waitFor();
+  await page.evaluate(()=>{ngOwner=user.id;ngPrefs=ngDefaults();ngDrawTabs()});
+  assert.equal(await page.locator('#ngTabs button').count(),4);
+  await page.locator('#genesisFolderFilter').selectOption('archived');
+  assert.equal(await page.evaluate(()=>ngFilter),'archived');
+  await page.locator('#ngTabs button').filter({hasText:/^All$/}).click();
+  assert.equal(await page.evaluate(()=>ngFilter),'all');
   assert.equal(await page.locator('#app').evaluate(e=>e.classList.contains('auroraHome')),false);
   await page.locator('#genesisIntroOpen').click();
   await page.locator('#genesisGuide[open]').waitFor();
