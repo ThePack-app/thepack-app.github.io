@@ -96,6 +96,8 @@ if(require.main===module)(async()=>{
  assert.equal((await b.list()).find(s=>s.id===id).invited,true);
  await assert.rejects(b.details(id),/Membership required/);
  await b.accept(id);assert.equal((await b.details(id)).channels.length,1);
+ await assert.rejects(a.invite(id,member));
+ assert.equal((await get(member,'invites','?server_id=eq.'+id)).length,0);
  await b.send(id,generalId,'Adapter message');
  assert.equal((await a.messages(id,generalId))[0].body,'Adapter message');
  assert.equal((await c.list()).some(s=>s.id===id),false);
@@ -131,6 +133,9 @@ if(require.main===module)(async()=>{
  assert.equal(burst.filter(x=>x.status==='fulfilled').length,18);
  assert.equal(burst.filter(x=>x.status==='rejected').length,1);
  await a.kick(id,member);assert.equal((await b.list()).some(s=>s.id===id),false);
+ await assert.rejects(b.accept(id));
+ await a.invite(id,member);await b.accept(id);assert.equal((await b.details(id)).channels.length,1);
+ await a.kick(id,member);await assert.rejects(b.accept(id));
  console.log('GENESIS REPORTS AND MODERATION PASSED');
  const pa=await createPrivacyAdapter(fixtureClient(owner),base),pb=await createPrivacyAdapter(fixtureClient(member),base);
  await pa.save('personal_status','Adapter private');assert.equal((await pb.read(owner)).length,0);

@@ -115,7 +115,7 @@ create policy member_accept on public.pack_gen_members for insert to authenticat
 create policy member_role on public.pack_gen_members for update to authenticated using(pack_genesis_private.owner_of(server_id)) with check(pack_genesis_private.owner_of(server_id));
 create policy member_leave on public.pack_gen_members for delete to authenticated using(pack_genesis_private.member_of(server_id) and (pack_genesis_private.owner_of(server_id) or user_id=(select auth.uid())));
 create policy invite_read on public.pack_gen_invites for select to authenticated using((select ch_internal.pack_enabled()) and (pack_genesis_private.owner_of(server_id) or invitee=(select auth.uid())));
-create policy invite_create on public.pack_gen_invites for insert to authenticated with check(pack_genesis_private.owner_of(server_id) and inviter=(select auth.uid()) and invitee<>inviter and ch_internal.pack_peer(invitee));
+create policy invite_create on public.pack_gen_invites for insert to authenticated with check(pack_genesis_private.owner_of(server_id) and inviter=(select auth.uid()) and invitee<>inviter and ch_internal.pack_peer(invitee) and not exists(select 1 from public.pack_gen_members m where m.server_id=pack_gen_invites.server_id and m.user_id=pack_gen_invites.invitee));
 create policy invite_remove on public.pack_gen_invites for delete to authenticated using((select ch_internal.pack_enabled()) and (pack_genesis_private.owner_of(server_id) or invitee=(select auth.uid())));
 -- Consumed in the same transaction by the recipient; uses their existing RLS permissions.
 create function pack_genesis_private.consume_invite() returns trigger language plpgsql security invoker set search_path='' as $$
@@ -125,6 +125,16 @@ begin
 end $$;
 revoke all on function pack_genesis_private.consume_invite() from public,anon,authenticated;
 create trigger consume_genesis_invite after insert on public.pack_gen_members for each row execute function pack_genesis_private.consume_invite();
+
+-- Removing a membership also removes any stale invitation for that account.
+-- The deleting owner or departing member already has invite_delete permission.
+create function pack_genesis_private.revoke_member_invite() returns trigger language plpgsql security invoker set search_path='' as $
+begin
+ delete from public.pack_gen_invites where server_id=old.server_id and invitee=old.user_id;
+ return old;
+end $;
+revoke all on function pack_genesis_private.revoke_member_invite() from public,anon,authenticated;
+create trigger revoke_genesis_member_invite after delete on public.pack_gen_members for each row execute function pack_genesis_private.revoke_member_invite();
 
 create policy channel_read on public.pack_gen_channels for select to authenticated using(pack_genesis_private.read_channel(server_id,id) or pack_genesis_private.owner_of(server_id));
 create policy channel_create on public.pack_gen_channels for insert to authenticated with check(pack_genesis_private.owner_of(server_id));

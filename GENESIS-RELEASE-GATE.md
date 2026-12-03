@@ -41,3 +41,6 @@ Dev.21 official PWA run 47186364388 failed on Firefox controller acquisition aft
 
 ## Dev.24 release safety checks
 Official dev.23 PWA run 47186992483 passed all ten engine/path scenarios. The candidate mirror workflow now refuses non-main refs, without changing production. `genesis-release-policy.json` enumerates required checks; `node scripts/genesis-release-audit.cjs evidence.json` accepts a JSON array of `{repo,sha,runs}` from GitHub Actions and verifies exact SHA and branch, never authorizing promotion. Offline tests assert release and scope safeguards. Real device, hosted staging, backup and explicit approval remain mandatory.
+
+## Dev.25 isolated security review
+New catalog and invitation lifecycle audit must pass at the exact candidate in both repositories, including restore. Account deletion/retention is not approved: owner/sender/inviter references can block deletion; decide transfer, anonymization or approved deletion before migration. Do not remove existing data. CI fixtures are not actual hosted session revocation, account gating, or storage policy proof. No release approval.

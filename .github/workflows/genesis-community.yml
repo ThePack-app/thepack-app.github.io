@@ -57,6 +57,8 @@ jobs:
         run: node tests/genesis-community/browser.cjs
       - name: Verify independent feature switches on populated fixture
         run: docker exec -i ${{ job.services.postgres.id }} psql -X -v ON_ERROR_STOP=1 -U postgres -d genesis < tests/genesis-community/gates-regression.sql
+      - name: Audit schema privileges and invitation lifecycle
+        run: docker exec -i ${{ job.services.postgres.id }} psql -X -v ON_ERROR_STOP=1 -U postgres -d genesis < tests/genesis-community/security-audit.sql
       - name: Verify disposable backup and restore
         shell: bash
         run: |
@@ -75,6 +77,7 @@ jobs:
           diff -u "$work/genesis.digest" "$work/genesis_restore.digest"
           docker exec -i "$pg" psql -X -v ON_ERROR_STOP=1 -U postgres -d genesis_restore < tests/genesis-community/restore.sql
           docker exec -i "$pg" psql -X -v ON_ERROR_STOP=1 -U postgres -d genesis_restore < tests/genesis-community/gates-regression.sql
+          docker exec -i "$pg" psql -X -v ON_ERROR_STOP=1 -U postgres -d genesis_restore < tests/genesis-community/security-audit.sql
           echo "GENESIS FIXTURE BACKUP RESTORE PASSED"
           docker exec "$pg" dropdb -U postgres genesis_restore
       - name: Remove isolated gateway
