@@ -220,3 +220,19 @@ html[data-genesis-theme] body #callPanel .callMetrics{justify-content:center}
 @media(min-width:1051px){html[data-aurora][data-genesis-theme]{--pack-rail:106px;--pack-contacts:clamp(240px,24vw,320px)}html[data-genesis-theme] body #auroraRail>button{flex-direction:column;justify-content:center;text-align:center;gap:3px;min-height:54px;padding:6px 3px!important}html[data-genesis-theme] body #auroraRail .horizonNavIcon{width:22px;height:22px}html[data-genesis-theme] body #auroraRail .horizonNavIcon svg{width:22px;height:22px}}
 @media(max-width:720px){html[data-genesis-theme] #app:not(.chatOpen):not(.auroraHome)>main{display:none!important}html[data-genesis-theme] #app:not(.chatOpen):not(.auroraHome)>aside{display:flex!important;flex-direction:column;min-height:0;overflow:auto}html[data-genesis-theme] #messageForm.genesis-compose textarea{flex:1 1 120px}html[data-genesis-theme] #messageForm.genesis-compose button{min-width:36px;padding:5px!important}html[data-genesis-theme] #messageForm.genesis-compose.genesis-tools-open textarea{flex-basis:75%}}
 @media(max-width:390px){html[data-genesis-theme] #messageForm.genesis-compose textarea{flex-basis:calc(100% - 57px);order:5}html[data-genesis-theme] #messageForm.genesis-compose button[type=submit]{order:6}html[data-genesis-theme] #messageForm.genesis-compose button[type=button]{min-width:42px}}
+
+/* Genesis build 2: preserve touch targets, integrated workspaces and optional onboarding. */
+html[data-genesis-theme][data-aurora] body #app #messageForm.genesis-compose>button[type=button]{min-width:44px!important;min-height:44px!important;flex:0 0 44px;padding:5px!important}
+html[data-genesis-theme][data-aurora] body #app #messageForm.genesis-compose>button[type=submit]{min-width:44px!important;min-height:44px!important}
+#genesisIntroBanner{padding:12px;border:1px solid var(--ps-line);background:var(--ps-raised);border-radius:12px;flex:none}
+#genesisIntroBanner p{margin:4px 0 8px;font-size:12px}
+#genesisIntroBanner button{min-height:38px;margin:2px}
+.genesisGuideCards{display:grid;gap:8px;margin:12px 0}
+.genesisGuideCards button{display:grid;gap:5px;text-align:left;min-height:48px;white-space:normal;overflow-wrap:anywhere}
+.genesisGuideCards button small{font-weight:400}
+#genesisGuideDone{width:100%;min-height:44px}
+.genesisProfileBanner{height:96px;border-radius:12px;background:var(--genesis-gradient)}
+#genesisProfileName{overflow-wrap:anywhere}
+html[data-genesis-theme] body #packWorkspace header{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#genesisWorkspaceFull{border:1px solid var(--ps-line);border-radius:8px;padding:9px;color:var(--ps-text);text-decoration:none}
+@media(max-width:720px){#genesisIntroBanner{margin:4px 0}#genesisIntroBanner p{font-size:12px}#genesisWorkspaceFull{font-size:12px}#genesisWelcome{padding:12px}}
