@@ -1,0 +1,19 @@
+name: Genesis isolated media checks
+on:
+  push:
+    branches: [project-genesis-2.0]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-media:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/genesis_media.cjs

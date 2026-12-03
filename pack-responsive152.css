@@ -121,3 +121,212 @@ html[data-pack-skin] body #editDialog[open]{position:fixed;inset:0;margin:auto;m
  html[data-aurora] body #app #messageForm>button[type=submit]{flex:0 0 auto;min-width:60px;min-height:44px}
  html[data-pack-skin] body #groupSend>button{min-width:44px;min-height:44px}
 }
+
+/* Horizon Signature: quiet, recognizable blue-led product identity.
+   Shared visual tokens. Green remains a status color, not a brand color. */
+html[data-pack-skin]{--ps-bg:#11151d;--ps-panel:#181e28;--ps-raised:#202733;--ps-hover:#293342;--ps-line:#394455;--ps-text:#f5f7fc;--ps-muted:#b5c0d2;--ps-green:#91a7ff;--ps-on:#121a34;--ps-good-bg:#253352;--ps-brand:#3659d6;--ps-brand-soft:#26355a;--ps-brand-ink:#b5c4ff;--ps-radius:12px}
+html[data-pack-skin][data-pack-tone=light]{--ps-bg:#f6f8fc;--ps-panel:#fff;--ps-raised:#eef2f8;--ps-hover:#e5ebf5;--ps-line:#cbd4e1;--ps-text:#182234;--ps-muted:#4d5d73;--ps-green:#3659d6;--ps-on:#fff;--ps-good-bg:#e8edff;--ps-brand:#3659d6;--ps-brand-soft:#e8edff;--ps-brand-ink:#2945b5}
+html[data-pack-skin][data-pack-skin] body .horizonIcon,html[data-pack-skin][data-pack-skin] body .horizonIcon[data-category]{background:var(--ps-brand-soft)!important;color:var(--ps-brand-ink)!important;border:0!important;border-radius:12px;box-shadow:none!important}
+html[data-pack-skin][data-pack-skin] body .horizonIcon svg{stroke-width:1.8}
+html[data-pack-skin][data-pack-skin] body .contact:not(.selected){background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+html[data-pack-skin][data-pack-skin] body .contact:not(.selected):hover{background:var(--ps-raised)!important;border-color:var(--ps-line)!important}
+html[data-pack-skin][data-pack-skin] body .contact.selected{background:var(--ps-brand-soft)!important;border-color:var(--ps-green)!important;color:var(--ps-text)!important}
+html[data-pack-skin] body #app #welcome{padding:clamp(18px,3vw,36px);gap:14px}
+html[data-pack-skin] body #auroraHeader{display:grid;gap:6px;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:0 0 12px}
+html[data-pack-skin] body #auroraHeader h1{grid-column:1/-1;font-size:clamp(25px,3.2vw,36px);line-height:1.18;margin:0;letter-spacing:-.035em}
+html[data-pack-skin] body #auroraHeader>small{grid-column:1/-1;font-size:10px;letter-spacing:.10em}
+html[data-pack-skin] body #auroraHeader>p{font-size:14px;line-height:1.4;min-width:0}
+html[data-pack-skin] body #auroraHeader #auroraMobileAlerts{min-height:42px;padding:8px 12px;white-space:normal}
+html[data-pack-skin] body #app .auroraDashTitle{border:0;padding:8px 0 0;margin:0}
+html[data-pack-skin] body #app .auroraDashTitle h2{font-size:17px}
+html[data-pack-skin] body #auroraPinned{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch}
+html[data-pack-skin][data-pack-skin] body #auroraPinned button{display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;gap:3px 10px;min-height:83px;padding:13px!important;background:var(--ps-panel)!important;border:1px solid var(--ps-line)!important;border-radius:12px;box-shadow:none!important}
+html[data-pack-skin] body #auroraPinned .horizonIcon{grid-row:1/3;width:40px;height:40px}
+html[data-pack-skin] body #auroraPinned strong{font-size:14px;line-height:1.25;min-width:0}
+html[data-pack-skin] body #auroraPinned small{font-size:11px;line-height:1.3;min-width:0}
+html[data-pack-skin][data-pack-skin] body #auroraPinned button:hover{border-color:var(--ps-green)!important;background:var(--ps-raised)!important}
+html[data-pack-skin][data-pack-skin] body #auroraRail>button,html[data-pack-skin][data-pack-skin] body #auroraRail>button:hover{background:transparent!important;border-color:transparent!important}
+html[data-pack-skin][data-pack-skin] body #auroraRail>button:hover,html[data-pack-skin][data-pack-skin] body #auroraRail>button:focus-visible{background:var(--ps-raised)!important;border-color:var(--ps-line)!important}
+html[data-pack-skin] body #auroraRail>button{gap:7px;min-width:0;white-space:normal;font-size:12px;overflow-wrap:normal;line-height:1.25;padding:9px 6px!important}
+html[data-pack-skin] body #auroraRail>button .horizonNavIcon{margin-right:0;width:18px;height:18px}
+html[data-pack-skin] body #auroraRail>button .horizonNavIcon svg{width:18px;height:18px}
+html[data-pack-skin] body .desktopContacts .ngTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;min-width:0}
+html[data-pack-skin] body .desktopContacts .ngTabs button{font-size:11px;min-width:0;min-height:36px;padding:5px 2px!important;white-space:normal;overflow-wrap:anywhere}
+html[data-pack-skin] body .desktopContacts .contact{border-radius:10px;margin:1px 0}
+html[data-pack-skin] body .desktopContacts .contactText{min-width:0}
+html[data-pack-skin] body #app .ngWelcomeStats{gap:10px}
+html[data-pack-skin] body #app .ngWelcomeStats>div{padding:12px}
+html[data-pack-skin] body #app .ngWelcomeStats strong{font-size:19px}
+html[data-pack-skin] body #app .ngWelcomeStats small{font-size:12px}
+html[data-pack-skin] body #auroraLauncher .auroraAppGrid button{min-height:96px}
+html[data-pack-skin] body #auroraLauncher .auroraAppGrid button:focus-visible,html[data-pack-skin] body #auroraPinned button:focus-visible,html[data-pack-skin] body #auroraRail button:focus-visible{outline:2px solid var(--ps-green)!important;outline-offset:2px}
+@media(min-width:1051px){html[data-aurora][data-pack-skin]{--pack-rail:148px;--pack-contacts:clamp(225px,22vw,305px)}}
+@media(min-width:721px) and (max-width:1050px){html[data-aurora][data-pack-skin]{--pack-rail:116px;--pack-contacts:clamp(185px,22vw,245px)}html[data-pack-skin] body #auroraPinned{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-pack-skin] body #auroraPinned button{grid-template-columns:32px minmax(0,1fr);gap:4px 7px;padding:10px!important}html[data-pack-skin] body #auroraPinned .horizonIcon{width:32px;height:32px}}
+@media(max-width:720px){html[data-pack-skin] body #app #welcome{padding:16px 12px;gap:12px}html[data-pack-skin] body #auroraPinned{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}html[data-pack-skin][data-pack-skin] body #auroraPinned button{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:5px;min-height:100px;padding:10px!important;align-content:start}html[data-pack-skin] body #auroraPinned .horizonIcon{grid-row:auto;width:36px;height:36px}html[data-pack-skin] body #auroraHeader{grid-template-columns:minmax(0,1fr)}html[data-pack-skin] body #auroraHeader #auroraMobileAlerts{justify-self:start}}
+
+/* Genesis design system — identity, communication-first layout and accessible controls. */
+html[data-pack-skin][data-genesis-theme="genesis"]{color-scheme:dark;--ps-bg:#101820;--ps-panel:#18242d;--ps-raised:#22333e;--ps-hover:#22333e;--ps-line:#3a505b;--ps-text:#f0f8fa;--ps-muted:#b4c8d0;--ps-green:#5eead4;--ps-brand:#087f83;--ps-on:#102820;--ps-good-bg:#193f40;--ps-brand-soft:#193f40;--ps-brand-ink:#5eead4;--ps-radius:12px;--au-accent:var(--ps-green);--au-accent-text:var(--ps-on);}
+html[data-pack-skin][data-genesis-theme="porcelain"]{color-scheme:light;--ps-bg:#f4f6fb;--ps-panel:#ffffff;--ps-raised:#e8edf7;--ps-hover:#e8edf7;--ps-line:#c5cfdf;--ps-text:#182234;--ps-muted:#4b5d73;--ps-green:#3659d6;--ps-brand:#3659d6;--ps-on:#ffffff;--ps-good-bg:#e1e8ff;--ps-brand-soft:#e1e8ff;--ps-brand-ink:#3659d6;--ps-radius:12px;--au-accent:var(--ps-green);--au-accent-text:var(--ps-on);}
+html[data-pack-skin][data-genesis-theme="cobalt"]{color-scheme:dark;--ps-bg:#0a1529;--ps-panel:#172b46;--ps-raised:#223957;--ps-hover:#223957;--ps-line:#3b5273;--ps-text:#edf5ff;--ps-muted:#b2c7e2;--ps-green:#80b5ff;--ps-brand:#3984ff;--ps-on:#10233c;--ps-good-bg:#243f64;--ps-brand-soft:#243f64;--ps-brand-ink:#80b5ff;--ps-radius:12px;--au-accent:var(--ps-green);--au-accent-text:var(--ps-on);}
+html[data-pack-skin][data-genesis-theme="amethyst"]{color-scheme:dark;--ps-bg:#181222;--ps-panel:#282038;--ps-raised:#372b4b;--ps-hover:#372b4b;--ps-line:#59476c;--ps-text:#f5efff;--ps-muted:#cabddd;--ps-green:#bc9aff;--ps-brand:#9c6aff;--ps-on:#251735;--ps-good-bg:#422d60;--ps-brand-soft:#422d60;--ps-brand-ink:#bc9aff;--ps-radius:12px;--au-accent:var(--ps-green);--au-accent-text:var(--ps-on);}
+html[data-pack-skin][data-genesis-theme="titanium"]{color-scheme:dark;--ps-bg:#111111;--ps-panel:#242424;--ps-raised:#303030;--ps-hover:#303030;--ps-line:#4b4b4b;--ps-text:#f5f5f5;--ps-muted:#c0c4cd;--ps-green:#b9c0cd;--ps-brand:#aab2c0;--ps-on:#171717;--ps-good-bg:#373b43;--ps-brand-soft:#373b43;--ps-brand-ink:#b9c0cd;--ps-radius:12px;--au-accent:var(--ps-green);--au-accent-text:var(--ps-on);}
+html[data-pack-skin][data-genesis-theme="ocean"]{color-scheme:dark;--ps-bg:#0b2028;--ps-panel:#15343d;--ps-raised:#20434d;--ps-hover:#20434d;--ps-line:#38606b;--ps-text:#e8ffff;--ps-muted:#add0d7;--ps-green:#66d7d5;--ps-brand:#16b8ba;--ps-on:#09252c;--ps-good-bg:#214d55;--ps-brand-soft:#214d55;--ps-brand-ink:#66d7d5;--ps-radius:12px;--au-accent:var(--ps-green);--au-accent-text:var(--ps-on);}
+html[data-pack-skin][data-genesis-theme="forest"]{color-scheme:dark;--ps-bg:#101d18;--ps-panel:#20342a;--ps-raised:#2c4537;--ps-hover:#2c4537;--ps-line:#42634e;--ps-text:#e8f8ed;--ps-muted:#b3d2be;--ps-green:#83d5a5;--ps-brand:#55b881;--ps-on:#172d21;--ps-good-bg:#294b37;--ps-brand-soft:#294b37;--ps-brand-ink:#83d5a5;--ps-radius:12px;--au-accent:var(--ps-green);--au-accent-text:var(--ps-on);}
+html[data-pack-skin][data-genesis-theme="sunset"]{color-scheme:dark;--ps-bg:#21151f;--ps-panel:#30212d;--ps-raised:#422e3d;--ps-hover:#422e3d;--ps-line:#644758;--ps-text:#fff0f7;--ps-muted:#e0bfd1;--ps-green:#f49ac7;--ps-brand:#b83280;--ps-on:#36152a;--ps-good-bg:#50273f;--ps-brand-soft:#50273f;--ps-brand-ink:#f49ac7;--ps-radius:12px;--au-accent:var(--ps-green);--au-accent-text:var(--ps-on);}
+html[data-pack-skin][data-genesis-theme="obsidian"]{color-scheme:dark;--ps-bg:#050505;--ps-panel:#161616;--ps-raised:#232323;--ps-hover:#232323;--ps-line:#3b3b3b;--ps-text:#ffffff;--ps-muted:#b9c1d0;--ps-green:#a6b2ff;--ps-brand:#7184ff;--ps-on:#161c38;--ps-good-bg:#2c324a;--ps-brand-soft:#2c324a;--ps-brand-ink:#a6b2ff;--ps-radius:12px;--au-accent:var(--ps-green);--au-accent-text:var(--ps-on);}
+html[data-pack-skin][data-genesis-theme="cloud"]{color-scheme:light;--ps-bg:#e8eef4;--ps-panel:#ffffff;--ps-raised:#dde7f1;--ps-hover:#dde7f1;--ps-line:#b5c7d8;--ps-text:#26394f;--ps-muted:#4e637c;--ps-green:#2a6197;--ps-brand:#427cb8;--ps-on:#ffffff;--ps-good-bg:#dce9f7;--ps-brand-soft:#dce9f7;--ps-brand-ink:#2a6197;--ps-radius:12px;--au-accent:var(--ps-green);--au-accent-text:var(--ps-on);}
+html[data-genesis-theme]{--genesis-gradient:linear-gradient(130deg,#087f83 0%,#15774b 32%,#2859d6 66%,#b83280 100%);--genesis-focus:var(--ps-green)}
+html[data-genesis-theme] body :is(button,a,input,textarea,select):focus-visible{outline:2px solid var(--genesis-focus);outline-offset:2px}
+html[data-genesis-theme] body #auroraRail .brand .logo,html[data-genesis-theme] body .packBootLogo{border-radius:14px!important}
+html[data-genesis-theme] body .packBootTrack i{background:var(--genesis-gradient)!important}
+html[data-genesis-theme] body #genesisWelcome{display:grid;gap:14px;max-width:460px;width:100%;margin:auto;text-align:center;justify-items:center;padding:20px}
+#genesisWelcome .genesisMark{width:68px;height:68px;border-radius:22px;background:var(--genesis-gradient);display:grid;place-items:center}
+#genesisWelcome h2{font-size:clamp(22px,3vw,28px);margin:0;letter-spacing:-.03em}
+#genesisWelcome p{margin:0;line-height:1.55}
+#genesisWelcome .genesisActions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#genesisWelcome .genesisActions button{min-height:44px}
+html[data-genesis-theme] #app:not(.auroraHome) #welcome #auroraHeader,html[data-genesis-theme] #app:not(.auroraHome) #welcome>.auroraDashTitle,html[data-genesis-theme] #app:not(.auroraHome) #welcome #auroraPinned,html[data-genesis-theme] #app:not(.auroraHome) #welcome .ngWelcomeStats{display:none!important}
+html[data-genesis-theme] #app.auroraHome #genesisWelcome{display:none!important}
+html[data-genesis-theme] body #auroraRail button{width:100%;min-height:44px}
+html[data-genesis-theme] body #auroraRail .brand{gap:8px}
+html[data-genesis-theme] body #auroraRail .brand strong{font-size:13px}
+html[data-genesis-theme] body #auroraRail button[aria-current=page]{border-color:var(--ps-green)!important;background:var(--ps-brand-soft)!important}
+html[data-genesis-theme] body #app .packMobileNav{grid-template-columns:repeat(5,minmax(0,1fr))}
+html[data-genesis-theme] body .packMobileNav button[aria-current=page]{background:var(--ps-brand-soft)!important;color:var(--ps-brand-ink)!important}
+#genesisNavEditor{display:grid;gap:8px;margin:12px 0}
+#genesisNavEditor label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:0;align-items:center}
+#genesisNavEditor select{width:100%;min-width:0}
+#genesisThemeSwatches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0}
+#genesisThemeSwatches button{display:flex;align-items:center;gap:8px;min-height:42px;text-align:left;white-space:normal}
+#genesisThemeSwatches button[aria-pressed=true]{outline:2px solid var(--ps-green)}
+#genesisThemeSwatches span{width:23px;height:23px;flex:none;border-radius:6px;border:1px solid var(--ps-line)}
+#genesisComposerMore{min-width:42px;min-height:44px;font-size:22px;line-height:1}
+html[data-genesis-theme] #messageForm.genesis-compose:not(.genesis-tools-open) :is(#eclipseStickerOpen,#eclipseDrawOpen,#gifOpen){display:none!important}
+html[data-genesis-theme] #messageForm.genesis-compose[data-typing=true]:not(.genesis-tools-open) #voiceNote{display:none!important}
+html[data-genesis-theme] #messageForm.genesis-compose{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px}
+html[data-genesis-theme] #messageForm.genesis-compose textarea{min-width:120px!important;flex:1 1 140px;width:auto;font-size:16px;min-height:44px}
+html[data-genesis-theme] #messageForm.genesis-compose button{min-width:40px;min-height:44px;flex:0 0 auto}
+html[data-genesis-theme] #messageForm.genesis-compose button[type=submit]{min-width:44px}
+html[data-genesis-message-style=classic] body :is(#messages,#groupMessages) .bubble{border-radius:22px!important}
+html[data-genesis-message-style=genesis] body :is(#messages,#groupMessages) .bubble{border-radius:14px!important}
+html[data-genesis-message-style=compact] body :is(#messages,#groupMessages) .bubble{padding:7px 10px!important;border-radius:5px!important;line-height:1.35}
+html[data-genesis-message-style=compact] body :is(#messages,#groupMessages){gap:5px!important}
+html[data-genesis-theme] body #callPanel:not(.callMini) .callWindow{border-radius:18px;padding:clamp(12px,2vw,22px)}
+html[data-genesis-theme] body #callPanel:not(.callMini) .stage{background:#101318!important;border-radius:12px;min-height:120px}
+html[data-genesis-theme] body #activeControls button{border-radius:26px;min-height:44px;padding:10px 14px;white-space:normal}
+html[data-genesis-theme] body #activeControls #hangup{background:#c53748!important;color:#fff!important;border-color:transparent!important}
+html[data-genesis-theme] body #callPanel .callTop{align-items:center}
+html[data-genesis-theme] body #callPanel .callMetrics{justify-content:center}
+@media(min-width:1051px){html[data-aurora][data-genesis-theme]{--pack-rail:106px;--pack-contacts:clamp(240px,24vw,320px)}html[data-genesis-theme] body #auroraRail>button{flex-direction:column;justify-content:center;text-align:center;gap:3px;min-height:54px;padding:6px 3px!important}html[data-genesis-theme] body #auroraRail .horizonNavIcon{width:22px;height:22px}html[data-genesis-theme] body #auroraRail .horizonNavIcon svg{width:22px;height:22px}}
+@media(max-width:720px){html[data-genesis-theme] #app:not(.chatOpen):not(.auroraHome)>main{display:none!important}html[data-genesis-theme] #app:not(.chatOpen):not(.auroraHome)>aside{display:flex!important;flex-direction:column;min-height:0;overflow:auto}html[data-genesis-theme] #messageForm.genesis-compose textarea{flex:1 1 120px}html[data-genesis-theme] #messageForm.genesis-compose button{min-width:36px;padding:5px!important}html[data-genesis-theme] #messageForm.genesis-compose.genesis-tools-open textarea{flex-basis:75%}}
+@media(max-width:390px){html[data-genesis-theme] #messageForm.genesis-compose textarea{flex-basis:calc(100% - 57px);order:5}html[data-genesis-theme] #messageForm.genesis-compose button[type=submit]{order:6}html[data-genesis-theme] #messageForm.genesis-compose button[type=button]{min-width:42px}}
+
+/* Genesis build 2: preserve touch targets, integrated workspaces and optional onboarding. */
+html[data-genesis-theme][data-aurora] body #app #messageForm.genesis-compose>button[type=button]{min-width:44px!important;min-height:44px!important;flex:0 0 44px;padding:5px!important}
+html[data-genesis-theme][data-aurora] body #app #messageForm.genesis-compose>button[type=submit]{min-width:44px!important;min-height:44px!important}
+#genesisIntroBanner{padding:12px;border:1px solid var(--ps-line);background:var(--ps-raised);border-radius:12px;flex:none}
+#genesisIntroBanner p{margin:4px 0 8px;font-size:12px}
+#genesisIntroBanner button{min-height:38px;margin:2px}
+.genesisGuideCards{display:grid;gap:8px;margin:12px 0}
+.genesisGuideCards button{display:grid;gap:5px;text-align:left;min-height:48px;white-space:normal;overflow-wrap:anywhere}
+.genesisGuideCards button small{font-weight:400}
+#genesisGuideDone{width:100%;min-height:44px}
+.genesisProfileBanner{height:96px;border-radius:12px;background:var(--genesis-gradient)}
+#genesisProfileName{overflow-wrap:anywhere}
+html[data-genesis-theme] body #packWorkspace header{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#genesisWorkspaceFull{border:1px solid var(--ps-line);border-radius:8px;padding:9px;color:var(--ps-text);text-decoration:none}
+@media(max-width:720px){#genesisIntroBanner{margin:4px 0}#genesisIntroBanner p{font-size:12px}#genesisWorkspaceFull{font-size:12px}#genesisWelcome{padding:12px}}
+
+@media(max-width:430px){html[data-genesis-theme][data-aurora] body #app #messageForm.genesis-compose textarea{order:5;flex:1 0 calc(100% - 56px)!important;min-width:120px!important;max-width:calc(100% - 52px)!important;width:auto!important}html[data-genesis-theme][data-aurora] body #app #messageForm.genesis-compose>button[type=submit]{order:6;flex:0 0 44px!important;width:44px!important;padding:5px!important}}
+
+/* Genesis signature palette: teal, blue, green and pink. Functional states remain semantic. */
+html[data-genesis-theme]{--genesis-teal:#087f83;--genesis-blue:#2859d6;--genesis-green:#15774b;--genesis-pink:#b83280}
+#genesisWelcome .genesisMark img{width:100%;height:100%;border-radius:inherit;object-fit:contain}
+#genesisThemeSwatches button[data-theme="genesis"] span{background:var(--genesis-gradient)!important}
+
+/* Genesis Messages: communication-first inbox with metadata and useful empty states. */
+.genesisChatActions,.genesisFolderRow{display:flex;align-items:center;gap:7px;min-width:0;flex:none}
+.genesisChatActions #genesisNewChat{flex:1;text-align:left;min-height:40px}
+.genesisChatActions #genesisChatRefresh{flex:none;min-width:44px;min-height:40px}
+.genesisFolderRow label{font-size:12px;color:var(--ps-muted);flex:none}
+.genesisFolderRow select{flex:1;min-width:0;max-width:100%;min-height:36px;font-size:13px}
+html[data-genesis-theme][data-pack-skin] body #app #ngTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;overflow:visible}
+html[data-genesis-theme] #ngTabs button{min-width:0;min-height:36px;white-space:normal;padding:5px 2px!important;font-size:11px}
+html[data-genesis-theme][data-pack-skin] body #app #contacts .genesisContact{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:9px;text-align:left;min-height:65px;width:100%;padding:10px 8px!important}
+.genesisContact .contactText{min-width:0;display:grid;gap:5px}
+.genesisContactName{display:flex!important;align-items:center;gap:5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.genesisContactTag{font-size:9px!important;flex:none;color:var(--ps-muted)!important}
+.genesisContactMeta{display:flex;flex-direction:column;align-items:flex-end;gap:5px;min-width:0}
+.genesisContactMeta .ngContactTime{position:static!important;white-space:nowrap;font-size:10px!important;color:var(--ps-muted)}
+.genesisContactMeta .unread{position:static!important;min-width:19px;min-height:19px;padding:2px 5px;border-radius:99px;font-size:11px;background:var(--ps-green)!important;color:var(--ps-on)!important}
+.genesisUnread .genesisContactName{font-weight:750}
+.genesisUnread .contactText>small{color:var(--ps-text)!important}
+.genesisEmptyChats{font-size:13px;line-height:1.5;padding:12px;color:var(--ps-muted)}
+.genesisJumpRow{display:flex;justify-content:center;flex:none;position:relative}
+#genesisJumpLatest{position:absolute;bottom:8px;z-index:2;box-shadow:0 2px 10px #0004;border-radius:20px;min-height:36px;font-size:12px}
+#genesisSendStatus{font-size:12px;line-height:1.4;padding:7px 12px;margin:0;color:var(--ps-muted);overflow-wrap:anywhere}
+html[data-genesis-theme] .fileCard{display:flex;flex-wrap:wrap;align-items:center;gap:7px;overflow-wrap:anywhere;max-width:100%}
+html[data-genesis-theme] .fileCard button{min-height:36px}
+html[data-genesis-theme] .reactionLine{gap:5px;flex-wrap:wrap}
+html[data-genesis-theme] .reactionLine button{min-height:32px;border-radius:15px}
+@media(max-width:720px){html[data-genesis-theme][data-pack-skin] body #app #contacts .genesisContact{min-height:68px;grid-template-columns:44px minmax(0,1fr) auto}#genesisFolderFilter{font-size:16px}}
+
+/* Genesis Connect and Entertainment: integrated destinations, not separate accounts. */
+.genesisCallContacts{display:grid;gap:5px;max-height:min(320px,40vh);overflow:auto;margin:8px 0}
+.genesisCallContact{display:flex;align-items:center;text-align:left;gap:10px;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+.genesisCallInitial{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;background:var(--ps-brand-soft);color:var(--ps-brand-ink)}
+.genesisEntertainmentGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.genesisEntertainmentTile{display:grid;justify-items:start;align-content:start;gap:8px;min-height:88px;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.genesisEntertainmentTile .horizonIcon{width:36px;height:36px}
+.genesisProfileIdentity{display:flex;gap:12px;align-items:center;margin:10px 0}
+.genesisProfileIdentity .avatar{width:48px;height:48px;flex:none}
+.genesisProfileIdentity h3{margin:0 0 4px}
+html[data-genesis-theme] #activeControls :is(#mute,#camera)[aria-pressed=true]{outline:2px solid var(--ps-green);outline-offset:1px}
+@media(max-width:400px){.genesisEntertainmentGrid{gap:6px}.genesisEntertainmentTile{padding:8px;min-height:80px}}
+
+/* Server workspace — isolated preview; responsive shell ready for future staged data. */
+html[data-pack-skin] body #genesisServers{width:min(900px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important}
+.genesisDemoNotice{border:1px solid var(--ps-line);background:var(--ps-raised);padding:10px;border-radius:10px;font-size:13px;line-height:1.5}
+.genesisServerLayout{display:grid;grid-template-columns:minmax(165px,1fr) minmax(0,2.1fr);gap:12px;min-width:0}
+.genesisServerSidebar,.genesisServerMain{display:grid;align-content:start;gap:8px;min-width:0}
+.genesisServerSidebar{border-right:1px solid var(--ps-line);padding-right:10px}
+.genesisServerLayout :is(h3,h4,p){margin:3px 0;overflow-wrap:anywhere}
+.genesisServerLayout :is(input,select,textarea){width:100%;min-width:0;max-width:100%}
+.genesisServerLayout button{white-space:normal;overflow-wrap:anywhere;text-align:left;min-height:40px}
+.genesisServerLayout button[aria-pressed=true]{background:var(--ps-brand-soft)!important;color:var(--ps-text)!important;border-color:var(--ps-green)!important}
+.genesisServerForm{display:grid;gap:6px;padding:9px;border:1px solid var(--ps-line);border-radius:10px;min-width:0}
+.genesisServerForm label{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.genesisServerForm input[type=checkbox]{width:auto}
+.genesisServerChannelList{display:flex;flex-wrap:wrap;gap:6px}
+.genesisServerMessages{display:grid;gap:8px;max-height:240px;overflow:auto}
+.genesisServerMessages article{padding:10px;border:1px solid var(--ps-line);border-radius:10px;background:var(--ps-raised)}
+.genesisServerMessages article p{white-space:pre-wrap;overflow-wrap:anywhere}
+#genesisServersStatus:empty{display:none}
+@media(max-width:720px){.genesisServerLayout{grid-template-columns:minmax(0,1fr)}.genesisServerSidebar{border-right:0;border-bottom:1px solid var(--ps-line);padding:0 0 10px}}
+
+/* Genesis profile and notification center. */
+#genesisProfileBio{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+#genesisProfileForm{display:grid;gap:9px;border:1px solid var(--ps-line);border-radius:12px;padding:12px}
+#genesisProfileForm label{display:grid;gap:4px}
+#genesisProfileForm :is(input,textarea,select){min-width:0;width:100%;font-size:16px}
+#genesisProfileForm button{min-height:44px}
+#genesisProfileStatus:empty,#genesisAlertStatus:empty{display:none}
+.genesisProfileBanner[data-banner=moon]{background:linear-gradient(135deg,#087f83,#2859d6,#b83280)}
+.genesisProfileBanner[data-banner=forest]{background:linear-gradient(135deg,#0b3325,#15774b,#087f83)}
+.genesisProfileBanner[data-banner=snow]{background:linear-gradient(135deg,#e8f4fc,#83b3d9,#bfcde8)}
+.genesisProfileBanner[data-banner=night]{background:linear-gradient(135deg,#101820,#26345d,#522d61)}
+.genesisNoticeMetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+.genesisNoticeMetrics div{display:grid;gap:3px;padding:9px;border:1px solid var(--ps-line);border-radius:10px;background:var(--ps-raised);min-width:0}
+.genesisNoticeMetrics strong{font-size:21px;color:var(--ps-green)}
+.genesisNoticeMetrics small{font-size:11px;overflow-wrap:anywhere}
+.genesisNotificationActions{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.genesisNotificationActions button{min-height:40px;flex:1 1 100px;white-space:normal}
+#genesisAlertStatus,#genesisProfileStatus{font-size:13px;overflow-wrap:anywhere}
+
+/* Private profile sharing: explicit per-field controls. */
+#genesisPrivateStatus:empty{display:none}
+.genesisPrivateGrid{display:grid;gap:10px;min-width:0}
+.genesisPrivateGrid section{display:grid;gap:7px;min-width:0;border:1px solid var(--ps-line);border-radius:12px;padding:12px;background:var(--ps-panel)}
+.genesisPrivateGrid :is(h3,p){margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.genesisPrivateGrid :is(textarea,select){min-width:0;width:100%;font-size:16px}
+.genesisPrivateGrid button{min-height:44px;white-space:normal}

@@ -1,0 +1,6 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),{compare}=require('../scripts/genesis-tree-audit.cjs');
+const sha='a'.repeat(40),other='b'.repeat(40),file=(path,hash=sha,mode='100644')=>({path,sha:hash,mode,type:'blob'}),tree=(...files)=>({sha,truncated:false,tree:files});
+test('matching shared content and explicit repository-specific files pass',()=>{const r=compare(tree(file('index.html'),file('README.md'),file('benchmarks/schema.sql')),tree(file('index.html'),file('README.md',other),file('.nojekyll')));assert.equal(r.consistent,true);assert.equal(r.matchingFiles,1);assert.equal(r.permittedDifferences.length,3);assert.equal(r.releaseAuthorized,false)});
+test('changed shared application file fails',()=>assert.equal(compare(tree(file('app.js')),tree(file('app.js',other))).consistent,false));
+test('unexpected missing file and changed permissions fail',()=>{const r=compare(tree(file('app.js'),file('groups.js')),tree(file('app.js',sha,'100755')));assert.equal(r.consistent,false);assert.equal(r.unexpectedDifferences.length,2)});
+test('truncated tree and repeated entries fail closed',()=>{assert.throws(()=>compare({...tree(),truncated:true},tree()),/Incomplete/);assert.throws(()=>compare(tree(file('a'),file('a')),tree()),/repeated/)});

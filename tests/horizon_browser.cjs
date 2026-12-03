@@ -9,15 +9,21 @@ const type = {'.html':'text/html; charset=utf-8','.js':'application/javascript; 
 const fixture = fs.readFileSync(path.join(root,'index.html'),'utf8')
   .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'')
   .replace('</body>',`<script>
-    let user={id:'horizon-smoke'},profile={display_name:'Test account'},call=null;
+    let user={id:'horizon-smoke'},profile={display_name:'Test account'},call=null,peer=null,contacts=[],unread=new Map(),hubPrefs={};
+    let fixtureProfile={nickname:'Fixture profile',bio:'Example biography',status:'Available',badge:'⭐',banner:'forest'};
+    let db={auth:{getUser:async()=>({data:{user:{id:user.id}}})},from:()=>({select:()=>({eq:()=>({maybeSingle:async()=>({data:fixtureProfile})})}),update:data=>({eq:()=>({select:()=>({single:async()=>({data:{... (fixtureProfile={...data}),user_id:user.id}})})})})})};
+    function renderContacts(){}
     function notice(message){document.documentElement.dataset.testNotice=message}
+    function packWorkspaceClose(){const f=document.getElementById('packWorkspaceFrame');document.getElementById('packWorkspace').hidden=true;f.removeAttribute('src')}
+    document.getElementById('packWorkspaceClose').onclick=packWorkspaceClose;
     for(const id of ['auth','packBoot','auroraMaintenance','adminLink']){const e=document.getElementById(id);if(e)e.hidden=true}
     document.getElementById('app').hidden=false;
     document.querySelectorAll('[data-bond-access]').forEach(e=>e.hidden=true);
-  </script><script src="pack-surface151.js"></script><script src="aurora-ui.js"></script></body>`);
+  </script><script src="pack-surface151.js"></script><script src="pack-nextgen.js"></script><script src="aurora-ui.js"></script><script src="genesis-community.js"></script><script src="genesis-profile.js"></script><script src="genesis-profile-privacy.js"></script></body>`);
 const server=http.createServer((req,res)=>{
   const url=new URL(req.url,'http://localhost');
   if(url.pathname==='/'){res.writeHead(200,{'Content-Type':type['.html']});return res.end(fixture)}
+  if(url.searchParams.get('embedded')==='1'&&['/groups.html','/den.html','/arena.html'].includes(url.pathname)){res.writeHead(200,{'Content-Type':'text/html'});return res.end('<!doctype html><title>Isolated workspace fixture</title><main>Workspace fixture</main>')}
   const file=path.resolve(root,'.'+url.pathname);
   if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);return res.end()}
   res.writeHead(200,{'Content-Type':type[path.extname(file)]||'application/octet-stream'});fs.createReadStream(file).pipe(res);
@@ -33,6 +39,52 @@ const server=http.createServer((req,res)=>{
   const page=await context.newPage();
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(origin+'/');
+  await page.locator('#genesisWelcome').waitFor();
+  await page.evaluate(()=>{ngOwner=user.id;ngPrefs=ngDefaults();ngDrawTabs()});
+  assert.equal(await page.locator('#ngTabs button').count(),4);
+  await page.locator('#genesisFolderFilter').selectOption('archived');
+  assert.equal(await page.evaluate(()=>ngFilter),'archived');
+  await page.locator('#ngTabs button').filter({hasText:/^All$/}).click();
+  assert.equal(await page.evaluate(()=>ngFilter),'all');
+  assert.equal(await page.locator('#app').evaluate(e=>e.classList.contains('auroraHome')),false);
+  await page.locator('#genesisIntroOpen').click();
+  await page.locator('#genesisGuide[open]').waitFor();
+  await page.locator('#genesisGuideDone').click();
+  assert.equal(await page.locator('#genesisIntroBanner').isVisible(),false);
+  await page.locator('#genesisGroupsBtn').click();
+  await page.locator('#genesisCommunity[open]').waitFor();
+  await page.locator('#genesisCommunityPreviewOpen').click();
+  await page.locator('#genesisServers[open]').waitFor();
+  await page.locator('#genesisServersContent button').filter({hasText:'Genesis community'}).click();
+  await page.locator('#genesisServersContent').getByText('Your role: owner').waitFor();
+  await page.getByLabel('Simulated account').selectOption('demo-guest');
+  await page.locator('#genesisServersContent button').filter({hasText:'Genesis community'}).click();
+  await page.getByRole('button',{name:'Accept invitation',exact:true}).click();
+  await page.locator('#genesisServersContent').getByText('Your role: member').waitFor();
+  assert.equal(await page.locator('#genesisServersContent button').filter({hasText:'private-team'}).count(),0);
+  await page.getByLabel('Channel message').fill('Fixture message');
+  await page.getByRole('button',{name:'Send demo message',exact:true}).click();
+  await page.locator('#genesisServersContent').getByText('Fixture message',{exact:true}).waitFor();
+  await page.getByRole('button',{name:'Report message',exact:true}).first().click();
+  await page.locator('#genesisServersContent').getByText('My reports',{exact:true}).click();
+  await page.locator('#genesisServersContent').getByText('harassment · open',{exact:true}).waitFor();
+  await page.locator('#genesisServersClose').click();
+  await page.locator('#genesisGroupsBtn').click();
+  await page.locator('#genesisCommunityGroups').click();
+  await page.locator('#packWorkspace').waitFor();
+  assert.match(await page.locator('#packWorkspaceFrame').getAttribute('src'),/groups\.html\?embedded=1/);
+  assert.match(await page.locator('#packWorkspaceFrame').getAttribute('allow'),/camera 'none'/);
+  await page.locator('#packWorkspaceClose').click();
+  await page.locator('#packWorkspace').waitFor({state:'hidden'});
+  await page.locator('#genesisCallsBtn').click();
+  await page.locator('#genesisConnect[open]').waitFor();
+  assert.match(await page.locator('#genesisCallContacts').innerText(),/Add friends/);
+  await page.locator('#genesisConnectClose').click();
+  await page.locator('#genesisEntertainmentBtn').click();
+  await page.locator('#genesisEntertainment[open]').waitFor();
+  assert.equal(await page.locator('#genesisEntertainmentGrid button').count(),6);
+  await page.locator('#genesisEntertainmentClose').click();
+  await page.locator('#auroraHomeBtn').click();
   await page.locator('#auroraPinned button').first().waitFor();
   assert.equal(await page.locator('#auroraPinned svg').count(),6);
   await page.locator('#auroraAppsBtn').evaluate(e=>e.click());
@@ -51,17 +103,65 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('html').getAttribute('data-pack-performance'),'lite');
   await page.locator('#auroraTone').selectOption('light');
   assert.equal(await page.locator('html').getAttribute('data-pack-tone'),'light');
+  assert.equal(await page.locator('#genesisTheme option').count(),10);
+  await page.locator('#genesisExperience').selectOption('community');
+  await page.locator('#genesisApplyPreset').click();
+  assert.deepEqual(await page.locator('.packMobileNav button').evaluateAll(es=>es.map(e=>e.dataset.genesisDestination)),['chats','groups','notifications','apps','profile']);
+  await page.locator('#genesisExperience').selectOption('personal');
+  await page.locator('#genesisApplyPreset').click();
+  for(const id of ['genesis','porcelain','cobalt','amethyst','titanium','ocean','forest','sunset','obsidian','cloud']){
+    await page.locator('#genesisTheme').selectOption(id);
+    assert.equal(await page.locator('html').getAttribute('data-genesis-theme'),id);
+  }
+  await page.locator('#genesisMessageStyle').selectOption('compact');
+  assert.equal(await page.locator('html').getAttribute('data-genesis-message-style'),'compact');
+  await page.locator('#genesisNavEditor').evaluate(e=>e.closest('details').open=true);
+  await page.getByLabel('Navigation position 3').selectOption('notifications');
+  assert.deepEqual(await page.locator('.packMobileNav button').evaluateAll(es=>es.map(e=>e.dataset.genesisDestination)),['chats','calls','notifications','apps','profile']);
   await page.locator('#auroraThemeClose').click();
   await page.reload();
-  await page.locator('#auroraPinned button').first().waitFor();
+  await page.locator('#genesisWelcome').waitFor();
   assert.equal(await page.locator('html').getAttribute('data-pack-performance'),'lite');
   assert.equal(await page.locator('html').getAttribute('data-pack-tone'),'light');
+  assert.equal(await page.locator('html').getAttribute('data-genesis-theme'),'cloud');
+  assert.equal(await page.locator('html').getAttribute('data-genesis-message-style'),'compact');
+  assert.equal(await page.locator('.packMobileNav button').nth(2).getAttribute('data-genesis-destination'),'notifications');
   await page.setViewportSize({width:390,height:844});
+  await page.locator('.packMobileNav button[data-genesis-destination=profile]').click();
+  await page.locator('#genesisProfileName').getByText('Fixture profile',{exact:true}).waitFor();
+  await page.locator('#genesisProfileDetails').click();
+  await page.locator('#genesisProfileNick').fill('Updated profile');
+  await page.locator('#genesisProfileBannerEdit').selectOption('night');
+  await page.locator('#genesisProfileSave').click();
+  await page.locator('#genesisProfileStatus').getByText('Profile saved.',{exact:true}).waitFor();
+  assert.equal(await page.locator('#genesisProfileName').innerText(),'Updated profile');
+  assert.equal(await page.locator('#genesisProfile .genesisProfileBanner').getAttribute('data-banner'),'night');
+  await page.locator('#genesisPrivatePreview').click();
+  await page.getByLabel('Interests',{exact:true}).fill('Fixture interest');
+  await page.getByRole('button',{name:'Save Interests',exact:true}).click();
+  await page.getByRole('button',{name:'Share Interests',exact:true}).click();
+  await page.getByRole('button',{name:'Revoke Interests from Jordan',exact:true}).waitFor();
+  await page.getByLabel('Privacy demo account').selectOption('demo-b');
+  await page.getByLabel('Profile to view').selectOption('demo-a');
+  await page.locator('#genesisPrivateContent').getByText('Fixture interest',{exact:true}).waitFor();
+  await page.getByLabel('Privacy demo account').selectOption('demo-c');
+  await page.getByLabel('Profile to view').selectOption('demo-a');
+  await page.locator('#genesisPrivateContent').getByText('No private fields shared with you.',{exact:true}).waitFor();
+  await page.locator('#genesisPrivateClose').click();
   await page.locator('#auroraMobileApps').evaluate(e=>e.click());
   await page.locator('#auroraLauncher[open]').waitFor();
   assert.equal(await page.locator('#auroraMobileApps svg').count(),1);
+  await page.locator('#auroraLauncherClose').click();
+  await page.evaluate(()=>{document.getElementById('app').classList.add('chatOpen');document.getElementById('welcome').hidden=true;document.getElementById('chat').hidden=false});
+  await page.locator('#genesisComposerMore').click();
+  assert.equal(await page.locator('#genesisComposerMore').getAttribute('aria-expanded'),'true');
+  await page.locator('#gifOpen').waitFor();
+  await page.locator('#genesisComposerMore').click();
+  await page.locator('#message').fill('Example draft');
+  assert.equal(await page.locator('#messageForm').getAttribute('data-typing'),'true');
+  assert.equal(await page.locator('#voiceNote').isVisible(),false);
   assert.deepEqual(errors,[]);
-  console.log('Browser smoke passed: launcher, restricted entries, search, visual preferences, reload and mobile navigation.');
+  console.log('Browser smoke passed: communication-first start, ten themes, message style, navigation persistence, composer, launcher permissions and search.');
   await context.close();
  } finally {if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
 })().catch(e=>{console.error(e);process.exitCode=1});

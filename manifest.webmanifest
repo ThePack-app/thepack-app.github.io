@@ -2,27 +2,27 @@
   "id": "./",
   "name": "The Pack",
   "short_name": "The Pack",
-  "description": "Stay close to your pack. Private messages, calls and groups.",
+  "description": "Every conversation. Every connection. One place.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#08101d",
-  "theme_color": "#08101d",
+  "background_color": "#101820",
+  "theme_color": "#101820",
   "icons": [
     {
-      "src": "pack-192.png?v=moon151",
+      "src": "genesis-192.png?v=dev5",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "pack-512.png?v=moon151",
+      "src": "genesis-512.png?v=dev5",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
-      "src": "icon.svg?v=moon151",
+      "src": "genesis-icon.svg?v=dev5",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
@@ -36,7 +36,7 @@
       "url": "./index.html?voice=1",
       "icons": [
         {
-          "src": "pack-192.png?v=moon151",
+          "src": "genesis-192.png?v=dev5",
           "sizes": "192x192"
         }
       ]
@@ -47,7 +47,7 @@
       "url": "./index.html?location=1",
       "icons": [
         {
-          "src": "pack-192.png?v=moon151",
+          "src": "genesis-192.png?v=dev5",
           "sizes": "192x192"
         }
       ]

@@ -1,0 +1,32 @@
+{
+  "different": [
+    "README.md"
+  ],
+  "originalOnly": [
+    ".github/workflows/pack-capacity-benchmark.yml",
+    ".github/workflows/pack-concurrent-simulator.yml",
+    "AURORA-1.41.md",
+    "EMAIL-SETUP.md",
+    "FREE-NOTIFICATIONS.md",
+    "benchmarks/concurrent/groups.pgbench",
+    "benchmarks/concurrent/idle.pgbench",
+    "benchmarks/concurrent/media.pgbench",
+    "benchmarks/concurrent/messages.pgbench",
+    "benchmarks/concurrent/notifications.pgbench",
+    "benchmarks/concurrent/run.py",
+    "benchmarks/concurrent/schema.sql",
+    "benchmarks/concurrent/video.pgbench",
+    "benchmarks/concurrent/voice.pgbench",
+    "benchmarks/mixed.pgbench",
+    "benchmarks/read.pgbench",
+    "benchmarks/schema.sql",
+    "benchmarks/write.pgbench",
+    "pack-gmail-relay.gs",
+    "supabase/functions/pack-turn/index.ts"
+  ],
+  "officialOnly": [
+    ".github/workflows/pack-dual-support.yml",
+    ".nojekyll",
+    "pack-source-commit.txt"
+  ]
+}
