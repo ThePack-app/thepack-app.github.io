@@ -26,3 +26,6 @@ See GENESIS-RECOVERY.md. Dev.18 adds an automated disposable database backup/res
 
 ## Dev.19 evidence and rollback safeguards
 Dev.18 isolated integration and recovery succeeded in both repositories (runs 47183817611 and 47183840171); 2455 requests per repo, no failures, p95 at 500 concurrency 2221/2265 ms. Original responsive audit: 24 pages, 735 views, 7 skipped, 0 issues. New candidate-only restrictive RLS flags default OFF. Verify exact dev.19 results before any promotion. No hosted integration, real-device checks, production backup, logo approval or launch approval yet.
+
+## Dev.20 media verification
+Dev.19 original integrated suite passed. Added separate local-media workflow and GENESIS-DEVICE-TESTS.md; check actual CI result and retain manual device, hosted signaling, background push and recovery gates. The local transport test is not a full call-service integration test.

@@ -64,3 +64,6 @@ Benchmark now seeds 300 synthetic messages and exercises 1/5/10/25/50/100/250/50
 
 ## Build 19 — default-off backend feature switches
 Added candidate-only independent database feature flags for communities and additional private profile fields. Both start disabled; authenticated clients cannot update them. Restrictive RLS policies on all nine candidate tables combine with existing authorization, so enabling does not bypass membership or privacy rules. Fixture-only checks enable flags after verifying default-off behavior; regression tests disable and re-enable on populated data and restored data, verifying independent access and non-destructive rollback. No hosted schema change. The production feature-control mechanism and operator approval remain release gates.
+
+## Build 20 — isolated media regression
+Added a local Chromium synthetic camera/mic test with real peer connections and audio/video RTP receipt. Exercises actual preflight, cancellation, capture, mute, camera and dock functions; signaling is local fixture only. Fixed a preflight close/play race and prevented overlapping diagnostic stats requests. Added physical-device test matrix. No production requests, hosted staging or real push delivery; full RC gates remain open.
