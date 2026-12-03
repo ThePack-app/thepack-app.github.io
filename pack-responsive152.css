@@ -331,3 +331,8 @@ html[data-pack-skin] body #genesisServers{width:min(900px,calc(100vw - 24px))!im
 .genesisPrivateGrid :is(h3,p){margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .genesisPrivateGrid :is(textarea,select){min-width:0;width:100%;font-size:16px}
 .genesisPrivateGrid button{min-height:44px;white-space:normal}
+
+#messageHistory{display:flex;flex:none;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 10px;border-bottom:1px solid var(--ps-line)}
+#messageHistory button{min-height:36px;padding:5px 9px;font-size:12px}
+#messageHistoryStatus{font-size:12px;color:var(--ps-muted)}
+#messages .bubbleRow:focus .bubble{outline:2px solid var(--ps-accent);outline-offset:2px}
