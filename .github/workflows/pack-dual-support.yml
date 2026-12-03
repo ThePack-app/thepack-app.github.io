@@ -56,8 +56,12 @@ jobs:
           '
           test -s ../site/index.html
           test -s ../site/config.js
-          grep -Fq 'app.js?v=151-realtime-hotfix1' ../site/index.html
+          grep -Fq 'app.js?v=151-realtime-hotfix1-turbo1' ../site/index.html
           node --check ../site/app.js
+          node --check ../site/pack-call-stability.js
+          node --check ../site/pack-call-controls.js
+          grep -Fq 'pack-call-stability.js?v=turbo1' ../site/index.html
+          grep -Fq 'pack-call-controls.js?v=turbo1' ../site/index.html
           grep -Fq 'https://thepack-app.github.io' ../site/config.js
           git rev-parse HEAD > ../site/pack-source-commit.txt
           touch ../site/.nojekyll
@@ -92,7 +96,9 @@ jobs:
           base='https://thepack-app.github.io'
           for attempt in 1 2 3 4 5; do
             if curl -fsSL --max-time 12 "$base/pack-source-commit.txt?rev=$expected" -o /tmp/pack-live-revision && [ "$(tr -d '\r\n' </tmp/pack-live-revision)" = "$expected" ] &&
-               curl -fsSL --max-time 12 "$base/?rev=$expected" -o /tmp/pack-live-home && grep -Fq 'app.js?v=151-realtime-hotfix1' /tmp/pack-live-home &&
+               curl -fsSL --max-time 12 "$base/?rev=$expected" -o /tmp/pack-live-home && grep -Fq 'app.js?v=151-realtime-hotfix1-turbo1' /tmp/pack-live-home &&
+               curl -fsSL --max-time 12 "$base/pack-call-stability.js?rev=$expected" -o /tmp/pack-live-call && cmp -s /tmp/pack-live-call site/pack-call-stability.js &&
+               curl -fsSL --max-time 12 "$base/app.js?rev=$expected" -o /tmp/pack-live-app && cmp -s /tmp/pack-live-app site/app.js &&
                curl -fsSL --max-time 12 "$base/test-lab.html?rev=$expected" -o /tmp/pack-live-lab && grep -Fq 'Dual-site Test Lab' /tmp/pack-live-lab &&
                curl -fsSL --max-time 12 "$base/pack-test-lab.js?rev=$expected" -o /tmp/pack-live-js && grep -Fq 'pack_test_lab151' /tmp/pack-live-js &&
                curl -fsSL --max-time 12 "$base/dev.html?rev=$expected" -o /tmp/pack-live-dev && grep -Fq 'Command Center' /tmp/pack-live-dev &&
