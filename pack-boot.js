@@ -1,5 +1,5 @@
 /* The Pack release information and startup screen. No device telemetry is sent. */
-const PACK_RELEASE=Object.freeze({version:'1.52',name:'Project Horizon (preview)'});
+const PACK_RELEASE=Object.freeze({version:'2.0.0-dev.1',name:'Project Genesis'});
 let bootGeneration=0,bootNamedAt=0,bootTimer=null;
 const bootEl=id=>document.getElementById(id);
 function packDeviceInfo(){

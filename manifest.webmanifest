@@ -2,12 +2,12 @@
   "id": "./",
   "name": "The Pack",
   "short_name": "The Pack",
-  "description": "Stay close to your pack. Private messages, calls and groups.",
+  "description": "Every conversation. Every connection. One place.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#08101d",
-  "theme_color": "#08101d",
+  "background_color": "#101521",
+  "theme_color": "#101521",
   "icons": [
     {
       "src": "pack-192.png?v=moon151",
