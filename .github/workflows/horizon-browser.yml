@@ -1,0 +1,24 @@
+name: Horizon browser smoke
+on:
+  push:
+    branches: [project-horizon-1.52]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test tooling (CI only)
+        run: npm install --no-save --no-package-lock playwright@1.51.1
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run isolated browser smoke test
+        run: node tests/horizon_browser.cjs

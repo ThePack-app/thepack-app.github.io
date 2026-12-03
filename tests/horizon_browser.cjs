@@ -1,0 +1,67 @@
+// Browser-only smoke checks with a simulated account; no Supabase or real user traffic.
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const http = require('node:http');
+const root = path.resolve(__dirname,'..');
+const type = {'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json'};
+const fixture = fs.readFileSync(path.join(root,'index.html'),'utf8')
+  .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'')
+  .replace('</body>',`<script>
+    let user={id:'horizon-smoke'},profile={display_name:'Test account'},call=null;
+    function notice(message){document.documentElement.dataset.testNotice=message}
+    for(const id of ['auth','packBoot','auroraMaintenance','adminLink']){const e=document.getElementById(id);if(e)e.hidden=true}
+    document.getElementById('app').hidden=false;
+    document.querySelectorAll('[data-bond-access]').forEach(e=>e.hidden=true);
+  </script><script src="pack-surface151.js"></script><script src="aurora-ui.js"></script></body>`);
+const server=http.createServer((req,res)=>{
+  const url=new URL(req.url,'http://localhost');
+  if(url.pathname==='/'){res.writeHead(200,{'Content-Type':type['.html']});return res.end(fixture)}
+  const file=path.resolve(root,'.'+url.pathname);
+  if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);return res.end()}
+  res.writeHead(200,{'Content-Type':type[path.extname(file)]||'application/octet-stream'});fs.createReadStream(file).pipe(res);
+});
+(async()=>{
+ let browser;
+ try{
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const origin='http://127.0.0.1:'+server.address().port;
+  browser=await chromium.launch({headless:true});
+  const context=await browser.newContext({viewport:{width:1280,height:800},serviceWorkers:'block'});
+  await context.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort());
+  const page=await context.newPage();
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(origin+'/');
+  await page.locator('#auroraPinned button').first().waitFor();
+  assert.equal(await page.locator('#auroraPinned svg').count(),6);
+  await page.locator('#auroraAppsBtn').evaluate(e=>e.click());
+  await page.locator('#auroraLauncher[open]').waitFor();
+  assert.equal(await page.locator('#auroraApps .horizonIcon svg').count(),32);
+  assert.equal(await page.locator('#auroraApps button').filter({hasText:'Administration'}).count(),0);
+  assert.equal(await page.locator('#auroraApps button').filter({hasText:'Private Space'}).count(),0);
+  await page.locator('#auroraAppSearch').fill('moonlight feed');
+  assert.equal(await page.locator('#auroraApps button').count(),1);
+  assert.match(await page.locator('#auroraApps button').innerText(),/Community Feed/);
+  await page.locator('#auroraAppSearch').fill('no such tool');
+  assert.match(await page.locator('#auroraApps').innerText(),/No matching apps/);
+  await page.locator('#auroraLauncherClose').click();
+  await page.locator('#auroraThemeBtn').evaluate(e=>e.click());
+  await page.locator('#horizonPerformance').selectOption('lite');
+  assert.equal(await page.locator('html').getAttribute('data-pack-performance'),'lite');
+  await page.locator('#auroraTone').selectOption('light');
+  assert.equal(await page.locator('html').getAttribute('data-pack-tone'),'light');
+  await page.locator('#auroraThemeClose').click();
+  await page.reload();
+  await page.locator('#auroraPinned button').first().waitFor();
+  assert.equal(await page.locator('html').getAttribute('data-pack-performance'),'lite');
+  assert.equal(await page.locator('html').getAttribute('data-pack-tone'),'light');
+  await page.setViewportSize({width:390,height:844});
+  await page.locator('#auroraMobileApps').evaluate(e=>e.click());
+  await page.locator('#auroraLauncher[open]').waitFor();
+  assert.equal(await page.locator('#auroraMobileApps svg').count(),1);
+  assert.deepEqual(errors,[]);
+  console.log('Browser smoke passed: launcher, restricted entries, search, visual preferences, reload and mobile navigation.');
+  await context.close();
+ } finally {if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
+})().catch(e=>{console.error(e);process.exitCode=1});
