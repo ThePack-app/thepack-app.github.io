@@ -22,3 +22,5 @@ jobs:
           for file in ./*.js; do node --check "$file"; done
       - name: Verify launcher targets, icons and local assets
         run: python3 tests/horizon_static.py
+      - name: Test performance preferences without network or credentials
+        run: node --test tests/horizon_performance.test.cjs

@@ -10,3 +10,8 @@ Before release: test every app route, messaging, permissions, calling and recove
 - Device-local Auto, Lite, Balanced and Ultra visual modes, with conservative auto-detection of constrained devices. Lite reduces selected decorative effects only; media and networking behavior is unchanged.
 - Vector icons for desktop/mobile primary navigation; search avoids rebuilding the pin editor on each keystroke. Dashboard polling stops when the tab is hidden and resumes on return.
 - No database changes. Browser and real call tests remain required.
+
+## Builds 3–5
+- Align 19 additional shared-theme pages (including console) with current cache keys; keep purpose-built game art and existing access rules. Update major app names, startup labels and the separate developer tools palette.
+- Add deterministic Node VM tests for the device-local visual mode settings, plus static source checks. No live requests, credentials or test user data are needed by these checks.
+- Actual calls, message delivery, notifications, permissions and physical devices are not certified by static or simulated preference tests. Supabase and deployment remain unchanged. Performance modes are visual-only; no proven CPU/RAM gains or capacity numbers yet.
