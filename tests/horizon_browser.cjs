@@ -57,6 +57,14 @@ const server=http.createServer((req,res)=>{
   assert.match(await page.locator('#packWorkspaceFrame').getAttribute('allow'),/camera 'none'/);
   await page.locator('#packWorkspaceClose').click();
   await page.locator('#packWorkspace').waitFor({state:'hidden'});
+  await page.locator('#genesisCallsBtn').click();
+  await page.locator('#genesisConnect[open]').waitFor();
+  assert.match(await page.locator('#genesisCallContacts').innerText(),/Add friends/);
+  await page.locator('#genesisConnectClose').click();
+  await page.locator('#genesisEntertainmentBtn').click();
+  await page.locator('#genesisEntertainment[open]').waitFor();
+  assert.equal(await page.locator('#genesisEntertainmentGrid button').count(),6);
+  await page.locator('#genesisEntertainmentClose').click();
   await page.locator('#auroraHomeBtn').click();
   await page.locator('#auroraPinned button').first().waitFor();
   assert.equal(await page.locator('#auroraPinned svg').count(),6);

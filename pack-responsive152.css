@@ -270,3 +270,16 @@ html[data-genesis-theme] .fileCard button{min-height:36px}
 html[data-genesis-theme] .reactionLine{gap:5px;flex-wrap:wrap}
 html[data-genesis-theme] .reactionLine button{min-height:32px;border-radius:15px}
 @media(max-width:720px){html[data-genesis-theme][data-pack-skin] body #app #contacts .genesisContact{min-height:68px;grid-template-columns:44px minmax(0,1fr) auto}#genesisFolderFilter{font-size:16px}}
+
+/* Genesis Connect and Entertainment: integrated destinations, not separate accounts. */
+.genesisCallContacts{display:grid;gap:5px;max-height:min(320px,40vh);overflow:auto;margin:8px 0}
+.genesisCallContact{display:flex;align-items:center;text-align:left;gap:10px;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+.genesisCallInitial{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;background:var(--ps-brand-soft);color:var(--ps-brand-ink)}
+.genesisEntertainmentGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.genesisEntertainmentTile{display:grid;justify-items:start;align-content:start;gap:8px;min-height:88px;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.genesisEntertainmentTile .horizonIcon{width:36px;height:36px}
+.genesisProfileIdentity{display:flex;gap:12px;align-items:center;margin:10px 0}
+.genesisProfileIdentity .avatar{width:48px;height:48px;flex:none}
+.genesisProfileIdentity h3{margin:0 0 4px}
+html[data-genesis-theme] #activeControls :is(#mute,#camera)[aria-pressed=true]{outline:2px solid var(--ps-green);outline-offset:1px}
+@media(max-width:400px){.genesisEntertainmentGrid{gap:6px}.genesisEntertainmentTile{padding:8px;min-height:80px}}
