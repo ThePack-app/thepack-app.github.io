@@ -31,6 +31,7 @@ const server=http.createServer((req,res)=>{
      const $=id=>document.getElementById(id);
      for(const id of ['packBoot','auroraMaintenance'])if($(id))$(id).hidden=true;
      document.documentElement.setAttribute('data-pack-tone','dark');
+     document.documentElement.setAttribute('data-genesis-theme','genesis');document.documentElement.setAttribute('data-genesis-message-style','genesis');
      document.documentElement.setAttribute('data-aurora-tone','dark');
      let target=state==='initial'?document.body:$(state);
      if(!target)return null;
@@ -39,7 +40,7 @@ const server=http.createServer((req,res)=>{
       else{
        for(const id of ['auth','profileSetup','gate','arenaGate','worldGate','studioGate','bondGate','funGate','labGate','benchGate','login','consoleAuth']){const e=$(id);if(e&&e!==target&&!e.contains(target))e.hidden=true}
        for(let e=target;e&&e!==document.body;e=e.parentElement)e.hidden=false;
-       if(state==='chat'){$('app')?.classList.add('chatOpen');$('welcome').hidden=true}
+       if(state==='chat'){$('app')?.classList.add('chatOpen');$('welcome').hidden=true;const f=$('messageForm');f.classList.add('genesis-compose');$('genesisComposerMore').hidden=false}
        if(state==='groupChat'){const app=$('groupApp');if(app)app.classList.add('open')}
        if(state==='app'&&name==='index.html')target.classList.add('auroraHome');
        if(state==='chat'){if($('peerName'))$('peerName').textContent='Example contact with a long display name';if($('peerPresence'))$('peerPresence').textContent='Online · private conversation'}

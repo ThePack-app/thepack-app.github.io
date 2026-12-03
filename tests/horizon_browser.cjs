@@ -33,6 +33,9 @@ const server=http.createServer((req,res)=>{
   const page=await context.newPage();
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(origin+'/');
+  await page.locator('#genesisWelcome').waitFor();
+  assert.equal(await page.locator('#app').evaluate(e=>e.classList.contains('auroraHome')),false);
+  await page.locator('#auroraHomeBtn').click();
   await page.locator('#auroraPinned button').first().waitFor();
   assert.equal(await page.locator('#auroraPinned svg').count(),6);
   await page.locator('#auroraAppsBtn').evaluate(e=>e.click());
@@ -51,17 +54,39 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('html').getAttribute('data-pack-performance'),'lite');
   await page.locator('#auroraTone').selectOption('light');
   assert.equal(await page.locator('html').getAttribute('data-pack-tone'),'light');
+  assert.equal(await page.locator('#genesisTheme option').count(),10);
+  for(const id of ['genesis','porcelain','cobalt','amethyst','titanium','ocean','forest','sunset','obsidian','cloud']){
+    await page.locator('#genesisTheme').selectOption(id);
+    assert.equal(await page.locator('html').getAttribute('data-genesis-theme'),id);
+  }
+  await page.locator('#genesisMessageStyle').selectOption('compact');
+  assert.equal(await page.locator('html').getAttribute('data-genesis-message-style'),'compact');
+  await page.locator('#genesisNavEditor').evaluate(e=>e.closest('details').open=true);
+  await page.getByLabel('Navigation position 3').selectOption('notifications');
+  assert.deepEqual(await page.locator('.packMobileNav button').evaluateAll(es=>es.map(e=>e.dataset.genesisDestination)),['chats','calls','notifications','apps','profile']);
   await page.locator('#auroraThemeClose').click();
   await page.reload();
-  await page.locator('#auroraPinned button').first().waitFor();
+  await page.locator('#genesisWelcome').waitFor();
   assert.equal(await page.locator('html').getAttribute('data-pack-performance'),'lite');
   assert.equal(await page.locator('html').getAttribute('data-pack-tone'),'light');
+  assert.equal(await page.locator('html').getAttribute('data-genesis-theme'),'cloud');
+  assert.equal(await page.locator('html').getAttribute('data-genesis-message-style'),'compact');
+  assert.equal(await page.locator('.packMobileNav button').nth(2).getAttribute('data-genesis-destination'),'notifications');
   await page.setViewportSize({width:390,height:844});
   await page.locator('#auroraMobileApps').evaluate(e=>e.click());
   await page.locator('#auroraLauncher[open]').waitFor();
   assert.equal(await page.locator('#auroraMobileApps svg').count(),1);
+  await page.locator('#auroraLauncherClose').click();
+  await page.evaluate(()=>{document.getElementById('app').classList.add('chatOpen');document.getElementById('welcome').hidden=true;document.getElementById('chat').hidden=false});
+  await page.locator('#genesisComposerMore').click();
+  assert.equal(await page.locator('#genesisComposerMore').getAttribute('aria-expanded'),'true');
+  await page.locator('#gifOpen').waitFor();
+  await page.locator('#genesisComposerMore').click();
+  await page.locator('#message').fill('Example draft');
+  assert.equal(await page.locator('#messageForm').getAttribute('data-typing'),'true');
+  assert.equal(await page.locator('#voiceNote').isVisible(),false);
   assert.deepEqual(errors,[]);
-  console.log('Browser smoke passed: launcher, restricted entries, search, visual preferences, reload and mobile navigation.');
+  console.log('Browser smoke passed: communication-first start, ten themes, message style, navigation persistence, composer, launcher permissions and search.');
   await context.close();
  } finally {if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
 })().catch(e=>{console.error(e);process.exitCode=1});
