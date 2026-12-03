@@ -10,19 +10,19 @@
   "theme_color": "#101521",
   "icons": [
     {
-      "src": "pack-192.png?v=moon151",
+      "src": "genesis-192.png?v=dev3",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "pack-512.png?v=moon151",
+      "src": "genesis-512.png?v=dev3",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
-      "src": "icon.svg?v=moon151",
+      "src": "genesis-icon.svg?v=dev3",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
@@ -36,7 +36,7 @@
       "url": "./index.html?voice=1",
       "icons": [
         {
-          "src": "pack-192.png?v=moon151",
+          "src": "genesis-192.png?v=dev3",
           "sizes": "192x192"
         }
       ]
@@ -47,7 +47,7 @@
       "url": "./index.html?location=1",
       "icons": [
         {
-          "src": "pack-192.png?v=moon151",
+          "src": "genesis-192.png?v=dev3",
           "sizes": "192x192"
         }
       ]

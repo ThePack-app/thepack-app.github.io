@@ -6,3 +6,6 @@ Build 1 implements the communication-first entry screen, ten theme palettes, acc
 
 ## Build 2
 Integrated same-origin legacy workspaces for allowlisted member apps using the existing iframe (camera/microphone/location remain blocked there, with full-app fallback). Administrative and console routes retain separate handling. Reuses existing group chats, private text channels, and profile tools. Added optional onboarding guide, three mobile navigation presets, profile entry and community entry. The profile and channel database structures already exist; no migration has been applied. True Discord-style role-managed servers, channel permissions, invites, reporting and voice rooms still need a separate backend design and isolated security testing. The gradient profile header is a UI preview, not an uploaded profile banner. No new backend claims.
+
+## Build 3 candidate branding
+Original abstract Genesis mark in gradient blue/violet, SVG, 180/192/512 PNG and transparent notification badge. Candidate only, pending brand review. Manifest id, scope and start URL are unchanged; installed app icon updates remain subject to OS/browser approval. The old icon files remain for rollback. Existing push event handling and registration scope are unchanged.
