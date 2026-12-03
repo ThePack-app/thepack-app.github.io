@@ -33,3 +33,22 @@ for id in ["horizonPerformance","horizonPerformanceStatus","auroraAppSearch","au
     if id not in pages["index.html"].ids: errors.append("Missing control "+id)
 assert not errors, "\n".join(errors)
 print(f"Checked {len(catalog)} launcher entries and main/console local assets. Static checks only.")
+
+# Decode all candidate PNGs, not just file signatures, and preserve PWA identity.
+import struct, zlib, json
+for name, size in [('genesis-180.png',180),('genesis-192.png',192),('genesis-512.png',512),('genesis-badge.png',96)]:
+    raw=(root/name).read_bytes(); assert raw[:8]==b'\x89PNG\r\n\x1a\n',name
+    i=8; chunks={}; idat=[]
+    while i<len(raw):
+        n=struct.unpack('>I',raw[i:i+4])[0]; typ=raw[i+4:i+8]; d=raw[i+8:i+8+n]; assert zlib.crc32(typ+d)==struct.unpack('>I',raw[i+8+n:i+12+n])[0],name
+        chunks[typ]=d
+        if typ==b'IDAT': idat.append(d)
+        i+=12+n
+    assert struct.unpack('>II',chunks[b'IHDR'][:8])==(size,size),name
+    pixels=zlib.decompress(b''.join(idat)); assert len(pixels)==size*(size+1),name
+    assert len(set(pixels))>1,name
+manifest=json.loads((root/'manifest.webmanifest').read_text())
+assert all(manifest[k]=='./' for k in ['id','start_url','scope'])
+assert any('maskable' in x.get('purpose','').split() for x in manifest['icons'])
+assert all((root/urlsplit(x['src']).path).exists() for x in manifest['icons'])
+print('Genesis PNG assets decode and PWA identity preserved.')

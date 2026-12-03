@@ -11,6 +11,8 @@ const fixture = fs.readFileSync(path.join(root,'index.html'),'utf8')
   .replace('</body>',`<script>
     let user={id:'horizon-smoke'},profile={display_name:'Test account'},call=null;
     function notice(message){document.documentElement.dataset.testNotice=message}
+    function packWorkspaceClose(){const f=document.getElementById('packWorkspaceFrame');document.getElementById('packWorkspace').hidden=true;f.removeAttribute('src')}
+    document.getElementById('packWorkspaceClose').onclick=packWorkspaceClose;
     for(const id of ['auth','packBoot','auroraMaintenance','adminLink']){const e=document.getElementById(id);if(e)e.hidden=true}
     document.getElementById('app').hidden=false;
     document.querySelectorAll('[data-bond-access]').forEach(e=>e.hidden=true);
@@ -18,6 +20,7 @@ const fixture = fs.readFileSync(path.join(root,'index.html'),'utf8')
 const server=http.createServer((req,res)=>{
   const url=new URL(req.url,'http://localhost');
   if(url.pathname==='/'){res.writeHead(200,{'Content-Type':type['.html']});return res.end(fixture)}
+  if(url.searchParams.get('embedded')==='1'&&['/groups.html','/den.html','/arena.html'].includes(url.pathname)){res.writeHead(200,{'Content-Type':'text/html'});return res.end('<!doctype html><title>Isolated workspace fixture</title><main>Workspace fixture</main>')}
   const file=path.resolve(root,'.'+url.pathname);
   if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);return res.end()}
   res.writeHead(200,{'Content-Type':type[path.extname(file)]||'application/octet-stream'});fs.createReadStream(file).pipe(res);
@@ -35,6 +38,18 @@ const server=http.createServer((req,res)=>{
   await page.goto(origin+'/');
   await page.locator('#genesisWelcome').waitFor();
   assert.equal(await page.locator('#app').evaluate(e=>e.classList.contains('auroraHome')),false);
+  await page.locator('#genesisIntroOpen').click();
+  await page.locator('#genesisGuide[open]').waitFor();
+  await page.locator('#genesisGuideDone').click();
+  assert.equal(await page.locator('#genesisIntroBanner').isVisible(),false);
+  await page.locator('#genesisGroupsBtn').click();
+  await page.locator('#genesisCommunity[open]').waitFor();
+  await page.locator('#genesisCommunityGroups').click();
+  await page.locator('#packWorkspace').waitFor();
+  assert.match(await page.locator('#packWorkspaceFrame').getAttribute('src'),/groups\.html\?embedded=1/);
+  assert.match(await page.locator('#packWorkspaceFrame').getAttribute('allow'),/camera 'none'/);
+  await page.locator('#packWorkspaceClose').click();
+  await page.locator('#packWorkspace').waitFor({state:'hidden'});
   await page.locator('#auroraHomeBtn').click();
   await page.locator('#auroraPinned button').first().waitFor();
   assert.equal(await page.locator('#auroraPinned svg').count(),6);
@@ -55,6 +70,11 @@ const server=http.createServer((req,res)=>{
   await page.locator('#auroraTone').selectOption('light');
   assert.equal(await page.locator('html').getAttribute('data-pack-tone'),'light');
   assert.equal(await page.locator('#genesisTheme option').count(),10);
+  await page.locator('#genesisExperience').selectOption('community');
+  await page.locator('#genesisApplyPreset').click();
+  assert.deepEqual(await page.locator('.packMobileNav button').evaluateAll(es=>es.map(e=>e.dataset.genesisDestination)),['chats','groups','notifications','apps','profile']);
+  await page.locator('#genesisExperience').selectOption('personal');
+  await page.locator('#genesisApplyPreset').click();
   for(const id of ['genesis','porcelain','cobalt','amethyst','titanium','ocean','forest','sunset','obsidian','cloud']){
     await page.locator('#genesisTheme').selectOption(id);
     assert.equal(await page.locator('html').getAttribute('data-genesis-theme'),id);

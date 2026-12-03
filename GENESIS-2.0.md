@@ -9,3 +9,6 @@ Integrated same-origin legacy workspaces for allowlisted member apps using the e
 
 ## Build 3 candidate branding
 Original abstract Genesis mark in gradient blue/violet, SVG, 180/192/512 PNG and transparent notification badge. Candidate only, pending brand review. Manifest id, scope and start URL are unchanged; installed app icon updates remain subject to OS/browser approval. The old icon files remain for rollback. Existing push event handling and registration scope are unchanged.
+
+## Build 4
+Added explicit installed-app update check (no forced reload during calls), expanded regression coverage to the intro flow, embedded route restrictions, three navigation presets, PNG decoding and unchanged PWA identity. Corrected the narrowest mobile composer to allocate a separate full-width input row. Existing account data and production remain unchanged. No browser is guaranteed to refresh installed launcher icons without user approval.

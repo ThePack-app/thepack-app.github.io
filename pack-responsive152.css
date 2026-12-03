@@ -236,3 +236,5 @@ html[data-genesis-theme][data-aurora] body #app #messageForm.genesis-compose>but
 html[data-genesis-theme] body #packWorkspace header{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 #genesisWorkspaceFull{border:1px solid var(--ps-line);border-radius:8px;padding:9px;color:var(--ps-text);text-decoration:none}
 @media(max-width:720px){#genesisIntroBanner{margin:4px 0}#genesisIntroBanner p{font-size:12px}#genesisWorkspaceFull{font-size:12px}#genesisWelcome{padding:12px}}
+
+@media(max-width:430px){html[data-genesis-theme][data-aurora] body #app #messageForm.genesis-compose textarea{order:5;flex:1 0 calc(100% - 56px)!important;min-width:120px!important;max-width:calc(100% - 52px)!important;width:auto!important}html[data-genesis-theme][data-aurora] body #app #messageForm.genesis-compose>button[type=submit]{order:6;flex:0 0 44px!important;width:44px!important;padding:5px!important}}
