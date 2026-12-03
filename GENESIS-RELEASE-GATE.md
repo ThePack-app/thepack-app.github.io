@@ -32,3 +32,6 @@ Dev.19 original integrated suite passed. Added separate local-media workflow and
 
 ## Dev.21 notification and installed app verification
 Dev.20 passed five workflows per repository (media 47185387784 / 47185409032). New isolated PWA workflow must pass on both exact candidate SHAs. Actual installed-app OS integration, real remote push receipts, background delivery, device permissions and hosted staging remain mandatory before RC.1. Do not deploy.
+
+## Dev.22 notification session boundaries
+Both dev.21 worker jobs passed. Added account-generation regression tests; verify dev.22 exact-SHA CI, hosted multi-account push ownership, physical device background/lock screen behavior and all previously listed gates. No production promotion.

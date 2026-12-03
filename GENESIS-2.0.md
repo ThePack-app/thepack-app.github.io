@@ -70,3 +70,6 @@ Added a local Chromium synthetic camera/mic test with real peer connections and 
 
 ## Build 21 — worker and installed-app regression
 Dev.20 all five CI suites passed at both branch heads. Normalize malformed push payloads, limit actions by event and browser capability, restrict client routing to the worker origin/scope, recover from disappearing windows, and avoid dispatching invalid source IDs. Installation guide uses candidate icon, recognizes webOS and handles rejected native installation prompts. Added isolated worker VM regressions and loopback Chromium/Firefox/WebKit registration and guide tests for both hosting paths. Emulated user agents and standalone mode are not physical-device, native install or live remote push evidence. No hosted changes or deployment.
+
+## Build 22 — notification account isolation
+Guard worker preparation, permission completion, repair, disable, logout and notification test against stale owner/login generations. Prevent old initialization from clearing a new pending initialization, reject mismatched cached worker scopes, and recheck identity during notification routing and confirmation. Added isolated session-race regressions. Dev.21 worker tests passed in both repositories; browser matrix and exact dev.22 results must be checked separately. Existing push protocol and database unchanged; no hosted operations.
