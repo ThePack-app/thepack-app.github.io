@@ -65,6 +65,8 @@ jobs:
           grep -Fq 'packRestoreCamera' ../site/index.html
           grep -Fq 'packRingbackTest' ../site/index.html
           node --check ../site/pack-benchmark.js
+          grep -Fq 'benchConcurrentFile' ../site/benchmark.html
+          grep -Fq 'pack-concurrent-simulator-v1' ../site/pack-benchmark.js
           grep -Fq 'HyperLink Auto (recommended)' ../site/index.html
           grep -Fq 'benchHyperExport' ../site/benchmark.html
           grep -Fq 'https://thepack-app.github.io' ../site/config.js
