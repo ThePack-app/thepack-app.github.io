@@ -99,7 +99,7 @@ function messagePageFilter(owner, contact, before, inclusive) {
   const cursor = `or(created_at.lt.${before.created_at},and(created_at.eq.${before.created_at},id.${comparison}.${before.id}))`;
   return `and(${participants},${active},${cursor})`;
 }
-async function selectPeer(c){if(!user||!contacts.some(x=>x.id===c.id))return;const gen=++genesisChatGeneration;resetMessageHistory();$('app').classList.remove('auroraHome');$('genesisSendStatus').hidden=true;ngSaveDraft();extraStopRecord();extraReset();extraReactions=[];extraAt=0;peer=c;ngLoadDraft(c.id);bgApply();$('packTTL').value='';$('ngSilent').checked=false;messages.clear();$('chatSearch').value='';$('typingLine').textContent='';renderContacts();$('peerName').textContent=ngName(c);$('peerAvatar').textContent=initials(c.display_name);photoAvatar($('peerAvatar'),c);show('welcome',false);show('chat');$('app').classList.add('chatOpen');packEnterChatHistory();hubPeerStatus();renderMessages();await loadMessages();if(gen!==genesisChatGeneration||peer?.id!==c.id)return;await hubMarkRead();if(gen!==genesisChatGeneration||peer?.id!==c.id)return;await hubTyping();if(gen===genesisChatGeneration&&peer?.id===c.id)await extraLoad(true)}
+async function selectPeer(c){if(!user||!contacts.some(x=>x.id===c.id))return;const gen=++genesisChatGeneration;resetMessageHistory();$('app').classList.remove('auroraHome');$('genesisSendStatus').hidden=true;ngSaveDraft();extraStopRecord();extraReset();extraReactions=[];extraAt=0;peer=c;$('genesisChatTools').open=false;ngLoadDraft(c.id);bgApply();$('packTTL').value='';$('ngSilent').checked=false;messages.clear();$('chatSearch').value='';$('typingLine').textContent='';renderContacts();$('peerName').textContent=ngName(c);$('peerAvatar').textContent=initials(c.display_name);photoAvatar($('peerAvatar'),c);show('welcome',false);show('chat');$('app').classList.add('chatOpen');packEnterChatHistory();hubPeerStatus();renderMessages();await loadMessages();if(gen!==genesisChatGeneration||peer?.id!==c.id)return;await hubMarkRead();if(gen!==genesisChatGeneration||peer?.id!==c.id)return;await hubTyping();if(gen===genesisChatGeneration&&peer?.id===c.id)await extraLoad(true)}
 async function loadMessages(page) {
   const history = messageHistory;
   if (!peer || !user || (!page && history.loading)) return false;
@@ -146,11 +146,11 @@ async function loadMessages(page) {
     extraAt = 0;
   }
   photoPrune('ch-media', windowRows.filter(row => !row.removed).map(row => row.attachment_path));
+  paintMessageHistory();
   if (changed) {
     messages = new Map(windowRows.reverse().map(row => [row.id, row]));
     renderMessages();
   }
-  paintMessageHistory();
   return true;
 }
 
@@ -193,7 +193,48 @@ async function openMessageMatch(contact, match) {
   row.focus({preventScroll: true});
   row.scrollIntoView({block: 'center'});
 }
-function renderMessages(){const box=$('messages'),same=box.dataset.peer===peer?.id,oldBottom=box.scrollHeight-box.scrollTop-box.clientHeight,oldTop=box.scrollTop,existing=new Set([...box.querySelectorAll('[data-message-id]')].map(r=>r.dataset.messageId)),expanded=new Set([...box.querySelectorAll('.ngActions')].map(r=>r.dataset.messageId));box.dataset.peer=peer?.id||'';box.replaceChildren();let lastDate='';const query=$('chatSearch').value.toLowerCase();const sorted=[...messages.values()].filter(m=>extraSummary(m).toLowerCase().includes(query)).sort(compareMessageOrder);for(const m of sorted){const day=new Date(m.created_at).toLocaleDateString([], {weekday:'short',month:'short',day:'numeric',year:'numeric'});if(day!==lastDate){const d=document.createElement('div');d.className='ngDate';d.textContent=day;box.append(d);lastDate=day}const row=document.createElement('div');row.className='bubbleRow'+(m.sender===user.id?' mine':'');if(same&&!existing.has(m.id)&&oldBottom<150&&!query)row.classList.add('ngNewBubble');if(expanded.has(m.id))row.classList.add('ngActions');const b=document.createElement('div');b.className='bubble';b.textContent=m.removed?'Message removed':(m.attachment_path&&m.body==='Attachment'?'':m.body);if(!m.removed){const sticker=eclipseRenderSticker(m.body),invite=wpInviteRender(m.body),gif=gifRender(m.body),music=musicCard(m.body),radio=prInviteRender(m.body),world=packWorldInvite(m.body);if(sticker||invite||gif||music||radio||world)b.replaceChildren(sticker||invite||gif||music||radio||world)}const t=document.createElement('div');t.className='stamp';t.textContent=new Date(m.created_at).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+(m.sender===user.id?(m.read_at?' · Read ✓✓':' · Sent ✓'):'')+(m.silent?' · Silent':'');row.append(b,t);extraDecorate(m,row,b,t);ngMessageRow(m,row,t);box.append(row)}if(!sorted.length){const p=document.createElement('p');p.textContent=query?'No matching messages.':'Start the conversation with a hello!';box.append(p)}if(!same||oldBottom<140||query)box.scrollTop=box.scrollHeight;else box.scrollTop=oldTop;genesisUpdateJump()}
+function renderEmptyConversation(box, query) {
+  const empty = document.createElement('div');
+  empty.className = 'genesisTimelineEmpty';
+  const title = document.createElement('strong');
+  title.textContent = query ? 'No matching messages' : messageHistory.before ? 'No messages on this page' : 'No messages yet';
+  empty.append(title);
+  if (query || !messageHistory.before) {
+    const action = document.createElement('button');
+    action.type = 'button';
+    action.textContent = query ? 'Clear search' : 'Write a message';
+    action.onclick = () => {
+      if (query) {
+        $('chatSearch').value = '';
+        renderMessages();
+        $('chatSearch').focus();
+      } else $('message').focus();
+    };
+    empty.append(action);
+  }
+  box.append(empty);
+}
+
+async function openReplyTarget(id) {
+  const owner = user;
+  const contact = peer;
+  const generation = genesisChatGeneration;
+  if (!owner || !contact) return;
+  let target = messages.get(id);
+  if (!target) {
+    const result = await db.from('ch_messages').select('id,sender,recipient,created_at,removed,expires_at').eq('id', id).maybeSingle();
+    if (user !== owner || peer?.id !== contact.id || generation !== genesisChatGeneration) return;
+    target = check(result);
+  }
+  const matches = target && ((target.sender === owner.id && target.recipient === contact.id)
+    || (target.recipient === owner.id && target.sender === contact.id));
+  if (!matches || target.removed || (target.expires_at && Date.parse(target.expires_at) <= Date.now())) {
+    throw Error('The original message is no longer available.');
+  }
+  return openMessageMatch(contact, target);
+}
+
+function renderMessages(){const box=$('messages'),same=box.dataset.peer===peer?.id,oldBottom=box.scrollHeight-box.scrollTop-box.clientHeight,oldTop=box.scrollTop,existing=new Set([...box.querySelectorAll('[data-message-id]')].map(r=>r.dataset.messageId)),expanded=new Set([...box.querySelectorAll('.ngActions')].map(r=>r.dataset.messageId));box.dataset.peer=peer?.id||'';box.replaceChildren();let lastDate='',previous=null;const query=$('chatSearch').value.toLowerCase();const sorted=[...messages.values()].filter(m=>extraSummary(m).toLowerCase().includes(query)).sort(compareMessageOrder);for(const m of sorted){const day=new Date(m.created_at).toLocaleDateString([], {weekday:'short',month:'short',day:'numeric',year:'numeric'});if(day!==lastDate){const d=document.createElement('div');d.className='ngDate';d.textContent=day;box.append(d);lastDate=day;previous=null}const row=document.createElement('div');row.className='bubbleRow'+(m.sender===user.id?' mine':'');if(previous?.sender===m.sender&&!previous.removed&&!m.removed&&Date.parse(m.created_at)-Date.parse(previous.created_at)<120000)row.classList.add('genesisMessageRun');previous=m;if(same&&!existing.has(m.id)&&oldBottom<150&&!query)row.classList.add('ngNewBubble');if(expanded.has(m.id))row.classList.add('ngActions');const b=document.createElement('div');b.className='bubble';b.textContent=m.removed?'Message removed':(m.attachment_path&&m.body==='Attachment'?'':m.body);if(!m.removed){const sticker=eclipseRenderSticker(m.body),invite=wpInviteRender(m.body),gif=gifRender(m.body),music=musicCard(m.body),radio=prInviteRender(m.body),world=packWorldInvite(m.body);if(sticker||invite||gif||music||radio||world)b.replaceChildren(sticker||invite||gif||music||radio||world)}const t=document.createElement('div');t.className='stamp';t.textContent=new Date(m.created_at).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+(m.sender===user.id?(m.read_at?' · Read ✓✓':' · Sent ✓'):'')+(m.silent?' · Silent':'');row.append(b,t);extraDecorate(m,row,b,t);ngMessageRow(m,row,t);box.append(row)}if(!sorted.length)renderEmptyConversation(box,query);if(!same||oldBottom<140||query)box.scrollTop=box.scrollHeight;else box.scrollTop=oldTop;genesisUpdateJump()}
 function applyMessageUpdate(message) {
   if (!messages.has(message.id)) return;
   genesisMessageRevision++;

@@ -239,3 +239,29 @@ test('new arrivals remain unread in history and survive a racing return to the l
   assert.deepEqual([...f.messages.keys()], ['snapshot', 'incoming']);
   assert.equal(f.readCalls, 1);
 });
+
+test('a reply resolves an older original through the current conversation', async () => {
+  const {f, d} = historyFixture();
+  const opened = [];
+  f.openMessageMatch = async (contact, target) => opened.push([contact.id, target.id]);
+  f.db = {from: () => ({select: () => ({eq: () => ({maybeSingle: () => d.promise})})})};
+  vm.runInContext(fn('app.js', 'openReplyTarget'), f);
+  const opening = f.openReplyTarget('original');
+  d.resolve({data: message('original')});
+  await opening;
+  assert.deepEqual(opened, [['a','original']]);
+});
+
+test('a stale or unavailable reply target is never opened', async () => {
+  for (const mode of ['changed conversation','removed','different participant']) {
+    const {f, d} = historyFixture();
+    f.openMessageMatch = () => assert.fail('unavailable reply target opened');
+    f.db = {from: () => ({select: () => ({eq: () => ({maybeSingle: () => d.promise})})})};
+    vm.runInContext(fn('app.js', 'openReplyTarget'), f);
+    const opening = f.openReplyTarget('original');
+    if (mode === 'changed conversation') f.genesisChatGeneration++;
+    d.resolve({data: {...message('original'), removed: mode === 'removed', sender: mode === 'different participant' ? 'b' : 'a'}});
+    if (mode === 'changed conversation') await opening;
+    else await assert.rejects(opening, /original message is no longer available/);
+  }
+});

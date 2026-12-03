@@ -91,3 +91,11 @@ Dev.26 original schema, HTTP invitation/moderation regression, browser workspace
 
 ## Build 28 — final development baseline and tree parity
 Dev.27 full recursive comparison found 162 identical files and 24 expected differences (original-only operational tooling/docs, official publishing files and README). Add an offline exact Git tree comparator with a narrow reviewed exception list; differences outside it fail closed, including file mode changes and incomplete trees. Added four regression tests to existing static workflow. Freeze new feature scope; exact candidate CI and external gates remain mandatory. Do not promote or claim RC.1 until they pass.
+
+## Build 29 — messaging usability
+
+- Added a Drafts view, kept Online available in the conversation menu, and turned the home activity counts into shortcuts to their corresponding views.
+- Added a Continue chatting panel with unread conversations, drafts and recent messages from approved contacts.
+- Refined the inbox, contact cards, conversation header, message groups, empty states and composer layout across desktop and mobile. Message bubbles fit their content, and opening a long chat starts at the latest message. Shared files, search, favorites, location, music and backgrounds are available under Conversation tools.
+- Made reply previews open the original message when it is still available to the conversation. Older messages use the existing history paging controls.
+- Kept the existing themes, publishing workflow, PWA identity, account data and database schema. This is a development build. The release gates and administrator-controlled maintenance setting still apply.

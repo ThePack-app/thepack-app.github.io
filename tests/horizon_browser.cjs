@@ -13,6 +13,12 @@ const fixture = fs.readFileSync(path.join(root,'index.html'),'utf8')
     let fixtureProfile={nickname:'Fixture profile',bio:'Example biography',status:'Available',badge:'⭐',banner:'forest'};
     let db={auth:{getUser:async()=>({data:{user:{id:user.id}}})},from:()=>({select:()=>({eq:()=>({maybeSingle:async()=>({data:fixtureProfile})})}),update:data=>({eq:()=>({select:()=>({single:async()=>({data:{... (fixtureProfile={...data}),user_id:user.id}})})})})})};
     function renderContacts(){}
+    function initials(name){return name.split(' ').map(part=>part[0]).join('')}
+    function photoAvatar(){}
+    function hubPresence(){return {cls:'off'}}
+    function packPreviewText(message){return message.body}
+    function safe(fn){return (...args)=>fn(...args)}
+    function selectPeer(contact){document.documentElement.dataset.previewContact=contact.id}
     function notice(message){document.documentElement.dataset.testNotice=message}
     function packWorkspaceClose(){const f=document.getElementById('packWorkspaceFrame');document.getElementById('packWorkspace').hidden=true;f.removeAttribute('src')}
     document.getElementById('packWorkspaceClose').onclick=packWorkspaceClose;
@@ -46,6 +52,20 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.evaluate(()=>ngFilter),'archived');
   await page.locator('#ngTabs button').filter({hasText:/^All$/}).click();
   assert.equal(await page.evaluate(()=>ngFilter),'all');
+  await page.evaluate(()=>{
+    contacts=[{id:'pending',display_name:'Draft Contact'},{id:'unread',display_name:'Unread Contact'},{id:'archive',display_name:'Archived Contact'}];
+    ngPrefs.drafts={pending:'A saved thought',archive:'Archived draft'};
+    ngPrefs.folders={archive:'Archived'};
+    ngRecent.set('unread',{sender:'unread',body:'Latest preview',created_at:new Date().toISOString()});
+    unread.set('unread',2);
+    ngRenderSummary();
+  });
+  assert.deepEqual(await page.locator('#genesisResumeList button strong').allTextContents(),['Unread Contact','Draft Contact']);
+  await page.getByRole('button',{name:'Drafts',exact:true}).first().click();
+  assert.deepEqual(await page.evaluate(()=>ngFilterContacts(contacts).map(contact=>contact.id)),['archive','pending']);
+  await page.locator('#genesisResumeList button').filter({hasText:'Draft Contact'}).click();
+  assert.equal(await page.locator('html').getAttribute('data-preview-contact'),'pending');
+  await page.evaluate(()=>{contacts=[];ngPrefs=ngDefaults();unread.clear();ngRecent.clear();ngRenderSummary();ngSetFilter('all')});
   assert.equal(await page.locator('#app').evaluate(e=>e.classList.contains('auroraHome')),false);
   await page.locator('#genesisIntroOpen').click();
   await page.locator('#genesisGuide[open]').waitFor();
