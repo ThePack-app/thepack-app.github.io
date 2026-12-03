@@ -1,7 +1,15 @@
-// Isolated tests of the actual single-line production messaging functions.
+// Isolated tests of the actual production messaging functions.
 const {test}=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
 const src=n=>fs.readFileSync(path.join(__dirname,'..',n),'utf8');
-function fn(file,name){const line=src(file).split('\n').find(l=>l.startsWith('function '+name+'(')||l.startsWith('async function '+name+'('));assert.ok(line,name);return line}
+function fn(file, name) {
+  const lines = src(file).split('\n');
+  const start = lines.findIndex(line => line.startsWith('function ' + name + '(') || line.startsWith('async function ' + name + '('));
+  assert.notEqual(start, -1, name);
+  if (lines[start].endsWith('}')) return lines[start];
+  const end = lines.indexOf('}', start + 1);
+  assert.notEqual(end, -1, name);
+  return lines.slice(start, end + 1).join('\n');
+}
 function deferred(){let resolve,reject;const promise=new Promise((r,j)=>{resolve=r;reject=j});return {promise,resolve,reject}}
 function fixture(){const btn={disabled:false,setAttribute(){},removeAttribute(){}},el={message:{value:'first'},ngSilent:{checked:false},packTTL:{value:''},messageForm:{dataset:{},querySelector:()=>btn},genesisSendStatus:{hidden:true},filePicker:{value:''},ngDraftNotice:{hidden:true}};const f={user:{id:'me'},peer:{id:'a'},ngOwner:'me',ngRecentGeneration:0,ngPrefs:{drafts:{}},ngDraftPeer:'a',extraFile:null,extraReply:null,navigator:{onLine:true},crypto:{randomUUID:()=> 'fixture'},$:(id)=>el[id],ng$:(id)=>el[id],ngStore(){},ngSaveDraft(){const p=f.ngDraftPeer;if(!p)return;if(el.message.value)f.ngPrefs.drafts[p]=el.message.value;else delete f.ngPrefs.drafts[p]},extraComposer(){},check:r=>{if(r.error)throw Error(r.error.message);return r.data},onMessage:m=>f.delivered.push(m),delivered:[],db:null,el,btn};vm.createContext(f);vm.runInContext(fn('pack-nextgen.js','ngSent')+'\n'+fn('extras.js','extraSend'),f);return f}
 function sendDB(f,d){f.db={from:()=>({insert:fields=>{f.fields=fields;return {select:()=>({single:()=>d.promise})}}})}}
@@ -17,3 +25,137 @@ test('realtime arrival is not erased by an earlier polling snapshot',async()=>{c
 test('visible conversation triggers read handling; removed messages do not',()=>{const {f}=historyFixture();f.visible=true;f.onMessage(message('live'));f.onMessage({...message('removed'),removed:true});assert.equal(f.readCalls,1);assert.equal(f.messages.has('removed'),false);assert.equal(f.unread.size,0)});
 test('a response from a previous conversation selection is discarded',async()=>{const {f,d}=historyFixture();const p=f.loadMessages();f.genesisChatGeneration++;d.resolve({data:[message('old')]});await p;assert.equal(f.messages.size,0)});
 test('recent preview refresh retains realtime messages received mid-query',async()=>{const d=deferred(),f={user:{id:'me'},ngOwner:'me',ngRecent:new Map(),ngPrefs:{},ngRecentAt:0,ngBusy:false,ngRecentGeneration:0,ngRecentPending:null,renderContacts(){},db:{from:()=>({select:()=>({or:()=>({eq:()=>({is:()=>({order:()=>({limit:()=>d.promise})})})})})})}};vm.createContext(f);vm.runInContext(fn('pack-nextgen.js','ngRecentMessage')+'\n'+fn('pack-nextgen.js','ngRefreshRecents'),f);const p=f.ngRefreshRecents(true);f.ngRecentMessage(message('latest',1));d.resolve({data:[message('old')]});await p;assert.equal(f.ngRecent.get('a').id,'latest');f.ngRecentMessage({...message('not mine',2),recipient:'other'});assert.equal(f.ngRecent.get('a').id,'latest')});
+
+test('a direct edit survives an older sync response and unrelated rows stay out of the chat', async () => {
+  const {f, d} = historyFixture();
+  vm.runInContext(fn('app.js', 'applyMessageUpdate'), f);
+  const original = message('existing');
+  f.messages.set(original.id, original);
+  const pending = f.loadMessages();
+  f.applyMessageUpdate({...original, body: 'Edited', edited_at: original.created_at});
+  f.applyMessageUpdate(message('unrelated'));
+  d.resolve({data: [original]});
+  await pending;
+  assert.equal(f.messages.get(original.id).body, 'Edited');
+  assert.equal(f.messages.has('unrelated'), false);
+});
+
+test('database errors retain their code for maintenance handling', () => {
+  const f = vm.createContext({});
+  vm.runInContext(fn('app.js', 'check'), f);
+  assert.throws(() => f.check({error: {code: 'PT503', message: 'Maintenance'}}), {code: 'PT503'});
+});
+
+function groupSendFixture() {
+  const pending = deferred();
+  const values = new Map();
+  const elements = {
+    groupText: {value: ' First message '},
+    groupSendStatus: {hidden: true},
+    groupSendBtn: {disabled: false}
+  };
+  const f = {
+    me: {id: 'member'}, selected: {id: 'one'}, groupImageSending: false,
+    groupImageFile: null, reply: {id: 'reply'}, navigator: {onLine: true},
+    crypto: {randomUUID: () => 'image-id'}, removed: [], inserts: [],
+    $: id => elements[id],
+    localStorage: {
+      getItem: key => values.get(key),
+      setItem: (key, value) => values.set(key, value),
+      removeItem: key => values.delete(key)
+    },
+    renderHeader() { elements.groupSendBtn.disabled = f.groupImageSending; },
+    renderReply() {},
+    groupImageClear() { f.groupImageFile = null; },
+    loadChat: async () => {},
+    db: {
+      from: () => ({insert: fields => { f.inserts.push(fields); return pending.promise; }}),
+      storage: {from: () => ({
+        upload: async () => ({data: {}}),
+        remove: async paths => { f.removed.push(...paths); }
+      })}
+    }
+  };
+  vm.createContext(f);
+  vm.runInContext('const groupDraftFallback = new Map();\n' +
+    ['draftKey', 'readGroupDraft', 'saveGroupDraft', 'setGroupSendStatus', 'check', 'send'].map(name => fn('groups.js', name)).join('\n'), f);
+  return {f, pending, elements};
+}
+
+test('a group send preserves newer text, attachments and replies', async () => {
+  const {f, pending, elements} = groupSendFixture();
+  const sending = f.send();
+  elements.groupText.value = 'A new draft';
+  f.groupImageFile = {name: 'next.png'};
+  f.reply = {id: 'new-reply'};
+  await f.send();
+  pending.resolve({data: null});
+  await sending;
+  assert.equal(f.inserts.length, 1);
+  assert.equal(f.inserts[0].body, 'First message');
+  assert.equal(f.inserts[0].reply_to, 'reply');
+  assert.equal(elements.groupText.value, 'A new draft');
+  assert.equal(f.readGroupDraft('one'), 'A new draft');
+  assert.equal(f.groupImageFile.name, 'next.png');
+  assert.equal(f.reply.id, 'new-reply');
+  assert.equal(elements.groupSendBtn.disabled, false);
+});
+
+test('a confirmed group send clears its original draft after switching groups', async () => {
+  const {f, pending, elements} = groupSendFixture();
+  const sending = f.send();
+  f.selected = {id: 'two'};
+  elements.groupText.value = 'Draft in another group';
+  pending.resolve({data: null});
+  await sending;
+  assert.equal(f.readGroupDraft('one'), '');
+  assert.equal(elements.groupText.value, 'Draft in another group');
+});
+
+test('an uncertain group send retains its photo and a rejected send cleans up the upload', async () => {
+  for (const [result, deleted] of [
+    [{error: {message: 'Connection lost'}, status: 0}, false],
+    [{error: {message: 'Insert rejected', code: '42501'}, status: 403}, true]
+  ]) {
+    const {f, pending, elements} = groupSendFixture();
+    f.groupImageFile = {name: 'photo.png', type: 'image/png'};
+    const sending = f.send();
+    pending.resolve(result);
+    await assert.rejects(sending, {message: result.error.message});
+    assert.equal(f.removed.length, deleted ? 1 : 0);
+    assert.equal(f.groupImageFile.name, 'photo.png');
+    assert.equal(f.readGroupDraft('one'), ' First message ');
+    assert.match(elements.groupSendStatus.textContent, /not confirmed/);
+  }
+});
+
+test('group drafts remain available when device storage is blocked', async () => {
+  const {f, elements} = groupSendFixture();
+  f.localStorage = new Proxy({}, {get() { throw Error('Storage blocked'); }});
+  f.navigator.onLine = false;
+  await f.send();
+  assert.equal(f.inserts.length, 0);
+  assert.equal(f.readGroupDraft('one'), elements.groupText.value);
+  assert.match(elements.groupSendStatus.textContent, /offline/);
+});
+
+test('an older group history response cannot overwrite a newer refresh', async () => {
+  const old = deferred();
+  const current = deferred();
+  const results = [old, current];
+  const f = vm.createContext({
+    selected: {id: 'one'}, groupChatRequest: 0, signature: '', rows: [], reactions: [], reply: null,
+    visible: () => true, groupAudioMessage() {}, photoPrune() {}, renderMessages() {}, renderPin() {}, markRead: async () => {},
+    db: {from: table => table === 'ch_group_messages'
+      ? {select: () => ({eq: () => ({order: () => ({limit: () => results.shift().promise})})})}
+      : {select: () => ({in: async () => ({data: []})})}}
+  });
+  vm.runInContext(fn('groups.js', 'check') + '\n' + fn('groups.js', 'loadChat'), f);
+  const first = f.loadChat();
+  const second = f.loadChat();
+  current.resolve({data: [{id: 'new'}]});
+  await second;
+  old.resolve({data: [{id: 'old'}]});
+  await first;
+  assert.equal(f.rows[0].id, 'new');
+});
