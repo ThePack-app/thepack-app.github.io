@@ -16,6 +16,15 @@ const add=(u,t,body,returnRows=true)=>request(u,'pack_gen_'+t,{method:'POST',bod
 const edit=(u,t,q,body)=>request(u,'pack_gen_'+t,{method:'PATCH',query:q,body});
 const del=(u,t,q)=>request(u,'pack_gen_'+t,{method:'DELETE',query:q});
 const reject=(u,t,body)=>request(u,'pack_gen_'+t,{method:'POST',body,expect:[400,401,403,409]});
+// Tiny test-only PostgREST client facade. Auth identities are fixture JWTs, not Supabase sessions.
+function fixtureClient(uid){
+ const client={supabaseUrl:base,auth:{getUser:async()=>({data:{user:{id:uid}}})}};
+ client.from=table=>{
+  let method='GET',body,representation=false,single=false;const params=new URLSearchParams();
+  const q={select(cols){params.set('select',cols);representation=true;return q},eq(k,v){params.append(k,'eq.'+v);return q},gt(k,v){params.append(k,'gt.'+v);return q},order(k,opts={}){params.set('order',k+(opts.ascending===false?'.desc':'.asc'));return q},limit(n){params.set('limit',n);return q},insert(data){method='POST';body=data;return q},update(data){method='PATCH';body=data;return q},delete(){method='DELETE';return q},single(){single=true;return q},then(resolve,reject){const query=params.size?'?'+params.toString():'';return request(uid,table,{method,query,body,returnRows:representation}).then(data=>{if(single){if(!Array.isArray(data)||data.length!==1)return{error:{message:'Expected one row'}};data=data[0]}return{data,error:null}},e=>({error:{message:e.message}})).then(resolve,reject)}};return q
+ };return client
+}
+
 (async()=>{
  const [owner,member,outsider]=ids;
  const [s]=await add(owner,'servers',{name:'HTTP fixture server'}),sid=s.id,q='?server_id=eq.'+sid;
@@ -61,5 +70,28 @@ const reject=(u,t,body)=>request(u,'pack_gen_'+t,{method:'POST',body,expect:[400
  }
  await del(owner,'members',q+'&user_id=eq.'+member);
  assert.equal((await get(member,'channels',q)).length,0);
+  // Exercise the actual staging adapters using real HTTP responses.
+ const {createStagingAdapter}=require('../../genesis-community.js'),{createPrivacyAdapter}=require('../../genesis-profile-privacy.js');
+ const a=await createStagingAdapter(fixtureClient(owner),base),b=await createStagingAdapter(fixtureClient(member),base),c=await createStagingAdapter(fixtureClient(outsider),base);
+ const id=await a.createServer('Adapter fixture','HTTP integration');
+ const generalId=await a.createChannel(id,'general',false,false),privateId=await a.createChannel(id,'private',true,false);
+ await a.invite(id,member);
+ assert.equal((await b.list()).find(s=>s.id===id).invited,true);
+ await assert.rejects(b.details(id),/Membership required/);
+ await b.accept(id);assert.equal((await b.details(id)).channels.length,1);
+ await b.send(id,generalId,'Adapter message');
+ assert.equal((await a.messages(id,generalId))[0].body,'Adapter message');
+ assert.equal((await c.list()).some(s=>s.id===id),false);
+ await a.setAcl(id,privateId,member,true);assert.equal((await b.details(id)).channels.length,2);
+ await a.setAcl(id,privateId,member,false);assert.equal((await b.details(id)).channels.length,1);
+ await b.leave(id);assert.equal((await b.list()).some(s=>s.id===id),false);
+ const pa=await createPrivacyAdapter(fixtureClient(owner),base),pb=await createPrivacyAdapter(fixtureClient(member),base);
+ await pa.save('personal_status','Adapter private');assert.equal((await pb.read(owner)).length,0);
+ await pa.grant('personal_status',member);assert.equal((await pb.read(owner))[0].value,'Adapter private');
+ await pa.save('personal_status','Updated value');assert.equal((await pb.read(owner))[0].value,'Updated value');
+ await pa.revoke('personal_status',member);assert.equal((await pb.read(owner)).length,0);
+ await pa.clear('personal_status');
+ console.log('GENESIS STAGING ADAPTERS PASSED');
+
  console.log('GENESIS HTTP RLS AND PROFILE PRIVACY PASSED');
 })().catch(e=>{console.error(e);process.exitCode=1});

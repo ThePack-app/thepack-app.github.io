@@ -2,7 +2,7 @@ name: Genesis isolated community permissions
 on:
   push:
     branches: [project-genesis-2.0]
-    paths: ['supabase/genesis-drafts/**','tests/genesis-community/**','.github/workflows/genesis-community.yml']
+    paths: ['supabase/genesis-drafts/**','tests/genesis-community/**','genesis-community.js','genesis-profile-privacy.js','.github/workflows/genesis-community.yml']
   workflow_dispatch:
 permissions:
   contents: read
