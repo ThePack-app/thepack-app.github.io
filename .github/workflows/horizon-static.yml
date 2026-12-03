@@ -1,0 +1,24 @@
+name: Horizon static checks
+on:
+  push:
+    branches: [project-horizon-1.52]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check root JavaScript syntax
+        shell: bash
+        run: |
+          set -e
+          for file in ./*.js; do node --check "$file"; done
+      - name: Verify launcher targets, icons and local assets
+        run: python3 tests/horizon_static.py

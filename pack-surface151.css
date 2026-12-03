@@ -110,3 +110,17 @@ html[data-pack-skin] body .horizonIcon[data-category=system]{background:#414957!
 html[data-pack-skin] body .horizonIcon svg{display:block;pointer-events:none}
 html[data-pack-skin] body .auroraAppGrid button,html[data-pack-skin] body .auroraDashGrid button{box-shadow:none!important;min-height:110px;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){html[data-pack-skin] .auroraAppGrid button,html[data-pack-skin] .auroraDashGrid button,html[data-pack-skin] .packBootLogo{animation:none!important;transition:none!important}}
+
+/* Horizon B2: device modes, consistent navigation and accessible controls. */
+html[data-pack-skin] .horizonPerfSettings{padding:12px;border:1px solid var(--ps-line);border-radius:12px;margin:12px 0}
+html[data-pack-skin] .horizonPerfSettings h3{margin:0 0 8px}
+html[data-pack-skin] .horizonPerfSettings p{margin:8px 0}
+html[data-pack-skin] .horizonNavIcon{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:20px;height:20px;margin-right:6px;flex:none;background:none!important;color:currentColor!important}
+html[data-pack-skin] .horizonNavIcon svg{width:20px;height:20px}
+html[data-pack-skin] #auroraRail>button{display:flex;align-items:center;gap:6px;text-align:left}
+html[data-pack-skin] .packMobileNav .horizonNavIcon{margin:0 auto;width:22px;height:22px}
+html[data-pack-skin] #auroraAppSearch{min-height:44px}
+html[data-pack-skin] #auroraLauncher .auroraAppGrid button:focus-visible{outline:2px solid var(--ps-green)!important;outline-offset:2px}
+html[data-pack-performance=lite] .auroraAppGrid button,html[data-pack-performance=lite] .auroraDashGrid button,html[data-pack-performance=lite] #auroraRail,html[data-pack-performance=lite] .packMobileNav,html[data-pack-performance=lite] .packBootLogo,html[data-pack-performance=lite] #packBoot .packBootTrack i{animation:none!important;transition:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-pack-performance=ultra] .horizonIcon{box-shadow:0 4px 12px #0003}
+@media(prefers-reduced-motion:reduce){html[data-pack-skin] .horizonIcon,html[data-pack-skin] #auroraRail button,html[data-pack-skin] .packMobileNav button{animation:none!important;transition:none!important}}
