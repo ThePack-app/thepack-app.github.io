@@ -55,6 +55,25 @@ jobs:
         run: npm install --no-save --no-package-lock playwright@1.51.1 && npx playwright install --with-deps chromium
       - name: Exercise actual workspaces with isolated HTTP database
         run: node tests/genesis-community/browser.cjs
+      - name: Verify disposable backup and restore
+        shell: bash
+        run: |
+          set -euo pipefail
+          pg='${{ job.services.postgres.id }}'
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          docker exec "$pg" pg_dump -U postgres -d genesis -Fc > "$work/fixture.dump"
+          test -s "$work/fixture.dump"
+          docker exec "$pg" createdb -U postgres genesis_restore
+          docker exec -i "$pg" pg_restore --exit-on-error -U postgres -d genesis_restore < "$work/fixture.dump"
+          for database in genesis genesis_restore; do
+            docker exec -i "$pg" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d "$database" < tests/genesis-community/digest.sql > "$work/$database.digest"
+          done
+          test -s "$work/genesis.digest"
+          diff -u "$work/genesis.digest" "$work/genesis_restore.digest"
+          docker exec -i "$pg" psql -X -v ON_ERROR_STOP=1 -U postgres -d genesis_restore < tests/genesis-community/restore.sql
+          echo "GENESIS FIXTURE BACKUP RESTORE PASSED"
+          docker exec "$pg" dropdb -U postgres genesis_restore
       - name: Remove isolated gateway
         if: always()
         run: docker rm -f genesis-rest || true

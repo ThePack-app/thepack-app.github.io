@@ -58,3 +58,6 @@ Ported the production coming-soon concept, preview and administrator controls wi
 
 ## Build 17 — exact candidate test coverage
 Dev.15 HTTP permissions, moderation and 955-request mixed workload succeeded. Browser diagnostics showed correct persisted invitation but mojibake (UTF-8 interpreted as legacy encoding) in the CI bridge. Added explicit UTF-8 headers and HTML charset. Removed the integration workflow path filter on Genesis so every candidate SHA gets the same database/browser checks, including maintenance-only changes. No production changes.
+
+## Build 18 — bounded 500-request benchmark and recovery drill
+Benchmark now seeds 300 synthetic messages and exercises 1/5/10/25/50/100/250/500 concurrent requests with bounded rounds (2455 requests total), 10s request timeout, 90s overall budget, abort on failed batch, fixed loopback endpoint, and p50/p95/p99/max latency. Tests include denied private reads. CI performs custom-format dump, restore into a separate fixture database, deterministic row digest comparison and restored RLS/maintenance checks. Production data not exported or touched. Connected organization has two active projects; no new hosted project created. Added backup and rollback runbook.

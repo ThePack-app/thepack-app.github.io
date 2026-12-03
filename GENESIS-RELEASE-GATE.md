@@ -20,3 +20,6 @@ Record both production main SHAs and their Pages deployments, preserve old icons
 
 ## Production reconciliation (development only)
 Reviewed production main f0133e6196e8e014fa741b99874157b5bffe5f0e and retained its maintenance concept, preview and existing RPC names/confirmation phrases. Candidate uses neutral maintenance wording for future use. Admin controls disable during refresh and require authorized loaded status; no live lock/unlock or recipient save was invoked. Production SHAs at start: original f0133e6196e8e014fa741b99874157b5bffe5f0e, official f44261a0f59640d5d8a51575d4a631e9491570d8. Recheck actual status and verify backend gate before promotion.
+
+## Recovery evidence
+See GENESIS-RECOVERY.md. Dev.18 adds an automated disposable database backup/restore exercise. Actual production export, hosted restore, device testing and final release approval remain required. Do not label as RC.1 until gates pass.

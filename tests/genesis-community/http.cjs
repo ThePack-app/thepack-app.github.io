@@ -62,12 +62,29 @@ if(require.main===module)(async()=>{
  assert.equal((await edit(member,'profile_fields',p,{value:'spoof'})).length,0);
  await del(owner,'profile_shares',p+'&field=eq.interests&viewer_id=eq.'+member);
  assert.equal((await get(member,'profile_fields',p)).length,0);
- // Small bounded load against isolated runner only. No capacity claim for hosted service.
- for(const concurrency of [1,5,10,25,50,100]){
-  const times=[];const start=performance.now();
-  for(let i=0;i<5;i++)await Promise.all(Array.from({length:concurrency},async(_,j)=>{const t=performance.now();if(j%3===0){const rows=await get(member,'channels',q);assert.equal(rows.length,2)}else if(j%3===1){const rows=await get(outsider,'channels',q);assert.equal(rows.length,0)}else{const rows=await get(owner,'messages',q);assert.ok(rows.length>=1)}times.push(performance.now()-t)}));
-  times.sort((a,b)=>a-b);console.log('GENESIS HTTP PERF '+JSON.stringify({concurrency,requests:times.length,p95_ms:Math.round(times[Math.ceil(times.length*.95)-1]),total_ms:Math.round(performance.now()-start),errors:0}));
+ // Fixed local-only endpoint, bounded dataset and bounded bursts. No production credentials.
+ await add(owner,'messages',Array.from({length:300},(_,i)=>({server_id:sid,channel_id:general.id,body:'Synthetic benchmark message '+i})),false);
+ const workloads=[1,5,10,25,50,100,250,500];
+ const metrics=[];let totalRequests=0;const budgetStart=performance.now();
+ for(const concurrency of workloads){
+  const times=[],start=performance.now(),rounds=concurrency>100?2:5;
+  for(let i=0;i<rounds;i++){
+   assert.ok(performance.now()-budgetStart<90000,'90-second benchmark budget exceeded');
+   assert.ok(totalRequests+concurrency<=2455,'Request budget exceeded');totalRequests+=concurrency;
+   const outcomes=await Promise.allSettled(Array.from({length:concurrency},async(_,j)=>{
+    const t=performance.now();
+    if(j%4===0){const rows=await get(member,'channels',q);assert.equal(rows.length,2)}
+    else if(j%4===1){const rows=await get(outsider,'channels',q);assert.equal(rows.length,0)}
+    else if(j%4===2){const rows=await get(owner,'messages',q+'&order=created_at.desc&limit=25');assert.equal(rows.length,25)}
+    else{const rows=await get(member,'messages',q+'&channel_id=eq.'+priv.id);assert.equal(rows.length,0)}
+    times.push(performance.now()-t)
+   }));
+   const errors=outcomes.filter(x=>x.status==='rejected');if(errors.length){console.error('GENESIS HTTP PERF ABORT',JSON.stringify({concurrency,attempted:totalRequests,errors:errors.length,first:String(errors[0].reason)}));throw Error('Benchmark aborted; no further load after failed batch')}
+  }
+  times.sort((a,b)=>a-b);const percentile=p=>Math.round(times[Math.ceil(times.length*p)-1]);const metric={concurrency,requests:times.length,p50_ms:percentile(.5),p95_ms:percentile(.95),p99_ms:percentile(.99),max_ms:Math.round(times.at(-1)),total_ms:Math.round(performance.now()-start),errors:0};metrics.push(metric);console.log('GENESIS HTTP PERF '+JSON.stringify(metric));
  }
+ assert.equal(totalRequests,2455);
+ console.log('GENESIS BOUNDED BENCHMARK PASSED '+JSON.stringify({requests:totalRequests,syntheticMessages:300,peakConcurrentRequests:500,metrics}));
  await del(owner,'members',q+'&user_id=eq.'+member);
  assert.equal((await get(member,'channels',q)).length,0);
   // Exercise the actual staging adapters using real HTTP responses.
