@@ -322,3 +322,11 @@ html[data-pack-skin] body #genesisServers{width:min(900px,calc(100vw - 24px))!im
 .genesisNotificationActions{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .genesisNotificationActions button{min-height:40px;flex:1 1 100px;white-space:normal}
 #genesisAlertStatus,#genesisProfileStatus{font-size:13px;overflow-wrap:anywhere}
+
+/* Private profile sharing: explicit per-field controls. */
+#genesisPrivateStatus:empty{display:none}
+.genesisPrivateGrid{display:grid;gap:10px;min-width:0}
+.genesisPrivateGrid section{display:grid;gap:7px;min-width:0;border:1px solid var(--ps-line);border-radius:12px;padding:12px;background:var(--ps-panel)}
+.genesisPrivateGrid :is(h3,p){margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.genesisPrivateGrid :is(textarea,select){min-width:0;width:100%;font-size:16px}
+.genesisPrivateGrid button{min-height:44px;white-space:normal}

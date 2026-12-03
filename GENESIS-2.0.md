@@ -43,3 +43,6 @@ Candidate private-profile adapter uses owner-scoped writes, server-default owner
 
 ## Build 12 — reporting and moderation
 Added report reason categories, own-report status, channel-authorized moderator queues, owner member removal and review controls. Reports store a message reference rather than a copy of private content; deleting a message retains its report until the channel is deleted. One report per reporter/message and 20 per hour enforced in the draft DB. Moderators cannot access private-channel reports without channel access. Workspace renderer accepts demo or isolated staging adapters; default entry still opens demo only. Tested through disposable HTTP integration and browser fixtures; no hosted changes. No automated bans, no direct-message surveillance, no platform-wide report inbox yet.
+
+## Build 13 — private profile interface
+Separate field editor and viewer for interests, extra biography, status and pronouns. Explicit per-contact grants/revocations and clear-field control. In-app entry is labeled simulated preview, with no real contacts or storage. Renderer can also accept the isolated staging adapter. Legacy profile fields remain shared according to existing policies; do not imply they have become private. Browser and unit tests exercise share and visibility behavior.

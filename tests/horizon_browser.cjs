@@ -19,7 +19,7 @@ const fixture = fs.readFileSync(path.join(root,'index.html'),'utf8')
     for(const id of ['auth','packBoot','auroraMaintenance','adminLink']){const e=document.getElementById(id);if(e)e.hidden=true}
     document.getElementById('app').hidden=false;
     document.querySelectorAll('[data-bond-access]').forEach(e=>e.hidden=true);
-  </script><script src="pack-surface151.js"></script><script src="pack-nextgen.js"></script><script src="aurora-ui.js"></script><script src="genesis-community.js"></script><script src="genesis-profile.js"></script></body>`);
+  </script><script src="pack-surface151.js"></script><script src="pack-nextgen.js"></script><script src="aurora-ui.js"></script><script src="genesis-community.js"></script><script src="genesis-profile.js"></script><script src="genesis-profile-privacy.js"></script></body>`);
 const server=http.createServer((req,res)=>{
   const url=new URL(req.url,'http://localhost');
   if(url.pathname==='/'){res.writeHead(200,{'Content-Type':type['.html']});return res.end(fixture)}
@@ -136,7 +136,18 @@ const server=http.createServer((req,res)=>{
   await page.locator('#genesisProfileStatus').getByText('Profile saved.',{exact:true}).waitFor();
   assert.equal(await page.locator('#genesisProfileName').innerText(),'Updated profile');
   assert.equal(await page.locator('#genesisProfile .genesisProfileBanner').getAttribute('data-banner'),'night');
-  await page.locator('#genesisProfileClose').click();
+  await page.locator('#genesisPrivatePreview').click();
+  await page.getByLabel('Interests',{exact:true}).fill('Fixture interest');
+  await page.getByRole('button',{name:'Save Interests',exact:true}).click();
+  await page.getByRole('button',{name:'Share Interests',exact:true}).click();
+  await page.getByRole('button',{name:'Revoke Interests from Jordan',exact:true}).waitFor();
+  await page.getByLabel('Privacy demo account').selectOption('demo-b');
+  await page.getByLabel('Profile to view').selectOption('demo-a');
+  await page.locator('#genesisPrivateContent').getByText('Fixture interest',{exact:true}).waitFor();
+  await page.getByLabel('Privacy demo account').selectOption('demo-c');
+  await page.getByLabel('Profile to view').selectOption('demo-a');
+  await page.locator('#genesisPrivateContent').getByText('No private fields shared with you.',{exact:true}).waitFor();
+  await page.locator('#genesisPrivateClose').click();
   await page.locator('#auroraMobileApps').evaluate(e=>e.click());
   await page.locator('#auroraLauncher[open]').waitFor();
   assert.equal(await page.locator('#auroraMobileApps svg').count(),1);
