@@ -1,7 +1,7 @@
 name: Horizon browser smoke
 on:
   push:
-    branches: [project-horizon-1.52]
+    branches: [project-horizon-1.52, horizon-signature]
   pull_request:
     branches: [main]
   workflow_dispatch:

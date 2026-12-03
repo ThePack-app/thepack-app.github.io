@@ -1,7 +1,7 @@
 name: Horizon responsive audit
 on:
   push:
-    branches: [horizon-responsive-audit]
+    branches: [horizon-responsive-audit, horizon-signature]
   workflow_dispatch:
 permissions:
   contents: read

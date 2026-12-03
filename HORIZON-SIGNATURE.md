@@ -1,0 +1,5 @@
+# Horizon Signature — brand direction
+
+The Pack retains its name, current logo until approval, account system and feature set. The new visual language prioritizes communication over decoration. Midnight #11151D, porcelain #F6F8FC, signature blue #3659D6, slate #202733, soft blue #91A7FF. Status green is reserved for positive states. App icons use one family, not unrelated category colors. The quick-launch grid uses three columns on wider desktops, two on tablets and phones. Contact rows, sidebar labels, filter buttons, and dashboard spacing receive a restrained redesign.
+
+Existing customized accents remain intact except the historical default palette values (#50b8ff, #77d9a7, #5865a8), which are migrated to the signature accent. No accounts, messages, calls, permissions or databases are changed. Existing entertainment art and the logo are retained. New logo concepts are a separate brand approval decision. This preview is not evidence of end-to-end encryption, reliability at scale, or equivalent functionality to major competitors.
