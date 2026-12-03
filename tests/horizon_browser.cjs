@@ -10,6 +10,8 @@ const fixture = fs.readFileSync(path.join(root,'index.html'),'utf8')
   .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'')
   .replace('</body>',`<script>
     let user={id:'horizon-smoke'},profile={display_name:'Test account'},call=null,peer=null,contacts=[],unread=new Map(),hubPrefs={};
+    let fixtureProfile={nickname:'Fixture profile',bio:'Example biography',status:'Available',badge:'⭐',banner:'forest'};
+    let db={auth:{getUser:async()=>({data:{user:{id:user.id}}})},from:()=>({select:()=>({eq:()=>({maybeSingle:async()=>({data:fixtureProfile})})}),update:data=>({eq:()=>({select:()=>({single:async()=>({data:{... (fixtureProfile={...data}),user_id:user.id}})})})})})};
     function renderContacts(){}
     function notice(message){document.documentElement.dataset.testNotice=message}
     function packWorkspaceClose(){const f=document.getElementById('packWorkspaceFrame');document.getElementById('packWorkspace').hidden=true;f.removeAttribute('src')}
@@ -122,6 +124,16 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('html').getAttribute('data-genesis-message-style'),'compact');
   assert.equal(await page.locator('.packMobileNav button').nth(2).getAttribute('data-genesis-destination'),'notifications');
   await page.setViewportSize({width:390,height:844});
+  await page.locator('.packMobileNav button[data-genesis-destination=profile]').click();
+  await page.locator('#genesisProfileName').getByText('Fixture profile',{exact:true}).waitFor();
+  await page.locator('#genesisProfileDetails').click();
+  await page.locator('#genesisProfileNick').fill('Updated profile');
+  await page.locator('#genesisProfileBannerEdit').selectOption('night');
+  await page.locator('#genesisProfileSave').click();
+  await page.locator('#genesisProfileStatus').getByText('Profile saved.',{exact:true}).waitFor();
+  assert.equal(await page.locator('#genesisProfileName').innerText(),'Updated profile');
+  assert.equal(await page.locator('#genesisProfile .genesisProfileBanner').getAttribute('data-banner'),'night');
+  await page.locator('#genesisProfileClose').click();
   await page.locator('#auroraMobileApps').evaluate(e=>e.click());
   await page.locator('#auroraLauncher[open]').waitFor();
   assert.equal(await page.locator('#auroraMobileApps svg').count(),1);
