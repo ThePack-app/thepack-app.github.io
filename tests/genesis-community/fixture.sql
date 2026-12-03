@@ -1,6 +1,6 @@
 -- Isolated fake Auth + account-feature gates; never connect to production.
-create role anon no login;
-create role authenticated no login;
+create role anon nologin;
+create role authenticated nologin;
 create schema auth;
 create schema ch_internal;
 create table auth.users(id uuid primary key);
