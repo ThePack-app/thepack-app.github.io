@@ -69,6 +69,8 @@ jobs:
           test -s ../site/pack-test-lab.css
           test -s ../site/benchmark.html
           test -s ../site/pack-benchmark.js
+          grep -Fq 'Run all diagnostics' ../site/benchmark.html
+          grep -Fq 'pack-complete-benchmark-v2' ../site/pack-benchmark.js
           grep -Fq 'pack-install-guide.js' ../site/index.html
           printf 'Published Pack source: %s\n' "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
       - name: Configure Pages
@@ -91,7 +93,8 @@ jobs:
                curl -fsSL --max-time 12 "$base/test-lab.html?rev=$expected" -o /tmp/pack-live-lab && grep -Fq 'Dual-site Test Lab' /tmp/pack-live-lab &&
                curl -fsSL --max-time 12 "$base/pack-test-lab.js?rev=$expected" -o /tmp/pack-live-js && grep -Fq 'pack_test_lab151' /tmp/pack-live-js &&
                curl -fsSL --max-time 12 "$base/dev.html?rev=$expected" -o /tmp/pack-live-dev && grep -Fq 'Command Center' /tmp/pack-live-dev &&
-               curl -fsSL --max-time 12 "$base/benchmark.html?rev=$expected" -o /tmp/pack-live-bench && grep -Fq 'Performance &amp; capacity' /tmp/pack-live-bench; then
+               curl -fsSL --max-time 12 "$base/benchmark.html?rev=$expected" -o /tmp/pack-live-bench && grep -Fq 'Run all diagnostics' /tmp/pack-live-bench &&
+               curl -fsSL --max-time 12 "$base/pack-benchmark.js?rev=$expected" -o /tmp/pack-live-bench-js && grep -Fq 'pack-complete-benchmark-v2' /tmp/pack-live-bench-js; then
               echo "Live public website verified at $expected" | tee -a "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
