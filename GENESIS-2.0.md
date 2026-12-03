@@ -49,3 +49,6 @@ Separate field editor and viewer for interests, extra biography, status and pron
 
 ## Build 14 — integrated browser and release gates
 Added a CI-only browser bridge to exercise real staging adapters and RLS through the disposable HTTP service, with fake accounts and no hosted network requests. Expanded negative moderation cases and concurrent report-limit tests. Added GENESIS-RELEASE-GATE.md with explicit manual/automated gates and rollback planning; no automatic promotion. Final hosted staging, live-device and approval gates remain blocked.
+
+## Build 15 — regression repair and bounded mixed workload
+Dev.14 browser-to-HTTP test failed waiting for the invitation. Workspaces now disable interaction during asynchronous rendering, show pending invitations and recheck staging session before reads. Integration test verifies the actual recipient can see the server before switching pages and prints fixture-only DOM on failure. Mixed permitted/denied channel reads and owner message reads tested at 1/5/10/25/50/100 concurrent requests, five rounds each; isolated runner only, not real-user capacity. No production operations.

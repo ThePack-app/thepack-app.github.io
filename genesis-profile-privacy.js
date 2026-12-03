@@ -46,7 +46,7 @@ function openPrivacyWorkspace(api=createDemoPrivacy(),people=api.people||[]){
  const select=(items,label)=>{const s=node('select');s.setAttribute('aria-label',label);for(const [v,t] of items){const o=node('option',t);o.value=v;s.append(o)}return s};
  const name=id=>people.find(p=>p.id===id)?.display_name||'Contact';
  const button=(t,fn)=>{const b=node('button',t);b.type='button';b.onclick=()=>run(fn);return b};
- const run=async fn=>{if(busy||!dialog.open)return;busy=true;status.textContent='';mount.setAttribute('aria-busy','true');try{await fn();if(dialog.open)await render()}catch(e){if(dialog.open)status.textContent=e.message||'Action failed.'}finally{busy=false;mount.removeAttribute('aria-busy')}};
+ const run=async fn=>{if(busy||!dialog.open)return;busy=true;status.textContent='';mount.setAttribute('aria-busy','true');mount.inert=true;try{await fn();if(dialog.open)await render()}catch(e){if(dialog.open)status.textContent=e.message||'Action failed.'}finally{busy=false;mount.removeAttribute('aria-busy');mount.inert=false}};
  const render=async()=>{const g=++generation,me=api.identity(),own=view===me,rows=await api.read(view),shares=own?await api.shares():[];if(!dialog.open||generation!==g)return;
  const wrap=node('div');wrap.className='genesisPrivateGrid';
  if(demo){const actor=select(people.map(p=>[p.id,p.display_name]),'Privacy demo account');actor.value=me;actor.onchange=()=>run(()=>{api.as(actor.value);view=api.identity()});wrap.append(node('strong','Simulated account'),actor)}

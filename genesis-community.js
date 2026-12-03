@@ -50,7 +50,7 @@ async function createStagingAdapter(client,expectedOrigin,people=[]){
  const auth=await client.auth.getUser();if(auth.error)throw auth.error;
  const me=need(auth.data?.user?.id,'Staging sign-in required.');
  const from=t=>client.from('pack_gen_'+t);
- const result=async q=>{const r=await q;if(r.error)throw Error(r.error.message||'Staging API error');return r.data};
+ const result=async q=>{const session=await client.auth.getUser();need(!session.error&&session.data?.user?.id===me,'Staging session changed.');const r=await q;if(r.error)throw Error(r.error.message||'Staging API error');return r.data};
  const write=async q=>{const auth=await client.auth.getUser();need(!auth.error&&auth.data?.user?.id===me,'Staging session changed.');return result(q)};
  return {
  mode:'staging',people,identity:()=>me,
@@ -84,7 +84,7 @@ function openWorkspace(api=createDemo()){
  const select=(items,label)=>{const e=node('select');e.setAttribute('aria-label',label);for(const [v,t] of items){const o=node('option',t);o.value=v;e.append(o)}return e};
  const label=(text,e)=>{const l=node('label',text);l.append(e);return l};
  const form=(title,children,fn)=>{const f=node('form',undefined,'genesisServerForm');f.append(node('strong',title),...children);const b=node('button',title);b.type='submit';f.append(b);f.onsubmit=e=>{e.preventDefault();run(fn)};return f};
- const run=async fn=>{if(busy||!dialog.open)return;busy=true;status.textContent='';mount.setAttribute('aria-busy','true');try{await fn();if(dialog.open)await render()}catch(e){if(dialog.open)status.textContent=e.message||'Action failed.'}finally{busy=false;mount.removeAttribute('aria-busy')}};
+ const run=async fn=>{if(busy||!dialog.open)return;busy=true;status.textContent='';mount.setAttribute('aria-busy','true');mount.inert=true;try{await fn();if(dialog.open)await render()}catch(e){if(dialog.open)status.textContent=e.message||'Action failed.'}finally{busy=false;mount.removeAttribute('aria-busy');mount.inert=false}};
  const render=async()=>{const ticket=++gen,rows=await api.list();if(!dialog.open||ticket!==gen)return;const root=node('div',undefined,'genesisServerLayout'),side=node('section',undefined,'genesisServerSidebar'),main=node('section',undefined,'genesisServerMain');
  if(demo){const actor=select(api.people.map(p=>[p.id,p.display_name]),'Simulated account');actor.value=api.identity();actor.onchange=()=>run(()=>{api.as(actor.value);sid=cid=''});side.append(label('Demo account',actor))}side.append(node('h3','Servers'));
  for(const s of rows){const b=action(s.name+(s.invited&&!s.role?' · invited':''),()=>{sid=s.id;cid=''});b.setAttribute('aria-pressed',String(s.id===sid));side.append(b)}
@@ -95,7 +95,7 @@ function openWorkspace(api=createDemo()){
  const d=await api.details(sid);if(!dialog.open||ticket!==gen)return;main.append(node('small','Your role: '+d.role));const channelList=node('div',undefined,'genesisServerChannelList');
  for(const c of d.channels){const b=action((c.private?'Private · ':'# ')+c.name,()=>{cid=c.id});b.setAttribute('aria-pressed',String(c.id===cid));channelList.append(b)}main.append(channelList);if(!d.channels.some(c=>c.id===cid))cid=d.channels[0]?.id||'';
  if(d.role==='owner'){const ownerPanel=node('details');ownerPanel.append(node('summary','Manage server'));const cn=input('Channel name',64),priv=node('input'),announce=node('input');priv.type=announce.type='checkbox';ownerPanel.append(form('Create channel',[cn,label('Private channel',priv),label('Announcement only',announce)],async()=>{cid=await api.createChannel(sid,cn.value,priv.checked,announce.checked)}));
- const possible=api.people.filter(p=>p.id!==api.identity()&&!d.members.some(m=>m.user_id===p.id)&&!d.invites.some(i=>i.invitee===p.id));if(possible.length){const to=select(possible.map(p=>[p.id,p.display_name]),'Invite contact');ownerPanel.append(form(demo?'Invite demo contact':'Invite contact',[to],()=>api.invite(sid,to.value)))}
+ const possible=api.people.filter(p=>p.id!==api.identity()&&!d.members.some(m=>m.user_id===p.id)&&!d.invites.some(i=>i.invitee===p.id));if(possible.length){const to=select(possible.map(p=>[p.id,p.display_name]),'Invite contact');ownerPanel.append(form(demo?'Invite demo contact':'Invite contact',[to],()=>api.invite(sid,to.value)))}for(const invite of d.invites){ownerPanel.append(node('p','Pending invitation: '+name(invite.invitee)))}
  for(const m of d.members){const r=select([['member','Member'],['moderator','Moderator']],'Role for '+name(m.user_id));r.value=m.role;ownerPanel.append(form('Save role for '+name(m.user_id),[r],()=>api.setRole(sid,m.user_id,r.value)));ownerPanel.append(action('Remove member: '+name(m.user_id),()=>{if(window.confirm('Remove this member from the server?'))return api.kick(sid,m.user_id)}))}
  const channel=d.channels.find(c=>c.id===cid);if(channel?.private)for(const m of d.members){const granted=d.acl.some(a=>a.channel_id===cid&&a.user_id===m.user_id);ownerPanel.append(action((granted?'Revoke':'Grant')+' private access: '+name(m.user_id),()=>api.setAcl(sid,cid,m.user_id,!granted)))}
  main.append(ownerPanel);

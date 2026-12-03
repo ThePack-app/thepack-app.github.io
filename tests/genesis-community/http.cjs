@@ -63,9 +63,9 @@ if(require.main===module)(async()=>{
  await del(owner,'profile_shares',p+'&field=eq.interests&viewer_id=eq.'+member);
  assert.equal((await get(member,'profile_fields',p)).length,0);
  // Small bounded load against isolated runner only. No capacity claim for hosted service.
- for(const concurrency of [1,5,10]){
+ for(const concurrency of [1,5,10,25,50,100]){
   const times=[];const start=performance.now();
-  for(let i=0;i<3;i++)await Promise.all(Array.from({length:concurrency},async()=>{const t=performance.now();const rows=await get(member,'channels',q);assert.equal(rows.length,2);times.push(performance.now()-t)}));
+  for(let i=0;i<5;i++)await Promise.all(Array.from({length:concurrency},async(_,j)=>{const t=performance.now();if(j%3===0){const rows=await get(member,'channels',q);assert.equal(rows.length,2)}else if(j%3===1){const rows=await get(outsider,'channels',q);assert.equal(rows.length,0)}else{const rows=await get(owner,'messages',q);assert.ok(rows.length>=1)}times.push(performance.now()-t)}));
   times.sort((a,b)=>a-b);console.log('GENESIS HTTP PERF '+JSON.stringify({concurrency,requests:times.length,p95_ms:Math.round(times[Math.ceil(times.length*.95)-1]),total_ms:Math.round(performance.now()-start),errors:0}));
  }
  await del(owner,'members',q+'&user_id=eq.'+member);
