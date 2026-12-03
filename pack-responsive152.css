@@ -1,0 +1,116 @@
+/* Horizon 1.52 responsive refinement. Layout only; no account, calling, or game logic. */
+*,*::before,*::after{box-sizing:border-box}
+html{min-width:0;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-width:0}
+[hidden]{display:none!important}
+html[data-pack-skin] body dialog:not(#packIdle){box-sizing:border-box;max-width:calc(100% - 24px)!important;max-height:calc(100vh - 24px)!important;max-height:calc(100dvh - 24px)!important;overflow:auto;overscroll-behavior:contain}
+html[data-pack-skin] body dialog:not(#packIdle) form,html[data-pack-skin] body dialog:not(#packIdle) .dialogTop{min-width:0;max-width:100%}
+html[data-pack-skin] body dialog .dialogTop{flex-wrap:wrap;align-items:flex-start;gap:8px}
+html[data-pack-skin] body dialog .dialogTop h2{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}
+html[data-pack-skin] body dialog input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),html[data-pack-skin] body dialog select,html[data-pack-skin] body dialog textarea{max-width:100%;min-width:0}
+html[data-pack-skin] body dialog canvas{max-width:100%;height:auto}
+html[data-pack-skin] body dialog .switchRow>span{min-width:0;overflow-wrap:anywhere}
+html[data-pack-skin] body dialog .switchRow input{flex-shrink:0}
+html[data-pack-skin] body .center{min-width:0;padding-inline:clamp(12px,4vw,24px)}
+html[data-pack-skin] body .center .panel{min-width:0;max-width:100%;box-sizing:border-box}
+html[data-pack-skin] body .center .panel input{max-width:100%;min-width:0}
+html[data-pack-skin] body .auroraGateCard{max-width:min(520px,100%);padding:clamp(16px,4vw,34px)}
+html[data-pack-skin] body #auroraLauncher .auroraAppGrid,html[data-pack-skin] body .auroraDashGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+html[data-pack-skin] body .auroraPinRow{min-width:0;flex-wrap:wrap}
+html[data-pack-skin] body .auroraPinRow strong{min-width:0;overflow-wrap:anywhere}
+html[data-pack-skin] body .auroraLauncherFilters{min-width:0;flex-wrap:wrap}
+html[data-pack-skin] body .auroraLauncherFilters>*{min-width:0;max-width:100%}
+html[data-pack-skin] body #app>main,html[data-pack-skin] body #groupApp>main,html[data-pack-skin] body #denApp>main,html[data-pack-skin] body #chat,html[data-pack-skin] body #groupChat{min-width:0;min-height:0}
+html[data-pack-skin] body #chat>header .grow,html[data-pack-skin] body #groupChat>header .grow{min-width:0}
+html[data-pack-skin] body .chatTools,html[data-pack-skin] body .groupTools{min-width:0;flex-wrap:wrap}
+html[data-pack-skin] body .chatTools input,html[data-pack-skin] body .groupTools input{min-width:0;max-width:100%;flex:1 1 140px}
+html[data-pack-skin] body #messages,html[data-pack-skin] body #groupMessages{min-width:0;min-height:0;overflow-wrap:anywhere}
+html[data-pack-skin] body #messages :is(img,video),html[data-pack-skin] body #groupMessages :is(img,video){max-width:100%}
+html[data-pack-skin] body #messageForm,html[data-pack-skin] body #groupSend{min-width:0}
+html[data-pack-skin] body #callPanel:not(.callMini){overflow:auto;align-items:center;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+html[data-pack-skin] body #callPanel:not(.callMini) .callWindow{min-width:0;max-width:100%;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);overflow:auto;overscroll-behavior:contain}
+html[data-pack-skin] body #callPanel .callTop,html[data-pack-skin] body #callPanel .callMetrics,html[data-pack-skin] body #callPanel .controls{flex-wrap:wrap}
+html[data-pack-skin] body #callPanel .callDevices{min-width:0}
+html[data-pack-skin] body #callPanel .callDevices label{min-width:0;overflow-wrap:anywhere}
+html[data-pack-skin] body #callPanel .callDevices select{width:100%;min-width:0;max-width:100%}
+html[data-pack-skin] body #gc49Panel{max-width:100%;max-height:100vh;max-height:100dvh;overflow:auto;overflow-wrap:anywhere}
+html[data-pack-skin] body #gc49Panel video{max-width:100%!important;height:auto}
+html[data-pack-skin] body .wpBody{min-width:0;min-height:0;overflow:auto}
+html[data-pack-skin] body #wpPlayerBox iframe,html[data-pack-skin] body #prPlayer iframe,html[data-pack-skin] body #packWorkspaceFrame{max-width:100%}
+html[data-pack-skin] body .studioCard,html[data-pack-skin] body .worldCard,html[data-pack-skin] body .adminCard,html[data-pack-skin] body .arenaTable{min-width:0;max-width:100%;overflow-wrap:anywhere}
+html[data-pack-skin] body .studioHeader,html[data-pack-skin] body .worldHeader,html[data-pack-skin] body .adminHeader{flex-wrap:wrap;gap:8px}
+html[data-pack-skin] body .studioNav,html[data-pack-skin] body .worldTools,html[data-pack-skin] body .worldLayout,html[data-pack-skin] body .arenaLayout{min-width:0;max-width:100%}
+html[data-pack-skin] body .studioNav a{white-space:normal}
+html[data-pack-skin] body .denGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+html[data-pack-skin] body .arenaBoard,html[data-pack-skin] body .estateBoard,html[data-pack-skin] body .mancalaBoard,html[data-pack-skin] body .dotsBoard,html[data-pack-skin] body .fourBoard{max-width:100%;min-width:0}
+html[data-pack-skin] body .arenaBoard button,html[data-pack-skin] body .mancalaBoard button,html[data-pack-skin] body .fourBoard button{min-width:0}
+html[data-pack-skin] body .worldScene,html[data-pack-skin] body .worldScene canvas{max-width:100%;min-width:0}
+.labTableWrap{min-width:0;max-width:100%;overflow-x:auto}
+body:has(.labTableWrap) .layout>*,body:has(.labTableWrap) .panel{min-width:0;max-width:100%}
+body:has(.labTableWrap) .panel :is(p,code,pre){overflow-wrap:anywhere}
+body:has(.labTableWrap) .panel pre{white-space:pre-wrap}
+@media(max-width:1050px) and (min-width:721px){
+ html[data-aurora] body #app #chat>header{flex-wrap:wrap;gap:6px}
+ html[data-aurora] body #app #chat>header .grow{flex:1 1 130px}
+ html[data-aurora] body #app #messageForm{display:flex;flex-wrap:wrap}
+ html[data-aurora] body #app #messageForm textarea{flex:1 1 150px;min-width:0}
+ html[data-pack-skin] body #groupSend{flex-wrap:wrap}
+ html[data-pack-skin] body #groupSend textarea{flex:1 1 130px;min-width:0}
+}
+@media(max-width:720px){
+ html[data-pack-skin] body dialog:not(#packIdle):not(#signup50Dialog){width:min(440px,calc(100% - 20px));max-width:calc(100% - 20px)!important;padding:14px!important}
+ html[data-pack-skin] body dialog :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),textarea,select){font-size:16px!important}
+ html[data-pack-skin] body dialog button{min-height:40px}
+ html[data-aurora] body #app #messageForm{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:7px 8px max(8px,env(safe-area-inset-bottom));align-items:center}
+ html[data-aurora] body #app #messageForm>button[type=button]{min-width:0;min-height:42px;padding:5px!important;justify-self:stretch}
+ html[data-aurora] body #app #messageForm textarea{grid-column:1/6;min-width:0!important;width:100%;min-height:44px;max-height:105px;font-size:16px!important}
+ html[data-aurora] body #app #messageForm>button[type=submit]{grid-column:6;min-width:0;min-height:44px;padding:5px!important;align-self:end}
+ html[data-pack-skin] body #groupSend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ html[data-pack-skin] body #groupSend>button[type=button]{min-width:0;min-height:42px;padding:5px}
+ html[data-pack-skin] body #groupSend textarea{grid-row:2;grid-column:1/4;width:100%;min-width:0;min-height:44px;font-size:16px}
+ html[data-pack-skin] body #groupSendBtn{grid-row:2;grid-column:4;min-width:0;padding:5px;min-height:44px}
+ html[data-pack-skin] body #app .packMobileNav button{min-width:0;font-size:10px;overflow-wrap:anywhere}
+ html[data-pack-skin] body #app .packMobileNav .horizonNavIcon{display:flex;margin:0 auto 3px}
+ html[data-pack-skin] body #callPanel:not(.callMini) .callWindow{padding:12px;border-radius:16px}
+ html[data-pack-skin] body #callPanel:not(.callMini) .controls button{flex:1 1 100px;min-width:0;min-height:44px;white-space:normal}
+ html[data-pack-skin] body #callPanel:not(.callMini) .stage{height:clamp(120px,30dvh,260px)}
+ html[data-pack-skin] body .adminShell{padding:12px}
+ html[data-pack-skin] body .adminShell .adminGrid{grid-template-columns:minmax(0,1fr)}
+ html[data-pack-skin] body .adminCard{padding:14px}
+ html[data-pack-skin] body .adminHeader a{margin-left:0}
+ html[data-pack-skin] body .studioHeader :is(button,a),html[data-pack-skin] body .worldHeader :is(button,a){white-space:normal;min-width:0}
+ html[data-pack-skin] body .worldLayout{grid-template-columns:minmax(0,1fr)}
+ html[data-pack-skin] body .arenaLayout>*{width:100%;min-width:0}
+ html[data-pack-skin] body .estateCenter{min-width:0;overflow-wrap:anywhere}
+ html[data-pack-skin] body .estateCenter p{margin:4px 0}
+ html[data-pack-skin] body .lab{padding:12px}
+ html[data-pack-skin] body .demoCompose{flex-wrap:wrap}
+ html[data-pack-skin] body .demoCompose .fake{min-width:0;flex:1 1 100px}
+}
+@media(max-width:400px){
+ html[data-aurora] body #app #chat>header{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;align-items:center}
+ html[data-aurora] body #app #chat>header #back{grid-row:1;grid-column:1;min-width:0!important;width:100%;min-height:44px}
+ html[data-aurora] body #app #chat>header #peerAvatar{display:none!important}
+ html[data-aurora] body #app #chat>header .grow{grid-row:1;grid-column:2/6;min-width:0}
+ html[data-aurora] body #app #chat>header :is(#locChatOpen,#favoritePeer,#ngContactOpen,#voice,#video){grid-row:2;min-width:0!important;min-height:40px;width:100%;padding:4px!important}
+ html[data-aurora] body #app #chat>header #locChatOpen{grid-column:1}
+ html[data-aurora] body #app #chat>header #favoritePeer{grid-column:2}
+ html[data-aurora] body #app #chat>header #ngContactOpen{grid-column:3}
+ html[data-aurora] body #app #chat>header #voice{grid-column:4}
+ html[data-aurora] body #app #chat>header #video{grid-column:5}
+ html[data-pack-skin] body .auroraDashGrid,html[data-pack-skin] body #auroraLauncher .auroraAppGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html[data-pack-skin] body .auroraDashGrid button,html[data-pack-skin] body #auroraLauncher .auroraAppGrid button{padding:10px!important}
+ html[data-pack-skin] body #callPanel.callMini{max-width:calc(100vw - 12px)}
+ html[data-pack-skin] body .worldTabs button{white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-height:480px){html[data-pack-skin] body #callPanel:not(.callMini) .stage{height:120px}html[data-pack-skin] body dialog:not(#packIdle){max-height:calc(100vh - 16px)!important;max-height:calc(100dvh - 16px)!important}}
+
+/* Narrow administration cards and scrollable analytics tables. */
+html[data-pack-skin] body .adminShell,html[data-pack-skin] body #adminContent{width:100%;min-width:0;max-width:100%}
+html[data-pack-skin] body #adminContent a{min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere}
+html[data-pack-skin] body #adminContent :is(.adminGrid,.adminCard,.auroraAdminNav,.desktopAdminNav,.actions){min-width:0;max-width:100%;box-sizing:border-box}
+html[data-pack-skin] body #adminContent :is(.auroraAdminNav,.desktopAdminNav) a{flex:0 1 auto}
+html[data-pack-skin] body #editDialog[open]{position:fixed;inset:0;margin:auto;max-height:calc(100vh - 28px)!important;max-height:calc(100dvh - 28px)!important;overflow:auto}
+.labTableWrap{display:block;width:100%;min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.labTableWrap table{width:max-content;min-width:100%}
+@media(max-width:480px){html[data-pack-skin] body .adminShell{padding:10px!important}html[data-pack-skin] body .adminCard{padding:12px!important}html[data-pack-skin] body #adminContent .adminLink{display:block;width:auto!important;max-width:100%!important}}
