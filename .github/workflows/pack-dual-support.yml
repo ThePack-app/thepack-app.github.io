@@ -10,7 +10,7 @@ on:
       - '.github/workflows/pack-dual-support.yml'
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -56,7 +56,8 @@ jobs:
           '
           test -s ../site/index.html
           test -s ../site/config.js
-          grep -Fq 'app.js?v=151-realtime-hotfix1-turbo1-turn1-hyper1-mobile1' ../site/index.html
+          grep -Fq 'id="loginForm"' ../site/index.html
+          grep -Fq 'app.js?v=' ../site/index.html
           node --check ../site/app.js
           node --check ../site/pack-call-stability.js
           node --check ../site/pack-call-controls.js
@@ -66,8 +67,6 @@ jobs:
           node --check ../site/pack-benchmark.js
           grep -Fq 'HyperLink Auto (recommended)' ../site/index.html
           grep -Fq 'benchHyperExport' ../site/benchmark.html
-          grep -Fq 'pack-call-stability.js?v=turbo1-turn1-hyper1-mobile1' ../site/index.html
-          grep -Fq 'pack-call-controls.js?v=turbo1-hyper1-mobile1' ../site/index.html
           grep -Fq 'https://thepack-app.github.io' ../site/config.js
           git rev-parse HEAD > ../site/pack-source-commit.txt
           touch ../site/.nojekyll
@@ -85,6 +84,26 @@ jobs:
           grep -Fq 'pack-complete-benchmark-v2' ../site/pack-benchmark.js
           grep -Fq 'pack-install-guide.js' ../site/index.html
           printf 'Published Pack source: %s\n' "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Mirror validated public website to main
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git clone --branch main --single-branch "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" mirror
+          git -C mirror config user.name "github-actions[bot]"
+          git -C mirror config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # The repository is a public distribution mirror, not the source.
+          # Preserve the workflow, metadata and README; copy only validated staged assets.
+          rsync -a --exclude='.git' --exclude='.github' site/ mirror/
+          git -C mirror add -A
+          if ! git -C mirror diff --cached --quiet; then
+            git -C mirror commit -m "Mirror validated Pack website $(cat site/pack-source-commit.txt)"
+            git -C mirror push origin HEAD:main
+          fi
+          test -s mirror/index.html
+          cmp -s mirror/index.html site/index.html
+          cmp -s mirror/app.js site/app.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload website
@@ -102,7 +121,7 @@ jobs:
           base='https://thepack-app.github.io'
           for attempt in 1 2 3 4 5; do
             if curl -fsSL --max-time 12 "$base/pack-source-commit.txt?rev=$expected" -o /tmp/pack-live-revision && [ "$(tr -d '\r\n' </tmp/pack-live-revision)" = "$expected" ] &&
-               curl -fsSL --max-time 12 "$base/?rev=$expected" -o /tmp/pack-live-home && grep -Fq 'app.js?v=151-realtime-hotfix1-turbo1-turn1-hyper1-mobile1' /tmp/pack-live-home &&
+               curl -fsSL --max-time 12 "$base/?rev=$expected" -o /tmp/pack-live-home && cmp -s /tmp/pack-live-home site/index.html &&
                curl -fsSL --max-time 12 "$base/pack-call-stability.js?rev=$expected" -o /tmp/pack-live-call && cmp -s /tmp/pack-live-call site/pack-call-stability.js &&
                curl -fsSL --max-time 12 "$base/app.js?rev=$expected" -o /tmp/pack-live-app && cmp -s /tmp/pack-live-app site/app.js &&
                curl -fsSL --max-time 12 "$base/test-lab.html?rev=$expected" -o /tmp/pack-live-lab && grep -Fq 'Dual-site Test Lab' /tmp/pack-live-lab &&
