@@ -46,3 +46,6 @@ Added report reason categories, own-report status, channel-authorized moderator 
 
 ## Build 13 — private profile interface
 Separate field editor and viewer for interests, extra biography, status and pronouns. Explicit per-contact grants/revocations and clear-field control. In-app entry is labeled simulated preview, with no real contacts or storage. Renderer can also accept the isolated staging adapter. Legacy profile fields remain shared according to existing policies; do not imply they have become private. Browser and unit tests exercise share and visibility behavior.
+
+## Build 14 — integrated browser and release gates
+Added a CI-only browser bridge to exercise real staging adapters and RLS through the disposable HTTP service, with fake accounts and no hosted network requests. Expanded negative moderation cases and concurrent report-limit tests. Added GENESIS-RELEASE-GATE.md with explicit manual/automated gates and rollback planning; no automatic promotion. Final hosted staging, live-device and approval gates remain blocked.

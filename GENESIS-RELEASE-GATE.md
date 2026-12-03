@@ -1,0 +1,19 @@
+# Genesis 2.0 release gate — NOT READY
+Only development branches are authorized. No workflow in this document deploys or migrates production.
+
+## Evidence required at the final candidate commit
+- [ ] Static, browser, responsive, isolated HTTP and moderation suites pass in both repositories at the exact candidate SHA.
+- [ ] Hosted staging Supabase Auth, Data API, actual account gate helpers and RLS reviewed; no real member data copied.
+- [ ] Full community permissions, reporting limits, private-field privacy, data retention and account deletion reviewed.
+- [ ] Existing direct messages, group messages, profiles, authentication, existing games and settings verified using consenting test accounts.
+- [ ] Physical Chromebook, Android/Samsung Internet, iOS Safari/PWA, tablet and PS4 fallback checked.
+- [ ] Voice and video quality, reconnection, permissions, background notifications, and PWA icon update behavior verified.
+- [ ] Bounded capacity benchmark against isolated representative dataset; document actual plan limits and no automatic paid upgrade.
+- [ ] Final brand mark approved.
+- [ ] Reconcile production's separate coming-soon maintenance update without overwriting existing controls.
+- [ ] Review additive database changes, backup/export and restore test, migration order, rollback plan; do not run candidate drafts against production.
+- [ ] Verify both repository trees and deploy workflows; retain current manifest identity and scope.
+- [ ] Explicit release approval after all gates are satisfied.
+
+## Rollback plan (not executed)
+Record both production main SHAs and their Pages deployments, preserve old icons and manifest identity, create rollback refs before promotion. Review actual backup availability and export schema/data using authorized free methods; test restore in isolation. Avoid dropping existing tables or reversing additive changes destructively. If release fails, revert code via reviewed commits and disable new features server-side. Database rollback is a separate reviewed operation; never blindly restore an old snapshot over new member activity. Keep production maintenance controls intact.

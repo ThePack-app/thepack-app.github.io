@@ -25,7 +25,7 @@ function fixtureClient(uid){
  };return client
 }
 
-(async()=>{
+if(require.main===module)(async()=>{
  const [owner,member,outsider]=ids;
  const [s]=await add(owner,'servers',{name:'HTTP fixture server'}),sid=s.id,q='?server_id=eq.'+sid;
  const [general]=await add(owner,'channels',{server_id:sid,name:'general'});
@@ -96,6 +96,23 @@ function fixtureClient(uid){
  await assert.rejects(a.review(id,report.id,'dismissed'));
  await a.remove(id,generalId,msg.id);
  assert.equal((await a.reports(id)).length,1);
+ // Reports in private channels must not be visible to moderators without access.
+ await a.setAcl(id,privateId,member,true);await a.send(id,privateId,'Private report fixture');
+ const privateMsg=(await b.messages(id,privateId))[0];
+ await b.report(id,privateId,privateMsg.id,'unsafe');
+ await a.setRole(id,member,'moderator');await a.setAcl(id,privateId,member,false);
+ assert.equal((await b.reports(id)).some(r=>r.message_id===privateMsg.id),false);
+ assert.equal((await a.reports(id)).some(r=>r.message_id===privateMsg.id),true);
+ await assert.rejects(b.report(id,privateId,privateMsg.id,'unsafe'));
+ // A report cannot reference a different channel or self-authored message.
+ await assert.rejects(b.report(id,generalId,privateMsg.id,'spam'));
+ const ownMsg=(await b.messages(id,generalId)).find(m=>m.body==='Adapter message');
+ await assert.rejects(b.report(id,generalId,ownMsg.id,'spam'));
+ // A bounded burst verifies the per-reporter limit, including concurrent requests.
+ const targets=[];for(let i=0;i<19;i++){await a.send(id,generalId,'Rate fixture '+i);targets.push((await b.messages(id,generalId)).find(m=>m.body==='Rate fixture '+i).id)}
+ const burst=await Promise.allSettled(targets.map(mid=>b.report(id,generalId,mid,'other')));
+ assert.equal(burst.filter(x=>x.status==='fulfilled').length,18);
+ assert.equal(burst.filter(x=>x.status==='rejected').length,1);
  await a.kick(id,member);assert.equal((await b.list()).some(s=>s.id===id),false);
  console.log('GENESIS REPORTS AND MODERATION PASSED');
  const pa=await createPrivacyAdapter(fixtureClient(owner),base),pb=await createPrivacyAdapter(fixtureClient(member),base);
@@ -108,3 +125,5 @@ function fixtureClient(uid){
 
  console.log('GENESIS HTTP RLS AND PROFILE PRIVACY PASSED');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+module.exports={request,fixtureClient,ids};

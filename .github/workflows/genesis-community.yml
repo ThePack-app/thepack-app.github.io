@@ -9,7 +9,7 @@ permissions:
 jobs:
   isolated-postgres:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 18
     services:
       postgres:
         image: postgres:17
@@ -49,6 +49,13 @@ jobs:
           exit 1
       - name: Verify HTTP permissions and bounded concurrency
         run: node tests/genesis-community/http.cjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated browser tools
+        run: npm install --no-save --no-package-lock playwright@1.51.1 && npx playwright install --with-deps chromium
+      - name: Exercise actual workspaces with isolated HTTP database
+        run: node tests/genesis-community/browser.cjs
       - name: Remove isolated gateway
         if: always()
         run: docker rm -f genesis-rest || true
