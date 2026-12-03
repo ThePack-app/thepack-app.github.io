@@ -44,3 +44,6 @@ Official dev.23 PWA run 47186992483 passed all ten engine/path scenarios. The ca
 
 ## Dev.25 isolated security review
 New catalog and invitation lifecycle audit must pass at the exact candidate in both repositories, including restore. Account deletion/retention is not approved: owner/sender/inviter references can block deletion; decide transfer, anonymization or approved deletion before migration. Do not remove existing data. CI fixtures are not actual hosted session revocation, account gating, or storage policy proof. No release approval.
+
+## Dev.26 follow-up
+Dev.25 database jobs 47187979460 and 47187984322 failed before the new tests could run. The corrected candidate must pass schema, HTTP, permissions and recovery checks in both repositories. No production operation.

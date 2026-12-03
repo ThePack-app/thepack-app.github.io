@@ -82,3 +82,6 @@ Dev.23 official PWA workflow completed successfully, including all ten browser/p
 
 ## Build 25 — community permission and retention audit
 Dev.24 static safety suites passed in both repositories. Reject invitations to existing members and remove stale invitations when membership is deleted. Extend real HTTP tests for duplicate invite, removed-user rejoin denial and intentional fresh invitation. Add local catalog audit of all nine RLS tables, restrictive gates, anonymous and identity-column grants, private function privilege/search-path controls, expired invite handling and stale invite cleanup, before and after fixture restore. Account deletion policy remains unresolved: ownership, sender and inviter foreign keys intentionally block unreviewed deletion; do not cascade or erase member content without reviewed retention/ownership transfer and account deletion design. Hosted Auth/session revocation, actual account helpers, legacy tables, real calls and push remain unverified. No production operations.
+
+## Build 26 — isolated database repair
+Both dev.25 database jobs stopped at a SQL delimiter syntax error in the new trigger. Correct both delimiters and retain the original security checks. Exact candidate tests still required.

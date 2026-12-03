@@ -128,11 +128,11 @@ create trigger consume_genesis_invite after insert on public.pack_gen_members fo
 
 -- Removing a membership also removes any stale invitation for that account.
 -- The deleting owner or departing member already has invite_delete permission.
-create function pack_genesis_private.revoke_member_invite() returns trigger language plpgsql security invoker set search_path='' as $
+create function pack_genesis_private.revoke_member_invite() returns trigger language plpgsql security invoker set search_path='' as $$
 begin
  delete from public.pack_gen_invites where server_id=old.server_id and invitee=old.user_id;
  return old;
-end $;
+end $$;
 revoke all on function pack_genesis_private.revoke_member_invite() from public,anon,authenticated;
 create trigger revoke_genesis_member_invite after delete on public.pack_gen_members for each row execute function pack_genesis_private.revoke_member_invite();
 
