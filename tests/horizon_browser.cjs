@@ -17,7 +17,7 @@ const fixture = fs.readFileSync(path.join(root,'index.html'),'utf8')
     for(const id of ['auth','packBoot','auroraMaintenance','adminLink']){const e=document.getElementById(id);if(e)e.hidden=true}
     document.getElementById('app').hidden=false;
     document.querySelectorAll('[data-bond-access]').forEach(e=>e.hidden=true);
-  </script><script src="pack-surface151.js"></script><script src="pack-nextgen.js"></script><script src="aurora-ui.js"></script></body>`);
+  </script><script src="pack-surface151.js"></script><script src="pack-nextgen.js"></script><script src="aurora-ui.js"></script><script src="genesis-community.js"></script></body>`);
 const server=http.createServer((req,res)=>{
   const url=new URL(req.url,'http://localhost');
   if(url.pathname==='/'){res.writeHead(200,{'Content-Type':type['.html']});return res.end(fixture)}
@@ -51,6 +51,20 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('#genesisIntroBanner').isVisible(),false);
   await page.locator('#genesisGroupsBtn').click();
   await page.locator('#genesisCommunity[open]').waitFor();
+  await page.locator('#genesisCommunityPreviewOpen').click();
+  await page.locator('#genesisServers[open]').waitFor();
+  await page.locator('#genesisServersContent button').filter({hasText:'Genesis community'}).click();
+  await page.locator('#genesisServersContent').getByText('Your role: owner').waitFor();
+  await page.getByLabel('Simulated account').selectOption('demo-guest');
+  await page.locator('#genesisServersContent button').filter({hasText:'Genesis community'}).click();
+  await page.getByRole('button',{name:'Accept invitation',exact:true}).click();
+  await page.locator('#genesisServersContent').getByText('Your role: member').waitFor();
+  assert.equal(await page.locator('#genesisServersContent button').filter({hasText:'private-team'}).count(),0);
+  await page.getByLabel('Channel message').fill('Fixture message');
+  await page.getByRole('button',{name:'Send demo message',exact:true}).click();
+  await page.locator('#genesisServersContent').getByText('Fixture message',{exact:true}).waitFor();
+  await page.locator('#genesisServersClose').click();
+  await page.locator('#genesisGroupsBtn').click();
   await page.locator('#genesisCommunityGroups').click();
   await page.locator('#packWorkspace').waitFor();
   assert.match(await page.locator('#packWorkspaceFrame').getAttribute('src'),/groups\.html\?embedded=1/);

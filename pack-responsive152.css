@@ -283,3 +283,23 @@ html[data-genesis-theme] .reactionLine button{min-height:32px;border-radius:15px
 .genesisProfileIdentity h3{margin:0 0 4px}
 html[data-genesis-theme] #activeControls :is(#mute,#camera)[aria-pressed=true]{outline:2px solid var(--ps-green);outline-offset:1px}
 @media(max-width:400px){.genesisEntertainmentGrid{gap:6px}.genesisEntertainmentTile{padding:8px;min-height:80px}}
+
+/* Server workspace — isolated preview; responsive shell ready for future staged data. */
+html[data-pack-skin] body #genesisServers{width:min(900px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important}
+.genesisDemoNotice{border:1px solid var(--ps-line);background:var(--ps-raised);padding:10px;border-radius:10px;font-size:13px;line-height:1.5}
+.genesisServerLayout{display:grid;grid-template-columns:minmax(165px,1fr) minmax(0,2.1fr);gap:12px;min-width:0}
+.genesisServerSidebar,.genesisServerMain{display:grid;align-content:start;gap:8px;min-width:0}
+.genesisServerSidebar{border-right:1px solid var(--ps-line);padding-right:10px}
+.genesisServerLayout :is(h3,h4,p){margin:3px 0;overflow-wrap:anywhere}
+.genesisServerLayout :is(input,select,textarea){width:100%;min-width:0;max-width:100%}
+.genesisServerLayout button{white-space:normal;overflow-wrap:anywhere;text-align:left;min-height:40px}
+.genesisServerLayout button[aria-pressed=true]{background:var(--ps-brand-soft)!important;color:var(--ps-text)!important;border-color:var(--ps-green)!important}
+.genesisServerForm{display:grid;gap:6px;padding:9px;border:1px solid var(--ps-line);border-radius:10px;min-width:0}
+.genesisServerForm label{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.genesisServerForm input[type=checkbox]{width:auto}
+.genesisServerChannelList{display:flex;flex-wrap:wrap;gap:6px}
+.genesisServerMessages{display:grid;gap:8px;max-height:240px;overflow:auto}
+.genesisServerMessages article{padding:10px;border:1px solid var(--ps-line);border-radius:10px;background:var(--ps-raised)}
+.genesisServerMessages article p{white-space:pre-wrap;overflow-wrap:anywhere}
+#genesisServersStatus:empty{display:none}
+@media(max-width:720px){.genesisServerLayout{grid-template-columns:minmax(0,1fr)}.genesisServerSidebar{border-right:0;border-bottom:1px solid var(--ps-line);padding:0 0 10px}}
