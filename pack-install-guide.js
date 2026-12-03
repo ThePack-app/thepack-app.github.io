@@ -20,7 +20,7 @@ other:['Other browser','Open your browser menu.','Look for Install app or Add to
 };
 function detect(ua,p,t){
  ua=ua||'';p=p||'';
- if(/PlayStation|PS[45]\b|Xbox|Smart-TV|SmartTV|Tizen|Web0S|HbbTV/i.test(ua))return 'console';
+ if(/PlayStation|PS[45]\b|Xbox|Smart-TV|SmartTV|Tizen|Web[O0]S|HbbTV/i.test(ua))return 'console';
  if(/FBAN|FBAV|Instagram|TikTok|Line\/|Snapchat|; wv\)/i.test(ua))return 'embedded';
  if(/iPhone|iPad|iPod/i.test(ua)||(/Mac/i.test(p)&&t>1))return 'ios';
  if(/Android/i.test(ua)){if(/SamsungBrowser/i.test(ua))return 'samsung';if(/EdgA|Firefox|OPR|Opera|Vivaldi|Brave|DuckDuckGo|UCBrowser|YaBrowser/i.test(ua))return 'androidOther';return /Chrome/i.test(ua)?'chromeAndroid':'androidOther';}
@@ -62,10 +62,10 @@ function init(){
  if(window.top!==window||window.packPhoneLabPreview)return;
  kind=detect(navigator.userAgent,navigator.platform,navigator.maxTouchPoints||0);
  dialog=node('dialog');dialog.id='packInstallGuide';dialog.setAttribute('aria-labelledby','piTitle');dialog.setAttribute('aria-describedby','piInstruction');
- var head=node('div');head.className='pi-head';var img=node('img');img.src='icon.svg?v=moon151';img.alt='';head.appendChild(img);var titles=node('div');titles.appendChild(node('small','OPTIONAL DEVICE SETUP'));var title=node('h2','Install The Pack');title.id='piTitle';titles.appendChild(title);head.appendChild(titles);dialog.appendChild(head);
+ var head=node('div');head.className='pi-head';var img=node('img');img.src='genesis-192.png?v=dev5';img.alt='';head.appendChild(img);var titles=node('div');titles.appendChild(node('small','OPTIONAL DEVICE SETUP'));var title=node('h2','Install The Pack');title.id='piTitle';titles.appendChild(title);head.appendChild(titles);dialog.appendChild(head);
  var label=node('label','Browser / device');label.htmlFor='piPlatform';dialog.appendChild(label);var select=node('select');select.id='piPlatform';Object.keys(guides).forEach(function(k){var o=node('option',guides[k][0]);o.value=k;select.appendChild(o);});select.value=kind;select.onchange=function(){kind=select.value;step=0;render();};dialog.appendChild(select);
  var count=node('p');count.className='pi-step';dialog.appendChild(count);var progress=node('progress');progress.setAttribute('aria-label','Installation progress');dialog.appendChild(progress);var instruction=node('p');instruction.id='piInstruction';instruction.className='pi-instruction';instruction.setAttribute('aria-live','polite');dialog.appendChild(instruction);
- var nativeButton=btn('Install now',function(){if(!pending)return;var ev=pending;pending=null;render();try{ev.prompt();ev.userChoice.then(function(r){if(r.outcome==='accepted')close();else render();},function(){render();});}catch(e){render();}});nativeButton.className='pi-native';dialog.appendChild(nativeButton);
+ var nativeButton=btn('Install now',function(){if(!pending)return;var ev=pending;pending=null;render();try{Promise.resolve(ev.prompt()).then(function(){return ev.userChoice;}).then(function(r){if(r.outcome==='accepted')close();else render();},function(){render();});}catch(e){render();}});nativeButton.className='pi-native';dialog.appendChild(nativeButton);
  var nav=node('div');nav.className='pi-nav';var prev=btn('Back',function(){if(step>0){step--;render();}});prev.className='pi-prev';var next=btn('Next',function(){if(step<guides[kind].length-2){step++;render();}else close();});next.className='pi-next';nav.appendChild(prev);nav.appendChild(next);dialog.appendChild(nav);
  var skip=btn('Skip for now',close);skip.className='pi-skip';dialog.appendChild(skip);var status=node('small');status.className='pi-status';dialog.appendChild(status);dialog.addEventListener('cancel',function(e){e.preventDefault();close();});document.body.appendChild(dialog);
  Array.prototype.forEach.call(document.querySelectorAll('[data-pack-install-guide]'),function(b){b.addEventListener('click',open);});window.packInstallOpen=open;

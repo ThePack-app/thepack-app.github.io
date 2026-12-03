@@ -29,3 +29,6 @@ Dev.18 isolated integration and recovery succeeded in both repositories (runs 47
 
 ## Dev.20 media verification
 Dev.19 original integrated suite passed. Added separate local-media workflow and GENESIS-DEVICE-TESTS.md; check actual CI result and retain manual device, hosted signaling, background push and recovery gates. The local transport test is not a full call-service integration test.
+
+## Dev.21 notification and installed app verification
+Dev.20 passed five workflows per repository (media 47185387784 / 47185409032). New isolated PWA workflow must pass on both exact candidate SHAs. Actual installed-app OS integration, real remote push receipts, background delivery, device permissions and hosted staging remain mandatory before RC.1. Do not deploy.

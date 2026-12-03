@@ -67,3 +67,6 @@ Added candidate-only independent database feature flags for communities and addi
 
 ## Build 20 — isolated media regression
 Added a local Chromium synthetic camera/mic test with real peer connections and audio/video RTP receipt. Exercises actual preflight, cancellation, capture, mute, camera and dock functions; signaling is local fixture only. Fixed a preflight close/play race and prevented overlapping diagnostic stats requests. Added physical-device test matrix. No production requests, hosted staging or real push delivery; full RC gates remain open.
+
+## Build 21 — worker and installed-app regression
+Dev.20 all five CI suites passed at both branch heads. Normalize malformed push payloads, limit actions by event and browser capability, restrict client routing to the worker origin/scope, recover from disappearing windows, and avoid dispatching invalid source IDs. Installation guide uses candidate icon, recognizes webOS and handles rejected native installation prompts. Added isolated worker VM regressions and loopback Chromium/Firefox/WebKit registration and guide tests for both hosting paths. Emulated user agents and standalone mode are not physical-device, native install or live remote push evidence. No hosted changes or deployment.
