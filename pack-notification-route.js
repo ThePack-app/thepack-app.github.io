@@ -1,9 +1,121 @@
-// Notification shortcuts: resolve the original event through RLS before opening a conversation.
-const packUUID=s=>typeof s==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s);
-let packRouteBusy=false;
-function packRouteParams(){const p=new URLSearchParams(location.search);return{kind:p.get('notification'),id:p.get('source'),action:p.get('action')||'open'}}
-function packRouteClean(){const u=new URL(location.href);for(const k of ['notification','source','action'])u.searchParams.delete(k);history.replaceState(null,'',u.href)}
-async function packRouteDirect(){if(!user||packRouteBusy)return;const r=packRouteParams();if(!packUUID(r.id)||!['message','call','missed'].includes(r.kind))return;const owner=user,gen=typeof hubGeneration==='number'?hubGeneration:null;const current=()=>user===owner&&(gen===null||hubGeneration===gen);packRouteBusy=true;packRouteClean();try{let other;if(r.kind==='message'){const m=check(await db.from('ch_messages').select('id,sender,recipient,removed').eq('id',r.id).maybeSingle());if(!current())return;if(!m||m.removed||m.recipient!==owner.id)throw Error('Message no longer available');other=m.sender}else{const c=check(await db.from('ch_calls').select('id,caller,recipient').eq('id',r.id).maybeSingle());if(!current())return;if(!c||c.recipient!==owner.id)throw Error('Call no longer available');other=c.caller}await loadContacts();if(!current())return;const c=contacts.find(x=>x.id===other);if(!c)throw Error('Contact unavailable');if(call){if(r.kind==='call'&&call.id===r.id){packCallMinimize(false);return}notice('You have a call in progress.');return}if(r.kind==='call'){await findIncoming();if(!current())return;if(call?.id===r.id){packCallMinimize(false);return}}await selectPeer(c);if(!current()||peer?.id!==other)return;if(r.action==='reply'){$('message').focus();return}const dialog=$('notificationActionDialog');$('notificationActionName').textContent=c.display_name;const close=()=>dialog.close();$('notificationReply').onclick=()=>{close();if(current()&&peer?.id===other)$('message').focus()};for(const [id,video] of [['notificationVoice',false],['notificationVideo',true]])$(id).onclick=()=>{close();if(current()&&peer?.id===other&&!call)dial(video)};if(r.action==='voice'||r.action==='video')$('notificationActionText').textContent='Confirm your '+(r.action==='video'?'video':'voice')+' call using the button below.';else $('notificationActionText').textContent='Reply or call this contact.';dialog.showModal()}catch(e){if(current())notice(e.message||String(e))}finally{packRouteBusy=false}}
-async function packRouteGroup(){const r=packRouteParams();if(!me||r.kind!=='group'||!packUUID(r.id))return;const owner=me;packRouteClean();try{const m=check(await db.from('ch_group_messages').select('group_id,removed').eq('id',r.id).maybeSingle());if(me!==owner)return;if(!m||m.removed||!groups.some(g=>g.id===m.group_id))throw Error('Group message no longer available');await openGroup(m.group_id);if(me===owner&&r.action==='reply')$('groupText').focus()}catch(e){if(me===owner)notice(e.message||String(e))}}
+// Notification shortcuts resolve the original event through RLS before opening a conversation.
+const packUUID = value => typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
+const packDirectNotificationKinds = ['message', 'call', 'missed'];
+let packRouteGeneration = 0;
 
-navigator.serviceWorker?.addEventListener?.('message',e=>{const p=e.data;if(p?.type!=='pack-notification-route'||!packUUID(p.source)||!['message','group','call','missed'].includes(p.kind))return;const u=new URL(location.href);u.searchParams.set('notification',p.kind);u.searchParams.set('source',p.source);u.searchParams.set('action',['reply','voice','video'].includes(p.action)?p.action:'open');history.replaceState(null,'',u.href);if(p.kind==='group'&&typeof me!=='undefined'&&me)packRouteGroup();else if(typeof user!=='undefined'&&user)packRouteDirect()});
+function packRouteParams() {
+  const params = new URLSearchParams(location.search);
+  return {kind: params.get('notification'), id: params.get('source'), action: params.get('action') || 'open'};
+}
+
+function packRouteClean() {
+  const url = new URL(location.href);
+  for (const key of ['notification', 'source', 'action']) url.searchParams.delete(key);
+  history.replaceState(history.state, '', url.href);
+}
+
+async function packRouteDirect() {
+  if (!user) return;
+  const route = packRouteParams();
+  if (!packUUID(route.id) || !packDirectNotificationKinds.includes(route.kind)) return;
+  const owner = user;
+  const session = typeof hubGeneration === 'number' ? hubGeneration : null;
+  const request = ++packRouteGeneration;
+  const current = () => request === packRouteGeneration && user === owner && (session === null || hubGeneration === session);
+  packRouteClean();
+
+  try {
+    let other;
+    if (route.kind === 'message') {
+      const result = await db.from('ch_messages').select('id,sender,recipient,removed,expires_at').eq('id', route.id).maybeSingle();
+      if (!current()) return;
+      const message = check(result);
+      const expired = message?.expires_at && Date.parse(message.expires_at) <= Date.now();
+      if (!message || message.removed || expired || message.recipient !== owner.id) throw Error('Message no longer available');
+      other = message.sender;
+    } else {
+      const result = await db.from('ch_calls').select('id,caller,recipient').eq('id', route.id).maybeSingle();
+      if (!current()) return;
+      const found = check(result);
+      if (!found || found.recipient !== owner.id) throw Error('Call no longer available');
+      other = found.caller;
+    }
+
+    await loadContacts();
+    if (!current()) return;
+    const contact = contacts.find(candidate => candidate.id === other);
+    if (!contact) throw Error('Contact unavailable');
+    if (call) {
+      if (route.kind === 'call' && call.id === route.id) packCallMinimize(false);
+      else notice('You have a call in progress.');
+      return;
+    }
+    if (route.kind === 'call') {
+      await findIncoming();
+      if (!current()) return;
+      if (call?.id === route.id) {
+        packCallMinimize(false);
+        return;
+      }
+    }
+
+    await selectPeer(contact);
+    if (!current() || peer?.id !== other) return;
+    const dialog = $('notificationActionDialog');
+    if (route.action === 'reply') {
+      if (dialog.open) dialog.close();
+      $('message').focus();
+      return;
+    }
+    $('notificationActionName').textContent = contact.display_name;
+    $('notificationReply').onclick = () => {
+      dialog.close();
+      if (current() && peer?.id === other) $('message').focus();
+    };
+    for (const [id, video] of [['notificationVoice', false], ['notificationVideo', true]]) {
+      $(id).onclick = () => {
+        dialog.close();
+        if (current() && peer?.id === other && !call) safe(() => dial(video))();
+      };
+    }
+    $('notificationActionText').textContent = route.action === 'voice' || route.action === 'video'
+      ? 'Confirm your ' + route.action + ' call using the button below.'
+      : 'Reply or call this contact.';
+    if (!dialog.open) dialog.showModal();
+  } catch (error) {
+    if (current()) notice(error.message || String(error));
+  }
+}
+
+async function packRouteGroup() {
+  const route = packRouteParams();
+  if (!me || route.kind !== 'group' || !packUUID(route.id)) return;
+  const owner = me;
+  const request = ++packRouteGeneration;
+  const current = () => request === packRouteGeneration && me === owner;
+  packRouteClean();
+  try {
+    const result = await db.from('ch_group_messages').select('group_id,removed').eq('id', route.id).maybeSingle();
+    if (!current()) return;
+    const message = check(result);
+    if (!message || message.removed || !groups.some(group => group.id === message.group_id)) throw Error('Group message no longer available');
+    await openGroup(message.group_id);
+    if (current() && selected?.id === message.group_id && route.action === 'reply') $('groupText').focus();
+  } catch (error) {
+    if (current()) notice(error.message || String(error));
+  }
+}
+
+navigator.serviceWorker?.addEventListener?.('message', event => {
+  const payload = event.data;
+  if (payload?.type !== 'pack-notification-route' || !packUUID(payload.source)) return;
+  const group = payload.kind === 'group';
+  if (!group && !packDirectNotificationKinds.includes(payload.kind)) return;
+  const url = new URL(location.href);
+  url.searchParams.set('notification', payload.kind);
+  url.searchParams.set('source', payload.source);
+  url.searchParams.set('action', ['reply', 'voice', 'video'].includes(payload.action) ? payload.action : 'open');
+  history.replaceState(history.state, '', url.href);
+  if (group && typeof me !== 'undefined' && me) packRouteGroup();
+  else if (!group && typeof user !== 'undefined' && user) packRouteDirect();
+});

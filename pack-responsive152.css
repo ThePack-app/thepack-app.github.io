@@ -50,6 +50,7 @@ body:has(.labTableWrap) .layout>*,body:has(.labTableWrap) .panel{min-width:0;max
 body:has(.labTableWrap) .panel :is(p,code,pre){overflow-wrap:anywhere}
 body:has(.labTableWrap) .panel pre{white-space:pre-wrap}
 @media(max-width:1050px) and (min-width:721px){
+ #app #chat>header #ngContactOpen{min-width:36px;min-height:36px}
  html[data-aurora] body #app #chat>header{flex-wrap:wrap;gap:6px}
  html[data-aurora] body #app #chat>header .grow{flex:1 1 130px}
  html[data-aurora] body #app #messageForm{display:flex;flex-wrap:wrap}

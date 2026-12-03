@@ -6,4 +6,66 @@ test('stale prepare does not request a key for the next login',async()=>{const f
 test('switching identity invalidates old pending init even while working',async()=>{const f=fixture();f.run('chPushWorking=true;chPushActive=true;chPushPending=Promise.resolve()');await f.run("chPushInit('b')");assert.equal(f.run('chPushOwner'),'b');assert.equal(f.run('chPushActive'),false);assert.equal(f.run('chPushPending'),null)});
 test('logout cannot erase a newer login after awaiting subscription',async()=>{const f=fixture(),d=deferred();f.wait=d.promise;f.run("chPushReg=()=>wait;localStorage.setItem('ch-push-owner','a')");const p=f.run('chPushLogout()');f.run("chPushOwner='b';chPushEpoch++;localStorage.setItem('ch-push-owner','b')");let unsubscribed=0;d.resolve({pushManager:{getSubscription:async()=>({endpoint:'fixture',unsubscribe:async()=>{unsubscribed++;return true}})}});await p;assert.equal(f.run('chPushOwner'),'b');assert.equal(f.localStorage.getItem('ch-push-owner'),'b');assert.equal(unsubscribed,0);assert.equal(f.calls.length,0)});
 test('a permission response cannot enable a later generation of same account',async()=>{const f=fixture(),d=deferred();f.Notification.permission='default';f.Notification.requestPermission=()=>d.promise;f.run("localStorage.setItem('pack-push-off:a','yes')");const p=f.run('chPushEnable()');f.run('chPushEpoch++;chPushOwner=null');d.resolve('granted');assert.equal(await p,false);assert.equal(f.localStorage.getItem('pack-push-off:a'),'yes');assert.equal(f.calls.length,0)});
-test('notification route stops after identity changes during lookup',async()=>{const d=deferred();const f={URL,URLSearchParams,location:{href:'https://fixture.invalid/index.html?notification=message&source=12345678-1234-1234-1234-123456789abc',search:'?notification=message&source=12345678-1234-1234-1234-123456789abc'},history:{replaceState(){}},navigator:{serviceWorker:{addEventListener(){}}},user:{id:'a'},hubGeneration:1,check:x=>x,db:{from:()=>({select:()=>({eq:()=>({maybeSingle:()=>d.promise})})})},loadContacts:()=>{throw Error('must not load contacts')},notice:()=>{throw Error('must not display stale notice')}};vm.createContext(f);vm.runInContext(source('pack-notification-route.js'),f);const p=f.packRouteDirect();f.user={id:'b'};f.hubGeneration++;d.resolve({sender:'c',recipient:'a',removed:false});await p;assert.equal(vm.runInContext('packRouteBusy',f),false)});
+test('notification route stops after identity changes during lookup',async()=>{const d=deferred();const f={URL,URLSearchParams,location:{href:'https://fixture.invalid/index.html?notification=message&source=12345678-1234-1234-1234-123456789abc',search:'?notification=message&source=12345678-1234-1234-1234-123456789abc'},history:{replaceState(){}},navigator:{serviceWorker:{addEventListener(){}}},user:{id:'a'},hubGeneration:1,check:x=>x,db:{from:()=>({select:()=>({eq:()=>({maybeSingle:()=>d.promise})})})},loadContacts:()=>{throw Error('must not load contacts')},notice:()=>{throw Error('must not display stale notice')}};vm.createContext(f);vm.runInContext(source('pack-notification-route.js'),f);const p=f.packRouteDirect();f.user={id:'b'};f.hubGeneration++;d.resolve({sender:'c',recipient:'a',removed:false});await p});
+
+function routeFixture(kind = 'message') {
+  const first = '12345678-1234-1234-1234-123456789abc';
+  const second = '22345678-1234-1234-1234-123456789abc';
+  const lookups = new Map([[first, deferred()], [second, deferred()]]);
+  const state = {packChatView151: true};
+  const actions = [];
+  let href = 'https://fixture.invalid/index.html?desktop=1#inbox';
+  const f = {
+    URL, URLSearchParams,
+    location: {get href() { return href; }, get search() { return new URL(href).search; }},
+    history: {state, replaceState(value, title, url) { assert.equal(value, state); href = url; }},
+    navigator: {serviceWorker: {addEventListener() {}}},
+    user: {id: 'member'}, hubGeneration: 1, contacts: [{id: 'older'}, {id: 'newer'}], peer: null, call: null,
+    me: {id: 'member'}, groups: [{id: 'older'}, {id: 'newer'}], selected: null,
+    check: value => value,
+    db: {from: () => ({select: () => ({eq: (column, id) => ({maybeSingle: () => lookups.get(id).promise})})})},
+    loadContacts: async () => {},
+    selectPeer: async contact => { actions.push(contact.id); f.peer = contact; },
+    openGroup: async id => { actions.push(id); f.selected = {id}; },
+    notice: text => { actions.push(text); },
+    $: id => ({open: false, focus: () => actions.push(id)})
+  };
+  vm.createContext(f);
+  vm.runInContext(source('pack-notification-route.js'), f);
+  function open(id) {
+    href = 'https://fixture.invalid/index.html?desktop=1&notification=' + kind + '&source=' + id + '&action=reply#inbox';
+    return kind === 'group' ? f.packRouteGroup() : f.packRouteDirect();
+  }
+  return {first, second, lookups, actions, open, location: f.location};
+}
+
+test('the latest direct notification wins and preserves the phone navigation state', async () => {
+  const {first, second, lookups, actions, open, location} = routeFixture();
+  const old = open(first);
+  const current = open(second);
+  lookups.get(second).resolve({sender: 'newer', recipient: 'member'});
+  await current;
+  lookups.get(first).resolve({sender: 'older', recipient: 'member'});
+  await old;
+  assert.deepEqual(actions, ['newer', 'message']);
+  assert.equal(location.href, 'https://fixture.invalid/index.html?desktop=1#inbox');
+});
+
+test('an expired direct notification cannot open the conversation', async () => {
+  const {first, lookups, actions, open} = routeFixture();
+  const pending = open(first);
+  lookups.get(first).resolve({sender: 'older', recipient: 'member', expires_at: '2000-01-01T00:00:00Z'});
+  await pending;
+  assert.deepEqual(actions, ['Message no longer available']);
+});
+
+test('the latest group notification wins over a delayed older lookup', async () => {
+  const {first, second, lookups, actions, open} = routeFixture('group');
+  const old = open(first);
+  const current = open(second);
+  lookups.get(second).resolve({group_id: 'newer'});
+  await current;
+  lookups.get(first).resolve({group_id: 'older'});
+  await old;
+  assert.deepEqual(actions, ['newer', 'groupText']);
+});
