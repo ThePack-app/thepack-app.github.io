@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "candidateBranch": "project-genesis-2.0",
+  "repositories": ["Wyattggg2009/connecthub", "ThePack-app/thepack-app.github.io"],
+  "requiredWorkflows": ["Horizon static checks", "Horizon browser smoke", "Horizon responsive audit", "Genesis isolated community permissions", "Genesis isolated media checks", "Genesis isolated PWA and notification checks"],
+  "manualGates": ["Hosted staging Auth, API, Realtime, Storage and RLS", "Physical devices and installed app upgrades", "Actual remote push receipts and background behavior", "Consenting test account legacy feature and remote call checks", "Production backup inventory and approved restoration rehearsal", "Reviewed additive migration and maintenance reconciliation", "Final logo approval", "Explicit release authorization"],
+  "automaticPromotion": false
+}

@@ -24,3 +24,6 @@ jobs:
         run: python3 tests/horizon_static.py
       - name: Test performance preferences without network or credentials
         run: node --test tests/horizon_performance.test.cjs tests/genesis_messages.test.cjs tests/genesis_community_ui.test.cjs tests/genesis_profile.test.cjs tests/genesis_notifications.test.cjs tests/genesis_privacy_ui.test.cjs
+      - name: Verify Genesis release safeguards (candidate only)
+        if: github.ref == 'refs/heads/project-genesis-2.0'
+        run: node --test tests/genesis_release_safety.test.cjs tests/genesis_release_audit.test.cjs

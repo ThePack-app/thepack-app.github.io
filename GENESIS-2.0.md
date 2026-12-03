@@ -76,3 +76,6 @@ Guard worker preparation, permission completion, repair, disable, logout and not
 
 ## Build 23 — browser test harness follow-up
 Dev.21 official Chromium Chromebook and Samsung-UA tests passed both hosting paths. Firefox activated the worker but timed out waiting for controller after reload. Remove Playwright page interception from the isolated allowlisted local fixture (which has no hosted configuration or push events), assert that page requests are loopback-only, and test a fresh navigation with explicit scope/controller diagnostics. This is a test-harness hypothesis, not confirmed Firefox repair. Exact candidate results still required.
+
+## Build 24 — candidate release safety
+Dev.23 official PWA workflow completed successfully, including all ten browser/path scenarios and account session tests. Added candidate-only main-ref safeguard to official distribution workflow (no main change), offline release invariants and exact-SHA evidence evaluator. Evaluator never marks manual gates or release authorization complete and has no network or deploy behavior. Existing production deployment continues independently. Hosted and device gates remain outstanding.

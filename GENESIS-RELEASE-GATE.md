@@ -38,3 +38,6 @@ Both dev.21 worker jobs passed. Added account-generation regression tests; verif
 
 ## Dev.23 browser follow-up
 Dev.21 official PWA run 47186364388 failed on Firefox controller acquisition after Chromium passed both UA/path pairs. Dev.23 changes the isolated test harness to use ordinary local navigation and provides failure diagnostics; no browser pass is claimed until CI proves it. Preserve physical-device and hosted gates.
+
+## Dev.24 release safety checks
+Official dev.23 PWA run 47186992483 passed all ten engine/path scenarios. The candidate mirror workflow now refuses non-main refs, without changing production. `genesis-release-policy.json` enumerates required checks; `node scripts/genesis-release-audit.cjs evidence.json` accepts a JSON array of `{repo,sha,runs}` from GitHub Actions and verifies exact SHA and branch, never authorizing promotion. Offline tests assert release and scope safeguards. Real device, hosted staging, backup and explicit approval remain mandatory.
