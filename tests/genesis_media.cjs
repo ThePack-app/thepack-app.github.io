@@ -15,13 +15,22 @@ function writeCameraFixture(directory) {
   fs.writeFileSync(filename, Buffer.concat(frames));
   return filename;
 }
-const extract=(file,name)=>{const s=fs.readFileSync(path.join(root,file),'utf8').split('\n').find(x=>x.startsWith('function '+name+'(')||x.startsWith('async function '+name+'(')||x.startsWith('const '+name+'='));assert.ok(s,name);return s};
+const extract = (file, name) => {
+  const lines = fs.readFileSync(path.join(root, file), 'utf8').split('\n');
+  const start = lines.findIndex(line => line.startsWith('function ' + name + '(') || line.startsWith('async function ' + name + '(') || line.startsWith('const ' + name + '='));
+  assert.notEqual(start, -1, name);
+  if (!lines[start].endsWith('{')) return lines[start];
+  const end = lines.indexOf('}', start + 1);
+  assert.notEqual(end, -1, name);
+  return lines.slice(start, end + 1).join('\n');
+};
 const code=[
-"const $=id=>document.getElementById(id),ng$=$;let call=null,ngPreflight=null,ngAudioContext=null,ngMeterFrame=0,ngPreflightGeneration=0,ngPrefs={lowData:false};const stableDevicePrefs=()=>({});const notice=()=>{};",
+"const $=id=>document.getElementById(id),ng$=$;let call=null,ngPreflight=null,ngAudioContext=null,ngMeterFrame=0,ngPreflightGeneration=0,ngPrefs={lowData:false};const stableDevicePrefs=()=>({});const notice=()=>{};const report=error=>{window.screenError=error.message};const stableConnected=c=>c.pc.connectionState==='connected';const stableQuality=async()=>{};",
 ...['stableAudioConstraints','stableVideoConstraints','stableMedia'].map(n=>extract('pack-call-stability.js',n)),
-...['ngStopTest','ngTestMedia'].map(n=>extract('pack-nextgen.js',n)),extract('app.js','toggleTrack'),extract('app.js','packCallMinimize')
+...['ngStopTest','ngTestMedia'].map(n=>extract('pack-nextgen.js',n)),extract('app.js','toggleTrack'),extract('app.js','packCallMinimize'),
+ ...['extraScreenDraw','extraScreenComposite','extraScreenRelease','extraScreenButton','extraScreen','extraScreenStop'].map(name=>extract('extras.js',name))
 ].join('\n');
-const source='<!doctype html><meta charset="utf-8"><dialog id="ngPreflightDialog"><video id="ngTestVideo" autoplay muted playsinline></video><i id="ngMicMeter"></i><p id="ngTestStatus"></p></dialog><div id="callPanel"><section class="callWindow"><button id="callMinimize"></button><button id="mute"></button><button id="camera"></button></section></div><video id="remote" autoplay muted playsinline></video><script>'+code+'</script>';
+const source='<!doctype html><meta charset="utf-8"><dialog id="ngPreflightDialog"><video id="ngTestVideo" autoplay muted playsinline></video><i id="ngMicMeter"></i><p id="ngTestStatus"></p></dialog><div id="callPanel"><section class="callWindow"><button id="callMinimize"></button><button id="mute"></button><button id="camera"></button><button id="screenShare"></button></section></div><video id="remote" autoplay muted playsinline></video><video id="localVideo" autoplay muted playsinline></video><script>'+code+'</script>';
 const server=http.createServer((req,res)=>{res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(source)});
 (async()=>{let browser;const directory=fs.mkdtempSync(path.join(os.tmpdir(),'pack-camera-'));try{const videoFixture=writeCameraFixture(directory);await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;browser=await chromium.launch({args:['--use-fake-device-for-media-stream',`--use-file-for-fake-video-capture=${videoFixture}`,'--use-fake-ui-for-media-stream','--autoplay-policy=no-user-gesture-required']});const ctx=await browser.newContext({permissions:['camera','microphone'],serviceWorkers:'block'});await ctx.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());const page=await ctx.newPage();await page.goto(origin+'/');const result=await page.evaluate(async()=>{
  const require=(x,m)=>{if(!x)throw Error(m)};const wait=async(label,fn,ms=15000)=>{const end=performance.now()+ms;while(!await fn()){if(performance.now()>end)throw Error(label+' timed out');await new Promise(r=>setTimeout(r,100))}};
@@ -35,7 +44,73 @@ const server=http.createServer((req,res)=>{res.writeHead(200,{'Content-Type':'te
  const received=new MediaStream();b.ontrack=e=>{received.addTrack(e.track);$('remote').srcObject=received};await a.setLocalDescription(await a.createOffer());await b.setRemoteDescription(a.localDescription);for(const c of qb)await b.addIceCandidate(c);await b.setLocalDescription(await b.createAnswer());await a.setRemoteDescription(b.localDescription);for(const c of qa)await a.addIceCandidate(c);
  await wait('Peer connection',()=>a.connectionState==='connected'&&b.connectionState==='connected'&&received.getTracks().length===2);
  await wait('Inbound audio and video',async()=>{const s=await b.getStats();let audio=false,video=false;s.forEach(r=>{if(r.type==='inbound-rtp'&&r.packetsReceived>0){if((r.kind||r.mediaType)==='audio')audio=true;if((r.kind||r.mediaType)==='video')video=true}});return audio&&video});
- toggleTrack('audio');require(!stream.getAudioTracks()[0].enabled&&$('mute').getAttribute('aria-pressed')==='true','Mute failed');toggleTrack('audio');require(stream.getAudioTracks()[0].enabled,'Unmute failed');toggleTrack('video');require(!stream.getVideoTracks()[0].enabled,'Camera off failed');toggleTrack('video');require(stream.getVideoTracks()[0].enabled,'Camera on failed');packCallMinimize(true);require($('callPanel').classList.contains('callMini'),'Minimize failed');packCallMinimize(false);require(!$('callPanel').classList.contains('callMini'),'Expand failed');return {preflight:'passed',lateCapture:'released',localAudio:'packets received',localVideo:'packets received',mute:'passed',camera:'passed',dock:'passed'}
+ call.pc = a;
+ call.recovery = {mediaBusy: false};
+ const cameraTrack = stream.getVideoTracks()[0];
+ const cameraSender = a.getSenders().find(sender => sender.track === cameraTrack);
+ $('localVideo').srcObject = stream;
+ await $('localVideo').play();
+ const displayCanvas = document.createElement('canvas');
+ displayCanvas.width = 640;
+ displayCanvas.height = 360;
+ const displayContext = displayCanvas.getContext('2d');
+ const display = displayCanvas.captureStream(20);
+ const displayTrack = display.getVideoTracks()[0];
+ const displayTimer = setInterval(() => {
+   displayContext.fillStyle = '#14b42d';
+   displayContext.fillRect(0, 0, 640, 360);
+ }, 50);
+ const originalDisplay = media.getDisplayMedia;
+ try {
+   media.getDisplayMedia = async () => display;
+   await extraScreen();
+   const combined = cameraSender.track;
+   require(combined !== cameraTrack && combined !== displayTrack, 'Expected one combined outgoing track');
+   require($('localVideo').srcObject === stream && cameraTrack.enabled, 'Camera preview or camera was replaced');
+   require($('screenShare').getAttribute('aria-pressed') === 'true', 'Share control state missing');
+   const sample = document.createElement('canvas');
+   sample.width = 160;
+   sample.height = 90;
+   const sampleContext = sample.getContext('2d', {willReadFrequently: true});
+   const green = ([red, g, blue]) => g > red + 60 && g > blue + 50;
+   const frame = () => {
+     sampleContext.drawImage($('remote'), 0, 0, 160, 90);
+     return [[24,20],[141,78]].map(([x,y]) => sampleContext.getImageData(x,y,1,1).data);
+   };
+   await wait('Screen and camera inset over WebRTC', () => {
+     const [screen, inset] = frame();
+     return green(screen) && inset[0] > 65 && Math.abs(inset[0] - inset[1]) < 15 && Math.abs(inset[0] - inset[2]) < 15;
+   });
+   toggleTrack('video');
+   await wait('Camera inset hidden while screen remains live', () => frame().every(green));
+   toggleTrack('video');
+   await wait('Camera inset returns', () => { const [screen,inset] = frame(); return green(screen) && !green(inset); });
+   displayTrack.stop();
+   displayTrack.dispatchEvent(new Event('ended'));
+   await wait('Camera sender restored when screen capture ends', () => cameraSender.track === cameraTrack && combined.readyState === 'ended');
+   require($('screenShare').getAttribute('aria-pressed') === 'false' && !window.screenError, 'Screen share did not reset');
+   const lateDisplay = displayCanvas.captureStream(1);
+   let approveShare;
+   media.getDisplayMedia = () => new Promise(resolve => { approveShare = resolve; });
+   const activeCall = call;
+   const choosing = extraScreen();
+   call = null;
+   try {
+     approveShare(lateDisplay);
+     await choosing;
+     require(lateDisplay.getVideoTracks()[0].readyState === 'ended', 'Screen capture survived the end of the call');
+     require(cameraSender.track === cameraTrack, 'A delayed screen chooser changed the call');
+   } finally {
+     call = activeCall;
+     lateDisplay.getTracks().forEach(track => track.stop());
+   }
+ } finally {
+   if (call.share) await extraScreenStop(call);
+   displayTrack.stop();
+   clearInterval(displayTimer);
+   media.getDisplayMedia = originalDisplay;
+ }
+ toggleTrack('audio');require(!stream.getAudioTracks()[0].enabled&&$('mute').getAttribute('aria-pressed')==='true','Mute failed');toggleTrack('audio');require(stream.getAudioTracks()[0].enabled,'Unmute failed');toggleTrack('video');require(!stream.getVideoTracks()[0].enabled,'Camera off failed');toggleTrack('video');require(stream.getVideoTracks()[0].enabled,'Camera on failed');packCallMinimize(true);require($('callPanel').classList.contains('callMini'),'Minimize failed');packCallMinimize(false);require(!$('callPanel').classList.contains('callMini'),'Expand failed');return {preflight:'passed',lateCapture:'released',localAudio:'packets received',localVideo:'packets received',screenAndCamera:'passed',mute:'passed',camera:'passed',dock:'passed'}
  }finally{a.close();b.close();stream?.getTracks().forEach(t=>t.stop());receivedCleanup();call=null}
  function receivedCleanup(){$('remote').srcObject=null}
  });console.log('GENESIS LOCAL MEDIA '+JSON.stringify(result));await ctx.close()}finally{if(browser)await browser.close();await new Promise(r=>server.close(r));fs.rmSync(directory,{recursive:true,force:true})}})().catch(e=>{console.error(e);process.exitCode=1});

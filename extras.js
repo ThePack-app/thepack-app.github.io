@@ -17,8 +17,136 @@ function extraDecorate(m,row,b,t){if(m.reply_to&&!m.removed){const quoted=messag
 async function extraLibrary(kind){const me=user.id,d=$('libraryDialog'),box=$('libraryList');$('libraryTitle').textContent=kind==='saved'?'Saved messages':'Shared files';box.replaceChildren();d.showModal();let rows;if(kind==='saved'){const refs=check(await db.from('ch_saved').select('message_id').order('created_at',{ascending:false}).limit(100));rows=refs.length?check(await db.from('ch_messages').select('*').in('id',refs.map(x=>x.message_id)).eq('removed',false).order('created_at',{ascending:false})):[]}else if(peer){const id=peer.id;rows=check(await db.from('ch_messages').select('*').or('and(sender.eq.'+me+',recipient.eq.'+id+'),and(sender.eq.'+id+',recipient.eq.'+me+')').not('attachment_path','is',null).eq('removed',false).order('created_at',{ascending:false}).limit(100))}else rows=[];if(user?.id!==me||!d.open)return;for(const m of rows){const row=document.createElement('div');row.className='libraryRow';const t=document.createElement('strong');t.textContent=extraSummary(m);const sub=document.createElement('small');sub.textContent=new Date(m.created_at).toLocaleString();row.append(t,sub);if(m.attachment_path)row.append(extraButton('Open attachment',()=>{d.close();return extraPreview(m)}));row.append(extraButton('Open conversation',async()=>{const id=m.sender===me?m.recipient:m.sender;const c=contacts.find(x=>x.id===id);if(!c)throw Error('Contact not available');d.close();await selectPeer(c)}));box.append(row)}if(!rows.length)box.textContent='Nothing here yet.'}
 async function extraRecordVoice(){if(extraRecord){extraRecord.stop();return}if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('Voice recording is not supported by this browser');const dest=peer?.id,me=user?.id;const stream=await navigator.mediaDevices.getUserMedia({audio:true});if(!peer||peer.id!==dest||user?.id!==me){stream.getTracks().forEach(t=>t.stop());return}extraRecordStream=stream;let rec;try{rec=new MediaRecorder(stream)}catch(e){stream.getTracks().forEach(t=>t.stop());throw e}const chunks=[];extraRecord=rec;rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>{clearTimeout(extraRecordTimer);stream.getTracks().forEach(t=>t.stop());extraRecord=null;extraRecordStream=null;$('voiceNote').textContent='🎙';if(peer?.id!==dest||user?.id!==me||!chunks.length)return;try{const type=(rec.mimeType||chunks[0].type).split(';')[0],ext=type.includes('mp4')?'m4a':type.includes('ogg')?'ogg':'webm';extraChoose(new File(chunks,'voice-note-'+Date.now()+'.'+ext,{type}));notice('Voice note ready. Press Send to share.')}catch(e){report(e)}};rec.start();$('voiceNote').textContent='⏹ Stop';extraRecordTimer=setTimeout(()=>{if(rec.state==='recording')rec.stop()},60000)}
 function extraStopRecord(){if(extraRecord?.state==='recording'){extraRecord.onstop=null;extraRecord.stop()}extraRecordStream?.getTracks().forEach(t=>t.stop());clearTimeout(extraRecordTimer);extraRecord=null;extraRecordStream=null;$('voiceNote').textContent='🎙'}
-async function extraScreen(){const c=call;if(!c?.video||!c.pc||!stableConnected(c))throw Error('Connect a video call first');if(c.recovery?.mediaBusy)throw Error('Another media change is in progress');const sender=c.pc.getSenders().find(s=>s.track?.kind==='video');if(!sender)throw Error('No video track');if(c.share){await extraScreenStop(c);return}if(!navigator.mediaDevices?.getDisplayMedia)throw Error('Screen sharing is not supported here');c.recovery.mediaBusy=true;let stream;try{stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false})}finally{c.recovery.mediaBusy=false}if(call!==c){stream.getTracks().forEach(t=>t.stop());return}const track=stream.getVideoTracks()[0];try{await sender.replaceTrack(track)}catch(e){stream.getTracks().forEach(t=>t.stop());throw e}if(call!==c){stream.getTracks().forEach(t=>t.stop());return}c.share=stream;track.onended=()=>extraScreenStop(c).catch(report);$('localVideo').srcObject=stream;$('screenShare').textContent='Stop sharing'}
-async function extraScreenStop(c){if(!c?.share)return;const stream=c.share;if(call!==c){stream.getTracks().forEach(t=>t.stop());c.share=null;return}const sender=c.pc.getSenders().find(s=>s.track?.kind==='video');if(sender)await sender.replaceTrack(c.stream.getVideoTracks()[0]);c.share=null;stream.getTracks().forEach(t=>t.stop());c.recovery.lastMode=null;stableQuality(c).catch(()=>{});$('localVideo').srcObject=c.stream;$('screenShare').textContent='Share screen'}
+function extraScreenDraw(context, video, x, y, width, height) {
+  const scale = Math.min(width / video.videoWidth, height / video.videoHeight);
+  const frameWidth = video.videoWidth * scale;
+  const frameHeight = video.videoHeight * scale;
+  context.drawImage(video, x + (width - frameWidth) / 2, y + (height - frameHeight) / 2, frameWidth, frameHeight);
+}
+
+async function extraScreenComposite(screen, camera, cameraTrack) {
+  const canvas = document.createElement('canvas');
+  if (typeof canvas.captureStream !== 'function') return null;
+  const context = canvas.getContext('2d', {alpha: false});
+  if (!context) return null;
+  const source = document.createElement('video');
+  source.muted = true;
+  source.playsInline = true;
+  source.srcObject = screen;
+  let output, timer;
+  const stop = () => {
+    clearInterval(timer);
+    source.pause();
+    source.srcObject = null;
+    output?.getTracks().forEach(track => track.stop());
+  };
+  try {
+    await source.play();
+    canvas.width = 1280;
+    canvas.height = 720;
+    const paint = () => {
+      if (!source.videoWidth || !source.videoHeight) return;
+      context.fillStyle = '#101820';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      extraScreenDraw(context, source, 0, 0, canvas.width, canvas.height);
+      if (!cameraTrack.enabled || cameraTrack.muted || cameraTrack.readyState !== 'live' || !camera.videoWidth || !camera.videoHeight || camera.readyState < 2) return;
+      const width = 256, height = 144, inset = 20;
+      const x = canvas.width - width - inset, y = canvas.height - height - inset;
+      context.fillStyle = '#101820';
+      context.fillRect(x - 3, y - 3, width + 6, height + 6);
+      extraScreenDraw(context, camera, x, y, width, height);
+    };
+    paint();
+    output = canvas.captureStream(20);
+    const track = output.getVideoTracks()[0];
+    if (!track) throw Error('Could not prepare the shared video');
+    try { track.contentHint = 'detail'; } catch {}
+    timer = setInterval(paint, 50);
+    return {track, stop};
+  } catch (error) {
+    stop();
+    return null;
+  }
+}
+
+function extraScreenRelease(c) {
+  c.screenComposite?.stop();
+  for (const track of c.share?.getTracks() || []) {
+    track.onended = null;
+    track.stop();
+  }
+  c.screenComposite = null;
+  c.screenSender = null;
+  c.share = null;
+}
+
+function extraScreenButton(sharing) {
+  const control = $('screenShare');
+  control.textContent = sharing ? 'Stop sharing' : 'Share screen';
+  control.setAttribute('aria-pressed', String(sharing));
+}
+
+async function extraScreen() {
+  const c = call;
+  if (!c?.video || !c.pc) throw Error('Connect a video call first');
+  if (c.share) return extraScreenStop(c);
+  if (!stableConnected(c)) throw Error('Connect a video call first');
+  if (c.recovery.mediaBusy) throw Error('Another media change is in progress');
+  const camera = c.stream?.getVideoTracks()[0];
+  const sender = c.pc.getSenders().find(item => item.track === camera);
+  if (!sender) throw Error('No video track');
+  if (!navigator.mediaDevices?.getDisplayMedia) throw Error('Screen sharing is not supported here');
+
+  c.recovery.mediaBusy = true;
+  let screen, composite;
+  try {
+    screen = await navigator.mediaDevices.getDisplayMedia({video: true, audio: false});
+    if (call !== c) return;
+    const track = screen.getVideoTracks()[0];
+    if (!track || track.readyState !== 'live') return;
+    const preview = $('localVideo');
+    composite = await extraScreenComposite(screen, preview, camera);
+    if (call !== c || track.readyState !== 'live') return;
+    await sender.replaceTrack(composite?.track || track);
+    if (call !== c) return;
+    if (track.readyState !== 'live') {
+      await sender.replaceTrack(camera);
+      return;
+    }
+    c.share = screen;
+    c.screenComposite = composite;
+    c.screenSender = sender;
+    track.onended = () => extraScreenStop(c).catch(report);
+    if (!composite) {
+      preview.srcObject = screen;
+      notice('Sharing your screen only on this browser.');
+    }
+    extraScreenButton(true);
+  } finally {
+    if (c.share !== screen) {
+      composite?.stop();
+      screen?.getTracks().forEach(track => track.stop());
+    }
+    c.recovery.mediaBusy = false;
+  }
+}
+
+async function extraScreenStop(c) {
+  if (!c.share || c.screenStopping) return;
+  c.screenStopping = true;
+  try {
+    if (call === c) await c.screenSender?.replaceTrack(c.stream?.getVideoTracks()[0] || null);
+  } finally {
+    extraScreenRelease(c);
+    c.screenStopping = false;
+    if (call === c) {
+      $('localVideo').srcObject = c.stream;
+      extraScreenButton(false);
+      c.recovery.lastMode = null;
+      stableQuality(c).catch(() => {});
+    }
+  }
+}
 function extraWire(){photoPaste($('message'),extraChoose);button('attachBtn',()=>$('filePicker').click());$('filePicker').onchange=safe(()=>extraChoose($('filePicker').files[0]));button('clearAttachment',()=>{extraFile=null;$('filePicker').value='';extraComposer()});button('cancelReply',()=>{extraReply=null;extraComposer()});button('voiceNote',extraRecordVoice);button('savedLibrary',()=>extraLibrary('saved'));button('sharedLibrary',()=>extraLibrary('files'));for(const [id,d] of [['closeLibrary','libraryDialog'],['closeMedia','mediaDialog'],['closeReact','reactionDialog'],['cancelEditMessage','editMessageDialog']])button(id,()=>$(d).close());form('editMessageForm',async()=>{const id=$('editMessageDialog').dataset.id,body=$('editMessageValue').value.trim();if(!body)return;const r=check(await db.from('ch_messages').update({body}).eq('id',id).select().single());applyMessageUpdate(r);if($('editMessageDialog').open&&$('editMessageDialog').dataset.id===id)$('editMessageDialog').close()});button('screenShare',extraScreen)}
 
 let packForwardText='';
