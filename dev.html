@@ -1,10 +1,30 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101820"><title>The Pack · Developer Center</title><link rel="icon" href="genesis-icon.svg?v=dev5"><link rel="stylesheet" href="pack-dev.css?v=horizon152-b5"><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script><script defer src="config.js?v=dev151"></script><script defer src="pack-dev.js?v=1"></script><link rel="stylesheet" href="pack-responsive152.css?v=genesis5"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101820"><title>The Pack · Developer Center</title><link rel="icon" href="genesis-icon.svg?v=dev5"><link rel="stylesheet" href="pack-dev.css?v=horizon152-b5"><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script><script defer src="config.js?v=dev151"></script><link rel="stylesheet" href="pack-spooky.css?v=1"><script defer src="pack-spooky.js?v=1"></script><script defer src="pack-dev.js?v=spooky1"></script><link rel="stylesheet" href="pack-responsive152.css?v=genesis5"></head>
 <body><header><a href="./" class="brand"><img src="genesis-icon.svg?v=dev5" alt=""><span><strong>THE PACK</strong><small>DEVELOPER OPERATIONS</small></span></a><nav><a href="admin.html">Administration</a><a href="./">Messaging</a></nav></header><main>
 <section class="hero"><div><p class="eyebrow">OWNER-ONLY / PRODUCTION OBSERVABILITY</p><h1>Developer Center</h1><p>Live service indicators, member presence, delivery and deployment health.</p></div><span id="connectionStatus" class="pill" role="status">Checking access…</span></section>
 <section id="gate" class="panel"><h2>Developer verification</h2><p id="gateText">Checking your authenticated owner session.</p><a href="./">Sign in to The Pack</a><button id="retry" type="button">Retry</button></section>
 <div id="workspace" hidden><div class="toolbar"><p id="updated" role="status">Awaiting first snapshot</p><button id="refresh" type="button">Refresh now</button><a href="test-lab.html">Open dual-site Test Lab →</a><a href="benchmark.html">Benchmark Center →</a><label><input id="auto" type="checkbox" checked> Auto refresh (30s)</label><button id="export" type="button">Export diagnostics</button></div>
 <div id="alerts" aria-live="polite"></div>
+<section id="packSpookyLab" class="panel pack-spooky-lab" aria-labelledby="packSpookyTitle">
+  <h2 id="packSpookyTitle">Spooky Effects Lab</h2>
+  <p class="muted">Preview silent jump scares and a moonlit overlay. Incoming one-to-one video calls play a jump scare while they ring.</p>
+  <div class="pack-spooky-previews">
+    <button type="button" data-spooky-preview="night-stalker"><strong>Night Stalker</strong><small>Jump scare · A wolf lunges out of the dark</small></button>
+    <button type="button" data-spooky-preview="signal-lost"><strong>Signal Lost</strong><small>Jump scare · A sudden haunted transmission</small></button>
+    <button type="button" data-spooky-preview="moonrise"><strong>Moonrise</strong><small>Ambient · Moonlight washes over the screen</small></button>
+  </div>
+  <dialog class="pack-spooky-dialog" aria-labelledby="packSpookyPreviewTitle">
+    <div class="pack-spooky-dialog-bar">
+      <h3 id="packSpookyPreviewTitle">Effect preview</h3>
+      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    </div>
+    <div class="pack-spooky-preview-stage">
+      <small>Preview stage</small>
+      <div class="pack-spooky-overlay" aria-hidden="true" hidden></div>
+    </div>
+    <button type="button" data-spooky-replay>Replay effect</button>
+  </dialog>
+</section>
 <section class="grid" id="overview" aria-label="Key indicators"></section>
 <div class="layout"><section class="panel"><div class="sectionTitle"><h2>Database pressure</h2><small>PostgreSQL indicators</small></div><div id="database"></div><p class="muted">Connections are not CPU usage. The active query count includes the monitoring request. Actual CPU, memory, API bandwidth and quotas are available in Supabase.</p><a href="https://supabase.com/dashboard/project/fcefqdjjhmkwmavtrbop" target="_blank" rel="noopener noreferrer">Open Supabase infrastructure metrics</a></section>
 <section class="panel"><div class="sectionTitle"><h2>Active members</h2><small>Visible presence · last 2 min</small></div><div id="members"></div><p class="muted">Presence is a heartbeat estimate, not an exact online session count. Invisible members are excluded. Up to 100 visible members shown.</p></section></div>

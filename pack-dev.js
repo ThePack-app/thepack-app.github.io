@@ -64,6 +64,7 @@ async function checkDeploy(){
  }finally{deployBusy=false;$('checkDeploy').disabled=false}
 }
 function exportData(){if(!authorized||!last)return;const d={...last.snapshot};delete d.members;const b=new Blob([JSON.stringify({snapshot:d,roundTripMs:last.roundTripMs,localSamples:history},null,2)],{type:'application/json'}),url=URL.createObjectURL(b),a=node('a');a.href=url;a.download='pack-dev-diagnostics-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+packSpookyWirePreview($('packSpookyLab'));
 $('refresh').onclick=refresh;$('retry').onclick=refresh;$('export').onclick=exportData;$('checkDeploy').onclick=checkDeploy;
 timer=setInterval(()=>{if(authorized&&$('auto').checked&&!document.hidden)refresh()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&authorized&&$('auto').checked)refresh()});window.addEventListener('pagehide',()=>clearInterval(timer));refresh();
 })();
