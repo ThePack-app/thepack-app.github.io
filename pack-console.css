@@ -1,0 +1,313 @@
+/* Console Edition uses ordinary blocks, inline-blocks, and tables for older WebKit. */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: #0a1424;
+  color: #f2f7ff;
+  font: 18px/1.45 Arial, sans-serif;
+}
+a { color: #a4dbff; }
+p, small, .muted { color: #b8c9e0; }
+h1, h2 { line-height: 1.18; word-wrap: break-word; }
+h1 { font-size: 36px; margin: 0 0 12px; }
+h2 { font-size: 25px; margin: 0 0 12px; }
+main, .commandInner {
+  width: 92%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+main { padding: 30px 0 40px; }
+.commandHeader { background: #101e32; border-bottom: 1px solid #354d69; }
+.commandInner { padding: 15px 0; }
+.commandInner img { vertical-align: middle; margin-right: 10px; }
+.commandBrand { display: inline-block; vertical-align: middle; }
+.commandBrand strong, .commandBrand small { display: block; }
+.commandBrand strong { font-size: 23px; line-height: 1.1; }
+.commandBrand small { margin-top: 3px; font-size: 14px; }
+#device {
+  float: right;
+  margin-top: 7px;
+  border: 1px solid #42668c;
+  border-radius: 20px;
+  padding: 4px 12px;
+  color: #afe0ff;
+  font-size: 15px;
+}
+#device:before, .presenceDot {
+  display: inline-block;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+#device:before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  background: #76caff;
+}
+.consoleHero { padding-bottom: 9px; }
+#app[data-console-page]:not([data-console-page="home"]) .consoleHero { display: none; }
+.narrow { max-width: 520px; margin: 12px auto 0; }
+.loginCard { padding: 25px; }
+.loginLinks { margin-top: 18px; padding-top: 12px; border-top: 1px solid #354d69; }
+section, .panel {
+  margin: 14px 0;
+  border: 1px solid #354d69;
+  border-radius: 12px;
+  padding: 18px;
+  background: #111f34;
+}
+button, input, textarea, select { font: inherit; }
+button, .button {
+  display: inline-block;
+  margin: 4px;
+  border: 2px solid #426180;
+  border-radius: 8px;
+  padding: 9px 13px;
+  min-height: 46px;
+  max-width: 100%;
+  background: #1b304b;
+  color: #f2f7ff;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+button:hover, .button:hover { background: #244364; }
+::placeholder { color: #a8bbd2; }
+input::-webkit-input-placeholder, textarea::-webkit-input-placeholder { color: #a8bbd2; }
+button[disabled] { opacity: .55; cursor: default; }
+button:focus, a:focus, input:focus, textarea:focus, select:focus {
+  outline: 3px solid #ffd57e;
+  outline-offset: 2px;
+}
+.primaryButton {
+  background: #a1d6ff;
+  border-color: #a1d6ff;
+  color: #0a2138;
+  font-weight: bold;
+}
+.primaryButton:hover { background: #c5e7ff; }
+input, select, textarea {
+  max-width: 100%;
+  border: 2px solid #4b6686;
+  border-radius: 8px;
+  padding: 9px 11px;
+  background: #0d1a2d;
+  color: #f2f7ff;
+}
+label { display: block; margin: 12px 0; }
+#loginForm input { display: block; width: 100%; margin-top: 5px; }
+textarea { width: 100%; min-height: 78px; resize: vertical; }
+.pinpad { max-width: 330px; margin: 12px auto; text-align: center; }
+.pinpad button { width: 28%; font-size: 22px; margin: 4px 1%; }
+.pinbox { width: 100%; font-size: 28px; text-align: center; letter-spacing: 7px; }
+
+.navTiles, .dashTiles { font-size: 0; }
+.navTiles button, .dashTiles button {
+  text-align: left;
+  vertical-align: top;
+  white-space: normal;
+}
+.navTiles button {
+  width: 15.5%;
+  min-height: 100px;
+  margin: 0 .58% 10px;
+  padding: 10px 11px;
+  background: #142742;
+  font-size: 18px;
+  font-weight: bold;
+}
+.navTiles button:hover, .navActions button:hover { background: #244364; }
+.nav button.auroraSelected, .highlight, .left button.highlight {
+  background: #204568;
+  border-color: #8acfff;
+}
+.navActions { margin: 0 0 14px; }
+.navActions button { font-size: 16px; }
+.consoleIcon {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  vertical-align: middle;
+  background: url("console-assets/navigation.png") no-repeat;
+  background-size: 448px 32px;
+}
+.navTiles .consoleIcon { display: block; margin: 0 0 6px; }
+#app[data-console-page]:not([data-console-page="home"]) .navTiles button { min-height: 52px; }
+#app[data-console-page]:not([data-console-page="home"]) .navTiles .consoleIcon {
+  display: inline-block;
+  margin: 0 5px 0 0;
+}
+.navActions .consoleIcon, #mirrorOpen .consoleIcon { margin-right: 5px; }
+.consoleIcon[data-icon="messages"] { background-position: -32px 0; }
+.consoleIcon[data-icon="groups"] { background-position: -64px 0; }
+.consoleIcon[data-icon="saved"] { background-position: -96px 0; }
+.consoleIcon[data-icon="calls"] { background-position: -128px 0; }
+.consoleIcon[data-icon="alerts"] { background-position: -160px 0; }
+.consoleIcon[data-icon="friends"] { background-position: -192px 0; }
+.consoleIcon[data-icon="settings"] { background-position: -224px 0; }
+.consoleIcon[data-icon="download"] { background-position: -256px 0; }
+.consoleIcon[data-icon="lock"] { background-position: -288px 0; }
+.consoleIcon[data-icon="signout"] { background-position: -320px 0; }
+.consoleIcon[data-icon="host"] { background-position: -352px 0; }
+.consoleIcon[data-icon="video"] { background-position: -384px 0; }
+.consoleIcon[data-icon="support"] { background-position: -416px 0; }
+#unread { color: #afe0ff; }
+
+.dashTitle { margin-bottom: 12px; }
+.dashTitle h2 { margin-bottom: 3px; }
+.dashTitle small { display: block; }
+.dashTitle button { float: right; }
+.dashTiles button {
+  width: 24%;
+  min-height: 86px;
+  margin: 0 .5%;
+  background: #172a45;
+  font-size: 16px;
+}
+.dashTiles strong {
+  display: block;
+  color: #a1d6ff;
+  font-size: 30px;
+  line-height: 1.1;
+}
+.hostBanner { display: block; width: 100%; margin: 14px 0 6px; text-align: left; }
+.hostBanner .consoleIcon { float: left; margin: 4px 10px 0 0; }
+.hostBanner strong, .hostBanner small { display: block; }
+#hostBannerClock { float: right; color: #a7f3ce; margin-left: 8px; }
+.hostActive { border-color: #75caa8; }
+.hostIncoming { border-color: #f5c166; }
+#hostDetail section { margin: 8px 0; }
+#hostDetail select, #mirrorPanel select { max-width: 100%; }
+.mirrorStage { min-height: 110px; background: #080d16; text-align: center; border-radius: 8px; }
+.mirrorStage video, .mirrorStage img {
+  display: inline-block;
+  vertical-align: middle;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 60vh;
+}
+#mirrorPanel.mirrorFull {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 999;
+  overflow: auto;
+  margin: 0;
+}
+.mirrorFull .mirrorStage video, .mirrorFull .mirrorStage img { max-height: 72vh; }
+
+#view { margin-top: 16px; }
+#view:empty { margin: 0; }
+#view > h1 { font-size: 28px; }
+.split { display: table; table-layout: fixed; width: 100%; }
+.left, .right { display: table-cell; vertical-align: top; padding: 12px; }
+.left { width: 30%; border-right: 1px solid #354d69; }
+.left button { display: block; width: 100%; text-align: left; margin: 6px 0; }
+.left .contactFilters button { display: inline-block; width: auto; margin: 3px; font-size: 15px; }
+.left .contactCard { min-height: 64px; }
+.contactHeading { margin: 13px 0 6px; color: #a1d6ff; font-size: 16px; }
+.contactTop, .contactMeta { display: block; }
+.contactName { word-wrap: break-word; }
+.contactMeta { margin-left: 18px; font-size: 14px; }
+.contactTop .consoleIcon { width: 16px; height: 16px; background-size: 224px 16px; background-position: -208px 0; margin-right: 4px; }
+.presenceDot { width: 10px; height: 10px; margin-right: 8px; background: #899cb5; }
+.presenceDot.online { background: #71e7a5; }
+.presenceDot.away { background: #ffce78; }
+.presenceDot.busy { background: #ff9a9a; }
+.peerPresence.online { color: #a7f3ce; }
+.peerPresence.away { color: #ffda92; }
+.peerPresence.busy { color: #ffb1b1; }
+.unreadBadge {
+  float: right;
+  min-width: 24px;
+  margin-left: 4px;
+  border-radius: 12px;
+  padding: 1px 5px;
+  background: #bce3ff;
+  color: #132a47;
+  text-align: center;
+  font-size: 14px;
+}
+.hasUnread { border-color: #8acfff; }
+.search { width: 100%; margin-bottom: 8px; }
+.messages {
+  height: 400px;
+  overflow: auto;
+  padding: 10px;
+  border: 1px solid #354d69;
+  border-radius: 9px;
+  background: #0d192c;
+}
+.bubble {
+  max-width: 87%;
+  margin: 8px 0;
+  border: 1px solid #426180;
+  border-radius: 10px;
+  padding: 9px 12px;
+  background: #182a43;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+.bubble.mine { margin-left: auto; background: #1c425f; }
+.bubble small { display: block; font-size: 14px; }
+.bubble .actions { margin-top: 5px; }
+.bubble button { min-height: 38px; padding: 5px 8px; font-size: 15px; }
+.bubble img { max-width: 100%; }
+.quote { border-left: 3px solid #8acfff; padding-left: 8px; color: #c9def3; font-size: 15px; }
+#composer { margin-top: 12px; }
+.draft-preview { min-height: 20px; color: #c9def3; font-size: 16px; word-wrap: break-word; }
+.emojiimg { display: inline-block; width: 1.35em; height: 1.35em; vertical-align: middle; }
+.emoji-picker button { min-width: 49px; padding: 7px; }
+.emoji-fallback { white-space: normal; font-size: .9em; }
+#consoleNotice41 {
+  position: fixed;
+  top: 12px;
+  right: 18px;
+  z-index: 1000;
+  max-width: 80%;
+  background: #204568;
+  border-color: #8acfff;
+}
+.error { color: #ffb5af; }
+.good { color: #a7f3ce; }
+.status, .foot { font-size: 15px; }
+.foot { margin-top: 25px; }
+.big main { font-size: 23px; }
+.big .navTiles button { font-size: 21px; }
+.compact main { padding-top: 16px; }
+html[data-pack-skin] body #auroraMaintenance .auroraGateCard { max-width: 520px; padding: 25px; }
+#auroraMaintenance h1 { font-size: 36px; }
+
+@media (max-width: 1000px) {
+  .navTiles button { width: 32%; margin: 0 .66% 10px; }
+}
+@media (max-width: 700px) {
+  main { width: 94%; padding-top: 18px; }
+  h1 { font-size: 28px; }
+  .navTiles button { min-height: 82px; font-size: 16px; }
+  .dashTiles button { width: 48%; margin: 0 1% 8px; }
+  .split, .left, .right { display: block; width: 100%; }
+  .left, .right { padding: 8px 0; border: 0; }
+  .messages { height: 280px; }
+  .bubble { max-width: 96%; }
+}
+@media (max-width: 410px) {
+  #device { float: none; display: table; margin-top: 9px; }
+  .navTiles button { width: 48%; margin: 0 1% 8px; }
+  .dashTitle button { float: none; margin: 0 0 8px; }
+}
+
+/* The guide also opens as a positioned panel when native dialogs are unavailable. */
+#packInstallGuide {
+  width: 440px;
+  max-width: 94%;
+  max-height: 90%;
+  background: #111f34;
+  color: #f2f7ff;
+}
+#packInstallGuide[open] { top: 0; right: 0; bottom: 0; left: 0; }
