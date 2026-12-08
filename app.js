@@ -262,10 +262,10 @@ function packOwnerFunMatch(message,owner,partner,now,started){
 function packOwnerFunPaint(){
   const allowed=!!user&&packOwnerFun.owner===user.id&&!!peer&&contacts.some(c=>c.id===peer.id);
   const partner=allowed&&peer.id===packOwnerFun.partner;
-  if(!partner&&packOwnerFun.enabled){packOwnerFun.enabled=false;packOwnerFun.run++;}
+  $('packYayuToggle').disabled=packOwnerFun.busy===true;
   $('packRepeatText').hidden=!allowed;
   $('packYayuToggle').hidden=!partner;
-  $('packYayuToggle').textContent='Yayu auto-reply: '+(packOwnerFun.enabled?'ON':'OFF');
+  $('packYayuToggle').textContent='Yayu auto-reply: '+(packOwnerFun.enabled?'ON · Always on':'OFF');
   $('packYayuToggle').setAttribute('aria-pressed',String(packOwnerFun.enabled));
 }
 function packOwnerFunReset(){
@@ -282,7 +282,11 @@ async function packOwnerFunInit(admin){
   try{
     if(check(await db.rpc('pack_bond_access'))===true){
       const partner=check(await db.rpc('pack_bond_peer'));
-      if(user?.id===uid&&packOwnerFun.owner===uid&&typeof partner==='string'&&partner!==uid)packOwnerFun.partner=partner;
+      if(user?.id===uid&&packOwnerFun.owner===uid&&typeof partner==='string'&&partner!==uid){
+        packOwnerFun.partner=partner;
+        const enabled=check(await db.rpc('pack_yayu_settings'));
+        if(user?.id===uid&&packOwnerFun.owner===uid)packOwnerFun.enabled=enabled===true;
+      }
     }
   }finally{if(user?.id===uid)packOwnerFunPaint();}
 }
@@ -303,32 +307,15 @@ function packOwnerFunRepeat(){
   $('message').focus();
   notice('Repeated text ready. Press Send when you want to send it.');
 }
-function packOwnerFunToggle(){
-  if(!user||packOwnerFun.owner!==user.id||!peer||peer.id!==packOwnerFun.partner||!contacts.some(c=>c.id===peer.id))return;
-  if(!packOwnerFun.enabled&&!confirm('Turn on playful Yayu replies for this conversation? Only enable if your contact is okay with automated replies. Replies stop when you leave this chat or turn the switch off.'))return;
-  packOwnerFun.enabled=!packOwnerFun.enabled;
-  packOwnerFun.started=Date.now();
-  packOwnerFun.run++;
-  packOwnerFunPaint();
-}
-async function packOwnerFunIncoming(message){
-  const state=packOwnerFun,now=Date.now(),run=state.run;
-  const valid=()=>packOwnerFun===state&&state.run===run&&state.enabled&&user?.id===state.owner&&peer?.id===state.partner
-    && contacts.some(c=>c.id===state.partner)&&!messageHistory.before&&hubVisible();
-  if(!valid()||!packOwnerFunMatch(message,state.owner,state.partner,now,state.started)||state.seen.has(message.id))return;
-  state.seen.add(message.id);
-  if(state.seen.size>200)state.seen.delete(state.seen.values().next().value);
-  if(now-state.last<5000)return;
-  state.last=now;
-  const reply=async()=>{
-    if(!valid())return;
-    const prior=check(await db.from('ch_messages').select('id').eq('sender',state.owner).eq('recipient',state.partner).eq('reply_to',message.id).limit(1));
-    if(!valid()||!Array.isArray(prior)||prior.length)return;
-    const row=check(await db.from('ch_messages').insert({recipient:state.partner,body:'Yayu',reply_to:message.id,silent:true}).select().single());
-    if(user?.id===state.owner)onMessage(row);
-  };
-  if(navigator.locks?.request)await navigator.locks.request('pack-yayu-'+state.owner+'-'+message.id,reply);
-  else await reply();
+async function packOwnerFunToggle(){
+  const state=packOwnerFun;
+  if(!user||state.owner!==user.id||!peer||peer.id!==state.partner||!contacts.some(c=>c.id===peer.id)||state.busy)return;
+  if(!state.enabled&&!confirm('Enable automatic Yayu replies, even while signed out or away? Only enable if your contact is okay with automated replies.'))return;
+  state.busy=true;packOwnerFunPaint();
+  try{
+    const enabled=check(await db.rpc('pack_yayu_settings',{p_enabled:!state.enabled}));
+    if(packOwnerFun===state&&user?.id===state.owner){state.enabled=enabled===true;notice(state.enabled?'Yayu is always on, even when The Pack is closed.':'Yayu auto-reply is off.');}
+  }finally{state.busy=false;if(packOwnerFun===state)packOwnerFunPaint();}
 }
 
 function onMessage(message) {
@@ -360,7 +347,7 @@ function onMessage(message) {
   renderContacts();
 }
 async function send(){if(extraRecord)throw Error('Stop recording before sending.');return extraSend()}
-async function subscribe(){if(channel)await db.removeChannel(channel);channel=db.channel('ch-'+user.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'ch_messages'},p=>{onMessage(p.new);packOwnerFunIncoming(p.new).catch(report)}).on('postgres_changes',{event:'INSERT',schema:'public',table:'ch_calls'},p=>{if(user&&p.new?.recipient===user.id)findIncoming(p.new).catch(()=>packFastSignal())}).on('postgres_changes',{event:'INSERT',schema:'public',table:'ch_call_events'},p=>{if(call?.id===p.new.call_id)readEvents(call,p.new).catch(()=>stableSignalPoll(call));else if(!call)packFastSignal()}).subscribe(s=>{$('status').textContent=s==='SUBSCRIBED'?'● Live connection':'Syncing via polling…'})}
+async function subscribe(){if(channel)await db.removeChannel(channel);channel=db.channel('ch-'+user.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'ch_messages'},p=>onMessage(p.new)).on('postgres_changes',{event:'INSERT',schema:'public',table:'ch_calls'},p=>{if(user&&p.new?.recipient===user.id)findIncoming(p.new).catch(()=>packFastSignal())}).on('postgres_changes',{event:'INSERT',schema:'public',table:'ch_call_events'},p=>{if(call?.id===p.new.call_id)readEvents(call,p.new).catch(()=>stableSignalPoll(call));else if(!call)packFastSignal()}).subscribe(s=>{$('status').textContent=s==='SUBSCRIBED'?'● Live connection':'Syncing via polling…'})}
 async function poll(){if(!user||!profile||polling)return;const e=epoch;polling=true;try{if(call?.saved)await readEvents(call);if(e!==epoch)return;const a=check(await db.from('ch_accounts').select('active').eq('id',user.id).maybeSingle());if(!a?.active){await logout();notice('Your account is suspended or no longer approved.');return}if(e!==epoch)return;const own=check(await db.from('ch_profiles').select('display_name,avatar_path').eq('id',user.id).maybeSingle());if(e!==epoch)return;if(own&&(own.display_name!==profile.display_name||own.avatar_path!==profile.avatar_path)){profile={...profile,...own};$('me').textContent=profile.display_name;$('myAvatar').textContent=initials(profile.display_name);photoAvatar($('myAvatar'),profile)}await loadContacts();if(e!==epoch)return;await findIncoming();if(e!==epoch)return;await loadMessages();await hubTyping();locRefresh();hubTick();ngRefreshRecents().catch(()=>{});ngAnnouncements().catch(()=>{});extraLoad().catch(()=>{})}catch(e){if(e?.code==='PT503'||/administrator access only/i.test(e?.message||'')){if(call)cleanup(call);window.packAuroraDeny?.();location.reload();return}$('status').textContent='Sync interrupted';console.warn(e)}finally{polling=false}}
 function callStatus(s){$('callStatus').textContent=s}
 function callUI(c,incoming){funCallReset();hyperInit(c);const reportButton=$('hyperCallExport');if(reportButton)reportButton.onclick=()=>hyperDownload(hyperReport(c));stablePrepare(c);pcStart(c);packCallMinimize(false);show('callMinimize',!incoming);$('callName').textContent=nameFor(c.other);$('callAvatar').textContent=initials(nameFor(c.other));photoAvatar($('callAvatar'),contacts.find(p=>p.id===c.other));$('callType').textContent=(c.video?'VIDEO CALL':'VOICE CALL')+(packCallOriginLabel(c.origin)?' · '+(incoming?'From ':'Calling from ')+packCallOriginLabel(c.origin):'');show('callPanel');show('incomingControls',incoming);show('activeControls',!incoming);show('camera',c.video);show('screenShare',c.video);extraScreenButton(false);show('callAvatar');show('remoteVideo',false);$('remoteVideo').classList.remove('audioOnly');show('localVideo',false);$('mute').textContent='Mute mic';$('camera').textContent='Camera off';$('mute').setAttribute('aria-pressed','false');$('camera').setAttribute('aria-pressed','false');callStatus(incoming?'Incoming call…':'Preparing your call…');if(incoming&&c.video&&ngPrefs.incomingJumpScare!==false)funCallIncoming()}
