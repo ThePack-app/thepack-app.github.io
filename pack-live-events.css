@@ -91,3 +91,100 @@
   60%{opacity:1;transform:translateY(-3px) scale(1.025)}
   to{opacity:1;transform:none}
 }
+/* Cinematic takeover: only a fictional Pack interface is shown in this miniature set. */
+.pack-live-stage,.pack-live-skip{display:none}
+.pack-live-reveal[data-theme=glitch]{width:min(70rem,calc(100% - .8rem));height:min(43rem,calc(100% - .8rem))}
+.pack-live-reveal[data-theme=glitch] #packLiveRevealClose{z-index:6}
+[data-theme=glitch] .pack-live-stage{
+  display:block;position:absolute;z-index:4;inset:0;overflow:hidden;pointer-events:none;
+  background:radial-gradient(ellipse at 63% 48%,#20375b,#151a34 69%,#11162b);
+  animation:packStageOut .38s 2.65s both;
+}
+[data-theme=glitch] .pack-live-skip{
+  display:block;z-index:6;top:auto;bottom:max(.55rem,env(safe-area-inset-bottom));
+  border-color:#718bba;background:#233658;animation:packStageSkip .01s 2.68s both;
+}
+[data-theme=glitch][data-skip-intro] :is(.pack-live-stage,.pack-live-skip){display:none}
+[data-theme=glitch][data-skip-intro] .pack-live-glass *,
+[data-theme=glitch][data-skip-intro] .pack-live-glass::before,
+[data-theme=glitch][data-skip-intro] .pack-live-card{animation:none!important}
+.pack-stage-bug{
+  position:absolute;z-index:2;top:.55rem;left:.7rem;display:flex;flex-direction:column;gap:.12rem;
+  color:#ebf8ff;font:750 clamp(.66rem,2.4vw,.85rem)/1.2 system-ui,sans-serif;letter-spacing:.11em;
+}
+.pack-stage-bug span{color:#9ef9ed;font-size:.65rem}
+.pack-stage-window{
+  position:absolute;inset:3.3rem clamp(.48rem,4vw,2.4rem) 3.6rem;display:grid;
+  grid-template-columns:minmax(4.25rem,28%) minmax(0,1fr);gap:clamp(.35rem,1.3vw,.8rem);
+  animation:packStageWindow .32s .38s 2 both ease-in-out;
+}
+.pack-stage-window i{display:inline-block;border-radius:50%;background:#75dedb;flex:0 0 auto}
+.pack-stage-side,.pack-stage-header,.pack-stage-line,.pack-stage-compose{
+  border:1px solid #4e668e;background:#182845;color:#e3f2ff;
+}
+.pack-stage-side{border-radius:.8rem;padding:clamp(.28rem,1.7vw,.85rem);overflow:hidden}
+.pack-stage-caption{color:#91b9cf;font:750 clamp(.51rem,1.8vw,.72rem)/1.25 system-ui,sans-serif;letter-spacing:.11em;margin:.3rem 0 .5rem;overflow-wrap:anywhere}
+.pack-stage-link{
+  display:flex;align-items:center;gap:.35rem;min-height:1.9rem;margin:.35rem 0;padding:.33rem;
+  background:#253959;border:1px solid #59758e;border-radius:.4rem;
+  color:#eef9ff;font:660 clamp(.62rem,2vw,.92rem)/1.2 system-ui,sans-serif;
+}
+.pack-stage-link i{width:.37rem;height:.37rem}
+.pack-stage-link:nth-child(3){--fall:1rem;animation:packStageDrop .47s .77s both}
+.pack-stage-link:nth-child(4){--fall:-.6rem;animation:packStageDrop .48s .92s both}
+.pack-stage-link:nth-child(5){--fall:1.4rem;animation:packStageDrop .44s 1.07s both}
+.pack-stage-side{--fall:-2.9rem;animation:packStageDrop .64s 1.12s both;}
+.pack-stage-convo{min-width:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:.5rem}
+.pack-stage-header{
+  min-width:0;display:flex;align-items:center;gap:.45rem;padding:.45rem .6rem;border-radius:.65rem;
+  font:745 clamp(.74rem,2.5vw,1.05rem)/1.2 system-ui,sans-serif;
+  --fall:2.5rem;animation:packStageDrop .55s 1.57s both;
+}
+.pack-stage-header i{width:1.1rem;height:1.1rem}
+.pack-stage-header small{display:block;color:#88f8df;font:600 .68rem/1.25 system-ui,sans-serif}
+.pack-stage-header>b{margin-left:auto;color:#9ee9e7}
+.pack-stage-lines{overflow:hidden;padding:clamp(.2rem,1vw,.6rem);border:1px dashed #4b65967d;border-radius:.66rem}
+.pack-stage-lines .pack-stage-line{
+  width:max-content;max-width:95%;border-radius:.55rem;margin:.18rem 0 clamp(.4rem,2vh,.85rem);padding:.38rem .55rem;
+  color:#ebf8ff;font:650 clamp(.69rem,2.3vw,.93rem)/1.2 system-ui,sans-serif;
+}
+.pack-stage-line:first-child{--fall:-2rem;animation:packStageDrop .55s 1.35s both}
+.pack-stage-line:nth-child(2){margin-left:auto;background:#2b3c68;--fall:2.5rem;animation:packStageDrop .59s 1.74s both}
+.pack-stage-line:nth-child(3){--fall:1.4rem;animation:packStageDrop .55s 2.05s both}
+.pack-stage-compose{
+  display:flex;justify-content:space-between;align-items:center;padding:.43rem .6rem;border-radius:.5rem;
+  color:#b9d6ed;font:650 clamp(.7rem,2.4vw,.9rem)/1.2 system-ui,sans-serif;--fall:-1.1rem;
+  animation:packStageDrop .53s 2.12s both;
+}
+.pack-stage-log{position:absolute;left:.72rem;right:6.7rem;bottom:1.65rem;min-height:.7rem;color:#9ef9ed;font:760 clamp(.58rem,2vw,.75rem)/1.2 ui-monospace,monospace;letter-spacing:.055em}
+.pack-stage-log span{position:absolute;inset:0;opacity:0;white-space:nowrap}
+.pack-stage-log span:first-child{animation:packStageLog .89s 0s both}
+.pack-stage-log span:nth-child(2){animation:packStageLog .99s .88s both}
+.pack-stage-log span:nth-child(3){animation:packStageLog 1.13s 1.85s both}
+.pack-stage-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:#8ff9d6;transform-origin:left;animation:packStageProgress 2.7s linear both}
+[data-theme=glitch] .pack-live-glass::before{animation-delay:2.51s}
+[data-theme=glitch] .pack-live-glass>svg:not(.pack-live-spider){animation-delay:2.68s}
+[data-theme=glitch] .pack-live-piece{animation-delay:calc(2.8s + var(--lag))}
+[data-theme=glitch] .pack-live-card{animation-delay:2.94s}
+@keyframes packStageWindow{
+  0%,100%{transform:none} 34%{transform:translateX(4px) skewX(-1deg)} 67%{transform:translateX(-3px) skewX(1deg)}
+}
+@keyframes packStageDrop{
+  0%{opacity:1;transform:none;clip-path:inset(0)}
+  22%{opacity:.88;transform:translateX(5px) skewX(2deg);clip-path:inset(0 0 18% 0)}
+  53%{opacity:.62;transform:translate(calc(var(--fall) * .55),.45rem) skewX(-6deg);clip-path:inset(13% 14% 25% 3%)}
+  100%{opacity:0;transform:translate(var(--fall),1.35rem) skewX(9deg);clip-path:inset(32% 36% 38% 29%)}
+}
+@keyframes packStageOut{0%{opacity:1;visibility:visible}99%{visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes packStageLog{0%{opacity:0}9%,90%{opacity:1}100%{opacity:0}}
+@keyframes packStageProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes packStageSkip{from{visibility:visible}to{visibility:hidden}}
+@media(max-height:400px){
+  .pack-stage-window{inset:3rem .6rem 3.35rem}
+  .pack-stage-convo{gap:.3rem}
+  .pack-stage-link{margin:.2rem 0;min-height:1.5rem;padding:.24rem}
+  .pack-stage-lines .pack-stage-line{margin-bottom:.35rem;padding:.24rem .5rem}
+}
+@media(prefers-reduced-motion:reduce){
+  [data-theme=glitch] :is(.pack-live-stage,.pack-live-skip){display:none!important}
+}

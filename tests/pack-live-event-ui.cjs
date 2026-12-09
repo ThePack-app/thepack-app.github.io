@@ -7,7 +7,7 @@ const mod=(await import('@sparticuz/chromium')).default;
 const browser=await chromium.launch({executablePath:await mod.executablePath(),args:mod.args,headless:true});
 const root=process.cwd()+'/';
 const html=readFileSync(root+'index.html','utf8');
-assert.match(html,/pack-live-events\.js\?v=3.*app\.js\?v=live-events1/);
+assert.match(html,/pack-live-events\.js\?v=4.*app\.js\?v=live-events1/);
 assert.match(readFileSync(root+'app.js','utf8'),/PackLiveEvents\?\.start\(\{client:db/);
 for(const [name,width,height,owner,reduced,auto] of [['Chromebook',1366,768,true,false],['phone',360,740,false,true],['phone landscape',667,375,false,false],['autoplay phone',375,750,false,true,true],['autoplay Chromebook',1366,768,false,false,true]]){
  const page=await browser.newPage({viewport:{width,height},reducedMotion:reduced?'reduce':'no-preference'});
@@ -49,6 +49,18 @@ for(const [name,width,height,owner,reduced,auto] of [['Chromebook',1366,768,true
    await page.getByLabel('Your message').fill('I love you');
    await page.getByText('Preview on my screen').click();
    await page.getByRole('heading',{name:'Glitch Break'}).waitFor();
+   const stage=page.locator('.pack-live-stage');
+   assert.equal(await stage.isVisible(),true);
+   assert.equal(await stage.getAttribute('aria-hidden'),'true');
+   assert.match(await stage.textContent(),/LIVE EVENT · SIMULATION/);
+   assert.equal(await page.getByRole('button',{name:'Skip intro'}).isVisible(),true);
+   assert.equal(await page.locator('.pack-stage-side').evaluate(el=>getComputedStyle(el).animationName),'packStageDrop');
+   assert.equal(await page.locator('.pack-stage-line').last().evaluate(el=>getComputedStyle(el).animationName),'packStageDrop');
+   if(process.env.PACK_SCREENSHOTS)await page.locator('.pack-live-reveal').screenshot({path:process.env.PACK_SCREENSHOTS+'/stage-open.png'});
+   await page.waitForFunction(()=> Number(getComputedStyle(document.querySelector('.pack-stage-side')).opacity)===0);
+   assert.equal(await stage.isVisible(),true);
+   await stage.waitFor({state:'hidden'});
+   await page.getByRole('button',{name:'Skip intro'}).waitFor({state:'hidden'});
    assert.equal(await page.locator('#packLiveRevealText').textContent(),'I love you');
    assert.equal(await page.locator('.pack-live-surprise').isVisible(),true);
    assert.equal(await page.locator('.pack-live-burst .pack-live-piece:visible').count(),22);
@@ -59,6 +71,13 @@ for(const [name,width,height,owner,reduced,auto] of [['Chromebook',1366,768,true
    assert.equal(await page.locator('#packLiveBy').evaluate(el=>getComputedStyle(el).color),'rgb(102, 61, 101)');
    if(process.env.PACK_SCREENSHOTS)await page.locator('.pack-live-reveal').screenshot({path:process.env.PACK_SCREENSHOTS+'/fun-preview.png'});
    assert.equal(await page.evaluate(()=>calls.some(a=>a.p_action==='send')),false);
+   await page.getByRole('button',{name:'Close reveal'}).click();
+   await page.getByText('Preview on my screen').click();
+   await stage.waitFor();
+   await page.getByRole('button',{name:'Skip intro'}).click();
+   await stage.waitFor({state:'hidden'});
+   assert.equal(await page.locator('#packLiveRevealText').isVisible(),true);
+   assert.equal(await page.getByRole('button',{name:'Close reveal'}).evaluate(el=>document.activeElement===el),true);
    await page.getByRole('button',{name:'Close reveal'}).click();
    await page.getByRole('button',{name:'Send event'}).click();
    await page.getByText('Sent 1 of 1 invitations.').waitFor();
@@ -85,6 +104,7 @@ for(const [name,width,height,owner,reduced,auto] of [['Chromebook',1366,768,true
      assert.equal(await reveal.getAttribute('data-theme'),'spider');
      assert.equal(await page.locator('.pack-live-spider').isVisible(),true);
      assert.equal(await page.locator('.pack-live-surprise').isVisible(),false);
+     assert.equal(await page.locator('.pack-live-stage').isVisible(),false);
      assert.match(await page.locator('#packLiveRevealText').textContent(),/Read this/);
      assert.equal(await page.getByRole('button',{name:'Play reveal'}).isVisible(),false);
      assert.equal(await page.evaluate(()=>calls.filter(a=>a.p_action==='claim').length),1);
@@ -104,6 +124,8 @@ for(const [name,width,height,owner,reduced,auto] of [['Chromebook',1366,768,true
    assert.match(await page.locator('#packLiveRevealText').textContent(),/<img src/);
    assert.equal(await page.locator('.pack-live-surprise').isVisible(),true);
    if(reduced){
+     assert.equal(await page.locator('.pack-live-stage').isVisible(),false);
+     assert.equal(await page.getByRole('button',{name:'Skip intro'}).isVisible(),false);
      assert.equal(await page.locator('.pack-live-piece').first().evaluate(el=>getComputedStyle(el).animationName),'none');
      assert.equal(await page.locator('.pack-live-card').evaluate(el=>getComputedStyle(el).animationName),'none');
    }
