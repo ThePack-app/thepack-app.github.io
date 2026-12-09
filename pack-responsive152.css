@@ -427,3 +427,8 @@ html[data-genesis-theme] #app #chat #messageForm>button[type=submit]{display:inl
  html[data-genesis-theme][data-aurora] body #app #chat>header{grid-template-columns:40px minmax(0,1fr) repeat(3,41px)}
  html[data-genesis-theme][data-aurora] body #app #chat>header #peerAvatar{display:none!important}
 }
+
+body a.packGateSignIn {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
