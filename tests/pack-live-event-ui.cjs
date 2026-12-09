@@ -15,15 +15,16 @@ for(const [name,width,height,owner,reduced] of [['Chromebook',1366,768,true,fals
  await page.route('**/*',route=> {
    const u=new URL(route.request().url()), path=u.pathname.split('/').pop();
    if(u.hostname!=='pack.test')return route.abort();
-   if(u.pathname==='/')return route.fulfill({contentType:'text/html',body:html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,(s)=>s.includes('src="pack-live-events.js?v=1"')?s:'')});
+   if(u.pathname==='/')return route.fulfill({contentType:'text/html',body:html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,(s)=>/src="(?:pack-live-events\.js|aurora-ui\.js)\?/.test(s)?s:'')});
    if(/^[\w.-]+\.(css|js|png|svg)$/.test(path)){try {return route.fulfill({path:root+path});}catch{}}
    return route.fulfill({status:404});
  });
  await page.goto('https://pack.test/');
  await page.evaluate(async({owner})=>{
+  window.user={id:'fixture'};window.profile={display_name:'Test user'};
   for(const id of ['packBoot','auth','profileSetup','auroraMaintenance']) document.getElementById(id).hidden=true;
   document.getElementById('app').hidden=false;
-  document.querySelector('.packAccountMenu').open=true;
+  window.auroraStart();
   const hit=()=>({id:'synthetic-event',theme:'glitch',sender_name:'Friend <b>not markup</b>',message:'<img src=x onerror=alert(1)> Read this!',expires_at:new Date(Date.now()+10000).toISOString()});
   window.calls=[];let enabled=false,used=false;
   const client={async rpc(_fn,args){
@@ -37,7 +38,9 @@ for(const [name,width,height,owner,reduced] of [['Chromebook',1366,768,true,fals
   }};
   await window.PackLiveEvents.start({client,contacts:()=>[{id:'synthetic-contact',name:'Test contact'}],busy:()=>!document.getElementById('callPanel').hidden});
  },{owner});
- await page.locator('#packLiveEvents').click();
+ await page.locator('.packAccountMenu summary').click();
+ if(owner) await page.locator('#auroraApps').getByRole('button',{name:'Live Events'}).click();
+ else await page.locator('#packLiveEvents').click();
  if(owner){
    await page.getByLabel('Test contact').check();
    await page.getByLabel('Theme',{exact:true}).selectOption('glitch');
