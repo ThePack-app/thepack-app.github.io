@@ -7,7 +7,7 @@ const mod=(await import('@sparticuz/chromium')).default;
 const browser=await chromium.launch({executablePath:await mod.executablePath(),args:mod.args,headless:true});
 const root=process.cwd()+'/';
 const html=readFileSync(root+'index.html','utf8');
-assert.match(html,/pack-live-events\.js\?v=2.*app\.js\?v=live-events1/);
+assert.match(html,/pack-live-events\.js\?v=3.*app\.js\?v=live-events1/);
 assert.match(readFileSync(root+'app.js','utf8'),/PackLiveEvents\?\.start\(\{client:db/);
 for(const [name,width,height,owner,reduced,auto] of [['Chromebook',1366,768,true,false],['phone',360,740,false,true],['phone landscape',667,375,false,false],['autoplay phone',375,750,false,true,true],['autoplay Chromebook',1366,768,false,false,true]]){
  const page=await browser.newPage({viewport:{width,height},reducedMotion:reduced?'reduce':'no-preference'});
@@ -46,10 +46,18 @@ for(const [name,width,height,owner,reduced,auto] of [['Chromebook',1366,768,true
  if(owner){
    await page.getByLabel('Test contact').check();
    await page.getByLabel('Theme',{exact:true}).selectOption('glitch');
-   await page.getByLabel('Your message').fill('The glass gave way.');
+   await page.getByLabel('Your message').fill('I love you');
    await page.getByText('Preview on my screen').click();
    await page.getByRole('heading',{name:'Glitch Break'}).waitFor();
-   assert.equal(await page.locator('#packLiveRevealText').textContent(),'The glass gave way.');
+   assert.equal(await page.locator('#packLiveRevealText').textContent(),'I love you');
+   assert.equal(await page.locator('.pack-live-surprise').isVisible(),true);
+   assert.equal(await page.locator('.pack-live-burst .pack-live-piece:visible').count(),22);
+   assert.equal(await page.locator('.pack-live-spider').isVisible(),false);
+   await page.locator('.pack-live-card').evaluate(el=>Promise.all(el.getAnimations().map(a=>a.finished)));
+   assert.ok(await page.locator('.pack-live-card').evaluate(el=>getComputedStyle(el).backgroundColor==='rgb(255, 243, 234)'));
+   assert.equal(await page.locator('#packLiveRevealText').evaluate(el=>getComputedStyle(el).color),'rgb(49, 23, 64)');
+   assert.equal(await page.locator('#packLiveBy').evaluate(el=>getComputedStyle(el).color),'rgb(102, 61, 101)');
+   if(process.env.PACK_SCREENSHOTS)await page.locator('.pack-live-reveal').screenshot({path:process.env.PACK_SCREENSHOTS+'/fun-preview.png'});
    assert.equal(await page.evaluate(()=>calls.some(a=>a.p_action==='send')),false);
    await page.getByRole('button',{name:'Close reveal'}).click();
    await page.getByRole('button',{name:'Send event'}).click();
@@ -76,6 +84,7 @@ for(const [name,width,height,owner,reduced,auto] of [['Chromebook',1366,768,true
      await reveal.waitFor({timeout:10000});
      assert.equal(await reveal.getAttribute('data-theme'),'spider');
      assert.equal(await page.locator('.pack-live-spider').isVisible(),true);
+     assert.equal(await page.locator('.pack-live-surprise').isVisible(),false);
      assert.match(await page.locator('#packLiveRevealText').textContent(),/Read this/);
      assert.equal(await page.getByRole('button',{name:'Play reveal'}).isVisible(),false);
      assert.equal(await page.evaluate(()=>calls.filter(a=>a.p_action==='claim').length),1);
@@ -93,7 +102,11 @@ for(const [name,width,height,owner,reduced,auto] of [['Chromebook',1366,768,true
    assert.ok(c.x>=0 && c.y>=0 && c.x+c.width<=width+1 && c.y+c.height<=height+1);
    assert.equal(await page.locator('#packLiveRevealText img').count(),0);
    assert.match(await page.locator('#packLiveRevealText').textContent(),/<img src/);
-   if(reduced)assert.equal(await page.locator('.pack-live-glass').evaluate(el=>getComputedStyle(el).animationName),'none');
+   assert.equal(await page.locator('.pack-live-surprise').isVisible(),true);
+   if(reduced){
+     assert.equal(await page.locator('.pack-live-piece').first().evaluate(el=>getComputedStyle(el).animationName),'none');
+     assert.equal(await page.locator('.pack-live-card').evaluate(el=>getComputedStyle(el).animationName),'none');
+   }
    await page.keyboard.press('Escape');
    await panel.waitFor({state:'hidden'});
    assert.equal(await page.getByRole('button',{name:'Play reveal'}).isVisible(),false);

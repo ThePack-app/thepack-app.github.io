@@ -22,6 +22,26 @@
     toast.innerHTML = '<div id="packLiveToastTitle" role="status"></div><div class="pack-live-actions"><button type="button" id="packLivePlay">Play reveal</button><button type="button" id="packLiveDismiss">Dismiss</button></div>';
     const reveal = el('dialog','',{class:'pack-live-reveal','aria-labelledby':'packLiveRevealTitle'});
     reveal.innerHTML = '<div class="pack-live-glass" aria-hidden="true"><svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice"><path d="M290 173L194 0M290 173L342 0M290 173L600 66M290 173L600 280M290 173L431 400M290 173L152 400M290 173L0 324M290 173L0 73M211 32L90 76L0 145M365 136L443 169L570 134M334 257L476 265L512 400M183 227L112 208L105 110M249 241L299 321L270 400M145 123L110 12M514 96L544 2"/></svg><svg class="pack-live-spider" viewBox="0 0 220 130" aria-hidden="true"><g fill="none" stroke="#251426" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"><path d="M104 62L74 24 44 17 25 37m76 37L64 45 34 47 14 69m86 8L63 69 33 87 20 109m87-25L77 94 51 109 46 123m71-61l29-38 30-7 19 20m-74 37l36-29 30 2 20 22m-86 8l38-8 30 18 13 22m-86-25l30 10 26 15 5 14"/></g><ellipse cx="110" cy="59" rx="23" ry="29" fill="#100b17" stroke="#402336" stroke-width="2"/><ellipse cx="110" cy="82" rx="16" ry="14" fill="#170d1b"/><path d="M102 92l3 9m10-9-2 9" stroke="#251426" stroke-width="3" stroke-linecap="round"/><circle cx="105" cy="84" r="2" fill="#e4736e"/><circle cx="115" cy="84" r="2" fill="#e4736e"/></svg></div><button type="button" id="packLiveRevealClose" aria-label="Close reveal">Close</button><div class="pack-live-card"><small id="packLiveBy"></small><h2 id="packLiveRevealTitle"></h2><p id="packLiveRevealText"></p></div>';
+    // These decorations are purely visual; the same reveal text and controls are used in preview and delivery.
+    const burst = el('div','',{class:'pack-live-burst','aria-hidden':'true'});
+    const colors = ['#ffd96e','#fff2b6','#ffaaae','#ffa365','#b1fcdf','#a5ecff','#e6baff'];
+    const stops = [
+      [7,20],[18,10],[36,12],[52,7],[68,12],[84,10],[91,27],[94,43],
+      [7,42],[13,56],[5,72],[18,83],[35,89],[47,94],[63,87],[79,90],[92,71],[86,58],
+      [23,30],[76,28],[23,69],[73,73],
+    ];
+    stops.forEach(([x,y],i) => {
+      const piece = el('i','',{class:'pack-live-piece'});
+      piece.style.setProperty('--x',x+'%');
+      piece.style.setProperty('--y',y+'%');
+      piece.style.setProperty('--turn',((i*61)%260-130)+'deg');
+      piece.style.setProperty('--shade',colors[i%colors.length]);
+      piece.style.setProperty('--lag',(i%5)*22+'ms');
+      burst.append(piece);
+    });
+    const glass = reveal.querySelector('.pack-live-glass');
+    glass.append(burst);
+    reveal.querySelector('.pack-live-card').prepend(el('span','✦ Surprise unlocked!',{class:'pack-live-surprise'}));
     document.body.append(settings,toast,reveal);
     for (const [id,label] of Object.entries(themes)) $('packLiveTheme').append(el('option',label,{value:id}));
     ui = {access,settings,toast,reveal};
