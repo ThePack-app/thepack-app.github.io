@@ -39,8 +39,41 @@
       piece.style.setProperty('--lag',(i%5)*22+'ms');
       burst.append(piece);
     });
+    // A miniature, fictional Pack UI. Never clone the live page, messages, or profile data.
+    const stage = el('div','',{class:'pack-live-stage','aria-hidden':'true'});
+    stage.innerHTML = `
+      <div class="pack-stage-bug"><b>THE PACK</b><span>LIVE EVENT · SIMULATION</span></div>
+      <div class="pack-stage-window">
+        <aside class="pack-stage-side">
+          <div class="pack-stage-caption">WORKSPACE</div>
+          <div class="pack-stage-link"><i></i><span>Messages</span></div>
+          <div class="pack-stage-link"><i></i><span>Calls</span></div>
+          <div class="pack-stage-link"><i></i><span>Friends</span></div>
+          <div class="pack-stage-link"><i></i><span>Settings</span></div>
+        </aside>
+        <section class="pack-stage-convo">
+          <div class="pack-stage-header"><i></i><div><strong>Event channel</strong><small>● Connected</small></div><b>‧‧‧</b></div>
+          <div class="pack-stage-lines">
+            <p class="pack-stage-line">Connection stable.</p>
+            <p class="pack-stage-line">Wait... did that just move?</p>
+            <p class="pack-stage-line">Someone’s taking over the signal.</p>
+          </div>
+          <div class="pack-stage-compose">Type a message <b>➜</b></div>
+        </section>
+      </div>
+      <div class="pack-stage-log">
+        <span>01 / SIGNAL DRIFT</span><span>02 / LAYOUT LOST</span><span>03 / INCOMING MESSAGE</span>
+      </div>
+      <div class="pack-stage-progress"></div>
+    `;
+    const skipIntro = el('button','Skip intro',{type:'button',class:'pack-live-skip'});
+    skipIntro.addEventListener('click',() => {
+      reveal.dataset.skipIntro = 'true';
+      $('packLiveRevealClose').focus();
+    });
     const glass = reveal.querySelector('.pack-live-glass');
     glass.append(burst);
+    reveal.append(stage,skipIntro);
     reveal.querySelector('.pack-live-card').prepend(el('span','✦ Surprise unlocked!',{class:'pack-live-surprise'}));
     document.body.append(settings,toast,reveal);
     for (const [id,label] of Object.entries(themes)) $('packLiveTheme').append(el('option',label,{value:id}));
@@ -84,6 +117,7 @@
   function showReveal(event,preview) {
     if(ui.reveal.open || !Object.prototype.hasOwnProperty.call(themes,event.theme)) return false;
     ui.reveal.dataset.theme = event.theme;
+    delete ui.reveal.dataset.skipIntro;
     $('packLiveBy').textContent = preview ? 'PREVIEW • Only you can see this' : 'PACK LIVE EVENT • From '+event.sender_name;
     $('packLiveRevealTitle').textContent = themes[event.theme];
     $('packLiveRevealText').textContent = event.message;
