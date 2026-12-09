@@ -10,13 +10,13 @@
   };
   const available = () => !document.hidden && !options?.busy?.();
   const canAutoplay = () => available() && document.hasFocus() && !document.querySelector('dialog[open]');
-  let options, timer, pending, observer, skipped = new Set(), current, claimed, version = 0;
+  let options, timer, pending, observer, skipped = new Set(), current, claimed, version = 0, lastStatus = 0;
   let enabled = false, autoplay = false, owner = false, notices = [], changing = false, ui;
   function build() {
     if (ui) return;
     const access = $('packLiveEvents');
     const settings = el('dialog','',{class:'pack-live-dialog','aria-labelledby':'packLiveTitle'});
-    settings.innerHTML = '<h2 id="packLiveTitle">Live Events</h2><p>Play themed messages from the Pack owner. Events only display inside The Pack.</p><label class="pack-live-check"><input id="packLiveEnabled" type="checkbox"> Receive Live Event invitations</label><label class="pack-live-check"><input id="packLiveAutoplay" type="checkbox" aria-describedby="packLiveAutoplayNote" disabled> Autoplay Live Events</label><p id="packLiveAutoplayNote" class="pack-live-small">Play without asking each time while The Pack is in front. Themes may include a spider horror effect. Off by default.</p><form id="packLiveForm" hidden><fieldset><legend>Choose up to five contacts</legend><div id="packLiveTargets"></div></fieldset><label for="packLiveTheme">Theme</label><select id="packLiveTheme"></select><label for="packLiveMessage">Your message</label><textarea id="packLiveMessage" maxlength="240" rows="3" required placeholder="Type what appears on their screen"></textarea><p class="pack-live-small">Only selected contacts who opted in can receive this. Invitations expire in 15 minutes.</p><div class="pack-live-actions"><button type="button" id="packLivePreview">Preview on my screen</button><button type="submit" id="packLiveSend">Send event</button></div></form><p id="packLiveStatus" role="status"></p><button type="button" id="packLiveDone">Done</button>';
+    settings.innerHTML = '<h2 id="packLiveTitle">Live Events</h2><p>These choices follow your Pack account on every device. Live Events only display inside The Pack.</p><label class="pack-live-check"><input id="packLiveEnabled" type="checkbox"> Receive Live Event invitations</label><label class="pack-live-check"><input id="packLiveAutoplay" type="checkbox" aria-describedby="packLiveAutoplayNote" disabled> Autoplay Live Events</label><p id="packLiveAutoplayNote" class="pack-live-small">Play without asking each time while The Pack is in front. Themes may include a spider horror effect. Off by default.</p><form id="packLiveForm" hidden><fieldset><legend>Choose up to five contacts</legend><div id="packLiveTargets"></div></fieldset><label for="packLiveTheme">Theme</label><select id="packLiveTheme"></select><label for="packLiveMessage">Your message</label><textarea id="packLiveMessage" maxlength="240" rows="3" required placeholder="Type what appears on their screen"></textarea><p class="pack-live-small">Only selected contacts who opted in can receive this. Invitations expire in 15 minutes.</p><div class="pack-live-actions"><button type="button" id="packLivePreview">Preview on my screen</button><button type="submit" id="packLiveSend">Send event</button></div></form><p id="packLiveStatus" role="status"></p><button type="button" id="packLiveDone">Done</button>';
     const toast = el('aside','',{class:'pack-live-toast','aria-labelledby':'packLiveToastTitle'});
     toast.hidden = true;
     toast.innerHTML = '<div id="packLiveToastTitle" role="status"></div><div class="pack-live-actions"><button type="button" id="packLivePlay">Play reveal</button><button type="button" id="packLiveDismiss">Dismiss</button></div>';
@@ -80,7 +80,7 @@
     ui = {access,settings,toast,reveal};
     access.addEventListener('click',open);
     $('packLiveDone').addEventListener('click',() => settings.close());
-    settings.addEventListener('close',tick);
+    settings.addEventListener('close',() => tick());
     $('packLiveRevealClose').addEventListener('click',() => reveal.close());
     $('packLiveForm').addEventListener('submit',send);
     $('packLivePreview').addEventListener('click',() => {
@@ -113,10 +113,12 @@
     paintPreferences();
     say('');
     ui.settings.showModal();
+    tick(true);
   }
   function showReveal(event,preview) {
     if(ui.reveal.open || !Object.prototype.hasOwnProperty.call(themes,event.theme)) return false;
     ui.reveal.dataset.theme = event.theme;
+    ui.reveal.dataset.preview = String(preview);
     delete ui.reveal.dataset.skipIntro;
     $('packLiveBy').textContent = preview ? 'PREVIEW • Only you can see this' : 'PACK LIVE EVENT • From '+event.sender_name;
     $('packLiveRevealTitle').textContent = themes[event.theme];
@@ -197,20 +199,34 @@
     paint();
     rpc('dismiss',{p_id:event.id}).catch(() => {});
   }
-  async function tick() {
+  // A device that was signed in while disabled still has to notice an account change.
+  const recheck = () => tick(true);
+  async function tick(forceStatus = false) {
     paint();
-    if(!options || !enabled || changing || !available() || pending) return;
-    const own = options, generation = version, task = rpc('feed');
+    if(!options || changing || document.hidden || pending) return;
+    const checkStatus = !enabled || !!forceStatus;
+    if(!checkStatus && !available()) return;
+    if(!enabled && !forceStatus && Date.now()-lastStatus<30000) return;
+    if(checkStatus) lastStatus = Date.now();
+    const own = options, generation = version, task = rpc(checkStatus ? 'status' : 'feed');
     pending = task;
     const same = () => options === own && generation === version;
+    let becameEnabled = false;
     try {
       const result = await task;
-      if(!same() || !Array.isArray(result?.events)) return;
-      enabled = result.enabled === true;
+      if(!same() || typeof result?.enabled !== 'boolean') return;
+      becameEnabled = checkStatus && !enabled && result.enabled;
+      enabled = result.enabled;
       autoplay = enabled && result.autoplay === true;
       paintPreferences();
+      if(!enabled || !autoplay || (claimed && Date.parse(claimed.expires_at)<=Date.now())) claimed = null;
+      if(!enabled) {
+        notices = [];
+        skipped.clear();
+        if(ui.reveal.open && ui.reveal.dataset.preview !== 'true') ui.reveal.close();
+      }
+      if(checkStatus || !Array.isArray(result.events)) return;
       notices = result.events;
-      if(!autoplay || (claimed && Date.parse(claimed.expires_at)<=Date.now())) claimed = null;
       skipped = new Set([...skipped].filter(id => notices.some(row => row.id===id)));
       if(!autoplay || !canAutoplay()) return;
       if(!claimed) {
@@ -222,15 +238,20 @@
       }
       if(claimed && canAutoplay() && showReveal(claimed,false)) claimed = null;
     } catch { /* Optional feature: leave chats and calls unaffected. */ }
-    finally { if(pending === task) pending = null; paint(); }
+    finally {
+      if(pending === task) pending = null;
+      paint();
+      if(same() && becameEnabled) tick();
+    }
   }
   function stop() {
     options = null; ++version;
     clearInterval(timer);
     observer?.disconnect();
-    document.removeEventListener('visibilitychange',tick);
-    window.removeEventListener('focus',tick);
+    document.removeEventListener('visibilitychange',recheck);
+    window.removeEventListener('focus',recheck);
     pending = current = claimed = null;
+    lastStatus = 0;
     enabled = autoplay = owner = changing = false;
     skipped.clear(); notices = [];
     if(ui) {
@@ -247,6 +268,7 @@
   async function start(next) {
     stop(); build(); options = next;
     try {
+      lastStatus = Date.now();
       const result = await rpc('status');
       if(options !== next || typeof result?.enabled !== 'boolean') return;
       enabled = result.enabled;
@@ -255,9 +277,9 @@
       owner = result.owner === true;
       $('packLiveForm').hidden = !owner;
       ui.access.hidden = false;
-      document.addEventListener('visibilitychange',tick);
-      window.addEventListener('focus',tick);
-      observer = new MutationObserver(tick);
+      document.addEventListener('visibilitychange',recheck);
+      window.addEventListener('focus',recheck);
+      observer = new MutationObserver(() => tick());
       for(const id of ['callPanel','packWorkspace']) if($(id)) observer.observe($(id),{attributes:true,attributeFilter:['hidden','class']});
       timer = setInterval(tick,7500);
       tick();
