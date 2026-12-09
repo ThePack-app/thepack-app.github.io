@@ -7,9 +7,9 @@ const mod=(await import('@sparticuz/chromium')).default;
 const browser=await chromium.launch({executablePath:await mod.executablePath(),args:mod.args,headless:true});
 const root=process.cwd()+'/';
 const html=readFileSync(root+'index.html','utf8');
-assert.match(html,/pack-live-events\.js\?v=1.*app\.js\?v=live-events1/);
+assert.match(html,/pack-live-events\.js\?v=2.*app\.js\?v=live-events1/);
 assert.match(readFileSync(root+'app.js','utf8'),/PackLiveEvents\?\.start\(\{client:db/);
-for(const [name,width,height,owner,reduced] of [['Chromebook',1366,768,true,false],['phone',360,740,false,true],['phone landscape',667,375,false,false]]){
+for(const [name,width,height,owner,reduced,auto] of [['Chromebook',1366,768,true,false],['phone',360,740,false,true],['phone landscape',667,375,false,false],['autoplay phone',375,750,false,true,true],['autoplay Chromebook',1366,768,false,false,true]]){
  const page=await browser.newPage({viewport:{width,height},reducedMotion:reduced?'reduce':'no-preference'});
  page.setDefaultTimeout(5000);
  await page.route('**/*',route=> {
@@ -20,26 +20,28 @@ for(const [name,width,height,owner,reduced] of [['Chromebook',1366,768,true,fals
    return route.fulfill({status:404});
  });
  await page.goto('https://pack.test/');
- await page.evaluate(async({owner})=>{
+ await page.evaluate(async({owner,auto})=>{
   window.user={id:'fixture'};window.profile={display_name:'Test user'};
   for(const id of ['packBoot','auth','profileSetup','auroraMaintenance']) document.getElementById(id).hidden=true;
   document.getElementById('app').hidden=false;
   window.auroraStart();
-  const hit=()=>({id:'synthetic-event',theme:'glitch',sender_name:'Friend <b>not markup</b>',message:'<img src=x onerror=alert(1)> Read this!',expires_at:new Date(Date.now()+10000).toISOString()});
-  window.calls=[];let enabled=false,used=false;
+  const hit=()=>({id:'synthetic-event',theme:auto?'spider':'glitch',sender_name:'Friend <b>not markup</b>',message:'<img src=x onerror=alert(1)> Read this!',expires_at:new Date(Date.now()+10000).toISOString()});
+  window.calls=[];let enabled=false,autoplay=false,used=false;
   const client={async rpc(_fn,args){
     window.calls.push(args);
-    if(args.p_action==='status')return{data:{owner,enabled}};
-    if(args.p_action==='preference'){enabled=args.p_enabled;return{data:{enabled}};}
-    if(args.p_action==='inbox')return{data:enabled&&!used?[hit()]:[]};
+    if(args.p_action==='status')return{data:{owner,enabled,autoplay}};
+    if(args.p_action==='preference'){enabled=args.p_enabled;return{data:{enabled,autoplay}};}
+    if(args.p_action==='autoplay'){autoplay=args.p_enabled;return{data:{enabled,autoplay}};}
+    if(args.p_action==='feed')return{data:{enabled,autoplay,events:enabled&&!used?[hit()]:[]}};
+    if(args.p_action==='claim'){if(!autoplay||used)return{data:null};used=true;return{data:hit()};}
     if(args.p_action==='dismiss'){used=true;return{data:{}};}
     if(args.p_action==='send')return{data:{sent:1}};
     throw new Error();
   }};
   await window.PackLiveEvents.start({client,contacts:()=>[{id:'synthetic-contact',name:'Test contact'}],busy:()=>!document.getElementById('callPanel').hidden});
- },{owner});
+ },{owner,auto});
  await page.locator('.packAccountMenu summary').click();
- if(owner) await page.locator('#auroraApps').getByRole('button',{name:'Live Events'}).click();
+ if(width>720) await page.locator('#auroraApps').getByRole('button',{name:'Live Events'}).click();
  else await page.locator('#packLiveEvents').click();
  if(owner){
    await page.getByLabel('Test contact').check();
@@ -57,7 +59,30 @@ for(const [name,width,height,owner,reduced] of [['Chromebook',1366,768,true,fals
  }else{
    assert.equal(await page.locator('#packLiveForm').isVisible(),false);
    await page.getByLabel('Receive Live Event invitations').check();
-   await page.getByRole('button',{name:'Done'}).click();
+   assert.equal(await page.getByLabel('Autoplay Live Events').isChecked(),false);
+   if(auto){
+     await page.getByLabel('Autoplay Live Events').check();
+     await page.getByText('Autoplay is on.').waitFor();
+   }
+   if(auto && !reduced){
+     await page.evaluate(()=>document.getElementById('callPanel').hidden=false);
+     await page.locator('.pack-live-dialog').waitFor({state:'hidden'});
+     assert.equal(await page.locator('.pack-live-reveal').isVisible(),false);
+     assert.equal(await page.evaluate(()=>calls.some(a=>a.p_action==='claim')),false);
+     await page.evaluate(()=>document.getElementById('callPanel').hidden=true);
+   }else await page.getByRole('button',{name:'Done'}).click();
+   if(auto){
+     const reveal=page.locator('.pack-live-reveal');
+     await reveal.waitFor({timeout:10000});
+     assert.equal(await reveal.getAttribute('data-theme'),'spider');
+     assert.equal(await page.locator('.pack-live-spider').isVisible(),true);
+     assert.match(await page.locator('#packLiveRevealText').textContent(),/Read this/);
+     assert.equal(await page.getByRole('button',{name:'Play reveal'}).isVisible(),false);
+     assert.equal(await page.evaluate(()=>calls.filter(a=>a.p_action==='claim').length),1);
+     if(reduced)assert.equal(await page.locator('.pack-live-spider').evaluate(el=>getComputedStyle(el).animationName),'none');
+     await page.keyboard.press('Escape');
+     await reveal.waitFor({state:'hidden'});
+   } else {
    await page.getByRole('button',{name:'Play reveal'}).waitFor();
    assert.equal(await page.locator('.pack-live-reveal').isVisible(),false);
    await page.getByRole('button',{name:'Play reveal'}).click();
@@ -72,6 +97,7 @@ for(const [name,width,height,owner,reduced] of [['Chromebook',1366,768,true,fals
    await page.keyboard.press('Escape');
    await panel.waitFor({state:'hidden'});
    assert.equal(await page.getByRole('button',{name:'Play reveal'}).isVisible(),false);
+   }
  }
  await page.evaluate(()=>window.PackLiveEvents.stop());
  assert.equal(await page.locator('#packLiveEvents').isVisible(),false);
