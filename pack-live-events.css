@@ -1,0 +1,27 @@
+.pack-live-dialog,.pack-live-reveal,.pack-live-toast{box-sizing:border-box;color:#f2f7ff;background:#162333;border:1px solid #506b88;font-family:system-ui,sans-serif}
+.pack-live-dialog{width:min(31rem,calc(100% - 1.25rem));max-height:90vh;max-height:90dvh;padding:1rem;border-radius:1rem;overflow:auto}
+.pack-live-dialog h2{margin-top:0}.pack-live-dialog p{line-height:1.45}.pack-live-dialog fieldset{border:1px solid #506b88;border-radius:.5rem;margin:1rem 0;padding:.5rem}
+#packLiveTargets{max-height:10rem;overflow:auto}.pack-live-check{display:flex;align-items:center;gap:.65rem;min-height:42px;color:inherit}.pack-live-check input{width:1.25rem;height:1.25rem;flex:none}
+.pack-live-dialog select,.pack-live-dialog textarea{box-sizing:border-box;width:100%;display:block;margin:.3rem 0 .8rem;padding:.6rem;background:#101924;color:#f2f7ff;border:1px solid #6683a0;border-radius:.5rem;font:inherit}
+.pack-live-small{font-size:.875rem;color:#cdd7e4}.pack-live-actions{display:flex;flex-wrap:wrap;gap:.5rem}.pack-live-dialog button,.pack-live-toast button,.pack-live-reveal button{min-height:44px;border-radius:.55rem;padding:.35rem .8rem;background:#243951;color:#fff;border:1px solid #7794b4;cursor:pointer}
+#packLiveSend,#packLivePlay{background:#9df2da;color:#082323;font-weight:700}.pack-live-dialog button:focus-visible,.pack-live-toast button:focus-visible,.pack-live-reveal button:focus-visible{outline:3px solid #fcdd82;outline-offset:2px}
+.pack-live-toast[hidden],#packLiveForm[hidden],#packLiveEvents[hidden]{display:none!important}
+.pack-live-toast{position:fixed;z-index:1100;right:max(.6rem,env(safe-area-inset-right));top:max(.6rem,env(safe-area-inset-top));width:min(21rem,calc(100% - 1.2rem));padding:.7rem;border-radius:.8rem;box-shadow:0 8px 28px #0007;overflow-wrap:anywhere}.pack-live-toast .pack-live-actions{margin-top:.45rem}
+.pack-live-reveal{width:min(52rem,calc(100% - 1rem));height:min(32rem,calc(100% - 1rem));max-width:none;max-height:none;padding:0;border-radius:1rem;overflow:hidden;isolation:isolate;background:#121b2b}
+.pack-live-reveal::backdrop,.pack-live-dialog::backdrop{background:#040912b8}
+.pack-live-reveal[open]{display:grid;place-items:center}.pack-live-reveal button{position:absolute;z-index:2;top:.65rem;right:.65rem}
+.pack-live-card{z-index:1;width:min(32rem,calc(100% - 2rem));max-height:calc(100% - 5rem);margin-top:2.8rem;box-sizing:border-box;overflow:auto;text-align:center;padding:clamp(.85rem,4vw,2rem);border:1px solid #abc9e285;background:#091222e8;border-radius:1rem;overflow-wrap:anywhere}
+.pack-live-card small{letter-spacing:.07em;color:#a7f4df}.pack-live-card h2{margin:.35rem 0;font-size:clamp(1.7rem,7vw,3.4rem)}.pack-live-card p{white-space:pre-wrap;font-size:clamp(1rem,3vw,1.35rem);margin:.5rem 0}
+.pack-live-glass{position:absolute;inset:-2%;pointer-events:none;background:radial-gradient(ellipse at 45% 55%,#4e237d,#101526 73%)}
+.pack-live-glass svg{width:100%;height:100%;display:none;fill:none;stroke:#b1edfa;stroke-width:1.25;opacity:.72}
+[data-theme=glitch] .pack-live-glass{background:repeating-linear-gradient(178deg,#133953 0px,#133953 4px,#152b48 5px,#152b48 13px);animation:packLiveBreak .6s ease-out both}
+[data-theme=glitch] .pack-live-glass svg{display:block;animation:packLiveCracks .4s .21s both}
+[data-theme=glitch] .pack-live-card{animation:packLiveCard .48s .18s both}
+[data-theme=aurora] .pack-live-glass{background:radial-gradient(ellipse at 26% 25%,#5ccbae,#17486000 56%),radial-gradient(ellipse at 86% 69%,#805bcc,#264174 65%);animation:packLiveAurora 3s ease-in-out alternate 2}
+[data-theme=aurora] .pack-live-card,[data-theme=spotlight] .pack-live-card{animation:packLiveCard .45s ease-out both}
+[data-theme=spotlight] .pack-live-glass{background:radial-gradient(ellipse at 50% 0%,#b47330,#30243f 70%)}
+@keyframes packLiveBreak{0%{transform:translateX(-1%)}40%{transform:translateX(1%) skewX(-4deg)}70%{transform:translateX(-1%) skewX(3deg)}100%{transform:none}}
+@keyframes packLiveCracks{from{opacity:0;transform:scale(.94)}to{opacity:.72;transform:none}}
+@keyframes packLiveCard{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes packLiveAurora{to{transform:scale(1.15) translateX(-2%)}}
+@media(prefers-reduced-motion:reduce){.pack-live-reveal *{animation:none!important}}
