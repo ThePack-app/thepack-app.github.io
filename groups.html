@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded',function(){
   const byId=id=>document.getElementById(id);
   const panel=byId('gc49Panel'), drawer=byId('gcChatDrawer'), toggle=byId('gcChatToggle'), badge=byId('gcChatBadge'), list=byId('gcChatList'), form=byId('gcChatForm'), input=byId('gcChatInput'), sendButton=byId('gcChatSend'), status=byId('gcChatStatus'), alert=byId('gcChatAlert');
   if(!panel||!drawer||!toggle||!list||!form)return;
-  let context=null, seen=new Set(), unread=0, sending=false, lastSignature='', alertTimer=null;
+  let context=null, seen=new Set(), unread=0, sending=false, lastSignature='', alertTimer=null, blockedSession=false;
   const valid=()=>!!context&&!panel.hidden&&selected?.id===context.group&&me?.id===context.user&&membership.has(context.group);
   const writable=()=>valid()&&(!selected.announcement_only||selected.owner_id===context.user);
   function setUnread(value){
@@ -89,10 +89,12 @@ document.addEventListener('DOMContentLoaded',function(){
     list.replaceChildren(fragment);list.scrollTop=nearBottom?list.scrollHeight:oldTop;
   }
   function session(){
-    if(panel.hidden||!selected||!me||!membership.has(selected.id)){
+    if(panel.hidden||!selected||!me||!membership.has(selected.id)||(context&&!valid())){
+      blockedSession=!panel.hidden;
       if(context){context=null;seen.clear();setUnread(0);setOpen(false);input.value='';status.textContent='';list.replaceChildren();lastSignature='';alert.hidden=true;clearTimeout(alertTimer);}
       return;
     }
+    if(blockedSession)return;
     if(!context){
       context={group:selected.id,user:me.id};seen=new Set(rows.filter(m=>m.group_id===context.group).map(m=>m.id));setUnread(0);setOpen(false);status.textContent='';lastSignature='';
     }
@@ -122,6 +124,7 @@ document.addEventListener('DOMContentLoaded',function(){
   new MutationObserver(session).observe(panel,{attributes:true,attributeFilter:['hidden']});
   new MutationObserver(session).observe(byId('groupMessages'),{childList:true});
   new MutationObserver(session).observe(byId('groupText'),{attributes:true,attributeFilter:['disabled']});
+  new MutationObserver(session).observe(byId('groupChat'),{attributes:true,attributeFilter:['hidden']});
   window.addEventListener('online',()=>{if(context){status.textContent='Connection restored.';controls();}});
   session();
 });
