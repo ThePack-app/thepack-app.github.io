@@ -93,7 +93,16 @@ const server=http.createServer((req,res)=>{
   await page.locator('#genesisCommunityGroups').click();
   await page.locator('#packWorkspace').waitFor();
   assert.match(await page.locator('#packWorkspaceFrame').getAttribute('src'),/groups\.html\?embedded=1/);
-  assert.match(await page.locator('#packWorkspaceFrame').getAttribute('allow'),/camera 'none'/);
+  const frame = page.locator('#packWorkspaceFrame');
+  const workspacePolicy = (await frame.getAttribute('allow')).split(';').map(value=>value.trim()).filter(Boolean).sort();
+  assert.deepEqual(workspacePolicy, ["camera 'self'", "display-capture 'self'", "geolocation 'none'", "microphone 'self'"]);
+  await page.frameLocator('#packWorkspaceFrame').getByText('Workspace fixture').waitFor();
+  const permissions = await page.frameLocator('#packWorkspaceFrame').locator('html').evaluate(html=>{
+    const doc = html.ownerDocument;
+    const policy = doc.permissionsPolicy || doc.featurePolicy;
+    return ['camera','microphone','display-capture','geolocation'].map(feature=>policy?.allowsFeature(feature));
+  });
+  assert.deepEqual(permissions,[true,true,true,false]);
   await page.locator('#packWorkspaceClose').click();
   await page.locator('#packWorkspace').waitFor({state:'hidden'});
   await page.locator('#genesisCallsBtn').click();
@@ -181,7 +190,36 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('#messageForm').getAttribute('data-typing'),'true');
   assert.equal(await page.locator('#voiceNote').isVisible(),false);
   assert.deepEqual(errors,[]);
-  console.log('Browser smoke passed: communication-first start, ten themes, message style, navigation persistence, composer, launcher permissions and search.');
+  const signedOut = await browser.newContext({serviceWorkers:'block'});
+  try {
+   await signedOut.route('**/*',route=>{
+    const url = new URL(route.request().url());
+    if (url.hostname==='cdn.jsdelivr.net' && /\/supabase-js@[^/]+\/dist\/umd\/supabase\.js$/.test(url.pathname)) {
+      return route.fulfill({contentType:type['.js'],body:'window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:null}}),getUser:async()=>({data:{user:null}}),onAuthStateChange(){}}})};'});
+    }
+    if (url.origin!==origin) return route.abort();
+    if (url.pathname==='/config.js') return route.fulfill({contentType:type['.js'],body:'window.CONNECTHUB={url:location.origin,key:"fixture",iceServers:[]};'});
+    if (url.pathname==='/rest/v1/rpc/pack_aurora_status') return route.fulfill({json:{locked:false}});
+    return route.continue();
+   });
+   const gate = await signedOut.newPage();
+   for (const [width,height] of [[1280,800],[390,844],[844,390]]) {
+    await gate.setViewportSize({width,height});
+    await gate.goto(origin+'/index.html');
+    await gate.locator('#email').waitFor();
+    assert.equal(await gate.locator('#email').evaluate(el=>el.getBoundingClientRect().right<=window.innerWidth),true,'Sign-in email input is horizontally reachable');
+    for (const name of ['arena','fun','notifications','studio']) {
+     await gate.goto(origin+'/'+name+'.html');
+     const signIn = gate.locator('.packGateSignIn');
+     await signIn.waitFor();
+     assert.equal(await signIn.getAttribute('href'),'index.html');
+     assert.ok(await signIn.evaluate(el=>getComputedStyle(el).textDecorationLine.includes('underline')));
+     assert.equal(await signIn.evaluate(el=>{const rect=el.getBoundingClientRect();return rect.left>=0&&rect.right<=window.innerWidth;}),true,'Sign-in link is horizontally reachable');
+    }
+    console.log('Rendered sign-in and four app gates at '+width+'x'+height);
+   }
+  } finally { await signedOut.close(); }
+  console.log('Browser smoke passed: communication-first start, ten themes, message style, navigation persistence, composer, scoped iframe permissions, launcher and signed-out routes.');
   await context.close();
  } finally {if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
 })().catch(e=>{console.error(e);process.exitCode=1});
