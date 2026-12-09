@@ -1,0 +1,32 @@
+/* Flip edition: basic CSS for narrow legacy browsers. */
+html[data-flip] body {font:14px/1.35 Arial,sans-serif;background:#101820;color:#f4f8fc;overflow-x:hidden}
+html[data-flip] main,html[data-flip] .commandInner{width:auto;max-width:360px;margin:auto;padding:5px}
+html[data-flip] .commandInner img{width:25px;height:25px;margin-right:4px}
+html[data-flip] .commandBrand strong{font-size:17px}
+html[data-flip] .commandBrand small{font-size:11px}
+html[data-flip] #device,html[data-flip] .consoleHero,html[data-flip] .consoleIcon,html[data-flip] #contactDashboard,html[data-flip] #mirrorOpen,html[data-flip] #mirrorPanel,html[data-flip] #hostBanner,html[data-flip] #hostDetail,html[data-flip] #hostPanel,html[data-flip] #survey20Entrance,html[data-flip] #lionEntrance,html[data-flip] .navActions [data-pack-install-guide]{display:none!important}
+html[data-flip] section,html[data-flip] .panel,html[data-flip] .loginCard{padding:7px;margin:5px 0;border-radius:5px}
+html[data-flip] h1,html[data-flip] #view>h1{font-size:19px;margin:4px 0}
+html[data-flip] h2{font-size:16px;margin:5px 0}
+html[data-flip] h3{font-size:14px}
+html[data-flip] button,html[data-flip] .button,html[data-flip] input,html[data-flip] select,html[data-flip] textarea{font:inherit;min-height:28px;padding:4px 5px;margin:2px;border-radius:4px;max-width:100%;white-space:normal}
+html[data-flip] button:focus,html[data-flip] a:focus,html[data-flip] input:focus,html[data-flip] textarea:focus,html[data-flip] select:focus{outline:3px solid #ffdc70!important;outline-offset:-2px;background:#274a66;color:white}
+html[data-flip] .navTiles button,html[data-flip] #app[data-console-page] .navTiles button,html[data-flip] .navActions button{width:31%;min-height:29px;font-size:12px;padding:3px;margin:2px 1%;text-align:center}
+html[data-flip] .navActions{font-size:0;margin:2px 0}
+html[data-flip] .split,html[data-flip] .left,html[data-flip] .right{display:block;width:100%;padding:0;border:0}
+html[data-flip] .left .contactCard{min-height:35px}
+html[data-flip] .left .contactFilters button{font-size:12px;margin:2px}
+html[data-flip] .messages{height:145px;height:48vh;min-height:90px;padding:3px;overflow:auto}
+html[data-flip] .bubble{max-width:96%;font-size:13px;padding:5px;margin:4px 0}
+html[data-flip] .bubble.mine{margin-left:auto}
+html[data-flip] .bubble small,html[data-flip] .contactMeta{font-size:10px}
+html[data-flip] .bubble button{font-size:10px;min-height:24px;padding:2px}
+html[data-flip] textarea{min-height:42px;width:98%}
+html[data-flip] .pinpad button{width:29%;font-size:15px;min-height:30px}
+html[data-flip] .pinbox{font-size:20px;letter-spacing:4px}
+html[data-flip] .foot{font-size:11px}
+html[data-flip] #flipKeys{position:fixed;top:0;left:0;right:0;bottom:0;background:#132538;z-index:2147483647;padding:5px;overflow:auto}
+html[data-flip] #flipKeys button{width:18%;min-height:31px;margin:2px 1%;font-size:14px;padding:3px}
+html[data-flip] #flipKeys .flipWide{width:31%;font-size:11px}
+html[data-flip] #flipKeysPreview{display:block;min-height:22px;max-height:42px;overflow:auto;word-wrap:break-word;background:#0a1424;padding:4px}
+html[data-flip] .flipOpenKey{display:block}
