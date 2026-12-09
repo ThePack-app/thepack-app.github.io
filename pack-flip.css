@@ -4,7 +4,7 @@ html[data-flip] main,html[data-flip] .commandInner{width:auto;max-width:360px;ma
 html[data-flip] .commandInner img{width:25px;height:25px;margin-right:4px}
 html[data-flip] .commandBrand strong{font-size:17px}
 html[data-flip] .commandBrand small{font-size:11px}
-html[data-flip] #device,html[data-flip] .consoleHero,html[data-flip] .consoleIcon,html[data-flip] #contactDashboard,html[data-flip] #mirrorOpen,html[data-flip] #mirrorPanel,html[data-flip] #hostBanner,html[data-flip] #hostDetail,html[data-flip] #hostPanel,html[data-flip] #survey20Entrance,html[data-flip] #lionEntrance,html[data-flip] .navActions [data-pack-install-guide]{display:none!important}
+html[data-flip] #device,html[data-flip] .consoleHero,html[data-flip] .consoleIcon,html[data-flip] #contactDashboard,html[data-flip] #survey20Entrance,html[data-flip] #lionEntrance,html[data-flip] .navActions [data-pack-install-guide]{display:none!important}
 html[data-flip] section,html[data-flip] .panel,html[data-flip] .loginCard{padding:7px;margin:5px 0;border-radius:5px}
 html[data-flip] h1,html[data-flip] #view>h1{font-size:19px;margin:4px 0}
 html[data-flip] h2{font-size:16px;margin:5px 0}
@@ -30,3 +30,5 @@ html[data-flip] #flipKeys button{width:18%;min-height:31px;margin:2px 1%;font-si
 html[data-flip] #flipKeys .flipWide{width:31%;font-size:11px}
 html[data-flip] #flipKeysPreview{display:block;min-height:22px;max-height:42px;overflow:auto;word-wrap:break-word;background:#0a1424;padding:4px}
 html[data-flip] .flipOpenKey{display:block}
+
+html[data-flip] #hostBanner{font-size:12px;padding:4px;margin:3px 0}html[data-flip] #hostBanner small{font-size:10px}html[data-flip] #mirrorPanel video,html[data-flip] #mirrorPanel img,html[data-flip] #flipCallRoom video{max-width:100%;max-height:150px;display:block}html[data-flip] #flipCallRoom audio{width:100%;max-width:100%}html[data-flip] #flipIncoming{border:2px solid #ffdc70}html[data-flip] #flipCallRoom{border:2px solid #8acfff}html[data-flip] #hostPanel button,html[data-flip] #flipGroupCalls button{font-size:12px}html[data-flip] #mirrorPanel [hidden]{display:none!important}
