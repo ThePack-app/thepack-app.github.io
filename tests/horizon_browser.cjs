@@ -208,6 +208,7 @@ const server=http.createServer((req,res)=>{
     await gate.goto(origin+'/index.html');
     await gate.locator('#email').waitFor();
     assert.equal(await gate.locator('#email').evaluate(el=>el.getBoundingClientRect().right<=window.innerWidth),true,'Sign-in email input is horizontally reachable');
+    assert.equal(await gate.locator('#packYayuReverseToggle').evaluate(el=>el.hidden&&el.disabled),true,'Reverse replies are hidden when signed out');
     for (const name of ['arena','fun','notifications','studio']) {
      await gate.goto(origin+'/'+name+'.html');
      const signIn = gate.locator('.packGateSignIn');
@@ -218,6 +219,55 @@ const server=http.createServer((req,res)=>{
     }
     console.log('Rendered sign-in and four app gates at '+width+'x'+height);
    }
+   await gate.setViewportSize({width:390,height:844});
+   await gate.goto(origin+'/index.html');
+   await gate.locator('#email').waitFor();
+   await gate.evaluate(async ()=>{
+    user={id:'fixture-owner'};
+    peer={id:'fixture-partner'};
+    contacts=[peer,{id:'fixture-other'}];
+    window.__replyFixture={forward:true,reverse:false,writes:[]};
+    db={rpc:async (name,payload)=>{
+      const f=window.__replyFixture;
+      if(name==='pack_dev_snapshot151')return {data:{database:{},accounts:{},hourly:[]}};
+      if(name==='pack_bond_access')return {data:true};
+      if(name==='pack_bond_peer')return {data:'fixture-partner'};
+      if(name==='pack_yayu_settings'||name==='pack_yayu_reverse_settings'){
+        const direction=name==='pack_yayu_settings'?'forward':'reverse';
+        if(payload){f.writes.push([direction,payload.p_enabled]);f[direction]=payload.p_enabled;}
+        return {data:f[direction]};
+      }
+      throw Error('Unexpected fixture request '+name);
+    }};
+    await packOwnerFunInit(false);
+    if(!document.getElementById('packYayuReverseToggle').hidden)throw Error('Ordinary accounts must not see the reverse setting');
+    await packOwnerFunInit(true);
+    for(const id of ['auth','auroraMaintenance','packBoot','welcome']){const el=document.getElementById(id);if(el)el.hidden=true;}
+    document.getElementById('app').hidden=false;
+    document.getElementById('app').classList.add('chatOpen');
+    document.getElementById('chat').hidden=false;
+    document.getElementById('genesisChatTools').open=true;
+   });
+   const reverse=gate.locator('#packYayuReverseToggle'),forward=gate.locator('#packYayuToggle');
+   await reverse.waitFor();
+   assert.equal(await reverse.getAttribute('aria-pressed'),'false');
+   assert.equal(await forward.getAttribute('aria-pressed'),'true');
+   assert.equal(await reverse.evaluate(el=>{const b=el.getBoundingClientRect();return el.closest('#genesisChatTools')?.open&&b.left>=0&&b.right<=innerWidth}),true);
+   gate.once('dialog',dialog=>dialog.dismiss());
+   await reverse.click();
+   assert.deepEqual(await gate.evaluate(()=>window.__replyFixture.writes),[]);
+   gate.once('dialog',dialog=>dialog.accept());
+   await reverse.click();
+   await gate.waitForFunction(()=>document.getElementById('packYayuReverseToggle').getAttribute('aria-pressed')==='true');
+   assert.equal(await forward.getAttribute('aria-pressed'),'true');
+   await reverse.click();
+   await gate.waitForFunction(()=>document.getElementById('packYayuReverseToggle').getAttribute('aria-pressed')==='false');
+   assert.deepEqual(await gate.evaluate(()=>window.__replyFixture.writes),[['reverse',true],['reverse',false]]);
+   await gate.evaluate(()=>{peer=contacts[1];packOwnerFunPaint();});
+   assert.equal(await reverse.evaluate(el=>el.hidden&&el.disabled),true);
+   await gate.evaluate(()=>{user=null;packOwnerFunReset();});
+   assert.equal(await reverse.evaluate(el=>el.hidden&&el.disabled),true);
+   console.log('Owner reverse auto-reply: signed-out and ordinary-account hidden; phone toggle, consent, independent settings and contact scope passed.');
   } finally { await signedOut.close(); }
   console.log('Browser smoke passed: communication-first start, ten themes, message style, navigation persistence, composer, scoped iframe permissions, launcher and signed-out routes.');
   await context.close();
