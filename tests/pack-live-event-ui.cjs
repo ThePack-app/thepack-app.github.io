@@ -7,7 +7,7 @@ const mod=(await import('@sparticuz/chromium')).default;
 const browser=await chromium.launch({executablePath:await mod.executablePath(),args:mod.args,headless:true});
 const root=process.cwd()+'/';
 const html=readFileSync(root+'index.html','utf8');
-assert.match(html,/pack-live-events\.js\?v=4.*app\.js\?v=live-events1/);
+assert.match(html,/pack-live-events\.js\?v=account-sync1.*app\.js\?v=live-events1/);
 assert.match(readFileSync(root+'app.js','utf8'),/PackLiveEvents\?\.start\(\{client:db/);
 for(const [name,width,height,owner,reduced,auto] of [['Chromebook',1366,768,true,false],['phone',360,740,false,true],['phone landscape',667,375,false,false],['autoplay phone',375,750,false,true,true],['autoplay Chromebook',1366,768,false,false,true]]){
  const page=await browser.newPage({viewport:{width,height},reducedMotion:reduced?'reduce':'no-preference'});
@@ -139,5 +139,48 @@ for(const [name,width,height,owner,reduced,auto] of [['Chromebook',1366,768,true
  await page.close();
  console.log('Pass: '+name);
 }
+// Two actual browser contexts share one synthetic account service, with no local setting reuse.
+const account={enabled:false,autoplay:false};
+const preferenceBackend=({p_action,p_enabled})=>{
+  if(p_action==='preference'){account.enabled=p_enabled;if(!p_enabled)account.autoplay=false;}
+  if(p_action==='autoplay'&&account.enabled)account.autoplay=p_enabled;
+  return {data:{...account,owner:false,events:[]}};
+};
+const modern=await browser.newPage();
+await modern.exposeFunction('settingsBackend',preferenceBackend);
+await modern.setContent('<button id="packLiveEvents" hidden>Live Events</button>');
+await modern.addStyleTag({path:root+'pack-live-events.css'});
+await modern.addScriptTag({path:root+'pack-live-events.js'});
+await modern.evaluate(()=>window.PackLiveEvents.start({client:{rpc:(_name,p)=>window.settingsBackend(p)},contacts:()=>[]}));
+await modern.locator('#packLiveEvents').click();
+assert.equal(await modern.getByLabel('Autoplay Live Events').isChecked(),false);
+await modern.getByRole('button',{name:'Done'}).click();
+
+const lite=await browser.newPage();
+for(const file of ['flip','console']){
+  const html=readFileSync(root+file+'.html','utf8');
+  assert.match(html,/pack-live-account-lite\.js\?v=1.*messages\.js\?v=live-account1/);
+  assert.match(readFileSync(root+'pack-'+file+'-messages.js','utf8'),/PackLiveAccountLite\.mount\(v,function\(payload,cb\)\{rpc\('pack_live_event',payload,cb\)/);
+}
+await lite.exposeFunction('settingsBackend',preferenceBackend);
+await lite.setContent('<main id="settings"></main>');
+await lite.addScriptTag({path:root+'pack-live-account-lite.js'});
+await lite.evaluate(()=>window.PackLiveAccountLite.mount(document.querySelector('main'),(p,cb)=>window.settingsBackend(p).then(r=>cb(null,r.data)),()=>true));
+await lite.getByRole('button',{name:'Receive Live Events: Off',exact:true}).click();
+await lite.getByRole('button',{name:'Autoplay Live Events: Off',exact:true}).click();
+await lite.getByRole('button',{name:'Autoplay Live Events: On',exact:true}).waitFor();
+
+await modern.bringToFront();
+await modern.locator('#packLiveEvents').click();
+await modern.waitForFunction(()=>document.getElementById('packLiveAutoplay').checked);
+assert.equal(await modern.getByLabel('Receive Live Event invitations').isChecked(),true);
+await modern.getByLabel('Receive Live Event invitations').uncheck();
+await modern.getByText('Live Event invitations are off.').waitFor();
+await lite.bringToFront();
+await lite.getByRole('button',{name:'Refresh Live Event settings'}).click();
+await lite.getByRole('button',{name:'Receive Live Events: Off',exact:true}).waitFor();
+assert.equal(await lite.getByRole('button',{name:'Autoplay Live Events: Off',exact:true}).isDisabled(),true);
+await lite.close();await modern.close();
+console.log('Pass: two devices share current Live Event settings without reloading or local transmission.');
 await browser.close();
 })().catch(e=>{console.error(e);process.exit(1);});
