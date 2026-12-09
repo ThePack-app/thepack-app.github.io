@@ -69,8 +69,8 @@
   }
 
   check();
-  setInterval(check, document.documentElement.hasAttribute('data-flip') ? 180000 : 15000);
+  if (!document.documentElement.hasAttribute('data-flip')) setInterval(check, 15000);
   document.addEventListener('visibilitychange', function () {
-    if (!document.hidden) check();
+    if (!document.hidden && !document.documentElement.hasAttribute('data-flip')) check();
   });
 })();
