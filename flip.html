@@ -15,13 +15,6 @@
   <link rel="stylesheet" href="pack-console.css?v=ps4-1">
   <link rel="stylesheet" href="pack-flip.css?v=1">
   <script src="config.js?v=console1"></script>
-  <script defer src="pack-lion403.js?v=40.3"></script>
-  <script defer src="pack-friend50.js?v=support151"></script>
-  <script defer src="pack-survey20.js?v=1"></script>
-  <script defer src="pack-flip-messages.js?v=1"></script>
-  <script defer src="aurora-maintenance.js?v=console1"></script>
-  <script defer src="pack-install-guide.js?v=1"></script>
-  <script defer src="pack-flip-keyboard.js?v=1"></script>
 </head>
 <body>
   <header class="commandHeader">
@@ -154,5 +147,14 @@
     <p class="foot">Use arrow keys to move and OK to select. Open Keyboard to type. Lock when finished.</p>
   </main>
 <button id="lionEntrance" type="button" aria-label="Lion" hidden><img src="console-assets/lion.png" alt=""></button><section id="lionRoom" role="dialog" aria-modal="true" aria-labelledby="lionTitle" hidden><div class="lionWindow"><div class="lionTop"><button id="lionLock" type="button">Lock &amp; close</button><span class="lionKicker">JUST US · 14</span><h2 id="lionTitle">The Lion's Den</h2><p>Our own little corner of the world.</p></div><button id="lionOlder" type="button">Older messages</button><div id="lionMessages" role="log" aria-label="Private messages"></div><form id="lionForm"><label for="lionInput">Message</label><textarea id="lionInput" maxlength="4000" rows="2" placeholder="Write to your person…"></textarea><button id="lionSend" type="submit">Send</button></form><p id="lionStatus" role="status"></p><p class="lionFoot">Locks after 15 minutes, when you leave the page, or when you select Lock &amp; close. Access is restricted to the two Our Den members. Not end-to-end encrypted.</p></div></section><section id="friend50Panel" hidden role="dialog" aria-modal="true" aria-label="Contacts"><div><button id="friend50Close" type="button">Close</button><h1>Friends &amp; requests</h1><p>Wyatt is the default administrator contact when your account is approved. You can remove this connection. New accounts are connected only to the administrator. Existing friendships are preserved.</p><form id="friend50Form"><label>Username<input id="friend50Username" required maxlength="24" pattern="[A-Za-z0-9_]{3,24}" autocapitalize="none"></label><button type="submit">Send friend request</button></form><button id="friend50Refresh" type="button">Refresh requests</button><p id="friend50Status" role="status"></p><div id="friend50List"></div></div></section><button id="survey20Entrance" type="button" hidden>Help shape The Pack 2.0 · Survey</button><section id="survey20Panel" hidden role="dialog" aria-modal="true" aria-label="Pack 2.0 survey"><div><button id="survey20Close" type="button">Close</button><small>COMMUNITY CONSULTATION</small><h1>Help shape The Pack 2.0</h1><p>About two minutes. Your name and answers will be visible to the administrator, not other members. No private messages are collected.</p><p id="survey20Progress"></p><div id="survey20Track"><div id="survey20Bar"></div></div><div id="survey20Question"></div><button id="survey20Back" type="button">Back</button><button id="survey20Next" type="button">Next</button><p id="survey20Status" role="status"></p></div></section><section id="auroraMaintenance" role="dialog" aria-modal="true" aria-labelledby="auroraMaintenanceTitle"><div class="auroraGateCard"><img src="genesis-192.png?v=dev5" alt="The Pack"><small>THE PACK · PROJECT HORIZON</small><h1 id="auroraMaintenanceTitle">We're getting an upgrade.</h1><p>We're improving the Pack across every device. Your accounts, conversations and memories are safe.</p><div class="auroraGateNote"><strong>Maintenance mode</strong><p id="auroraMaintenanceStatus" role="status">Member access is temporarily paused. Only the administrator can sign in.</p></div><button id="auroraMaintenanceLogin" type="button">Administrator sign-in</button><p>Access will return when the administrator approves reopening.</p></div></section>
+<script>document.getElementById('loginError').textContent='Loading lightweight sign-in...';document.getElementById('loginButton').disabled=true;</script>
+<script src="pack-lion403.js?v=40.3"></script>
+<script src="pack-friend50.js?v=support151"></script>
+<script src="pack-survey20.js?v=1"></script>
+<script src="pack-flip-messages.js?v=2"></script>
+<script src="aurora-maintenance.js?v=console1"></script>
+<script src="pack-install-guide.js?v=1"></script>
+<script src="pack-flip-keyboard.js?v=1"></script>
+<script>(function(){var b=document.getElementById('loginButton'),e=document.getElementById('loginError');if(!window.packFlipReady){e.textContent='Lightweight sign-in could not start. Reload this page. Check HTTPS and JavaScript support.';b.disabled=true;}else{b.disabled=false;if(e.textContent==='Loading lightweight sign-in...')e.textContent='';}})();</script>
 </body>
 </html>
