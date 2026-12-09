@@ -33,7 +33,7 @@
   };
 
   function check() {
-    if (busy || !window.CONNECTHUB) return;
+    if (busy || !window.CONNECTHUB || (document.documentElement.hasAttribute('data-flip') && document.hidden)) return;
     busy = true;
     var request = new XMLHttpRequest();
 
@@ -69,7 +69,7 @@
   }
 
   check();
-  setInterval(check, 15000);
+  setInterval(check, document.documentElement.hasAttribute('data-flip') ? 180000 : 15000);
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden) check();
   });
