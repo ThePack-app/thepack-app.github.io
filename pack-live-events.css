@@ -15,7 +15,7 @@
 .pack-live-glass{position:absolute;inset:-2%;pointer-events:none;background:radial-gradient(ellipse at 45% 55%,#4e237d,#101526 73%)}
 .pack-live-glass svg{width:100%;height:100%;display:none;fill:none;stroke:#b1edfa;stroke-width:1.25;opacity:.72}
 [data-theme=glitch] .pack-live-glass{background:repeating-linear-gradient(178deg,#133953 0px,#133953 4px,#152b48 5px,#152b48 13px);animation:packLiveBreak .6s ease-out both}
-[data-theme=glitch] .pack-live-glass svg{display:block;animation:packLiveCracks .4s .21s both}
+[data-theme=glitch] .pack-live-glass svg:not(.pack-live-spider){display:block;animation:packLiveCracks .4s .21s both}
 [data-theme=glitch] .pack-live-card{animation:packLiveCard .48s .18s both}
 [data-theme=aurora] .pack-live-glass{background:radial-gradient(ellipse at 26% 25%,#5ccbae,#17486000 56%),radial-gradient(ellipse at 86% 69%,#805bcc,#264174 65%);animation:packLiveAurora 3s ease-in-out alternate 2}
 [data-theme=aurora] .pack-live-card,[data-theme=spotlight] .pack-live-card{animation:packLiveCard .45s ease-out both}
@@ -25,3 +25,9 @@
 @keyframes packLiveCard{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes packLiveAurora{to{transform:scale(1.15) translateX(-2%)}}
 @media(prefers-reduced-motion:reduce){.pack-live-reveal *{animation:none!important}}
+[data-theme=spider] .pack-live-glass{background:radial-gradient(ellipse at 65% 28%,#512838,#1a1022 54%,#080810 84%)}
+[data-theme=spider] .pack-live-glass::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 10deg at 18% 0%,#af839544 0deg 1deg,transparent 1deg 27deg),repeating-radial-gradient(circle at 18% 0%,transparent 0 32px,#af839544 33px,transparent 35px 51px);mask-image:linear-gradient(136deg,black,transparent 60%)}
+[data-theme=spider] .pack-live-card{border-color:#d587934d;animation:packLiveCard .65s .75s both}
+[data-theme=spider] .pack-live-card small{color:#f0a9a6}
+[data-theme=spider] .pack-live-glass .pack-live-spider{display:block;position:absolute;left:7%;top:8%;width:clamp(6rem,31vw,13rem);height:auto;opacity:1;filter:drop-shadow(0 0 8px #cd62725c);transform:rotate(-12deg);animation:packLiveSpider 1.55s cubic-bezier(.18,.72,.28,1) both}
+@keyframes packLiveSpider{0%{transform:translate(-115%,-55%) rotate(36deg)}33%{transform:translate(-70%,-14%) rotate(18deg)}65%{transform:translate(-24%,12%) rotate(-19deg)}100%{transform:rotate(-12deg)}}
