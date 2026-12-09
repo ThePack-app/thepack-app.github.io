@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" data-pack-skin data-flip>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a1424">
+  <title>The Pack · Flip Phone Edition</title>
+  <link rel="icon" type="image/png" href="genesis-192.png?v=dev5">
+  <link rel="stylesheet" href="pack-lion403.css?v=40.3">
+  <link rel="stylesheet" href="pack-friend50.css?v=50">
+  <link rel="stylesheet" href="pack-survey20.css?v=1">
+  <link rel="stylesheet" href="aurora-maintenance.css?v=moon151">
+  <link rel="stylesheet" href="pack-install-guide.css?v=1">
+  <link rel="stylesheet" href="pack-responsive152.css?v=genesis5">
+  <link rel="stylesheet" href="pack-console.css?v=ps4-1">
+  <link rel="stylesheet" href="pack-flip.css?v=1">
+  <script src="config.js?v=console1"></script>
+  <script defer src="pack-lion403.js?v=40.3"></script>
+  <script defer src="pack-friend50.js?v=support151"></script>
+  <script defer src="pack-survey20.js?v=1"></script>
+  <script defer src="pack-flip-messages.js?v=1"></script>
+  <script defer src="aurora-maintenance.js?v=console1"></script>
+  <script defer src="pack-install-guide.js?v=1"></script>
+  <script defer src="pack-flip-keyboard.js?v=1"></script>
+</head>
+<body>
+  <header class="commandHeader">
+    <div class="commandInner">
+      <img src="genesis-192.png?v=dev5" alt="" width="48" height="48">
+      <div class="commandBrand">
+        <strong>The Pack</strong>
+        <small>Flip Phone Edition</small>
+      </div>
+      <span id="device">Flip phone</span>
+    </div>
+  </header>
+  <main>
+    <div id="login" class="narrow">
+      <section class="loginCard">
+        <div id="pinPanel" hidden>
+          <h1>Unlock The Pack</h1>
+          <p>Enter your six-digit device PIN.</p>
+          <form id="pinForm">
+            <input id="pinEntry" type="password" maxlength="6" inputmode="numeric" class="pinbox" autocomplete="off" aria-label="PIN">
+            <div class="pinpad">
+              <button type="button" data-pin="1">1</button>
+              <button type="button" data-pin="2">2</button>
+              <button type="button" data-pin="3">3</button>
+              <button type="button" data-pin="4">4</button>
+              <button type="button" data-pin="5">5</button>
+              <button type="button" data-pin="6">6</button>
+              <button type="button" data-pin="7">7</button>
+              <button type="button" data-pin="8">8</button>
+              <button type="button" data-pin="9">9</button>
+              <button type="button" data-pin="clear">Clear</button>
+              <button type="button" data-pin="0">0</button>
+              <button type="button" data-pin="back">Back</button>
+            </div>
+            <button id="pinUnlock" class="primaryButton" type="submit">Unlock</button>
+          </form>
+          <p id="pinError" class="error" role="alert"></p>
+          <button type="button" id="passwordInstead">Use password instead</button>
+        </div>
+        <div id="passwordPanel">
+          <h1>Sign in to The Pack</h1>
+          <p>Use your Pack username and password.</p>
+          <form id="loginForm">
+            <label>Username <input id="username" required maxlength="24" autocomplete="username" autocapitalize="none"></label>
+            <label>Password <input type="password" id="password" required autocomplete="current-password"></label>
+            <button id="loginButton" class="primaryButton" type="submit">Sign in</button>
+          </form>
+          <p class="error" id="loginError" role="alert"></p>
+          <button id="pinBack" type="button" hidden>Back to PIN</button>
+        </div>
+        <div class="loginLinks">
+          <button type="button" data-pack-install-guide>Bookmark guide</button>
+          <a class="button" href="console-check.html">Browser diagnostics</a>
+          <a class="button" href="index.html?desktop=1">Standard edition</a>
+        </div>
+      </section>
+    </div>
+
+    <div id="app" hidden>
+      <div class="consoleHero">
+        <h1 id="auroraConsoleGreeting">Welcome to The Pack</h1>
+      </div>
+      <nav class="nav" aria-label="Console navigation">
+        <div class="navTiles">
+          <button type="button" data-page="home"><span class="consoleIcon" data-icon="home" aria-hidden="true"></span>Home</button>
+          <button type="button" data-page="direct"><span class="consoleIcon" data-icon="messages" aria-hidden="true"></span>Messages</button>
+          <button type="button" data-page="groups"><span class="consoleIcon" data-icon="groups" aria-hidden="true"></span>Groups</button>
+          <button type="button" data-page="saved"><span class="consoleIcon" data-icon="saved" aria-hidden="true"></span>Saved</button>
+          <button type="button" data-page="calls"><span class="consoleIcon" data-icon="calls" aria-hidden="true"></span>Recent calls</button>
+          <button type="button" data-page="alerts"><span class="consoleIcon" data-icon="alerts" aria-hidden="true"></span>Unread <span id="unread"></span></button>
+        </div>
+        <div class="navActions">
+          <button id="friend50Open" type="button"><span class="consoleIcon" data-icon="friends" aria-hidden="true"></span>Add friends</button>
+          <button type="button" data-page="settings"><span class="consoleIcon" data-icon="settings" aria-hidden="true"></span>Settings / PIN</button>
+          <button type="button" data-pack-install-guide><span class="consoleIcon" data-icon="download" aria-hidden="true"></span>Bookmark guide</button>
+          <button id="lock" type="button"><span class="consoleIcon" data-icon="lock" aria-hidden="true"></span>Lock</button>
+          <button id="logout" type="button"><span class="consoleIcon" data-icon="signout" aria-hidden="true"></span>Sign out</button>
+        </div>
+      </nav>
+
+      <section id="contactDashboard" class="contactDashboard" aria-labelledby="contactsTitle">
+        <div class="dashTitle">
+          <button id="dashRefresh" type="button">Refresh contacts</button>
+          <h2 id="contactsTitle">Contacts</h2>
+          <small id="dashSync">Connecting to account...</small>
+        </div>
+        <div class="dashTiles">
+          <button id="dashDirect" type="button"><strong id="directUnread">0</strong>Unread direct</button>
+          <button id="dashGroups" type="button"><strong id="groupUnread">0</strong>Unread groups</button>
+          <button id="dashOnline" type="button"><strong id="onlineCount">0</strong>Active now</button>
+          <button id="dashFavorites" type="button"><strong id="favoriteCount">0</strong>Favorites</button>
+        </div>
+      </section>
+
+      <button id="hostBanner" class="hostBanner" type="button" aria-expanded="false" aria-controls="hostDetail">
+        <span class="consoleIcon" data-icon="host" aria-hidden="true"></span>
+        <span id="hostBannerClock"></span>
+        <strong id="hostBannerTitle">Checking Chromebook call host...</strong>
+        <small id="hostBannerSub">Open call controls</small>
+      </button>
+      <div id="hostDetail" class="panel" hidden></div>
+      <button id="mirrorOpen" type="button" disabled><span class="consoleIcon" data-icon="video" aria-hidden="true"></span>Video Companion</button>
+
+      <section id="mirrorPanel" class="panel" hidden>
+        <h2>Video Companion</h2>
+        <p id="mirrorStatus" role="status">Video only - sound on Chromebook</p>
+        <div class="mirrorStage">
+          <video id="mirrorVideo" autoplay muted playsinline hidden></video>
+          <img id="mirrorImage" alt="Temporary video frame" hidden>
+        </div>
+        <label>Video mode
+          <select id="mirrorMode">
+            <option value="auto">Automatic fallback (recommended)</option>
+            <option value="rtc">Live WebRTC video</option>
+            <option value="images">Compatibility images</option>
+            <option value="low">Low bandwidth images</option>
+          </select>
+        </label>
+        <button id="mirrorRetry" type="button">Retry / Auto</button>
+        <button id="mirrorPlay" type="button">Play video</button>
+        <button id="mirrorFull" type="button">Fullscreen / window</button>
+        <button id="mirrorClose" type="button">Close video</button>
+        <small>Automatic video requires your partner's permission. Close the viewer to pause it for this call.</small>
+      </section>
+
+      <button id="consoleNotice41" type="button" hidden></button>
+      <div id="view"></div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </div>
+    <p class="foot">Use arrow keys to move and OK to select. Open Keyboard to type. Lock when finished.</p>
+  </main>
+<button id="lionEntrance" type="button" aria-label="Lion" hidden><img src="console-assets/lion.png" alt=""></button><section id="lionRoom" role="dialog" aria-modal="true" aria-labelledby="lionTitle" hidden><div class="lionWindow"><div class="lionTop"><button id="lionLock" type="button">Lock &amp; close</button><span class="lionKicker">JUST US · 14</span><h2 id="lionTitle">The Lion's Den</h2><p>Our own little corner of the world.</p></div><button id="lionOlder" type="button">Older messages</button><div id="lionMessages" role="log" aria-label="Private messages"></div><form id="lionForm"><label for="lionInput">Message</label><textarea id="lionInput" maxlength="4000" rows="2" placeholder="Write to your person…"></textarea><button id="lionSend" type="submit">Send</button></form><p id="lionStatus" role="status"></p><p class="lionFoot">Locks after 15 minutes, when you leave the page, or when you select Lock &amp; close. Access is restricted to the two Our Den members. Not end-to-end encrypted.</p></div></section><section id="friend50Panel" hidden role="dialog" aria-modal="true" aria-label="Contacts"><div><button id="friend50Close" type="button">Close</button><h1>Friends &amp; requests</h1><p>Wyatt is the default administrator contact when your account is approved. You can remove this connection. New accounts are connected only to the administrator. Existing friendships are preserved.</p><form id="friend50Form"><label>Username<input id="friend50Username" required maxlength="24" pattern="[A-Za-z0-9_]{3,24}" autocapitalize="none"></label><button type="submit">Send friend request</button></form><button id="friend50Refresh" type="button">Refresh requests</button><p id="friend50Status" role="status"></p><div id="friend50List"></div></div></section><button id="survey20Entrance" type="button" hidden>Help shape The Pack 2.0 · Survey</button><section id="survey20Panel" hidden role="dialog" aria-modal="true" aria-label="Pack 2.0 survey"><div><button id="survey20Close" type="button">Close</button><small>COMMUNITY CONSULTATION</small><h1>Help shape The Pack 2.0</h1><p>About two minutes. Your name and answers will be visible to the administrator, not other members. No private messages are collected.</p><p id="survey20Progress"></p><div id="survey20Track"><div id="survey20Bar"></div></div><div id="survey20Question"></div><button id="survey20Back" type="button">Back</button><button id="survey20Next" type="button">Next</button><p id="survey20Status" role="status"></p></div></section><section id="auroraMaintenance" role="dialog" aria-modal="true" aria-labelledby="auroraMaintenanceTitle"><div class="auroraGateCard"><img src="genesis-192.png?v=dev5" alt="The Pack"><small>THE PACK · PROJECT HORIZON</small><h1 id="auroraMaintenanceTitle">We're getting an upgrade.</h1><p>We're improving the Pack across every device. Your accounts, conversations and memories are safe.</p><div class="auroraGateNote"><strong>Maintenance mode</strong><p id="auroraMaintenanceStatus" role="status">Member access is temporarily paused. Only the administrator can sign in.</p></div><button id="auroraMaintenanceLogin" type="button">Administrator sign-in</button><p>Access will return when the administrator approves reopening.</p></div></section>
+</body>
+</html>
