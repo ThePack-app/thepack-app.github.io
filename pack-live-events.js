@@ -8,15 +8,12 @@
     for (const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
     return node;
   };
-  const button = (label, id) => el('button',label,{id,type:'button'});
   const available = () => !document.hidden && !options?.busy?.();
   let options, timer, pending, observer, skipped = new Set(), current, version = 0;
   let enabled = false, owner = false, notices = [], changing = false, ui;
   function build() {
     if (ui) return;
-    const access = button('Live Events','packLiveEvents');
-    access.hidden = true;
-    $('changePassword').after(access);
+    const access = $('packLiveEvents');
     const settings = el('dialog','',{class:'pack-live-dialog','aria-labelledby':'packLiveTitle'});
     settings.innerHTML = '<h2 id="packLiveTitle">Live Events</h2><p>Play themed messages from the Pack owner. Events stay inside The Pack and never play on their own.</p><label class="pack-live-check"><input id="packLiveEnabled" type="checkbox"> Receive Live Event invitations</label><form id="packLiveForm" hidden><fieldset><legend>Choose up to five contacts</legend><div id="packLiveTargets"></div></fieldset><label for="packLiveTheme">Theme</label><select id="packLiveTheme"></select><label for="packLiveMessage">Your message</label><textarea id="packLiveMessage" maxlength="240" rows="3" required placeholder="Type what appears on their screen"></textarea><p class="pack-live-small">Only selected contacts who opted in can receive this. Invitations expire in 15 minutes.</p><div class="pack-live-actions"><button type="button" id="packLivePreview">Preview on my screen</button><button type="submit" id="packLiveSend">Send event</button></div></form><p id="packLiveStatus" role="status"></p><button type="button" id="packLiveDone">Done</button>';
     const toast = el('aside','',{class:'pack-live-toast','aria-labelledby':'packLiveToastTitle'});
