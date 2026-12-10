@@ -2,7 +2,7 @@
 /* Shared Harbor chrome for live Pack pages shown in the app. Media/game content keeps its own art. */
 html[data-harbor-site][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) {
  --harbor-paper:#f9f5ea;--harbor-inbox:#f1ead9;--harbor-white:#fffdf6;
- --harbor-ink:#152c35;--harbor-quiet:#435b61;--harbor-rule:#c8c0ad;
+ --harbor-ink:#152c35;--harbor-quiet:#4e6167;--harbor-rule:#c8c0ad;
  --harbor-mint:#dce9de;--harbor-focus:#14685d;--harbor-rust:#a63d23;
  --harbor-accent-text:#fff8ed;--harbor-link:#155c54;--harbor-soft-pressed:#e6eee4;
  --harbor-shade:#132a32a6;--harbor-notice:#e8e8d7;
@@ -72,4 +72,3 @@ html[data-harbor-site][data-harbor-tone]:is([data-genesis-theme=genesis],:not([d
  --ps-bg:#142b35;--ps-panel:#203b45;--ps-raised:#25454f;--ps-text:#fff4e3;--ps-muted:#c5d6d5;--ps-line:#577782;
  --ps-green:#a6dec6;--ps-on:#132a31;--au-text:#fff4e3;--au-muted:#c5d6d5;
 }
-
