@@ -72,3 +72,17 @@ html[data-harbor-site][data-harbor-tone]:is([data-genesis-theme=genesis],:not([d
  --ps-bg:#142b35;--ps-panel:#203b45;--ps-raised:#25454f;--ps-text:#fff4e3;--ps-muted:#c5d6d5;--ps-line:#577782;
  --ps-green:#a6dec6;--ps-on:#132a31;--au-text:#fff4e3;--au-muted:#c5d6d5;
 }
+
+/* Foreground alerts follow Harbor; the OS still draws native push notifications. */
+html[data-harbor-site=app][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body #notice:not(:empty){
+ z-index:30;box-sizing:border-box;max-width:min(420px,calc(100vw - 24px));
+ bottom:calc(16px + env(safe-area-inset-bottom,0px));
+ background:var(--harbor-white,#fffdf6);color:var(--harbor-ink,#152c35);
+ border:1px solid var(--harbor-rule,#c8c0ad);border-inline-start:4px solid var(--harbor-rust,#a63d23);
+ border-radius:11px;box-shadow:0 7px 22px #132a3236;
+ font-size:.88rem;font-weight:650;line-height:1.35;overflow-wrap:anywhere;
+ padding:10px 13px;pointer-events:none;
+}
+html[data-harbor-site=app][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body:has(:is(#app.chatOpen,#groupApp:not([hidden]))) #notice:not(:empty){
+ bottom:calc(80px + env(safe-area-inset-bottom,0px));
+}
