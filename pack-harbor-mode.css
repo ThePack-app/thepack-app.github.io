@@ -116,3 +116,20 @@ html[data-genesis-theme=genesis][data-harbor-tone][data-pack-skin] body dialog:n
 html[data-genesis-theme=genesis][data-harbor-tone][data-pack-skin] body dialog:not(#auroraLauncher) :is(button,.panel):focus-visible{
  outline-color:var(--harbor-focus);
 }
+
+/* Legacy theme rules must not make any inbox title disappear on hover or keyboard focus. */
+html[data-genesis-theme=genesis][data-harbor-tone][data-pack-skin] body #app.harbor :is(#contacts .genesisContact,#packInboxGroups .packInboxGroupRow,#genesisResumeList button) :is(.genesisContactName,.genesisContactLabel,strong){
+ color:var(--harbor-ink)!important;-webkit-text-fill-color:currentColor!important;opacity:1;
+}
+html[data-genesis-theme=genesis][data-harbor-tone][data-pack-skin] body #app.harbor :is(#contacts .genesisContact,#packInboxGroups .packInboxGroupRow,#genesisResumeList button) small{
+ color:var(--harbor-quiet)!important;-webkit-text-fill-color:currentColor!important;opacity:1;
+}
+html[data-genesis-theme=genesis][data-harbor-tone][data-pack-skin] body #app.harbor :is(#contacts .genesisContact,#packInboxGroups .packInboxGroupRow,#genesisResumeList button):is(:hover,:focus-visible):not([aria-current=true]){
+ background:var(--harbor-white)!important;color:var(--harbor-ink)!important;border-color:var(--harbor-rule)!important;
+}
+html[data-genesis-theme=genesis][data-harbor-tone][data-pack-skin] body #app.harbor :is(#contacts .genesisContact,#packInboxGroups .packInboxGroupRow,#genesisResumeList button):focus-visible{
+ outline:2px solid var(--harbor-focus)!important;outline-offset:-2px;
+}
+html[data-harbor-group][data-genesis-theme=genesis] body #groupList .groupItem:is(:hover,:focus-visible) :is(strong,small){
+ color:var(--harbor-ink)!important;-webkit-text-fill-color:currentColor!important;
+}

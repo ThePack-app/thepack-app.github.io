@@ -1,0 +1,76 @@
+/* Harbor visual language shared by the outer shell and the two first-party workspace pages. */
+:root{
+ --hws-paper:var(--harbor-paper,#f9f5ea);--hws-ink:var(--harbor-ink,#152c35);
+ --hws-quiet:var(--harbor-quiet,#4e6167);--hws-panel:var(--harbor-white,#fffdf6);
+ --hws-soft:var(--harbor-inbox,#f1ead9);--hws-line:var(--harbor-rule,#ded6c4);
+ --hws-accent:#a63d23;--hws-selected:#dce9de;--hws-inset:#f4eddc;
+}
+html[data-harbor-tone=dark]{
+ --hws-paper:#142b35;--hws-ink:#fff4e3;--hws-quiet:#c5d6d5;--hws-panel:#203b45;
+ --hws-soft:#19333d;--hws-line:#4d6972;--hws-accent:#f2a97c;--hws-selected:#315442;--hws-inset:#25424c;
+}
+html[data-pack-skin] body #packWorkspace,html[data-pack-skin] body #packWorkspaceFrame{
+ background:var(--hws-paper)!important;color:var(--hws-ink)!important;
+}
+html[data-pack-skin] body #packWorkspace>header.harborWorkspaceBar{
+ display:flex;align-items:center;justify-content:flex-start;gap:7px 11px;flex-wrap:wrap;
+ padding:calc(8px + env(safe-area-inset-top,0px)) clamp(7px,2vw,19px) 8px;
+ background:var(--hws-panel)!important;color:var(--hws-ink)!important;border-bottom:1px solid var(--hws-line)!important;
+}
+.harborWorkspaceBar .harborWorkspaceInfo{display:flex;align-items:center;gap:8px;flex:1 1 160px;min-width:0}
+.harborWorkspaceBar .harborWorkspaceInfo img{width:29px;height:29px;flex:none;display:block;border-radius:8px}
+.harborWorkspaceBar .harborWorkspaceName{min-width:0}
+.harborWorkspaceBar .harborWorkspaceName strong{display:block;font-size:16px;line-height:1.1;overflow-wrap:anywhere}
+.harborWorkspaceBar #genesisWorkspaceHint:not([hidden]){display:block;color:var(--hws-quiet);font-size:11px;line-height:1.25;margin-top:3px}
+.harborWorkspaceBar #harborWorkspaceActions{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+.harborWorkspaceBar .harborWorkspaceSections{display:none}
+html[data-pack-skin] body #packWorkspace .harborWorkspaceBar :is(button,a){
+ display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:5px 9px;
+ background:var(--hws-panel)!important;color:var(--hws-ink)!important;border:1px solid var(--hws-line)!important;border-radius:9px;
+ font:700 12px/1.15 system-ui,sans-serif;white-space:normal;text-decoration:none;max-width:100%;
+}
+html[data-pack-skin] body #packWorkspace .harborWorkspaceBar :is(button,a):hover{background:var(--hws-selected)!important}
+html[data-pack-skin] body #packWorkspace .harborWorkspaceBar .harborWorkspaceSections{display:none}
+html[data-pack-skin] body #packWorkspace .harborWorkspaceBar :is(button,a):focus-visible,html[data-harbor-workspace-skin] :is(button,a,input,select,textarea):focus-visible{outline:2px solid var(--hws-accent)!important;outline-offset:2px}
+@media(max-width:720px){
+ html[data-pack-skin] body #packWorkspace .harborWorkspaceBar .harborWorkspaceSections{display:inline-flex}
+ .harborWorkspaceBar .harborWorkspaceInfo{flex:1 1 105px;gap:6px}
+ .harborWorkspaceBar .harborWorkspaceInfo img{width:25px;height:25px}
+ html[data-pack-skin] body #packWorkspace .harborWorkspaceBar :is(button,a){min-height:37px;font-size:11px;padding:5px 7px}
+}
+@media(max-width:400px){
+ html[data-pack-skin] body #packWorkspace>header.harborWorkspaceBar{column-gap:5px;padding-inline:6px}
+ .harborWorkspaceBar .harborWorkspaceInfo{flex-basis:100px}
+ .harborWorkspaceBar .harborWorkspaceName strong{font-size:13px}
+ .harborWorkspaceBar #harborWorkspaceActions:not(:empty){order:5;flex-basis:100%}
+}
+/* Remove only redundant chrome in a verified Pack iframe; standalone pages keep full navigation. */
+html[data-harbor-embedded=studio] .studioHeader{display:none!important}
+html[data-harbor-embedded=dashboard] :is(.denMain>header,#denApp .denNav>.brand){display:none!important}
+html[data-harbor-embedded=studio] .studioCard{scroll-margin-top:9px}
+html[data-harbor-embedded=studio] .studioMain{padding-top:clamp(12px,2vw,24px)}
+/* Child surfaces use the same Harbor palette whether opened here or in a tab. */
+html[data-pack-skin][data-harbor-workspace-skin] body{background:var(--hws-paper)!important;color:var(--hws-ink)!important;--border:var(--hws-line)}
+html[data-pack-skin][data-harbor-workspace-skin] body :is(.studioHeader,.denMain>header,#denApp>.denNav,.studioCard,.denCard,.studioHero,.denHero,.studioPage #studioStatus,#studioStatus,.studioNav a,.studioPage #studioGate,#studioGate,#denApp .denNav .logo){
+ background:var(--hws-panel)!important;color:var(--hws-ink)!important;border-color:var(--hws-line)!important;
+}
+html[data-pack-skin][data-harbor-workspace-skin] body :is(.studioInset,.denBar,.denComment,.denProfile:not([data-banner])){
+ background:var(--hws-inset)!important;color:var(--hws-ink)!important;border-color:var(--hws-line)!important;
+}
+html[data-pack-skin][data-harbor-workspace-skin] body :is(.studioMain,.denMain,.studioHeader,.denNav) :is(a,button,input,textarea,select,.denLink,.navigationLink){
+ color:var(--hws-ink)!important;border-color:var(--hws-line)!important;
+}
+html[data-pack-skin][data-harbor-workspace-skin] body :is(.studioMain,.denMain,.studioHeader,.denNav) :is(button,input,textarea,select){
+ background:var(--hws-panel)!important;
+}
+html[data-pack-skin][data-harbor-workspace-skin] body :is(.studioMain,.denMain,.studioHeader,.denNav) :is(button:hover,a:hover,.active){
+ background:var(--hws-selected)!important;
+}
+html[data-pack-skin][data-harbor-workspace-skin] body :is(.studioMain,.denMain,.studioHeader,.denNav) :is(small,.studioHint,.denMeta){
+ color:var(--hws-quiet)!important;
+}
+html[data-pack-skin][data-harbor-workspace-skin] body :is(.studioHero,.denHero) h1{
+ font-family:Georgia,serif;letter-spacing:-.04em;
+}
+html[data-pack-skin][data-harbor-workspace-skin] body :is(.studioCard,.denCard){min-width:0;max-width:100%}
+html[data-pack-skin][data-harbor-workspace-skin] body :is(.studioMain,.denMain) :is(input,textarea,select){max-width:100%}

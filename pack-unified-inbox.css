@@ -1,0 +1,67 @@
+#app .packInboxTabs{display:flex;gap:6px;flex:0 0 auto;padding:4px 0}
+#app .packInboxTabs button{flex:1 1 0;min-width:0;min-height:36px;padding:4px 6px;font-size:12px}
+#app .packInboxTabs button[aria-pressed=true]{border-color:var(--ps-green,var(--au-accent,#c9b7f5));background:var(--ps-brand-soft,var(--au-raised,#433453))}
+#app.packInboxGroupsMode #ngActiveStrip,#app.packInboxGroupsMode #genesisFolderFilter,#app.packInboxGroupsMode #ngTabs{display:none!important}
+#packInboxGroups{display:flex;flex:1 1 auto;flex-direction:column;gap:4px;overflow:auto;min-height:0;overscroll-behavior:contain}
+#packInboxGroups button.packInboxGroupRow{display:flex;align-items:center;min-width:0;gap:8px;text-align:start;padding:5px 7px;min-height:42px;border-radius:8px}
+#packInboxGroups .packInboxGroupRow[aria-current=true]{border-color:var(--ps-green,var(--au-accent,#c9b7f5));background:var(--ps-brand-soft,var(--au-raised,#433453))}
+.packInboxGroupIcon{display:grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border-radius:8px;background:var(--ps-raised,var(--au-raised,#403746));font-size:14px}
+.packInboxGroupLabel{display:flex;flex:1;min-width:0;flex-direction:column;gap:1px}
+.packInboxGroupLabel :is(strong,small){max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.packInboxGroupLabel strong,.packInboxStatus,.packInboxManage{font-size:12px}
+.packInboxGroupLabel small{font-size:10px;color:var(--ps-muted,var(--au-muted,#cbbfd5))}
+.packInboxStatus,.packInboxManage{padding:4px 6px}
+.packInboxManage{color:var(--ps-green,var(--au-accent,#c9b7f5));padding-block:8px}
+#app #packInlineGroupPane{display:flex;flex-direction:column;min-height:0;height:100%;width:100%;overflow:hidden;background:var(--ps-bg,var(--au-bg,#19151e))}
+#packInlineGroupPane iframe{width:100%;flex:1;min-height:0;border:0;background:inherit}
+.packInlineGroupControls{display:none;flex:0 0 auto;justify-content:flex-end;align-items:center;gap:8px;padding:3px 10px;border-bottom:1px solid var(--ps-line,var(--au-line,#51425a));font-size:11px}
+#packInlineGroupPane.packInlineHasBanner .packInlineGroupControls{display:flex}
+#packInlineGroupPane.packInlineHasBanner iframe{visibility:hidden}
+.packInlineGroupControls a{color:var(--ps-muted,var(--au-muted,#cbbfd5));padding:4px}
+.packInlineGroupControls p{margin:0;flex:1;order:-1;overflow-wrap:anywhere}
+.packInlineGroupControls .packInlineGroupBack{display:none}
+@media(max-width:720px){.packInlineGroupControls{display:flex}.packInlineGroupControls .packInlineGroupBack{display:inline-flex;margin-right:auto;min-height:36px;padding:5px 9px}#packInlineGroupPane{max-height:100%}}
+html[data-pack-inline-group] body{overflow:hidden}
+html[data-pack-inline-group] body #groupApp{display:block;grid-template-columns:minmax(0,1fr);height:100vh;height:100dvh}
+html[data-pack-inline-group] #groupApp>aside{display:none!important}
+html[data-pack-inline-group] #groupApp>main,html[data-pack-inline-group] #groupChat{height:100%;width:100%;min-width:0;min-height:0;overflow:hidden}
+html[data-pack-inline-group] body #groupApp:not(.open)>main{display:flex}
+html[data-pack-inline-group] #groupBack{display:none!important}
+html[data-pack-inline-group] #groupChat header{padding-top:6px}
+html[data-pack-inline-group] #groupChat .groupTools{max-height:30vh;overflow:auto}
+html[data-pack-inline-group-blocked] #groupApp{visibility:hidden!important}
+/* Harbor variables come from the shared mode layer on the standalone and embedded page. */
+html[data-harbor-group][data-genesis-theme=genesis] #groupApp{
+ --pg-bg:var(--harbor-paper,var(--ps-bg,#f9f5ea));
+ --pg-list:var(--harbor-inbox,var(--ps-panel,#f1ead9));
+ --pg-raised:var(--harbor-white,var(--ps-raised,#fffdf6));
+ --pg-ink:var(--harbor-ink,var(--ps-text,#152c35));
+ --pg-quiet:var(--harbor-quiet,var(--ps-muted,#4e6167));
+ --pg-rule:var(--harbor-rule,var(--ps-line,#ded6c4));
+ --pg-mine:var(--harbor-mint,var(--ps-brand-soft,#dce9de));
+ background:var(--pg-bg);color:var(--pg-ink)
+}
+html[data-harbor-group][data-genesis-theme=genesis][data-aurora] body #groupApp :is(aside,#groupChat>header,#groupSend,#groupWelcome,.groupTools){background:var(--pg-list)!important;color:var(--pg-ink)!important;border-color:var(--pg-rule)!important}
+html[data-harbor-group][data-genesis-theme=genesis][data-aurora] body #groupApp :is(button,input,textarea,select,.navLink,.groupAvatar){background:var(--pg-raised);border-color:var(--pg-rule);color:var(--pg-ink)}
+html[data-harbor-group][data-genesis-theme=genesis][data-aurora] body #groupApp :is(.primary,.groupItem.active,.groupBadge){background:var(--pg-mine);border-color:var(--pg-rule);color:var(--pg-ink)}
+html[data-harbor-group][data-genesis-theme=genesis][data-aurora] body #groupApp :is(small,.groupDate){color:var(--pg-quiet)}
+html[data-harbor-group][data-genesis-theme=genesis][data-aurora] body #groupMessages:not([data-wallpaper]),
+html[data-harbor-group][data-genesis-theme=genesis][data-aurora] body #groupMessages[data-wallpaper=default]{background:var(--pg-bg)}
+html[data-harbor-group][data-genesis-theme=genesis][data-aurora] body #groupMessages:not([data-wallpaper]) .bubble,
+html[data-harbor-group][data-genesis-theme=genesis][data-aurora] body #groupMessages[data-wallpaper=default] .bubble{background:var(--pg-raised);color:var(--pg-ink);border-color:var(--pg-rule)}
+html[data-harbor-group][data-genesis-theme=genesis][data-aurora] body #groupMessages:not([data-wallpaper]) .mine .bubble,
+html[data-harbor-group][data-genesis-theme=genesis][data-aurora] body #groupMessages[data-wallpaper=default] .mine .bubble{background:var(--pg-mine);color:var(--pg-ink)}
+html[data-harbor-group][data-genesis-theme=genesis] #groupChat #groupMessages{padding-inline:max(clamp(10px,2.8vw,28px),calc((100% - 760px)/2));gap:12px}
+html[data-harbor-group][data-genesis-theme=genesis] #groupChat .groupLine{max-width:min(87%,650px)}
+html[data-harbor-group][data-genesis-theme=genesis] #groupChat .bubble{overflow-wrap:anywhere}
+html[data-pack-inline-group] #groupChat header .grow{min-width:0;overflow:hidden}
+html[data-pack-inline-group] #groupChat header :is(#groupName,#groupDescription){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-pack-inline-group] #groupChat header button{padding:6px 8px;min-height:36px}
+@media(max-width:480px){html[data-pack-inline-group] #groupChat header{gap:4px}html[data-pack-inline-group] #groupChat header .groupAvatar{width:32px;height:32px;font-size:17px}html[data-pack-inline-group] #groupChat header button{padding:4px 6px;font-size:12px}}
+
+html[data-pack-inline-group] .packInlineExtraTools{flex:1 0 100%;font-size:12px}
+html[data-pack-inline-group] .packInlineExtraTools summary{cursor:pointer;padding:3px 0}
+html[data-pack-inline-group] .packInlineExtraTools>div{display:flex;flex-wrap:wrap;gap:5px;padding-top:5px}
+
+#app.packInboxGroupsMode .genesisFolderRow,
+html[data-pack-inline-group] .groupTools small[title="Group calling engine version"]{display:none!important}

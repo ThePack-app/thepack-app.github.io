@@ -25,7 +25,7 @@ const fixture = fs.readFileSync(path.join(root,'index.html'),'utf8')
     for(const id of ['auth','packBoot','auroraMaintenance','adminLink']){const e=document.getElementById(id);if(e)e.hidden=true}
     document.getElementById('app').hidden=false;
     document.querySelectorAll('[data-bond-access]').forEach(e=>e.hidden=true);
-  </script><script src="pack-surface151.js"></script><script src="pack-nextgen.js"></script><script src="aurora-ui.js"></script><script src="genesis-community.js"></script><script src="genesis-profile.js"></script><script src="genesis-profile-privacy.js"></script></body>`);
+  </script><script src="pack-surface151.js"></script><script src="pack-nextgen.js"></script><script src="pack-harbor-workspace.js"></script><script src="aurora-ui.js"></script><script src="genesis-community.js"></script><script src="genesis-profile.js"></script><script src="genesis-profile-privacy.js"></script></body>`);
 const server=http.createServer((req,res)=>{
   const url=new URL(req.url,'http://localhost');
   if(url.pathname==='/'){res.writeHead(200,{'Content-Type':type['.html']});return res.end(fixture)}
