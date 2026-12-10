@@ -1,10 +1,19 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101820"><title>The Pack · Developer Center</title><link rel="icon" href="genesis-icon.svg?v=dev5"><link rel="stylesheet" href="pack-dev.css?v=horizon152-b5"><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script><script defer src="config.js?v=dev151"></script><link rel="stylesheet" href="pack-spooky.css?v=1"><script defer src="pack-spooky.js?v=1"></script><script defer src="pack-dev.js?v=spooky1"></script><link rel="stylesheet" href="pack-responsive152.css?v=genesis5"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101820"><title>The Pack · Developer Center</title><link rel="icon" href="genesis-icon.svg?v=dev5"><link rel="stylesheet" href="pack-dev.css?v=horizon152-b5"><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script><script defer src="config.js?v=dev151"></script><link rel="stylesheet" href="pack-spooky.css?v=1"><script defer src="pack-spooky.js?v=1"></script><script defer src="pack-dev.js?v=network-lab1"></script><link rel="stylesheet" href="pack-responsive152.css?v=genesis5"></head>
 <body><header><a href="./" class="brand"><img src="genesis-icon.svg?v=dev5" alt=""><span><strong>THE PACK</strong><small>DEVELOPER OPERATIONS</small></span></a><nav><a href="admin.html">Administration</a><a href="./">Messaging</a></nav></header><main>
 <section class="hero"><div><p class="eyebrow">OWNER-ONLY / PRODUCTION OBSERVABILITY</p><h1>Developer Center</h1><p>Live service indicators, member presence, delivery and deployment health.</p></div><span id="connectionStatus" class="pill" role="status">Checking access…</span></section>
 <section id="gate" class="panel"><h2>Developer verification</h2><p id="gateText">Checking your authenticated owner session.</p><a href="./">Sign in to The Pack</a><button id="retry" type="button">Retry</button></section>
 <div id="workspace" hidden><div class="toolbar"><p id="updated" role="status">Awaiting first snapshot</p><button id="refresh" type="button">Refresh now</button><a href="test-lab.html">Open dual-site Test Lab →</a><a href="benchmark.html">Benchmark Center →</a><label><input id="auto" type="checkbox" checked> Auto refresh (30s)</label><button id="export" type="button">Export diagnostics</button></div>
 <div id="alerts" aria-live="polite"></div>
+<section class="panel" id="networkDiagnostics" aria-labelledby="networkDiagnosticsTitle">
+<h2 id="networkDiagnosticsTitle">Network Diagnostics Lab</h2>
+<p class="muted">Read-only troubleshooting for The Pack on networks where its use is authorized. No port scans, alternate routes, or firewall changes. No camera or microphone recording.</p>
+<div class="links"><button id="networkRun" type="button">Run local diagnostics</button><button id="networkExport" type="button" disabled>Download network report</button></div>
+<p><label for="networkImport">Optional: import a HyperLink call report (.json)</label> <input id="networkImport" type="file" accept=".json,application/json"></p>
+<p id="networkStatus" role="status">Ready. Run after an attempted call, or import its report.</p>
+<div id="networkResults" aria-live="polite"></div>
+<p class="muted">ICE, STUN, TURN, latency and loss are based only on existing call observations. A missing candidate does not establish that a firewall blocked it. Ask network IT about intentional restrictions.</p>
+</section>
 <section id="packSpookyLab" class="panel pack-spooky-lab" aria-labelledby="packSpookyTitle">
   <h2 id="packSpookyTitle">Spooky Effects Lab</h2>
   <p class="muted">Preview silent jump scares and a moonlit overlay. Incoming one-to-one video calls play a jump scare while they ring.</p>

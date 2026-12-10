@@ -64,6 +64,55 @@ async function checkDeploy(){
  }finally{deployBusy=false;$('checkDeploy').disabled=false}
 }
 function exportData(){if(!authorized||!last)return;const d={...last.snapshot};delete d.members;const b=new Blob([JSON.stringify({snapshot:d,roundTripMs:last.roundTripMs,localSamples:history},null,2)],{type:'application/json'}),url=URL.createObjectURL(b),a=node('a');a.href=url;a.download='pack-dev-diagnostics-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+
+/* Owner-gated, local-only call diagnostics. No new media connections or network scans. */
+let networkReport=null,networkImported=null,networkBusy=false;
+const netNumber=(v,max=1e9)=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=max?v:null;
+const netEnum=(v,values)=>values.includes(v)?v:null;
+function netClean(raw){
+ if(!raw||typeof raw!=='object'||raw.schema!=='pack-hyperlink-call-v1')return null;
+ const types={};for(const k of ['host','srflx','prflx','relay','other']){const n=netNumber(raw.iceCandidateTypes?.[k],10000);if(n!==null)types[k]=n}
+ const errors={};for(const k of ['300','400','401','403','438','441','442','486','487','500','701']){const n=netNumber(raw.iceErrorCounts?.[k],10000);if(n!==null)errors[k]=n}
+ const samples=Array.isArray(raw.samples)?raw.samples.slice(-300).filter(x=>x&&typeof x==='object'):[];const lastSample=samples[samples.length-1]||{};
+ return {connected:typeof raw.connected==='boolean'?raw.connected:null,relayConfigured:typeof raw.relayConfigured==='boolean'?raw.relayConfigured:null,iceState:netEnum(raw.iceState,['new','checking','connected','completed','failed','disconnected','closed']),connectionState:netEnum(raw.connectionState,['new','connecting','connected','disconnected','failed','closed']),elapsedMs:netNumber(raw.elapsedMs),connectedMs:netNumber(raw.connectedMs),candidatesReceived:netNumber(raw.candidatesReceived,10000),candidatesApplied:netNumber(raw.candidatesApplied,10000),candidateTypes:types,iceErrors:errors,lastSample:{rttMs:netNumber(lastSample.rttMs),audioPacketsLost:netNumber(lastSample.audioPacketsLost),audioJitterMs:netNumber(lastSample.audioJitterMs),candidateType:netEnum(lastSample.candidateType,['host','srflx','prflx','relay'])}};
+}
+async function netPermission(name){try{return netEnum((await navigator.permissions.query({name})).state,['granted','denied','prompt'])||'Unavailable'}catch{return 'Unavailable'}}
+function netRender(d){
+ const box=clear('networkResults'),c=d.call;
+ detail(box,'HTTPS secure context',d.secureContext?'Yes':'No',d.secureContext?'good':'warn');
+ detail(box,'Browser online flag',d.online?'Online':'Offline');
+ detail(box,'Pack owner API snapshot',d.api);detail(box,'API round trip',d.apiMs===null?'Not measured':d.apiMs+' ms');
+ detail(box,'WebRTC browser support',d.webrtc?'Available':'Unavailable');detail(box,'Microphone permission',d.microphone);detail(box,'Camera permission',d.camera);
+ detail(box,'Realtime WebSocket','Not measured by this lab');detail(box,'Call report source',d.callSource);
+ if(!c){detail(box,'ICE / STUN / TURN','No compatible call report');return}
+ detail(box,'Call connected',c.connected===null?'Unknown':c.connected?'Yes':'No',c.connected?'good':'warn');
+ detail(box,'ICE state',c.iceState||'Not recorded');detail(box,'Media connection',c.connectionState||'Not recorded');
+ detail(box,'STUN-derived candidates',c.candidateTypes.srflx===undefined?'Not recorded':String(c.candidateTypes.srflx));
+ detail(box,'TURN configuration',c.relayConfigured===null?'Not recorded':c.relayConfigured?'Available to call':'Unavailable to call');
+ detail(box,'Relay candidates observed',c.candidateTypes.relay===undefined?'Not recorded':String(c.candidateTypes.relay));
+ detail(box,'Selected candidate type',c.lastSample.candidateType||'Not measured');
+ detail(box,'ICE error codes',Object.entries(c.iceErrors).map(([k,v])=>k+' ('+v+')').join(', ')||'None recorded');
+ detail(box,'Media RTT',c.lastSample.rttMs===null?'Not measured':c.lastSample.rttMs+' ms');
+ detail(box,'Audio packets lost',c.lastSample.audioPacketsLost===null?'Not measured':String(c.lastSample.audioPacketsLost));
+ detail(box,'Audio jitter',c.lastSample.audioJitterMs===null?'Not measured':c.lastSample.audioJitterMs+' ms');
+ detail(box,'Call elapsed',c.elapsedMs===null?'Not measured':Math.round(c.elapsedMs/1000)+' s');
+}
+async function networkRun(){
+ if(!authorized||networkBusy)return;networkBusy=true;$('networkRun').disabled=true;$('networkExport').disabled=true;networkReport=null;$('networkStatus').textContent='Checking local browser and existing owner API…';
+ try{
+  const start=performance.now(),controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),8000);let api='Not available',apiMs=null;
+  try{const r=await db.rpc('pack_dev_snapshot151').abortSignal(controller.signal);if(r.error||!r.data?.database||!r.data?.accounts){$('networkStatus').textContent='Owner API could not be verified. No report generated.';return}api='Reachable';apiMs=Math.round(performance.now()-start)}finally{clearTimeout(timeout)}
+  const [microphone,camera]=await Promise.all([netPermission('microphone'),netPermission('camera')]);if(!authorized)return;
+  let c=networkImported,source=c?'Imported direct call report':'None';if(!c)try{c=netClean(JSON.parse(sessionStorage.getItem('pack-hyperlink-last-call')||'null'));if(c)source='Last direct call in this tab'}catch{}
+  networkReport={schema:'pack-network-diagnostics-v1',createdAt:new Date().toISOString(),secureContext:window.isSecureContext,online:navigator.onLine,webrtc:typeof window.RTCPeerConnection==='function',api,apiMs,microphone,camera,callSource:source,call:c};
+  netRender(networkReport);$('networkStatus').textContent='Complete. Report stays on this device unless you download and share it.';$('networkExport').disabled=false;
+ }catch{$('networkStatus').textContent='Diagnostics unavailable. Try refreshing your owner session.'}
+ finally{networkBusy=false;$('networkRun').disabled=false}
+}
+$('networkRun').onclick=networkRun;
+$('networkImport').onchange=async()=>{if(!authorized)return;networkImported=null;networkReport=null;$('networkExport').disabled=true;clear('networkResults');const f=$('networkImport').files[0];if(!f)return;try{if(f.size>262144)throw Error();networkImported=netClean(JSON.parse(await f.text()));if(!networkImported)throw Error();$('networkStatus').textContent='Call report loaded. Run local diagnostics.'}catch{$('networkStatus').textContent='Unsupported or oversized report. Use a direct-call HyperLink JSON export.'}};
+$('networkExport').onclick=()=>{if(!authorized||!networkReport)return;const url=URL.createObjectURL(new Blob([JSON.stringify(networkReport,null,2)],{type:'application/json'})),a=node('a');a.href=url;a.download='pack-network-diagnostics.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+
 packSpookyWirePreview($('packSpookyLab'));
 $('refresh').onclick=refresh;$('retry').onclick=refresh;$('export').onclick=exportData;$('checkDeploy').onclick=checkDeploy;
 timer=setInterval(()=>{if(authorized&&$('auto').checked&&!document.hidden)refresh()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&authorized&&$('auto').checked)refresh()});window.addEventListener('pagehide',()=>clearInterval(timer));refresh();
