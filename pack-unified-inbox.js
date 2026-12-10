@@ -24,13 +24,39 @@ async function fetchGroups(client,uid){
  }
  return {groups:normalize(rows,allowed),truncated:membership.length>240};
 }
-if(typeof module==='object'&&module.exports){module.exports={valid,normalize,filter,fetchGroups};return}
+function liveCounts(result){
+ const counts=new Map();
+ for(const row of Array.isArray(result)?result:[]){
+  if(!row||!valid(row.group_id)||!valid(row.room_id)||!Number.isInteger(row.participant_count)||row.participant_count<1||row.participant_count>4)continue;
+  counts.set(row.group_id,{count:row.participant_count,room:row.room_id});
+ }
+ return counts;
+}
+if(typeof module==='object'&&module.exports){module.exports={valid,normalize,filter,fetchGroups,liveCounts};return}
 const $=id=>document.getElementById(id);
 const make=(tag,value,cls)=>{const el=document.createElement(tag);if(value!==undefined)el.textContent=value;if(cls)el.className=cls;return el};
 const button=(label,fn)=>{const b=make('button',label);b.type='button';b.onclick=fn;return b};
 const identity=()=>typeof user==='undefined'?null:user?.id;
 let searches={direct:'',groups:''};
 let mode='direct',owner=null,rows=[],truncated=false,selected=null,request=0,busy=false,error=false,time=0,frame=null,holder=null,loading=null,readyTimer=null,source=null,authWatcher=null;
+let live=new Map(),liveAt=0,liveTimer,livePolling=null,joinPending=null;
+function updateLiveCalls(account,snapshot){
+ if(owner!==account||identity()!==account)return;
+ const next=liveCounts(snapshot),changed=next.size!==live.size||[...next].some(([id,v])=>live.get(id)?.count!==v.count||live.get(id)?.room!==v.room);
+ live=next;liveAt=Date.now();
+ clearTimeout(liveTimer);if(live.size)liveTimer=setTimeout(()=>{live.clear();render()},10000);
+ if(changed)render();
+}
+async function pollLive(){
+ const uid=identity();
+ if(!valid(uid)||owner!==uid||mode!=='groups'||document.hidden||livePolling||typeof db==='undefined'||!db?.rpc)return;
+ const currentLoading={};livePolling=currentLoading;
+ try{
+  const r=await db.rpc('pack_gc49_live');
+  if(livePolling===currentLoading&&uid===owner&&uid===identity())updateLiveCalls(uid,r.error?[]:r.data);
+ }catch{if(livePolling===currentLoading)updateLiveCalls(uid,[])}
+ finally{if(livePolling===currentLoading)livePolling=null}
+}
 function active(){return selected!==null}
 function activeCall(){
  if(!active())return false;
@@ -54,7 +80,7 @@ function clear(force=false){
    return false;
   }
  }
- clearTimeout(readyTimer);selected=null;source=null;showStatus('');
+ clearTimeout(readyTimer);selected=null;source=null;joinPending=null;showStatus('');
  if(frame)frame.remove();frame=null;
  restoreView();render();
  return true;
@@ -67,7 +93,7 @@ function watchAuth(){
  });
 }
 function reset(){
- request++;busy=false;rows=[];truncated=false;owner=null;time=0;error=false;
+ request++;busy=false;rows=[];truncated=false;owner=null;time=0;error=false;livePolling=null;live.clear();clearTimeout(liveTimer);
  clear(true);searches={direct:'',groups:''};const field=$('search');if(field)field.value='';setMode('direct');
 }
 function viewStatus(box,text){
@@ -75,7 +101,7 @@ function viewStatus(box,text){
 }
 function render(){
  const box=$('packInboxGroups');if(!box||mode!=='groups')return;
- const focus=document.activeElement?.dataset?.groupRow, y=box.scrollTop;
+ const focus=document.activeElement?.dataset?.groupRow, joinFocus=document.activeElement?.dataset?.joinGroup, y=box.scrollTop;
  box.replaceChildren();
  if(busy&&!rows.length)viewStatus(box,'Loading your groups…');
  if(error){
@@ -89,13 +115,26 @@ function render(){
   const icon=make('span',g.icon,'packInboxGroupIcon');icon.setAttribute('aria-hidden','true');
   const label=make('span',undefined,'packInboxGroupLabel');
   label.append(make('strong',g.name),make('small',g.muted?'Group · Muted':'Group conversation'));
-  b.append(icon,label);box.append(b);
+  b.append(icon,label);
+  const row=make('div',undefined,'packInboxGroupEntry');
+  row.append(b);
+  const ongoing=owner===identity()&&Date.now()-liveAt<10000?live.get(g.id):null;
+  if(ongoing){
+   const {count,room}=ongoing;
+   if(count>=4)row.append(make('span','Call full · 4','packInboxCallFull'));
+   else{
+    const join=button('Join call · '+count,()=>open(g.id,room));join.className='packInboxJoin';
+    join.dataset.joinGroup=g.id;join.setAttribute('aria-label','Join '+g.name+' call · '+count+' in call');
+    row.append(join);
+   }
+  }
+  box.append(row);
  }
  if(!busy&&!error&&!matches.length)viewStatus(box,rows.length?'No matching groups.':'No group conversations yet.');
  if(truncated)viewStatus(box,'Open Manage groups to see the full list.');
  const manage=make('a','Create or manage groups','packInboxManage');manage.href='groups.html';manage.target='_blank';manage.rel='noopener noreferrer';
  box.append(manage);box.scrollTop=y;
- if(focus)Array.from(box.querySelectorAll('[data-group-row]')).find(el=>el.dataset.groupRow===focus)?.focus({preventScroll:true});
+ if(focus||joinFocus){const nodes=Array.from(box.querySelectorAll('[data-group-row],[data-join-group]'));(nodes.find(el=>el.dataset.joinGroup===joinFocus&&joinFocus)||nodes.find(el=>el.dataset.groupRow===(focus||joinFocus)))?.focus({preventScroll:true});}
 }
 function setMode(next){
  const field=$('search');
@@ -107,14 +146,14 @@ function setMode(next){
  direct.setAttribute('aria-pressed',String(next==='direct'));groups.setAttribute('aria-pressed',String(next==='groups'));
  contacts.hidden=next==='groups';list.hidden=next!=='groups';
  const search=$('search');if(search){if(!search.dataset.packInboxDirectPlaceholder)search.dataset.packInboxDirectPlaceholder=search.placeholder||'Search chats';search.placeholder=next==='groups'?'Search groups':search.dataset.packInboxDirectPlaceholder}
- if(next==='groups'){render();void refresh()}
+ if(next==='groups'){render();void refresh();void pollLive()}
  else if(typeof renderContacts==='function')renderContacts();
 }
 async function refresh(force=false){
  const uid=identity();
  if(mode!=='groups'||!valid(uid)||typeof db==='undefined'||!db)return;
  watchAuth();
- if(owner!==uid){request++;busy=false;owner=uid;rows=[];time=0;error=false}
+ if(owner!==uid){request++;busy=false;owner=uid;rows=[];time=0;error=false;livePolling=null;live.clear();clearTimeout(liveTimer)}
  if(busy||(!force&&Date.now()-time<15000))return;
  busy=true;error=false;const seq=++request;
  render();
@@ -123,7 +162,7 @@ async function refresh(force=false){
   const next=await fetchGroups(db,uid);
   const after=await db.auth.getSession();if(after.error||after.data?.session?.user?.id!==uid)throw Error('Account changed.');
   if(seq!==request||uid!==identity()||owner!==uid)return;
-  rows=next.groups;truncated=next.truncated;time=Date.now();
+  rows=next.groups;truncated=next.truncated;time=Date.now();void pollLive();
   if(selected&&!rows.some(g=>g.id===selected))forceClose();
  }catch{
   if(seq===request&&uid===identity()&&owner===uid){rows=[];error=true}
@@ -131,13 +170,16 @@ async function refresh(force=false){
   if(seq===request&&uid===identity()&&owner===uid){busy=false;render()}
  }
 }
-function open(id){
- if(id===selected||owner!==identity()||!rows.some(g=>g.id===id))return;
+function open(id,join=null){
+ if(owner!==identity()||!rows.some(g=>g.id===id))return;
+ if(join&&typeof call!=='undefined'&&call){if(typeof notice==='function')notice('Leave the current call before joining a group call.');return;}
+ if(id===selected){if(join&&!activeCall()){joinPending=join;if(!holder.classList.contains('packInlineHasBanner'))askToJoin();}return;}
+
  if(!clear())return;
  if(typeof packCloseChat==='function')packCloseChat(true);
  if(typeof packWorkspaceClose==='function')packWorkspaceClose();
  if(typeof call!=='undefined'&&call&&call.phase!=='ringing'&&typeof packCallMinimize==='function')packCallMinimize(true);
- selected=id;
+ selected=id;joinPending=join;
  const app=$('app');app.classList.remove('auroraHome');app.classList.add('chatOpen','packInlineGroupOpen');
  $('welcome').hidden=true;$('chat').hidden=true;holder.hidden=false;
  clearTimeout(readyTimer);showStatus('Opening group conversation…');
@@ -162,12 +204,16 @@ function direct(){
  if(!clear())return false;
  setMode('direct');return true;
 }
+function askToJoin(){
+ if(!joinPending||!source)return;const room=joinPending;joinPending=null;
+ source.postMessage({type:'pack-inline-group-prepare-call',group:selected,account:owner,room},location.origin);
+}
 function receive(event){
  if(!active()||event.source!==source||event.origin!==location.origin||event.data?.group!==selected||owner!==identity())return;
  if(event.data.type==='pack-inline-group-request'){
   source.postMessage({type:'pack-inline-group-owner',account:owner,group:selected,theme:document.documentElement.dataset.genesisTheme||'',tone:document.documentElement.dataset.packTone||'',harborTone:document.documentElement.dataset.harborTone||''},location.origin);
  }else if(event.data.type==='pack-inline-group-ready'){
-  clearTimeout(readyTimer);showStatus('');
+  clearTimeout(readyTimer);showStatus('');askToJoin();
  }else if(event.data.type==='pack-inline-group-error'){
   clearTimeout(readyTimer);showStatus('The group could not be opened here.',true);
  }else if(event.data.type==='pack-inline-group-back'){
@@ -192,8 +238,9 @@ function wire(){
  loading=make('p');loading.setAttribute('role','status');loading.hidden=true;controls.append(back,full,loading);holder.append(controls);
  chat.after(holder);
  root.addEventListener('message',receive);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mode==='groups')void refresh()});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mode==='groups'){void refresh();void pollLive()}});
  setInterval(()=>{if(!document.hidden&&mode==='groups')void refresh()},45000);
+ setInterval(pollLive,6000);
 }
 root.PackUnifiedInbox={clear,reset,showGroups,direct,active,activeCall,watchAuth};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wire,{once:true});else wire();

@@ -1,6 +1,6 @@
 // Shared opt-out notification preferences. OS permission is requested only on a tap.
 let chPushRegistration=null,chPushRegistrationJob=null,chPushLastCheck=0,chPushActive=false,chPushOwner=null,chPushPending=null,chPushDismissed=false,chPushEpoch=0;
-let chPushPrepared=null,chPushPreparing=null,chPushWorking=false,chPushError='',chPushStage='Not started',chPushWired=false,chPushTestReceipt=null,chPushTestRun=0,chPushPreviewBusy=false,chPushAutoEpoch=-1;
+let chPushPrepared=null,chPushPreparing=null,chPushWorking=false,chPushError='',chPushStage='Not started',chPushWired=false,chPushTestReceipt=null,chPushTestRun=0,chPushTestBusy=false,chPushTestHasReceipt=false,chPushPreviewBusy=false,chPushAutoEpoch=-1;
 const chPushChromebook=()=>/CrOS\b/i.test(navigator.userAgent||'');
 const chPushDevice=()=>chPushSamsung()?'Samsung Internet':chPushChromebook()?'ChromeOS':'Browser';
 const chPushSamsung=()=>/SamsungBrowser\//i.test(navigator.userAgent||'');
@@ -13,10 +13,10 @@ function chPushPreview(uid=chPushOwner){if(!uid)return false;try{const v=localSt
 function chPushPreviewUI(){for(const el of document.querySelectorAll('[data-pack-preview]')){el.checked=chPushPreview();el.disabled=!chPushOwner||chPushPreviewBusy}}
 async function chPushPreviewSet(enabled){const uid=chPushOwner,epoch=chPushEpoch;if(!uid)throw Error('Sign in first');if(chPushPreviewBusy)throw Error('Wait for the previous privacy setting to save.');chPushPreviewBusy=true;chPushPreviewUI();try{if(chPushSupported()&&chPushActive){const r=await chPushReg(),sub=await r.pushManager.getSubscription();if(!sub)throw Error('Notification subscription unavailable');if(uid!==chPushOwner||epoch!==chPushEpoch)throw Error('Account changed');await chPushAPI('preview',{endpoint:sub.endpoint,enabled:!!enabled},uid,epoch)}if(uid!==chPushOwner||epoch!==chPushEpoch)return;localStorage.setItem('pack-push-preview:'+uid,enabled?'yes':'no');chPushStatus(enabled?'Name, message and photo previews enabled on this device.':'Private notification previews enabled: message contents hidden.');}finally{chPushPreviewBusy=false;chPushPreviewUI()}}
 function chPushOff(uid=chPushOwner){return !!uid&&localStorage.getItem('pack-push-off:'+uid)==='yes'}
-async function chPushAPI(action,data={},uid=chPushOwner,epoch=chPushEpoch){const {data:{session},error}=await db.auth.getSession();if(error||!session||!uid||session.user?.id!==uid||uid!==chPushOwner||epoch!==chPushEpoch)throw Error('Sign in first or account changed');const r=await fetch(CONNECTHUB.url+'/functions/v1/connecthub-push',{method:'POST',headers:{'Content-Type':'application/json',apikey:CONNECTHUB.key,Authorization:'Bearer '+session.access_token},body:JSON.stringify({action,...data})});const result=await r.json();if(!r.ok)throw Error(result.error||'Notification service unavailable');return result}
+async function chPushAPI(action,data={},uid=chPushOwner,epoch=chPushEpoch){const {data:{session},error}=await db.auth.getSession();if(error||!session||!uid||session.user?.id!==uid||uid!==chPushOwner||epoch!==chPushEpoch)throw Error('Sign in first or account changed');const r=await fetch(CONNECTHUB.url+'/functions/v1/connecthub-push',{method:'POST',headers:{'Content-Type':'application/json',apikey:CONNECTHUB.key,Authorization:'Bearer '+session.access_token},body:JSON.stringify({action,...data})});const result=await r.json();if(!r.ok){const e=Error(result.error||'Notification service unavailable');e.httpStatus=r.status;throw e}return result}
 function chPushHint(){if(window.packPhoneLabPreview)return 'Push setup is disabled in Phone Lab. Use the actual device to enable notifications.';return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'On iPhone or iPad: open Safari, Share → Add to Home Screen, then open The Pack from the Home Screen and enable alerts. Requires iOS/iPadOS 16.4 or newer.':'Use a supported browser and allow notifications.'}
 function chPushBanner(){const el=document.getElementById('packPushBanner');if(!el)return;el.hidden=!chPushOwner||chPushActive||chPushOff()||chPushDismissed||window.parent!==window;const text=el.querySelector('p');if(!chPushSupported())text.textContent=chPushHint();else if(Notification.permission==='denied')text.textContent='Notifications are blocked. Allow The Pack in your browser or device settings, then tap Enable.';else text.textContent='Get messages and incoming call alerts even when you are away from The Pack.'}
-function chPushStatus(t){chPushPreviewUI();const n=document.getElementById('pushStatus');if(n)n.textContent=t;const b=document.getElementById('packPushState');if(b)b.textContent=t;const d=document.getElementById('pushDisable'),test=document.getElementById('pushTest');if(d)d.disabled=!chPushOwner||chPushOff();if(test)test.disabled=!chPushActive||chPushWorking;for(const id of ['hubPermission','enableGroupAlerts','pushRepair','pushLocalTest']){const e=document.getElementById(id);if(e)e.disabled=chPushWorking||!chPushOwner}chPushBanner()}
+function chPushStatus(t){chPushPreviewUI();const n=document.getElementById('pushStatus');if(n)n.textContent=t;const b=document.getElementById('packPushState');if(b)b.textContent=t;const d=document.getElementById('pushDisable'),test=document.getElementById('pushTest');if(d)d.disabled=!chPushOwner||chPushOff();if(test)test.disabled=!chPushOwner||chPushWorking||chPushTestBusy;for(const id of ['hubPermission','enableGroupAlerts','pushRepair','pushLocalTest']){const e=document.getElementById(id);if(e)e.disabled=chPushWorking||!chPushOwner}chPushBanner()}
 // Wait for this registration, not for any worker that happens to control the page.
 function chPushIsActive(reg){return !!reg?.active&&(!reg.active.state||reg.active.state==='activated')}
 async function chPushWaitActive(reg,scope){
@@ -98,7 +98,7 @@ async function chPushEnable(){
 }
 async function chPushInit(uid){
  if(!uid)return;
- if(chPushOwner!==uid){chPushPending=null;chPushPrepared=null;chPushError='';chPushOwner=uid;chPushLastCheck=0;chPushTestRun++;chPushTestReceipt=null;chPushActive=false;chPushDismissed=false;chPushEpoch++}
+ if(chPushOwner!==uid){chPushPending=null;chPushPrepared=null;chPushError='';chPushOwner=uid;chPushLastCheck=0;chPushResetTest();chPushActive=false;chPushDismissed=false;chPushEpoch++}
  if(window.parent!==window||chPushWorking)return;
  if(chPushPending)return chPushPending;
  if(chPushActive&&Notification.permission==='granted'&&!chPushOff(uid)&&Date.now()-chPushLastCheck<60000){chPushStatus('Background notifications enabled on this device.');return}
@@ -130,7 +130,7 @@ async function chPushInit(uid){
  chPushPending=pending;try{await pending}finally{if(chPushPending===pending)chPushPending=null}
 }
 async function chPushRepair(){
- if(!chPushOwner||chPushWorking)return;const uid=chPushOwner,epoch=++chPushEpoch;chPushAutoEpoch=epoch;chPushWorking=true;chPushActive=false;chPushError='';
+ if(!chPushOwner||chPushWorking)return;const uid=chPushOwner,epoch=++chPushEpoch;chPushResetTest();chPushAutoEpoch=epoch;chPushWorking=true;chPushActive=false;chPushError='';
  try{
   chPushStep('Refreshing the notification worker…');const r=await chPushReg();try{await chPushTimeout(r.update(),10000,'Worker update timed out')}catch{}
   if(uid!==chPushOwner||epoch!==chPushEpoch)return;
@@ -139,18 +139,112 @@ async function chPushRepair(){
   if(uid!==chPushOwner||epoch!==chPushEpoch)return;localStorage.removeItem('ch-push-owner');localStorage.removeItem('pack-push-off:'+uid);chPushPrepared=null;await chPushPrepare(uid);if(uid!==chPushOwner||epoch!==chPushEpoch)return;chPushStep('Repair ready. Tap Enable notifications to create a fresh subscription.')
  }catch(e){if(uid===chPushOwner&&epoch===chPushEpoch)chPushFailure(e)}finally{chPushWorking=false;if(uid===chPushOwner&&epoch===chPushEpoch)chPushStatus(chPushError||chPushStage);else if(chPushOwner)chPushInit(chPushOwner).catch(()=>{})}
 }
-async function chPushLocalTest(){if(Notification.permission!=='granted')throw Error('Allow notification permission first');const reg=await chPushReg();await reg.showNotification('The Pack · Local test',{body:'This device can display a local notification. The remote push test checks server delivery.',icon:'./same-room-mark-192.png?v=harbor1',tag:'pack-local-test'});chPushStatus('Local notification displayed by browser. Check this device’s notification panel; this does not test server delivery.')}
-async function chPushDisable(remember=true){if(window.packPhoneLabPreview)return;if(chPushWorking&&remember)return;const uid=chPushOwner;chPushError='';chPushPrepared=null;chPushTestRun++;chPushTestReceipt=null;if(remember&&uid)localStorage.setItem('pack-push-off:'+uid,'yes');const epoch=++chPushEpoch;chPushPending=null;chPushActive=false;chPushStatus('Background notifications disabled on this device.');if(!chPushSupported()||!uid)return;const r=await chPushReg(),sub=await r.pushManager.getSubscription();if(uid!==chPushOwner||epoch!==chPushEpoch)return;if(sub&&localStorage.getItem('ch-push-owner')===uid){try{await chPushAPI('disable',{endpoint:sub.endpoint},uid,epoch)}finally{if(uid===chPushOwner&&epoch===chPushEpoch&&localStorage.getItem('ch-push-owner')===uid){await sub.unsubscribe();if(uid===chPushOwner&&epoch===chPushEpoch&&localStorage.getItem('ch-push-owner')===uid)localStorage.removeItem('ch-push-owner')}}}}
-async function chPushLogout(){const uid=chPushOwner;const p=chPushDisable(false);const epoch=chPushEpoch;try{await p}catch{}if(uid!==chPushOwner||epoch!==chPushEpoch)return;chPushPending=null;chPushOwner=null;chPushTestRun++;chPushTestReceipt=null;chPushPrepared=null;chPushError='';chPushActive=false;chPushEpoch++;chPushBanner()}
+async function chPushLocalTest(){if(Notification.permission!=='granted')throw Error('Allow notification permission first');const reg=await chPushReg();await reg.showNotification('The Pack · Local test',{body:'This device can display a local notification. The remote push test checks server delivery.',icon:'./same-room-mark-192.png?v=harbor1',tag:'pack-local-test'});chPushStatus('The browser accepted the local notification. Check your device’s notification panel; this does not test server delivery.')}
+async function chPushDisable(remember=true){if(window.packPhoneLabPreview)return;if(chPushWorking&&remember)return;const uid=chPushOwner;chPushError='';chPushPrepared=null;chPushResetTest();if(remember&&uid)localStorage.setItem('pack-push-off:'+uid,'yes');const epoch=++chPushEpoch;chPushPending=null;chPushActive=false;chPushStatus('Background notifications disabled on this device.');if(!chPushSupported()||!uid)return;const r=await chPushReg(),sub=await r.pushManager.getSubscription();if(uid!==chPushOwner||epoch!==chPushEpoch)return;if(sub&&localStorage.getItem('ch-push-owner')===uid){try{await chPushAPI('disable',{endpoint:sub.endpoint},uid,epoch)}finally{if(uid===chPushOwner&&epoch===chPushEpoch&&localStorage.getItem('ch-push-owner')===uid){await sub.unsubscribe();if(uid===chPushOwner&&epoch===chPushEpoch&&localStorage.getItem('ch-push-owner')===uid)localStorage.removeItem('ch-push-owner')}}}}
+async function chPushLogout(){const uid=chPushOwner;const p=chPushDisable(false);const epoch=chPushEpoch;try{await p}catch{}if(uid!==chPushOwner||epoch!==chPushEpoch)return;chPushPending=null;chPushOwner=null;chPushResetTest();chPushPrepared=null;chPushError='';chPushActive=false;chPushEpoch++;chPushBanner()}
 async function chPushDiagnose(){if(!chPushSupported())throw Error(chPushHint());const uid=chPushOwner,epoch=chPushEpoch;const reg=await chPushReg(),sub=await reg.pushManager.getSubscription();const state=sub?await chPushTimeout(chPushAPI('status',{endpoint:sub.endpoint},uid,epoch),12000,'Notification status request timed out'):{registered:false};if(uid!==chPushOwner||epoch!==chPushEpoch)return state;const owned=!!sub&&localStorage.getItem('ch-push-owner')===uid, matches=!chPushPrepared||chPushSameKey(sub,chPushPrepared.key);chPushActive=!!(owned&&matches&&state.registered&&Notification.permission==='granted'&&!chPushOff(uid));
  if(chPushActive){chPushLastCheck=Date.now();chPushStage='Connected';chPushError='';}else if(chPushStage==='Connected')chPushStage='Not connected';let permission='unknown';try{if(chPushPrepared&&reg.pushManager.permissionState)permission=await reg.pushManager.permissionState({userVisibleOnly:true,applicationServerKey:chPushPrepared.key})}catch{}if(uid!==chPushOwner||epoch!==chPushEpoch)return state;chPushStatus(chPushDevice()+' · '+(chPushInstalled()?'Installed app':'Browser tab')+' · Permission: '+Notification.permission+' · Push permission: '+permission+' · Worker: '+(reg.active?'active':'inactive')+' · Subscription: '+(sub?'present':'missing')+' · Server: '+(state.registered?'registered':'not registered')+' · Opt-out: '+(chPushOff()?'on':'off')+(chPushError?' · Last error: '+chPushError:' · Setup: '+chPushStage)+(!chPushActive&&!chPushOff(uid)?' · Tap Enable notifications to connect; use Repair only if Enable fails.':''));return state}
-function chPushReceiptText(t){const e=document.getElementById('packPushReceipt');if(e)e.textContent=t}
-async function chPushCheckReceipt(){if(!chPushTestReceipt||!chPushOwner){chPushReceiptText('Send a server test first.');return false}const id=chPushTestReceipt,uid=chPushOwner,d=await chPushAPI('receipt_status',{receipt:id});if(chPushOwner!==uid||chPushTestReceipt!==id)return false;chPushReceiptText(d.displayed?'Confirmed: your browser displayed the server test at '+new Date(d.displayedAt).toLocaleTimeString()+'. Check your notification tray.':'Provider accepted the test, but this browser has not confirmed display. Check this device’s notification panel and notification settings.');return d.displayed}
-async function chPushTest(){const uid=chPushOwner,epoch=chPushEpoch;const r=await chPushReg(),sub=await r.pushManager.getSubscription();if(uid!==chPushOwner||epoch!==chPushEpoch)throw Error('Account changed');if(!sub||!chPushActive)throw Error('Enable notifications first');const run=++chPushTestRun;chPushTestReceipt=null;chPushReceiptText('Sending server test…');let result;try{result=await chPushAPI('test',{endpoint:sub.endpoint},uid,epoch)}catch(e){if(run===chPushTestRun)chPushReceiptText('Server test failed: '+e.message);throw e}if(run!==chPushTestRun||uid!==chPushOwner)return;chPushTestReceipt=result.receipt||null;chPushStatus('Push provider accepted the test. Waiting for browser confirmation.');if(!chPushTestReceipt){chPushReceiptText('Provider accepted; no display receipt available. Check this device’s notification panel.');return}for(let i=0;i<5;i++){await new Promise(resolve=>setTimeout(resolve,i===0?1200:3000));if(run!==chPushTestRun||uid!==chPushOwner)return;try{if(await chPushCheckReceipt()){chPushStatus('Server test confirmed by browser.');return}}catch{}}if(run===chPushTestRun&&uid===chPushOwner)chPushStatus('No display confirmation yet. Use Check test result when this device is awake.')}
+const chPushTestIntro='Check browser permission, device registration and delivery. Only this browser receives the test.';
+function chPushReceiptText(t){const e=typeof document==='undefined'?null:document.getElementById('packPushReceipt');if(e)e.textContent=t}
+function chPushTestControls(){
+ if(typeof document==='undefined')return;
+ const t=document.getElementById('pushTest'),c=document.getElementById('pushCheckResult');
+ if(t)t.disabled=!chPushOwner||chPushWorking||chPushTestBusy;
+ if(c)c.hidden=!chPushTestHasReceipt||chPushTestBusy;
+}
+function chPushResetTest(){
+ chPushTestRun++;chPushTestReceipt=null;chPushTestHasReceipt=false;chPushTestBusy=false;
+ chPushReceiptText(chPushTestIntro);chPushTestControls();
+}
+const chPushTestDelay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+function chPushTestCurrent(run,uid,epoch){return run===chPushTestRun&&chPushCurrent(uid,epoch)}
+function chPushTestError(e,phase){
+ if(e?.httpStatus===401||e?.httpStatus===403||e?.message==='Sign in first or account changed')return 'Account check: sign in again, then retry.';
+ if(e?.httpStatus===503)return 'Server unavailable: The Pack’s notification service is not ready. Try later.';
+ if(phase==='registration')return 'Server check unavailable: could not verify this device’s registration. Check your connection and retry.';
+ if(e?.httpStatus===429)return 'Test limit: wait 15 seconds between tests.';
+ if(e?.httpStatus===400&&e?.message==='Enable notifications first')return 'Device not registered: tap Enable background notifications, then test again.';
+ if(e?.httpStatus===502){
+  if(e?.message?.startsWith('Subscription expired'))return 'Delivery failed: the browser subscription expired. Tap Repair notification connection, then Enable.';
+  if(e?.message?.startsWith('Push provider rate limit'))return 'Delivery declined: the push provider is rate-limiting tests. Try later.';
+  if(e?.message?.startsWith('Push provider rejected credentials'))return 'Delivery rejected: the provider refused the device credentials or subscription. Tap Repair notification connection, then Enable.';
+  if(/\(HTTP [45]\d\d\)/.test(e?.message||''))return 'Delivery failed: the provider returned an error. Try again later.';
+  return 'Delivery not confirmed: the server could not verify that the push provider accepted the test. Check your tray before trying again.';
+ }
+ return 'Delivery not confirmed: The Pack did not receive a send result. Check your connection and wait before trying another test.';
+}
+async function chPushCheckReceipt(manual=true){
+ const id=chPushTestReceipt,uid=chPushOwner,epoch=chPushEpoch,run=chPushTestRun;
+ if(!id||!uid||chPushOff(uid)){if(manual)chPushReceiptText('Send a test notification first.');return false}
+ try{
+  const d=await chPushTimeout(chPushAPI('receipt_status',{receipt:id},uid,epoch),4000,'Receipt check timed out');
+  if(!chPushTestCurrent(run,uid,epoch)||id!==chPushTestReceipt)return false;
+  if(d.displayed===true){
+   chPushTestHasReceipt=false;
+   chPushReceiptText('Browser confirmed: the test reached this device and the notification was handed to Chrome or your browser. If it didn’t appear, check the device’s notification tray and Do Not Disturb.');
+   chPushTestControls();
+   return true;
+  }
+  if(manual)chPushReceiptText('Provider accepted the test, but browser display is not confirmed. Check the notification tray and your device’s notification settings.');
+ }catch(e){
+  if(!chPushTestCurrent(run,uid,epoch)||id!==chPushTestReceipt)return false;
+  if(manual&&e?.httpStatus===404){chPushTestHasReceipt=false;chPushTestReceipt=null;chPushTestControls();chPushReceiptText('Test result expired. Send a new test to check this browser.')}
+  else if(manual)chPushReceiptText('Could not check the result. The test may still have arrived. Check your tray or try Check test result again.');
+ }
+ return false;
+}
+async function chPushTest(){
+ if(chPushWorking||chPushTestBusy)return false;
+ const uid=chPushOwner,epoch=chPushEpoch;
+ if(!uid){chPushReceiptText('Sign in to test this browser.');return false}
+ if(chPushOff(uid)){chPushReceiptText('Notifications are off for this browser. Tap Enable background notifications to test.');return false}
+ chPushResetTest();
+ const run=chPushTestRun,current=()=>chPushTestCurrent(run,uid,epoch);
+ const report=(text,inactive=false)=>{if(!current())return false;if(inactive){chPushActive=false;chPushLastCheck=0;chPushBanner()}chPushReceiptText(text);return false};
+ chPushTestBusy=true;chPushTestControls();
+ try{
+  if(!chPushSupported())return report('Browser does not support Pack push here. '+chPushHint(),true);
+  if(Notification.permission==='denied')return report('Browser blocked notifications: allow this site in browser settings. On a Chromebook, also check ChromeOS notifications and Do Not Disturb.',true);
+  if(Notification.permission!=='granted')return report('Browser permission not granted. Tap Enable background notifications first.',true);
+  chPushReceiptText('Checking this browser’s push connection…');
+  let reg,sub,owned;
+  try{
+   reg=await chPushReg();
+   sub=await chPushTimeout(reg.pushManager.getSubscription(),8000,'Subscription check timed out');
+   owned=localStorage.getItem('ch-push-owner')===uid;
+  }catch{return report('Browser connection unavailable: the notification worker or subscription could not be checked. Try Repair notification connection.',true)}
+  if(!current())return false;
+  if(!sub?.endpoint||!owned||(chPushPrepared&&!chPushSameKey(sub,chPushPrepared.key)))return report('Browser not connected for this account. Tap Enable background notifications; use Repair if Enable fails.',true);
+  chPushReceiptText('Checking whether The Pack knows this device…');
+  let state;
+  try{state=await chPushTimeout(chPushAPI('status',{endpoint:sub.endpoint},uid,epoch),8000,'Registration check timed out')}
+  catch(e){return report(chPushTestError(e,'registration'))}
+  if(!current())return false;
+  if(state?.registered!==true)return report('Device not registered with The Pack. Tap Enable background notifications, then test again.',true);
+  if(Notification.permission!=='granted')return report('Browser permission changed. Allow notifications before testing again.',true);
+  chPushActive=true;chPushLastCheck=Date.now();chPushStage='Connected';chPushError='';chPushBanner();
+  chPushReceiptText('Device registered. Sending one test to this browser…');
+  let result;
+  try{result=await chPushTimeout(chPushAPI('test',{endpoint:sub.endpoint},uid,epoch),12000,'Test send timed out')}
+  catch(e){return report(chPushTestError(e,'send'),e?.httpStatus===400||e?.message?.startsWith('Subscription expired'))}
+  if(!current())return false;
+  if(result?.ok!==true)return report('Delivery not confirmed: The Pack did not receive an accepted test result.');
+  const receipt=result.receipt;
+  if(typeof receipt!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(receipt))return report('Provider accepted the test, but a confirmation code was unavailable. Check your device’s notification tray.');
+  chPushTestReceipt=receipt;chPushTestHasReceipt=true;
+  chPushReceiptText('Provider accepted the test. Waiting for this browser to confirm…');
+  for(const delay of [1000,2000,3000,3000]){
+   await chPushTestDelay(delay);
+   if(!current())return false;
+   if(await chPushCheckReceipt(false))return true;
+  }
+  return report('Provider accepted the test, but this browser has not confirmed display. Check the notification tray, then try Check test result.');
+ }finally{if(run===chPushTestRun&&uid===chPushOwner&&epoch===chPushEpoch){chPushTestBusy=false;chPushTestControls()}}
+}
 function chPushSubscriptionChanged(event){
  if(event.data?.type!=='pack-push-subscription-changed'||event.source?.scriptURL!==new URL('notify-sw.js',location.href).href||!chPushOwner||!chPushSupported()||chPushOff())return;
- chPushActive=false;chPushLastCheck=0;chPushAutoEpoch=-1;
+ chPushResetTest();chPushActive=false;chPushLastCheck=0;chPushAutoEpoch=-1;
  chPushStatus('Browser push connection changed. Checking this device…');
  chPushInit(chPushOwner).catch(()=>{});
 }
-function chPushWire(){if(chPushWired)return;chPushWired=true;try{navigator.serviceWorker?.addEventListener('message',chPushSubscriptionChanged)}catch{}const wrap=fn=>async()=>{try{await fn()}catch(e){chPushStatus(e.message);if(typeof notice==='function')notice(e.message);else if(typeof status==='function')status(e.message)}};for(const el of document.querySelectorAll('[data-pack-preview]'))el.onchange=async()=>{const wanted=el.checked;try{await chPushPreviewSet(wanted)}catch(e){chPushPreviewUI();chPushStatus(e.message);if(typeof notice==='function')notice(e.message)}};const enable=document.getElementById('hubPermission')||document.getElementById('enableGroupAlerts');if(enable){enable.type='button';enable.onclick=wrap(chPushEnable);}const d=document.getElementById('pushDisable'),t=document.getElementById('pushTest');if(t&&!document.getElementById('pushDiagnose')){const b=document.createElement('button');b.type='button';b.id='pushDiagnose';b.textContent='Check notification connection';b.onclick=wrap(chPushDiagnose);t.after(b);for(const [id,label,fn] of [['pushRepair','Repair notification connection',chPushRepair],['pushLocalTest','Test this device (local)',chPushLocalTest]]){const x=document.createElement('button');x.type='button';x.id=id;x.textContent=label;x.onclick=wrap(fn);b.after(x)}}if(d)d.onclick=wrap(()=>chPushDisable());if(t){t.onclick=wrap(chPushTest);if(!document.getElementById('packPushReceipt')){const p=document.createElement('p');p.id='packPushReceipt';p.setAttribute('role','status');p.textContent='Run a server test to check actual browser display.';const c=document.createElement('button');c.type='button';c.textContent='Check test result';c.onclick=wrap(chPushCheckReceipt);t.after(p,c)}}if(!document.getElementById('packPushBanner')){const el=document.createElement('section');el.id='packPushBanner';el.hidden=true;el.setAttribute('aria-label','Notification setup');const title=document.createElement('strong');title.textContent='🔔 Stay connected';const p=document.createElement('p');const row=document.createElement('div');for(const [label,fn] of [['Enable notifications',wrap(chPushEnable)],['Later',()=>{chPushDismissed=true;chPushBanner()}],['Turn off',wrap(()=>chPushDisable())]]){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;row.append(b)}el.append(title,p,row);document.body.append(el)}const manage=document.getElementById('packPushManage');if(manage)manage.onclick=()=>document.getElementById('packPushDialog').showModal();const close=document.getElementById('packPushClose');if(close)close.onclick=()=>document.getElementById('packPushDialog').close();window.addEventListener('storage',e=>{if(chPushOwner&&e.key==='pack-push-preview:'+chPushOwner)chPushPreviewUI();if(chPushOwner&&e.key==='pack-push-off:'+chPushOwner){if(chPushOff()) {chPushActive=false;chPushStatus('Background notifications disabled on this device.')}else chPushInit(chPushOwner)}});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&chPushOwner&&!chPushWorking){if(chPushSupported()&&Notification.permission!=='granted')chPushActive=false;else if(chPushSupported()&&!chPushOff()&&Notification.permission==='granted')chPushInit(chPushOwner).catch(()=>{});chPushBanner()}})}
+function chPushWire(){if(chPushWired)return;chPushWired=true;try{navigator.serviceWorker?.addEventListener('message',chPushSubscriptionChanged)}catch{}const wrap=fn=>async()=>{try{await fn()}catch(e){chPushStatus(e.message);if(typeof notice==='function')notice(e.message);else if(typeof status==='function')status(e.message)}};for(const el of document.querySelectorAll('[data-pack-preview]'))el.onchange=async()=>{const wanted=el.checked;try{await chPushPreviewSet(wanted)}catch(e){chPushPreviewUI();chPushStatus(e.message);if(typeof notice==='function')notice(e.message)}};const enable=document.getElementById('hubPermission')||document.getElementById('enableGroupAlerts');if(enable){enable.type='button';enable.onclick=wrap(chPushEnable);}const d=document.getElementById('pushDisable'),t=document.getElementById('pushTest');if(t&&!document.getElementById('pushDiagnose')){const b=document.createElement('button');b.type='button';b.id='pushDiagnose';b.textContent='Check notification connection';b.onclick=wrap(chPushDiagnose);t.after(b);for(const [id,label,fn] of [['pushRepair','Repair notification connection',chPushRepair],['pushLocalTest','Test this device (local)',chPushLocalTest]]){const x=document.createElement('button');x.type='button';x.id=id;x.textContent=label;x.onclick=wrap(fn);b.after(x)}}if(d)d.onclick=wrap(()=>chPushDisable());if(t){t.onclick=wrap(chPushTest);chPushTestControls();if(!document.getElementById('packPushReceipt')){const p=document.createElement('p');p.id='packPushReceipt';p.setAttribute('role','status');p.textContent=chPushTestIntro;const c=document.createElement('button');c.type='button';c.id='pushCheckResult';c.hidden=true;c.textContent='Check test result';c.onclick=wrap(chPushCheckReceipt);t.after(p,c)}}if(!document.getElementById('packPushBanner')){const el=document.createElement('section');el.id='packPushBanner';el.hidden=true;el.setAttribute('aria-label','Notification setup');const title=document.createElement('strong');title.textContent='🔔 Stay connected';const p=document.createElement('p');const row=document.createElement('div');for(const [label,fn] of [['Enable notifications',wrap(chPushEnable)],['Later',()=>{chPushDismissed=true;chPushBanner()}],['Turn off',wrap(()=>chPushDisable())]]){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;row.append(b)}el.append(title,p,row);document.body.append(el)}const manage=document.getElementById('packPushManage');if(manage)manage.onclick=()=>document.getElementById('packPushDialog').showModal();const close=document.getElementById('packPushClose');if(close)close.onclick=()=>document.getElementById('packPushDialog').close();window.addEventListener('storage',e=>{if(chPushOwner&&e.key==='pack-push-preview:'+chPushOwner)chPushPreviewUI();if(chPushOwner&&e.key==='pack-push-off:'+chPushOwner){if(chPushOff()) {chPushResetTest();chPushActive=false;chPushStatus('Background notifications disabled on this device.')}else chPushInit(chPushOwner)}});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&chPushOwner&&!chPushWorking){if(chPushSupported()&&Notification.permission!=='granted')chPushActive=false;else if(chPushSupported()&&!chPushOff()&&Notification.permission==='granted')chPushInit(chPushOwner).catch(()=>{});chPushBanner()}})}

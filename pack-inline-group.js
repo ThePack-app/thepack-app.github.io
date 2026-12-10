@@ -25,6 +25,10 @@ async function bind(account){
  if(typeof data.theme==='string'&&/^[a-z]{1,30}$/.test(data.theme)&&window.packGenesis?.themes?.[data.theme])window.packGenesis.set?.(data.theme,false);
  if(data.tone==='light'||data.tone==='dark')document.documentElement.dataset.packTone=data.tone;
  if(data.harborTone==='light'||data.harborTone==='dark')document.documentElement.dataset.harborTone=data.harborTone;
+ root.addEventListener('message',e=>{
+  if(e.source!==root.parent||e.origin!==location.origin||e.data?.type!=='pack-inline-group-prepare-call'||e.data.group!==requested||e.data.account!==account||!valid(e.data.room))return;
+  if(me?.id===account&&selected?.id===requested&&membership.has(requested))void root.packGroupPrepareJoin?.(requested,e.data.room);
+ });
  db.auth.onAuthStateChange((event,session)=>{
   if(event!=='SIGNED_OUT'&&(!session||session.user?.id===account))return;
   document.documentElement.dataset.packInlineGroupBlocked='yes';

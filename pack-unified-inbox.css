@@ -65,3 +65,21 @@ html[data-pack-inline-group] .packInlineExtraTools>div{display:flex;flex-wrap:wr
 
 #app.packInboxGroupsMode .genesisFolderRow,
 html[data-pack-inline-group] .groupTools small[title="Group calling engine version"]{display:none!important}
+
+#packInboxGroups .packInboxGroupEntry{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px}
+#packInboxGroups .packInboxGroupRow{grid-column:1;min-width:0}
+#packInboxGroups .packInboxGroupRow:only-child{grid-column:1/-1}
+#packInboxGroups button.packInboxJoin,#packInboxGroups .packInboxCallFull{white-space:nowrap;font-size:11px;border-radius:7px}
+#packInboxGroups button.packInboxJoin{min-height:36px;padding:4px 7px;background:var(--harbor-mint,var(--ps-raised,#24343a));color:var(--harbor-ink,var(--ps-text,#fff));border-color:var(--harbor-rule,var(--ps-line,#627981))}
+#packInboxGroups .packInboxCallFull{padding:4px;color:var(--harbor-quiet,var(--ps-muted,#bac6cc))}
+#gcJoinDialog{box-sizing:border-box;width:min(410px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--harbor-paper,var(--ps-panel,#182b33));color:var(--harbor-ink,var(--ps-text,#f9f7ec));border:1px solid var(--harbor-rule,var(--ps-line,#48606c));border-radius:18px;padding:clamp(14px,4vw,24px);line-height:1.45}
+#gcJoinDialog::backdrop{background:#102331a6}
+#gcJoinDialog h2{font-size:1.35rem;margin:0 0 8px;overflow-wrap:anywhere}
+#gcJoinDialog p{margin:8px 0;font-size:.9rem;overflow-wrap:anywhere}
+#gcJoinDialog .gcJoinChoice{min-height:44px;display:flex;align-items:center;gap:9px}
+#gcJoinDialog .gcJoinChoice[hidden]{display:none}
+#gcJoinDialog .gcJoinChoice input{width:1.1rem;height:1.1rem;flex:none}
+#gcJoinDialog .gcJoinActions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#gcJoinDialog .gcJoinActions button{min-height:44px;padding:6px 9px;color:inherit;background:var(--harbor-white,var(--ps-raised,#273d49));border:1px solid var(--harbor-rule,var(--ps-line,#627981));border-radius:8px}
+#gcJoinDialog .gcJoinActions button.primary{background:var(--harbor-mint,var(--ps-raised,#2f4660))}
+#gcJoinDialog button:focus-visible,#packInboxGroups .packInboxJoin:focus-visible{outline:2px solid currentColor;outline-offset:2px}
