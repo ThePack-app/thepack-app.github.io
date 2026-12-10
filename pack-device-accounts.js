@@ -27,7 +27,7 @@
  const scope=()=>new URL('./',location.href);
  let busy=false,reg=null;
  function state(){
-  if(typeof call!=='undefined'&&call||typeof window.packGroupCallActive==='function'&&window.packGroupCallActive())return 'Leave your active call before switching accounts.';
+  if(typeof call!=='undefined'&&call||typeof window.packGroupCallActive==='function'&&window.packGroupCallActive()||window.PackUnifiedInbox?.activeCall?.())return 'Leave your active call before switching accounts.';
   const ws=by('packWorkspace');if(ws&&!ws.hidden)return 'Close the open Pack tool or group call first.';
   return '';
  }
@@ -88,7 +88,9 @@
     await cleanAlerts(r);
     if(!save(local(),remove?'':currentName,remove))throw Error('Could not update remembered accounts on this device.');
    }catch(e){clearPending(sessionBox());throw e}
-   location.replace(new URL('index.html',scope()).href);
+   const nextPage=new URL('index.html',scope());
+   if(new URLSearchParams(location.search).get('maintenance-admin')==='1')nextPage.searchParams.set('maintenance-admin','1');
+   location.replace(nextPage.href);
   }catch(e){setStatus(e.message||'Could not switch accounts. Try again.')}
   finally{busy=false;render()}
  }

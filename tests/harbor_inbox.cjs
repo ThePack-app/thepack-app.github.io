@@ -73,6 +73,27 @@ const server=http.createServer((req,res)=>{
    assert.equal(await page.locator('html').getAttribute('data-preview-contact'),'contact-0');
    console.log('Harbor inbox reachable with 20 contact rows and expanded notice at '+width+'x'+height);
   }
+
+  await page.setViewportSize({width:1366,height:768});
+  for(const palette of ['light','dark']){
+   await page.evaluate(mode=>document.documentElement.setAttribute('data-harbor-tone',mode),palette);
+   const row=page.locator('#contacts [data-contact-id="contact-0"]');
+   await row.hover();
+   const computed=await row.evaluate(e=>{
+    const label=e.querySelector('.genesisContactLabel'),fg=getComputedStyle(label).webkitTextFillColor||getComputedStyle(label).color;
+    const av=e.querySelector('.avatar'),avCSS=getComputedStyle(av);
+    return {text:label.textContent.trim(),fg,bg:getComputedStyle(e).backgroundColor,rect:label.getBoundingClientRect().width,initials:av.textContent.trim(),avatarForeground:avCSS.webkitTextFillColor,avatarBackground:avCSS.backgroundColor};
+   });
+   const l=x=>[...x.matchAll(/[0-9.]+/g)].slice(0,3).reduce((sum,v,i)=>{
+    const k=Number(v[0])/255;
+    return sum+[.2126,.7152,.0722][i]*(k<=.04045?k/12.92:((k+.055)/1.055)**2.4);
+   },0);
+   const [a,b]=[l(computed.fg),l(computed.bg)].sort((a,b)=>b-a);
+   assert(computed.text&&computed.rect>10&&(a+.05)/(b+.05)>=4.5,JSON.stringify({palette,...computed}));
+   const [c,d]=[l(computed.avatarForeground),l(computed.avatarBackground)].sort((a,b)=>b-a);
+   assert(computed.initials&&(c+.05)/(d+.05)>=4.5,JSON.stringify({palette,...computed}));
+  }
+  console.log('Harbor hover keeps real inbox names legible in Light and Dark');
   console.log('Inbox measured');
  } finally {if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
 })().catch(e=>{console.error(e);process.exitCode=1});

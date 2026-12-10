@@ -29,6 +29,7 @@ const server=http.createServer((req,res)=>{
  await p.evaluate(()=>document.getElementById('auroraTheme').showModal());
  await mode.selectOption('light');
  assert.equal(await p.locator('html').getAttribute('data-harbor-tone'),'light');
+ assert.equal(await p.locator('.horizonPerfSettings small').evaluate(n=>getComputedStyle(n).color),'rgb(78, 97, 103)');
  await p.evaluate(()=>{document.getElementById('auroraTheme').close();document.getElementById('ngContactDialog').showModal()});
  let cv=()=>p.locator('#ngContactDialog').evaluate(e=>[getComputedStyle(e).backgroundColor,getComputedStyle(e).color]);
  assert.deepEqual(await cv(),['rgb(249, 245, 234)','rgb(21, 44, 53)']);
@@ -39,6 +40,7 @@ const server=http.createServer((req,res)=>{
  await p.evaluate(()=>{document.getElementById('ngContactDialog').close();document.getElementById('auroraTheme').showModal()});
  await mode.selectOption('dark');
  assert.equal(await p.locator('html').getAttribute('data-harbor-tone'),'dark');
+ assert.equal(await p.locator('.horizonPerfSettings small').evaluate(n=>getComputedStyle(n).color),'rgb(197, 214, 213)');
  await p.reload();assert.equal(await p.locator('html').getAttribute('data-harbor-tone'),'dark');
  for(const width of [1366,390,320]){
   await p.setViewportSize({width,height:600});

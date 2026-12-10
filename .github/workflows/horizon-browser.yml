@@ -34,3 +34,8 @@ jobs:
 
       - name: Verify the Harbor inbox never collapses behind notices
         run: node tests/harbor_inbox.cjs
+
+      - name: Verify unified group inbox and Harbor workspace headers
+        run: |
+          node tests/pack-unified-inbox-browser.cjs
+          node tests/harbor_workspace.cjs
