@@ -23,9 +23,15 @@
     var seconds = Math.ceil((opens - now) / 1000);
     if(seconds <= 0) {
       clock.textContent = 'Waiting for reopening confirmation…';
-      if(!checkedAtZero && !document.hidden) {
-        checkedAtZero = true;
-        setTimeout(check, 0);
+      if(!document.hidden) {
+        if(!checkedAtZero) {
+          checkedAtZero = true;
+          setTimeout(check, 0);
+        } else if(document.documentElement.hasAttribute('data-flip')) {
+          // Flip normally does not poll. Check only during this bounded
+          // scheduled reopening, in case the database opens after zero.
+          countdownTimer = setTimeout(check, 15000);
+        }
       }
       return;
     }
@@ -61,6 +67,7 @@
       busy = false;
       // A transport error is not a positive lock or unlock. Keep the last
       // confirmed state; an unknown state never displays a maintenance screen.
+      if(confirmedWindow && checkedAtZero && !document.hidden && document.documentElement.hasAttribute('data-flip')) updateClock();
     }
     request.onload = function () {
       if (request.status < 200 || request.status >= 300) return unavailable();

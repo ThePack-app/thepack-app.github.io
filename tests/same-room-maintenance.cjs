@@ -32,5 +32,5 @@ console.log('Passed: hidden while unknown/open, static confirmed lock, network e
 
 const scheduled=boot();scheduled.receive({locked:true,changed_at:'2026-12-10T15:07:43Z'});assert.equal(scheduled.countdown.hidden,false);assert.equal(scheduled.clock.textContent,'05:00');
 const other=boot();other.receive({locked:true,changed_at:'2026-12-09T15:07:43Z'});assert.equal(other.countdown.hidden,true);
-const zero=boot('',true,Date.UTC(2026,11,10,15,45));zero.receive({locked:true,changed_at:'2026-12-10T15:07:43Z'});assert.equal(zero.box.hidden,false);assert.equal(zero.clock.textContent,'Waiting for reopening confirmation…');zero.timers.at(-1)();zero.receive({locked:false});assert.equal(zero.box.hidden,true);assert.equal(zero.countdown.hidden,true);
+const zero=boot('',true,Date.UTC(2026,11,10,15,45));zero.receive({locked:true,changed_at:'2026-12-10T15:07:43Z'});assert.equal(zero.box.hidden,false);assert.equal(zero.clock.textContent,'Waiting for reopening confirmation…');zero.timers.at(-1)();zero.receive({locked:true,changed_at:'2026-12-10T15:07:43Z'});assert.equal(zero.box.hidden,false);zero.timers.at(-1)();zero.receive({locked:false});assert.equal(zero.box.hidden,true);assert.equal(zero.countdown.hidden,true);
 console.log('Passed: scheduled window counts down; hitting zero never unlocks locally.');
