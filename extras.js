@@ -24,21 +24,36 @@ function extraScreenDraw(context, video, x, y, width, height) {
   context.drawImage(video, x + (width - frameWidth) / 2, y + (height - frameHeight) / 2, frameWidth, frameHeight);
 }
 
-function extraScreenComposite(source, camera, cameraTrack) {
+function extraScreenComposite(source, cameraTrack) {
+  // Decode the already-authorized camera independently of the self-view layout.
+  // Minimizing or hiding that preview must not interrupt the outgoing video.
+  if (!cameraTrack || cameraTrack.readyState !== 'live') return null;
   const canvas = document.createElement('canvas');
   if (typeof canvas.captureStream !== 'function') return null;
   const context = canvas.getContext('2d', {alpha: false});
   if (!context) return null;
-  let output, timer;
+  const camera = document.createElement('video');
+  camera.className = 'packShareCameraSource';
+  camera.setAttribute('aria-hidden', 'true');
+  camera.muted = true;
+  camera.playsInline = true;
+  let output, timer, stopped = false;
   const stop = () => {
+    stopped = true;
     clearInterval(timer);
     output?.getTracks().forEach(track => track.stop());
+    camera.pause();
+    camera.srcObject = null;
+    camera.remove();
   };
   try {
+    document.body.append(camera);
+    camera.srcObject = new MediaStream([cameraTrack]);
+    camera.play().catch(() => {}); // Never ask for devices or turn the camera on here.
     canvas.width = 1280;
     canvas.height = 720;
     const paint = () => {
-      if (!source.videoWidth || !source.videoHeight) return;
+      if (stopped || source.readyState < 2 || !source.videoWidth || !source.videoHeight) return;
       context.fillStyle = '#101820';
       context.fillRect(0, 0, canvas.width, canvas.height);
       extraScreenDraw(context, source, 0, 0, canvas.width, canvas.height);
@@ -47,6 +62,9 @@ function extraScreenComposite(source, camera, cameraTrack) {
       const x = canvas.width - width - inset, y = canvas.height - height - inset;
       context.fillStyle = '#101820';
       context.fillRect(x - 3, y - 3, width + 6, height + 6);
+      context.strokeStyle = '#dce9de';
+      context.lineWidth = 2;
+      context.strokeRect(x - 3, y - 3, width + 6, height + 6);
       extraScreenDraw(context, camera, x, y, width, height);
     };
     paint();
@@ -142,15 +160,25 @@ async function extraScreen() {
     preview.hidden = false;
     $('callPanel').classList.add('callSharing');
     preview.play().catch(() => {});
-    composite = extraScreenComposite(preview, $('localVideo'), camera);
-    await sender.replaceTrack(composite?.track || track);
+    composite = extraScreenComposite(preview, camera);
+    try {
+      await sender.replaceTrack(composite?.track || track);
+    } catch (error) {
+      if (call !== c || !composite || error.name !== 'InvalidModificationError') throw error;
+      // Some older negotiated sessions accept a display track but not a canvas track.
+      composite.stop();
+      composite = null;
+      await sender.replaceTrack(track);
+    }
     if (call !== c) return;
     c.share = screen;
     c.screenComposite = composite;
     c.screenSender = sender;
     track.onended = () => extraScreenStop(c).catch(report);
     extraScreenButton(true);
-    if (!composite) extraScreenStatus('Your screen is shared. This browser could not add your camera to the share.');
+    extraScreenStatus(composite
+      ? 'Your screen is shared. Your camera appears in the corner only while it is on.'
+      : 'Your screen is shared without your camera on this browser.');
     if (track.readyState !== 'live') await extraScreenStop(c);
   } finally {
     if (c.share !== screen) {

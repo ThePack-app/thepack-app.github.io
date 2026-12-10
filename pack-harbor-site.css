@@ -1,0 +1,74 @@
+
+/* Shared Harbor chrome for live Pack pages shown in the app. Media/game content keeps its own art. */
+html[data-harbor-site][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) {
+ --harbor-paper:#f9f5ea;--harbor-inbox:#f1ead9;--harbor-white:#fffdf6;
+ --harbor-ink:#152c35;--harbor-quiet:#4e6167;--harbor-rule:#c8c0ad;
+ --harbor-mint:#dce9de;--harbor-focus:#14685d;--harbor-rust:#a63d23;
+ --harbor-accent-text:#fff8ed;--harbor-link:#155c54;--harbor-soft-pressed:#e6eee4;
+ --harbor-shade:#132a32a6;--harbor-notice:#e8e8d7;
+}
+html[data-harbor-site][data-harbor-tone=dark]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) {
+ color-scheme:dark;
+ --harbor-paper:#142b35;--harbor-inbox:#19333d;--harbor-white:#203b45;
+ --harbor-ink:#fff4e3;--harbor-quiet:#c5d6d5;--harbor-rule:#577782;
+ --harbor-mint:#315442;--harbor-focus:#a6dec6;--harbor-rust:#e89570;
+ --harbor-accent-text:#281b17;--harbor-link:#b4e3cb;--harbor-soft-pressed:#294955;
+ --harbor-shade:#08151bcc;--harbor-notice:#274350;
+}
+html[data-harbor-site][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) {
+ --ps-bg:var(--harbor-paper);--ps-panel:var(--harbor-white);--ps-raised:var(--harbor-inbox);
+ --ps-text:var(--harbor-ink);--ps-muted:var(--harbor-quiet);--ps-line:var(--harbor-rule);
+ --ps-hover:var(--harbor-soft-pressed);--ps-good-bg:var(--harbor-mint);
+ --ps-green:var(--harbor-focus);--ps-brand-soft:var(--harbor-mint);--ps-on:var(--harbor-accent-text);
+ --au-bg:var(--harbor-paper);--au-panel:var(--harbor-inbox);--au-raised:var(--harbor-white);
+ --au-text:var(--harbor-ink);--au-muted:var(--harbor-quiet);--au-line:var(--harbor-rule);--au-accent:var(--harbor-link);
+ --ng-bg:var(--harbor-paper);--ng-panel:var(--harbor-inbox);--ng-raised:var(--harbor-white);
+ --ng-accent:var(--harbor-link);--ng-line:var(--harbor-rule);--ng-muted:var(--harbor-quiet);
+ --bg:var(--harbor-paper);--panel:var(--harbor-white);--card:var(--harbor-white);--surface:var(--harbor-inbox);
+ --text:var(--harbor-ink);--ink:var(--harbor-ink);--muted:var(--harbor-quiet);--border:var(--harbor-rule);--line:var(--harbor-rule);
+ --link:var(--harbor-link);--accent:var(--harbor-link);
+}
+/* Main settings overlays use explicit surfaces rather than the historical skin colors. */
+html[data-harbor-site][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body #friend50Panel{
+ background:var(--harbor-paper)!important;color:var(--harbor-ink)!important;
+}
+html[data-harbor-site][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body #friend50Panel>div{
+ background:var(--harbor-white)!important;color:var(--harbor-ink)!important;border-color:var(--harbor-rule)!important;
+}
+html[data-harbor-site][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body #friend50List section{
+ background:var(--harbor-inbox)!important;color:var(--harbor-ink)!important;border-color:var(--harbor-rule)!important;
+}
+html[data-harbor-site][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body #friend50Panel :is(h1,h2,h3,label,strong){
+ color:var(--harbor-ink)!important;
+}
+html[data-harbor-site][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body #friend50Panel :is(p,small){
+ color:var(--harbor-quiet)!important;
+}
+html[data-harbor-site][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body #friend50Panel :is(input,button:not(.danger)){
+ background-color:var(--harbor-white)!important;color:var(--harbor-ink)!important;border-color:var(--harbor-rule)!important;
+}
+html[data-harbor-site][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(#hubSettings,#ngContactDialog,#ngPrivacyDialog,#auroraTheme,#packHostDialog,#friend50Panel) :is(label,p,small,button){
+ text-decoration-color:currentColor;
+}
+/* Consistent page-level navigation, panels and form controls. Keep custom canvases,
+   wallpapers, thumbnails and specialized recording/call surfaces untouched. */
+html[data-harbor-site=page][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body{
+ background:var(--harbor-paper)!important;color:var(--harbor-ink)!important;
+}
+html[data-harbor-site=page][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(header,footer,.pageHeader,.pageFooter,.topbar,.toolBar,.hero,.panel,.card,.toolCard,.hubDialog):not(.stage):not(.callTop){
+ background-color:var(--harbor-white);color:var(--harbor-ink);border-color:var(--harbor-rule);
+}
+html[data-harbor-site=page][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(a.navLink,header a,footer a,.navTabs a,.quickLinks a,.backLink){
+ color:var(--harbor-link)!important;
+}
+html[data-harbor-site=page][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(header,footer,dialog,.panel) :is(input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),textarea,select){
+ background-color:var(--harbor-white);color:var(--harbor-ink);border-color:var(--harbor-rule);
+}
+html[data-harbor-site][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body dialog::backdrop{background:var(--harbor-shade)}
+html[data-harbor-site][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(input[type=checkbox],input[type=radio],input[type=range]){
+ accent-color:var(--harbor-focus);
+}
+html[data-harbor-site][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(#callPanel,#gc49Panel){
+ --ps-bg:#142b35;--ps-panel:#203b45;--ps-raised:#25454f;--ps-text:#fff4e3;--ps-muted:#c5d6d5;--ps-line:#577782;
+ --ps-green:#a6dec6;--ps-on:#132a31;--au-text:#fff4e3;--au-muted:#c5d6d5;
+}

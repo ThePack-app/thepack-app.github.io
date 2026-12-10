@@ -440,14 +440,20 @@ body a.packGateSignIn {
  inset:auto 10px 10px auto;width:clamp(88px,28%,260px);height:32%;
  z-index:2;border:2px solid #ffffff66;border-radius:12px;box-shadow:0 3px 12px #0009;
 }
-/* Keep the camera element playing for the outgoing screen-and-camera composition. */
-#callPanel.callSharing #localVideo{
- inset:0 auto auto 0;width:1px;height:1px;padding:0;border:0;
- clip-path:inset(50%);
+/* The dedicated outgoing camera source never becomes a control or a visible tile. */
+.packShareCameraSource{
+ position:fixed;left:0;top:0;width:1px;height:1px;opacity:.01;pointer-events:none;
 }
-@media(min-width:721px){
- #callPanel.callSharing:not(.callMini) .stage #screenPreview{width:72%}
- #callPanel.callSharing:not(.callMini) #remoteVideo:not(.audioOnly){inset:0 0 auto auto;width:28%;height:100%;border-radius:0;border:0;box-shadow:none}
+/* Present the screen at full width and keep the other caller visible in a corner. */
+html[data-pack-skin] body #callPanel.callSharing:not(.callMini) .stage #screenPreview{
+ inset:0;width:100%;height:100%;object-fit:contain;
+}
+html[data-pack-skin] body #callPanel.callSharing:not(.callMini) .stage #remoteVideo:not([hidden]):not(.audioOnly){
+ inset:auto 10px 10px auto;width:clamp(68px,24%,220px);height:clamp(55px,32%,150px);
+ z-index:3;object-fit:cover;border:2px solid #dce9de;border-radius:12px;box-shadow:0 3px 12px #0009;
+}
+html[data-pack-skin] body #callPanel.callSharing #localVideo{
+ visibility:hidden;pointer-events:none;
 }
 
 html[data-pack-skin] body #callPanel.callFullscreen:not(.callMini){padding:0;overflow:hidden}
