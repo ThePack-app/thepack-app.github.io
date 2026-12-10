@@ -68,9 +68,11 @@ const server=http.createServer((req,res)=>{
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    if(width>720)assert.equal(await page.locator('#packInboxGroups').isVisible(),true);
    await frame.locator('html').evaluate(()=>{groupCall=true});
+   assert.equal(await page.evaluate(()=>PackUnifiedInbox.activeCall()),true);
    assert.equal(await page.evaluate(()=>PackUnifiedInbox.direct()),false);
    assert.match(await page.locator('html').getAttribute('data-fixture-notice'),/Leave the group call/);
    await frame.locator('html').evaluate(()=>{groupCall=false});
+   assert.equal(await page.evaluate(()=>PackUnifiedInbox.activeCall()),false);
    if(width<=720){await page.getByRole('button',{name:'Back to chats',exact:true}).click();await page.locator('#packInboxGroups').waitFor();await page.locator('#packInboxGroups button[data-group-row]').click();await frame.getByText('Focus group fixture').waitFor();}
    await page.evaluate(()=>authEvent('SIGNED_IN',{user:{id:'${other}'}}));
    assert.equal(await view.count(),0);

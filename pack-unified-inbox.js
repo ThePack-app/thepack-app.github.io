@@ -32,6 +32,10 @@ const identity=()=>typeof user==='undefined'?null:user?.id;
 let searches={direct:'',groups:''};
 let mode='direct',owner=null,rows=[],truncated=false,selected=null,request=0,busy=false,error=false,time=0,frame=null,holder=null,loading=null,readyTimer=null,source=null,authWatcher=null;
 function active(){return selected!==null}
+function activeCall(){
+ if(!active())return false;
+ try{return !!frame?.contentWindow?.PackInlineGroup?.inCall()}catch{return false}
+}
 function showStatus(text,fallback=false){
  if(loading){loading.textContent=text;loading.hidden=!text}
  holder?.classList.toggle('packInlineHasBanner',!!text);
@@ -45,12 +49,10 @@ function restoreView(){
 function clear(force=false){
  if(!active())return true;
  if(!force){
-  try{
-   if(frame?.contentWindow?.PackInlineGroup?.inCall()){
-    if(typeof notice==='function')notice('Leave the group call before opening another chat.');
-    return false;
-   }
-  }catch{}
+  if(activeCall()){
+   if(typeof notice==='function')notice('Leave the group call before opening another chat.');
+   return false;
+  }
  }
  clearTimeout(readyTimer);selected=null;source=null;showStatus('');
  if(frame)frame.remove();frame=null;
@@ -193,6 +195,6 @@ function wire(){
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mode==='groups')void refresh()});
  setInterval(()=>{if(!document.hidden&&mode==='groups')void refresh()},45000);
 }
-root.PackUnifiedInbox={clear,reset,showGroups,direct,active,watchAuth};
+root.PackUnifiedInbox={clear,reset,showGroups,direct,active,activeCall,watchAuth};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wire,{once:true});else wire();
 })(typeof window==='object'?window:null);
