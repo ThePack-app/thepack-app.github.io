@@ -73,15 +73,15 @@ html[data-aurora] body #app.harbor .sameRoomRail #sameRoomAccount{min-height:61p
  html[data-genesis-theme] body #app.harbor #messages{padding-block:10px}
 }
 /* Apply Harbor colors to the former default Genesis theme only. Preserve other saved themes and wallpapers. */
-html[data-genesis-theme=genesis] body #app.harbor{
+html[data-genesis-theme=genesis][data-pack-skin][data-aurora-tone] body #app.harbor{
  color-scheme:light;--ps-bg:var(--harbor-paper);--ps-panel:var(--harbor-white);--ps-raised:var(--harbor-paper);
  --ps-line:var(--harbor-rule);--ps-text:var(--harbor-ink);--ps-muted:var(--harbor-quiet);--ps-brand-soft:var(--harbor-mint);
- --ps-green:var(--harbor-focus);--ps-on:var(--harbor-white);--border:var(--harbor-rule);color:var(--harbor-ink);background:var(--harbor-paper);
+ --ps-green:var(--harbor-focus);--ps-on:var(--harbor-white);--border:var(--harbor-rule);--au-text:var(--harbor-ink);--au-muted:var(--harbor-quiet);--au-line:var(--harbor-rule);--au-raised:var(--harbor-white);color:var(--harbor-ink);background:var(--harbor-paper);
 }
 html[data-genesis-theme=genesis] body #app.harbor :is(aside,.desktopContacts){background:var(--harbor-inbox)!important;color:var(--harbor-ink)}
 html[data-genesis-theme=genesis] body #app.harbor :is(main,#chat,#welcome){background:var(--harbor-paper);color:var(--harbor-ink)}
 html[data-genesis-theme=genesis] body #app.harbor :is(#messages:not([data-wallpaper]),#messages[data-wallpaper=default]){background:var(--harbor-paper)!important;color:var(--harbor-ink)!important}
-html[data-genesis-theme=genesis] body #app.harbor button:not(.primary),html[data-genesis-theme=genesis] body #app.harbor :is(input,textarea,select){background:var(--harbor-white);color:var(--harbor-ink);border-color:var(--harbor-rule)}
+html[data-genesis-theme=genesis][data-pack-skin] body #app.harbor :is(.desktopContacts,#auroraLauncher,#chat>header,#messageForm) :is(button:not(.primary),input,textarea,select){background:var(--harbor-white)!important;color:var(--harbor-ink)!important;border-color:var(--harbor-rule)!important}
 html[data-genesis-theme=genesis] body #app.harbor :is(input,textarea)::placeholder{color:var(--harbor-quiet);opacity:1}
 html[data-genesis-theme=genesis][data-pack-skin] body #app.harbor #contacts .genesisContact{background:transparent!important;border:1px solid transparent!important;color:var(--harbor-ink)!important}
 html[data-genesis-theme=genesis][data-pack-skin] body #app.harbor #contacts .genesisContact:hover{background:#e9e2d3!important}
@@ -89,26 +89,47 @@ html[data-genesis-theme=genesis][data-pack-skin] body #app.harbor #contacts .gen
 html[data-genesis-theme=genesis] body #app.harbor #contacts .genesisContact[aria-current=true]::before{
  content:"";position:absolute;inset:10px auto 10px 0;width:3px;border-radius:4px;background:var(--harbor-rust)
 }
-html[data-genesis-theme=genesis] body #app.harbor :is(#ngTabs button[aria-pressed=true],.sameRoomToolTabs button[aria-pressed=true]){background:var(--harbor-mint)!important;color:#164435!important;border-color:#bfd4c5!important}
-html[data-genesis-theme=genesis] body #app.harbor #chat>header #video{background:#f3e2d3!important;color:var(--harbor-ink)!important}
+html[data-genesis-theme=genesis][data-pack-skin] body #app.harbor :is(#ngTabs button[aria-pressed=true],#auroraLauncher .sameRoomToolTabs button[aria-pressed=true]){background:var(--harbor-mint)!important;color:#164435!important;border-color:#bfd4c5!important}
+html[data-genesis-theme=genesis][data-pack-skin] body #app.harbor #chat>header #video{background:#f3e2d3!important;color:var(--harbor-ink)!important}
 html[data-genesis-theme=genesis] body #app.harbor :is(#messages:not([data-wallpaper]),#messages[data-wallpaper=default]) .bubble{background:var(--harbor-white)!important;color:var(--harbor-ink)!important;border:1px solid var(--harbor-rule)!important}
 html[data-genesis-theme=genesis] body #app.harbor :is(#messages:not([data-wallpaper]),#messages[data-wallpaper=default]) .mine .bubble{background:var(--harbor-mint)!important;color:#1a382b!important;border:1px solid #cbdacc!important}
 html[data-genesis-theme=genesis] body #app.harbor #messageForm>button[type=submit]{background:var(--harbor-rust)!important;color:#fff8ed!important;border-color:var(--harbor-rust)!important}
-html[data-genesis-theme=genesis] body #app.harbor #messageForm>textarea{background:#f7f3e9!important}
+html[data-genesis-theme=genesis][data-pack-skin] body #app.harbor #messageForm>textarea{background:#f7f3e9!important}
 html[data-genesis-theme=genesis] body #app.harbor .sameRoomRail{background:var(--harbor-nav)!important;border-color:var(--harbor-nav)}
 html[data-genesis-theme=genesis] body #app.harbor .sameRoomRail button{background:transparent!important;border-color:transparent!important;color:#dfebe4!important}
 html[data-genesis-theme=genesis] body #app.harbor .sameRoomRail button:is(:hover,[aria-expanded=true]){background:var(--harbor-hover)!important;color:#ffd4b8!important}
 html[data-genesis-theme=genesis] body #app.harbor #auroraLauncher,
 html[data-genesis-theme=genesis] body #app.harbor #auroraLauncher .auroraDashTitle{background:#f6efdf!important;color:var(--harbor-ink)!important;border-color:var(--harbor-rule)}
-html[data-genesis-theme=genesis] body #app.harbor #auroraLauncher button.sameRoomToolRow{border-color:#e5dbc5!important;background:transparent}
-html[data-genesis-theme=genesis] body #app.harbor #auroraLauncher button.sameRoomToolRow:hover{background:var(--harbor-white)}
+html[data-genesis-theme=genesis][data-pack-skin] body #app.harbor #auroraLauncher button.sameRoomToolRow{border-color:#e5dbc5!important;background:transparent!important}
+html[data-genesis-theme=genesis][data-pack-skin] body #app.harbor #auroraLauncher button.sameRoomToolRow:hover{background:var(--harbor-white)!important}
 html[data-genesis-theme=genesis] body #app.harbor :is(button,input,textarea,select):focus-visible{outline:2px solid var(--harbor-focus)!important;outline-offset:2px}
 html[data-genesis-theme=genesis] body #app.harbor .sameRoomRail button:focus-visible{outline-color:#ffd4b8!important;outline-offset:-2px}
 html[data-genesis-theme=genesis] body #packDeviceAccounts{background:var(--harbor-paper)!important;color:var(--harbor-ink)!important;border-color:var(--harbor-rule)}
 html[data-genesis-theme=genesis] body #packDeviceAccounts :is(button,input){background:var(--harbor-white);color:var(--harbor-ink);border-color:var(--harbor-rule)}
+html[data-genesis-theme=genesis][data-pack-skin] body #app.harbor .desktopContacts :is(.ngContactTitle h1,.harborInboxBrand strong,.packAccountMenu summary,.genesisFolderRow label){color:var(--harbor-ink)!important}
+html[data-genesis-theme=genesis][data-pack-skin] body #app.harbor .desktopContacts :is(.ngConnection,.harborInboxBrand small){color:var(--harbor-quiet)!important}
+html[data-genesis-theme=genesis][data-pack-skin] body #app.harbor #auroraLauncher :is(h3,.auroraIcon){color:var(--harbor-quiet)!important}
+html[data-genesis-theme=genesis][data-pack-skin] body #app.harbor #auroraLauncher :is(.sameRoomToolTabs button,.sameRoomCategories button){font-size:12px}
+html[data-genesis-theme=genesis][data-pack-skin] body #app.harbor #auroraLauncher .sameRoomToolTabs button{padding:5px 2px!important}
+html[data-genesis-theme=genesis][data-pack-skin] body #app.harbor #auroraLauncher .auroraAppGrid{gap:3px}
+html[data-genesis-theme=genesis][data-pack-skin] body #app.harbor #chat>header :is(#peerName,#peerPresence){color:var(--harbor-ink)!important}
+html[data-genesis-theme=genesis][data-pack-skin] body #app.harbor #chat #messages :is(.ngDate,.stamp){color:var(--harbor-quiet)!important}
+html[data-genesis-theme=genesis][data-pack-skin] body #app.harbor #chat #messages .ngDate{background:var(--harbor-inbox)!important}
+html[data-genesis-theme=genesis][data-pack-skin] body #app.harbor #messageForm>button[type=submit]{background:var(--harbor-rust)!important;color:#fff8ed!important}
+#app.harbor .harborInboxBrand small{color:var(--ps-muted,var(--harbor-quiet))}
+#app.harbor .desktopContacts .genesisContact .avatar{background:var(--ps-brand-soft,var(--harbor-mint));color:var(--ps-text,var(--harbor-ink))}
 /* Media surfaces deliberately stay dark for comfortable viewing. */
 html[data-pack-skin] body #callPanel .callWindow{background:var(--sr-frame)!important;color:var(--sr-text)!important;border-color:var(--sr-line)!important}
 html[data-genesis-theme][data-pack-skin] body #callPanel:not(.callMini) .stage{background:radial-gradient(ellipse at 50% 22%,#365867,#182f39 75%)!important}
 html[data-pack-skin] body #gc49Panel .gc49Card{background:radial-gradient(ellipse at 50% 20%,#3a5964,#223b45 76%)}
 html[data-pack-skin] body #gc49Panel .gc49Card:nth-child(2n){background:radial-gradient(ellipse at 50% 20%,#54636e,#343e4a 76%)}
 #gc49Panel .sameRoomCallAvatar{border-color:var(--sr-brand)}
+html[data-genesis-theme=genesis][data-pack-skin] body #app.harbor #chat>header #peerAvatar{
+ background:var(--harbor-mint)!important;color:var(--harbor-ink)!important;border-color:#cbdacc!important;border-radius:50%
+}
+html[data-genesis-theme=genesis][data-pack-skin] body #app.harbor .sameRoomRail button .horizonIcon{
+ background:transparent!important;color:inherit!important;box-shadow:none!important;border-color:transparent!important
+}
+@media(min-width:721px){
+ #app.harbor .desktopContacts>.packAccountMenu{display:none}
+}
