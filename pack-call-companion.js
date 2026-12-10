@@ -4,7 +4,37 @@
  let armed=false,hostKey=null,owner=null,hostBusy=false,hostTimer=null,job=null,lastPhase='',routeCall=null,routeManual=false,routeBusy=false,mediaCall=null,pipAuto=false,hostExpires=0,hostLockRelease=null,resumeBusy=false,resumeTried=null,outputMap=new Map(),inputMap=new Map(),outputMode='auto',outputSnapshot='',mediaSentAt=0,commandBusy=false;
  const el=id=>document.getElementById(id), text=(id,t)=>{const e=el(id);if(e)e.textContent=t};
  async function rpc(action,params={}){return check(await db.rpc('pack_console_call39',{p_action:action,p_host:hostKey,...params}))}
- function hostStatus(t){text('packHostStatus',t);text('packHostBadge',armed?'Call host enabled':'Call host off')}
+ let hostDetail='Host disabled.';
+ function scopedHostJob(){
+  if(!armed||!user?.id||owner!==user.id||!job)return null;
+  const active=job.call&&job.call===call?job.call:null;
+  if(!active&&!job.starting)return null;
+  return {party:active?.other||job.target,origin:active?.direction==='in'?null:(active?.origin||job.origin),phase:active?phaseOf(active):'starting'};
+ }
+ function renderHostPanel(){
+  const dialog=el('packHostDialog'),state=el('packHostState');
+  if(!dialog||!state)return;
+  const uid=user?.id,profileName=uid&&profile?.id===uid?String(profile.display_name||'').trim():'';
+  const scoped=!!(armed&&uid===owner),current=scopedHostJob();
+  const currentName=current?.party&&contacts.find(c=>c.id===current.party)?.display_name;
+  const origin=current?.origin?packCallOriginLabel(current.origin):'';
+  const issue=scoped&&/^Host (sync interrupted|connection):/.test(hostDetail);
+  const phase=current?.phase;
+  const update=(id,value)=>{const node=el(id);if(node&&node.textContent!==value)node.textContent=value};
+  update('packHostAccount',profileName|| (uid?'Signed-in account':'Not signed in'));
+  const variant=issue||phase==='recovering'?'issue':current?'active':scoped?'ready':'off';
+  const label=issue?'Connection issue':phase==='recovering'?'Reconnecting':phase==='connected'?'Active call':phase==='ringing'?'Ringing':current?'Connecting':scoped?'Ready':'Host off';
+  if(state.dataset.state!==variant)state.dataset.state=variant;
+  update('packHostState',label);
+  const showCurrent=!!current;
+  if(el('packHostCurrent').hidden===showCurrent)el('packHostCurrent').hidden=!showCurrent;
+  update('packHostParty',showCurrent?(currentName||'Pack contact'):'');
+  if(el('packHostSourceRow').hidden===!!origin)el('packHostSourceRow').hidden=!origin;
+  update('packHostSource',origin);
+  update('packHostStatus',!uid||armed&&!scoped?'Host disabled.':hostDetail);
+  update('packHostBadge',scoped?(current?'Hosting a call':'Call host ready'):'Call host off');
+ }
+ function hostStatus(t){hostDetail=t;renderHostPanel()}
  async function report(id,phase,detail=''){try{await rpc('report',{p_request:id,p_phase:phase,p_detail:detail});return true}catch(e){hostStatus('Host sync interrupted: '+e.message);return false}}
  function hostStorage(){return 'pack-host39:'+owner}
  function savedHost(){try{return JSON.parse(localStorage.getItem('pack-host39:'+user.id)||'null')}catch{return null}}
@@ -15,8 +45,8 @@
  async function enableHost(){if(armed||!user||call)return notice('End your current call before enabling hosting.');if(!navigator.mediaDevices?.getUserMedia||!window.RTCPeerConnection)return notice('This browser cannot host calls.');const video=el('packHostVideo').checked;if(!confirm('Allow your other signed-in device to start '+(video?'voice and video':'voice')+' calls on this computer until you disable hosting? Keep this tab open. Your microphone'+(video?' and camera':'')+' may activate when you request a call.'))return;
  el('packHostEnable').disabled=true;try{if(!await acquireHostLock())throw Error('Another tab is already hosting');const stream=await navigator.mediaDevices.getUserMedia({audio:true,video});stream.getTracks().forEach(t=>t.stop());await unlockAudio();hostKey=crypto.randomUUID();owner=user.id;await rpc('arm',{p_video:video,p_label:/CrOS/i.test(navigator.userAgent)?'Chromebook':'Computer'});armed=true;try{localStorage.setItem(hostStorage(),JSON.stringify({key:hostKey,video}))}catch{}el('packHostDisable').disabled=false;hostStatus('Ready. Keep this tab open and awake.');hostTimer=setInterval(hostTick,1500);hostTick()}catch(e){releaseHostLock();hostKey=null;owner=null;el('packHostEnable').disabled=false;hostStatus(e.message||String(e))}}
  async function unlockAudio(){try{const v=el('remoteVideo');if(v.srcObject)await v.play()}catch{}}
- async function hostTick(){if(!armed||hostBusy)return;if(!user||user.id!==owner){await stopHost();return}hostBusy=true;try{const d=await rpc('host');if(d.expired){await stopHost();return}if(d.phase==='stop'){if(job?.id===d.request_id){job.cancelled=true;if(call===job.call&&call)await endCall('Ended from PS4');await report(d.request_id,'ended','Ended from console');job=null;lastPhase=''}else await report(d.request_id,'ended','No active host call');hostStatus('Ready for another call.');return}
- if(d.phase==='pending'&&!job){if(call){await rpc('claim',{p_request:d.request_id});await report(d.request_id,'failed','Host is already in a call');return}const c=contacts.find(x=>x.id===d.target);if(!c){await rpc('claim',{p_request:d.request_id});await report(d.request_id,'failed','Contact unavailable');return}await rpc('claim',{p_request:d.request_id});const j={id:d.request_id,call:null,cancelled:false,starting:true};job=j;lastPhase='starting';hostStatus('Starting '+(d.video?'video':'voice')+' call to '+c.display_name+' from console');(async()=>{try{if(!armed||j.cancelled||job!==j||call)throw Error('Host unavailable');selectPeer(c).catch(e=>console.warn('Chat refresh:',e.message));if(!armed||j.cancelled||job!==j||call||peer?.id!==c.id)throw Error('Call cancelled');await dial(!!d.video,['ps4','ps5','console'].includes(d.origin_device)?d.origin_device:'console',{valid:()=>armed&&!j.cancelled&&job===j&&peer?.id===c.id,onCreated:created=>{j.call=created}});j.starting=false;if(!j.call||call!==j.call){if(job===j){await report(j.id,'failed','Call could not start');job=null}}}catch(e){j.starting=false;if(job===j){await report(j.id,'failed',e.message);job=null}}})();return}
+ async function hostTick(){if(!armed||hostBusy)return;if(!user||user.id!==owner){await stopHost();return}hostBusy=true;try{const d=await rpc('host');if(/^Host (sync interrupted|connection):/.test(hostDetail))hostStatus('Host connection restored.');if(d.expired){await stopHost();return}if(d.phase==='stop'){if(job?.id===d.request_id){job.cancelled=true;if(call===job.call&&call)await endCall('Ended from PS4');await report(d.request_id,'ended','Ended from console');job=null;lastPhase=''}else await report(d.request_id,'ended','No active host call');hostStatus('Ready for another call.');return}
+ if(d.phase==='pending'&&!job){if(call){await rpc('claim',{p_request:d.request_id});await report(d.request_id,'failed','Host is already in a call');return}const c=contacts.find(x=>x.id===d.target);if(!c){await rpc('claim',{p_request:d.request_id});await report(d.request_id,'failed','Contact unavailable');return}await rpc('claim',{p_request:d.request_id});const j={id:d.request_id,call:null,cancelled:false,starting:true,target:d.target,origin:d.origin_device};job=j;lastPhase='starting';hostStatus('Starting '+(d.video?'video':'voice')+' call…');(async()=>{try{if(!armed||j.cancelled||job!==j||call)throw Error('Host unavailable');selectPeer(c).catch(e=>console.warn('Chat refresh:',e.message));if(!armed||j.cancelled||job!==j||call||peer?.id!==c.id)throw Error('Call cancelled');await dial(!!d.video,['ps4','ps5','console'].includes(d.origin_device)?d.origin_device:'console',{valid:()=>armed&&!j.cancelled&&job===j&&peer?.id===c.id,onCreated:created=>{j.call=created}});j.starting=false;if(!j.call||call!==j.call){if(job===j){await report(j.id,'failed','Call could not start');job=null}}}catch(e){j.starting=false;if(job===j){await report(j.id,'failed',e.message);job=null}}})();return}
  if(!job&&call?.saved&&['idle','ended','failed'].includes(d.phase)){const c=call,phase=phaseOf(c);if(phase){const pub=await rpc('publish',{p_phase:phase,p_data:{call_id:c.id}});if(call===c){job={id:pub.request_id,call:c,starting:false,cancelled:false};lastPhase=phase;hostStatus('Hosted '+(c.direction==='in'?'incoming':'outgoing')+' call: '+phase);d.command=null}}}
  if(job&&d.command&&job.id===d.request_id&&!commandBusy){runCommand(d,job)}
  if(job&&job.call===call&&call){await publishMedia(call)}
@@ -33,7 +63,7 @@
  function sessionMedia(c){const ms=navigator.mediaSession;if(!ms)return;try{if(c&&window.MediaMetadata){ms.metadata=new MediaMetadata({title:(c.video?'Video':'Voice')+' call',artist:'The Pack · '+nameFor(c.other)});ms.playbackState='playing'}else{ms.metadata=null;ms.playbackState='none'}}catch{}for(const [action,fn] of [['hangup',()=>endCall()],['togglemicrophone',()=>toggleTrack('audio')],['togglecamera',()=>{if(call?.video)toggleTrack('video')}],['enterpictureinpicture',()=>popup()]]){try{ms.setActionHandler(action,c?fn:null)}catch{}}}
  function mediaTick(){const c=typeof call==='undefined'?null:call;if(c!==mediaCall){mediaCall=c;inputMap.clear();outputMode='auto';outputSnapshot='';sessionMedia(c);if(!c){routeCall=null;routeManual=false;text('packAudioRoute','System default audio output');const v=el('remoteVideo');try{if(document.pictureInPictureElement===v)document.exitPictureInPicture().catch(()=>{});else if(v.webkitPresentationMode==='picture-in-picture')v.webkitSetPresentationMode('inline')}catch{}return}}if(c?.stream&&routeCall!==c)audioRoute(c)}
  window.packMirrorHost=()=>armed&&job&&job.call===call&&call?.saved?{key:hostKey,call}:null;
- el('packHostOpen').onclick=()=>{el('packHostDialog').showModal();hostStatus(armed?'Ready for remote requests.':'Host disabled. Enable on the Chromebook.');el('packHostEnable').disabled=armed;el('packHostDisable').disabled=!armed};
+ el('packHostOpen').onclick=()=>{renderHostPanel();el('packHostDialog').showModal();el('packHostEnable').disabled=armed;el('packHostDisable').disabled=!armed};
  el('packHostClose').onclick=()=>el('packHostDialog').close();
  el('packHostEnable').onclick=enableHost;el('packHostDisable').onclick=stopHost;
  el('packCallPopup').onclick=popup;el('ngPiP').onclick=popup;
@@ -43,5 +73,5 @@
  navigator.mediaDevices?.addEventListener?.('devicechange',()=>{if(call&&!routeManual&&!document.hidden&&Date.now()>=(call.bgAudio?.resumeUntil||0)&&!packBgIsPiP())audioRoute(call);outputSnapshot='';});
  document.addEventListener('visibilitychange',()=>{const c=call;if(!c)return;if(document.hidden){if(pipAuto&&c.video&&el('remoteVideo').srcObject?.getVideoTracks().length&&!packBgIsPiP()){const v=el('remoteVideo');if(v.requestPictureInPicture)v.requestPictureInPicture().catch(()=>{})}}else packBgResume('companion-visible')});
  el('logout').addEventListener('click',()=>{if(armed)stopHost()},{capture:true});
- setInterval(()=>{mediaTick();if(armed&&(!user||user.id!==owner))stopHost();else if(!armed&&user)resumeHost()},1000);
+ setInterval(()=>{mediaTick();renderHostPanel();if(armed&&(!user||user.id!==owner))stopHost();else if(!armed&&user)resumeHost()},1000);
 })();

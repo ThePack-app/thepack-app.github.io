@@ -28,3 +28,9 @@ jobs:
 
       - name: Verify Same Room call controls and responsive layouts
         run: node tests/same_room_calls.cjs
+
+      - name: Verify Harbor appearance modes and dialog contrast
+        run: node tests/harbor_appearance_browser.cjs
+
+      - name: Verify the Harbor inbox never collapses behind notices
+        run: node tests/harbor_inbox.cjs

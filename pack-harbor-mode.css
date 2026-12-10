@@ -1,0 +1,118 @@
+/* Harbor appearance modes. Other saved Pack themes are deliberately untouched. */
+#harborAppearanceControls{display:grid;gap:7px;margin:12px 0 15px;padding:11px 12px;border:1px solid var(--ps-line,#899b9e);border-radius:12px;min-width:0}
+#harborAppearanceControls legend{font-weight:800;padding:0 6px}
+#harborAppearanceControls label{font-size:.86rem;font-weight:700}
+#harborAppearanceControls select{min-height:41px;width:100%;font:inherit}
+#harborAppearanceControls p{margin:2px 0 4px;font-size:.81rem;line-height:1.35}
+.harborAppearanceButtons{display:flex;gap:7px;flex-wrap:wrap}
+.harborAppearanceButtons button{max-width:100%;min-height:40px;white-space:normal;text-wrap:pretty}
+html[data-genesis-theme=genesis][data-harbor-tone=dark]{
+ color-scheme:dark;--harbor-ink:#fff4e3;--harbor-quiet:#c5d6d5;--harbor-paper:#142b35;--harbor-inbox:#19333d;
+ --harbor-rule:#4d6972;--harbor-white:#203b45;--harbor-nav:#10242d;--harbor-hover:#2d4e59;
+ --harbor-mint:#315442;--harbor-rust:#e89570;--harbor-copper:#f2a97c;--harbor-focus:#a6dec6;
+ --ps-bg:#142b35;--ps-panel:#203b45;--ps-raised:#25424c;--ps-text:#fff4e3;--ps-muted:#c5d6d5;
+ --ps-line:#4d6972;--au-bg:#142b35;--au-text:#fff4e3;--au-muted:#c5d6d5;--au-line:#4d6972;--au-raised:#203b45;
+}
+html[data-genesis-theme=genesis][data-harbor-tone=dark][data-pack-skin][data-aurora-tone] body #app.harbor{
+ color-scheme:dark;--ps-green:#a6dec6;--ps-on:#132a31;--au-accent:#a6dec6;--au-accent-text:#132a31;
+ --border:var(--harbor-rule);--text:var(--harbor-ink);--muted:var(--harbor-quiet);
+}
+html[data-genesis-theme=genesis][data-harbor-tone=dark][data-pack-skin] body #app.harbor #contacts .genesisContact:hover{
+ background:#264651!important;
+}
+html[data-genesis-theme=genesis][data-harbor-tone=dark][data-pack-skin] body #app.harbor :is(#ngTabs button[aria-pressed=true],#auroraLauncher .sameRoomToolTabs button[aria-pressed=true]){
+ background:#315442!important;color:#f4ffed!important;border-color:#749a83!important;
+}
+html[data-genesis-theme=genesis][data-harbor-tone=dark][data-pack-skin] body #app.harbor #chat>header #video{
+ background:#513b33!important;color:#fff4e3!important;border-color:#846553!important;
+}
+html[data-genesis-theme=genesis][data-harbor-tone=dark] body #app.harbor :is(#messages:not([data-wallpaper]),#messages[data-wallpaper=default]) .mine .bubble{
+ color:#f9ffec!important;border-color:#749a83!important;
+}
+html[data-genesis-theme=genesis][data-harbor-tone=dark][data-pack-skin] body #app.harbor #messageForm>button[type=submit]{
+ background:#e89570!important;color:#281b17!important;border-color:#e89570!important;
+}
+html[data-genesis-theme=genesis][data-harbor-tone=dark][data-pack-skin] body #app.harbor #messageForm>textarea{
+ background:#203a44!important;color:#fff4e3!important;
+}
+html[data-genesis-theme=genesis][data-harbor-tone=dark] body #app.harbor :is(#auroraLauncher,#auroraLauncher .auroraDashTitle){
+ background:#1e3842!important;color:#fff4e3!important;
+}
+html[data-genesis-theme=genesis][data-harbor-tone=dark][data-pack-skin] body #app.harbor #auroraLauncher button.sameRoomToolRow{
+ border-color:#4d6972!important;
+}
+html[data-genesis-theme=genesis][data-harbor-tone=dark][data-pack-skin] body #app.harbor :is(#genesisWelcome,.genesisResumeCard,.genesisResumeItem){
+ background:#203b45!important;color:#fff4e3!important;border-color:#4d6972!important;
+}
+html[data-genesis-theme=genesis][data-harbor-tone=dark][data-pack-skin] body #app.harbor :is(#genesisWelcome h2,#genesisWelcome p,#genesisResumeTitle,#genesisResumeList strong,#genesisResumeList small){
+ color:var(--harbor-ink)!important;
+}
+html[data-genesis-theme=genesis][data-harbor-tone=dark][data-pack-skin] body #app.harbor :is(#genesisWelcome button,#genesisResumeList button){
+ background:#294753!important;color:#fff4e3!important;border-color:#4d6972!important;
+}
+html[data-genesis-theme=genesis][data-harbor-tone=dark] body :is(#auroraTheme,#packDeviceAccounts){
+ color-scheme:dark;background:#1e3842!important;color:#fff4e3!important;border-color:#4d6972!important;
+}
+html[data-genesis-theme=genesis][data-harbor-tone=dark] body #harborAppearanceControls :is(button,select){
+ color:#fff4e3!important;background:#294753!important;border-color:#577782!important;
+}
+/* Groups keeps the immersive in-call stage dark in either mode. */
+html[data-harbor-group][data-genesis-theme=genesis][data-harbor-tone] #groupApp{
+ --ps-bg:var(--harbor-paper);--ps-panel:var(--harbor-white);--ps-raised:var(--harbor-inbox);
+ --ps-line:var(--harbor-rule);--ps-text:var(--harbor-ink);--ps-muted:var(--harbor-quiet);
+}
+html[data-harbor-group][data-genesis-theme=genesis][data-harbor-tone] #groupApp :is(#groupChat,#groupWelcome){
+ background-color:var(--harbor-paper)!important;color:var(--harbor-ink)!important;border-color:var(--harbor-rule)!important;
+}
+
+html[data-genesis-theme=genesis][data-harbor-tone] body #ngContactDialog{
+ background:var(--harbor-paper)!important;color:var(--harbor-ink)!important;border:1px solid var(--harbor-rule)!important;
+ width:min(568px,calc(100vw - 22px));max-width:calc(100vw - 22px);max-height:calc(100dvh - 22px);
+ overflow:auto;box-sizing:border-box;
+}
+html[data-genesis-theme=genesis][data-harbor-tone] body #ngContactDialog :is(h2,label,strong){
+ color:var(--harbor-ink)!important;overflow-wrap:anywhere;
+}
+html[data-genesis-theme=genesis][data-harbor-tone] body #ngContactDialog :is(p,small){
+ color:var(--harbor-quiet)!important;overflow-wrap:anywhere;
+}
+html[data-genesis-theme=genesis][data-harbor-tone] body #ngContactDialog :is(button,input:not([type=checkbox]),select){
+ color:var(--harbor-ink)!important;background:var(--harbor-white)!important;border-color:var(--harbor-rule)!important;
+ max-width:100%;min-width:0;
+}
+html[data-genesis-theme=genesis][data-harbor-tone] body #ngContactDialog input::placeholder{color:var(--harbor-quiet)!important;opacity:1}
+html[data-genesis-theme=genesis][data-harbor-tone] body #ngContactDialog input[type=checkbox]{
+ accent-color:var(--harbor-focus);inline-size:17px;block-size:17px;flex:none;
+}
+html[data-genesis-theme=genesis][data-harbor-tone=light] body #ngContactDialog button.primary{
+ background:#a63d23!important;color:#fff8ed!important;border-color:#a63d23!important;
+}
+html[data-genesis-theme=genesis][data-harbor-tone=dark] body #ngContactDialog button.primary{
+ background:#e89570!important;color:#281b17!important;border-color:#e89570!important;
+}
+html[data-genesis-theme=genesis][data-harbor-tone] body #ngContactDialog :is(button,input,select):focus-visible{
+ outline:2px solid var(--harbor-focus)!important;outline-offset:2px;
+}
+
+/* Shared dialog skin across the main and group chat surfaces. Keep danger colors and media UI. */
+html[data-genesis-theme=genesis][data-harbor-tone][data-pack-skin] body dialog:not(#auroraLauncher){
+ --border:var(--harbor-rule);--line:var(--harbor-rule);--text:var(--harbor-ink);--muted:var(--harbor-quiet);
+ --panel:var(--harbor-paper);--btn:var(--harbor-white);
+ background-color:var(--harbor-paper)!important;color:var(--harbor-ink)!important;border-color:var(--harbor-rule)!important;
+ max-width:calc(100% - 16px);max-height:calc(100dvh - 18px);
+}
+html[data-genesis-theme=genesis][data-harbor-tone][data-pack-skin] body dialog:not(#auroraLauncher) :is(h2,h3,legend,label){
+ color:var(--harbor-ink)!important;
+}
+html[data-genesis-theme=genesis][data-harbor-tone][data-pack-skin] body dialog:not(#auroraLauncher) :is(p,small){
+ color:var(--harbor-quiet);
+}
+html[data-genesis-theme=genesis][data-harbor-tone][data-pack-skin] body dialog:not(#auroraLauncher) :is(button:not(.primary):not(.danger),input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea){
+ background-color:var(--harbor-white)!important;color:var(--harbor-ink)!important;border-color:var(--harbor-rule)!important;
+}
+html[data-genesis-theme=genesis][data-harbor-tone][data-pack-skin] body dialog:not(#auroraLauncher) :is(input[type=checkbox],input[type=radio],input[type=range]){
+ accent-color:var(--harbor-focus);
+}
+html[data-genesis-theme=genesis][data-harbor-tone][data-pack-skin] body dialog:not(#auroraLauncher) :is(button,.panel):focus-visible{
+ outline-color:var(--harbor-focus);
+}

@@ -133,3 +133,82 @@ html[data-genesis-theme=genesis][data-pack-skin] body #app.harbor .sameRoomRail 
 @media(min-width:721px){
  #app.harbor .desktopContacts>.packAccountMenu{display:none}
 }
+
+/* A visible announcement should remain legible before, during and after selection. */
+#app.harbor #ngAnnouncement{min-width:0;max-height:min(163px,32vh);overscroll-behavior:contain}
+html[data-pack-skin] body #app.harbor #ngAnnouncement details{
+ background:var(--ps-panel,#fffdf6);color:var(--ps-text,#152c35);
+ border:1px solid var(--ps-line,#ded6c4);border-inline-start:3px solid var(--ps-green,#14685d);
+ border-radius:10px;padding:9px 10px;overflow-wrap:anywhere;
+}
+html[data-pack-skin] body #app.harbor #ngAnnouncement summary{
+ color:var(--ps-text,#152c35);font-size:13px;line-height:1.4;font-weight:750;
+}
+html[data-pack-skin] body #app.harbor #ngAnnouncement p{
+ color:var(--ps-text,#152c35);font-size:13px;line-height:1.45;margin-block:7px;
+}
+html[data-pack-skin] body #app.harbor #ngAnnouncement button{min-height:32px;padding:4px 9px!important}
+#app.harbor #ngAnnouncement ::selection{background:#14685d;color:#fff}
+html[data-genesis-theme=genesis][data-pack-skin] body #app.harbor #ngAnnouncement details{border-inline-start-color:var(--harbor-rust)}
+
+/* One dedicated slot, never a button floating over a profile or composer. */
+html[data-aurora] body #app.harbor .sameRoomRail{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+html[data-aurora] body #app.harbor .sameRoomRail #sameRoomAccount{
+ margin-top:0;margin-bottom:3px;min-height:67px;flex:none;
+}
+html[data-aurora] body #app.harbor #harborAccountAvatar{width:43px;height:43px;flex:none}
+html[data-aurora] body #app.harbor #lionEntrance:is(.harborLionInRail,.harborLionInTools){
+ position:static;inset:auto;z-index:auto;float:none;align-self:center;
+ width:41px;height:41px;min-height:41px;flex:none;padding:3px!important;
+ box-shadow:none;border-radius:10px;
+}
+html[data-aurora] body #app.harbor .sameRoomRail #lionEntrance.harborLionInRail{margin:8px 0 0;flex:none}
+html[data-aurora] body #app.harbor .harborLionTool #lionEntrance.harborLionInTools{margin:0 0 6px}
+html[data-aurora] body #app.harbor #lionEntrance:is(.harborLionInRail,.harborLionInTools) img{width:29px;height:29px;flex:none}
+
+/* A consistent six-tool set; existing buttons keep their labels and behavior. */
+html[data-genesis-theme][data-aurora] body #app.harbor #chat #messageForm.genesis-compose>textarea{
+ order:2!important;flex:1 1 100px!important;min-width:0!important;max-width:none!important;width:auto!important
+}
+html[data-genesis-theme][data-aurora] body #app.harbor #chat #messageForm.genesis-compose>button[type=submit]{
+ order:3!important;flex:0 0 auto!important;width:auto!important
+}
+html[data-genesis-theme][data-aurora] body #app.harbor #messageForm .harborComposeIcon{
+ width:44px;min-width:44px!important;height:44px;min-height:44px!important;
+ justify-content:center;align-items:center;border-radius:10px;line-height:1;padding:0!important;
+}
+#app.harbor .harborComposeIcon svg{width:20px;height:20px;display:block;flex:none}
+#app.harbor .harborGifBadge{display:block;border:1px solid currentColor;border-radius:4px;font-size:9px;font-weight:850;letter-spacing:.04em;padding:2px}
+html[data-genesis-theme][data-aurora] body #app.harbor #messageForm.genesis-compose #voiceNote.harborVoiceRecording{
+ display:inline-flex!important;order:5;color:#8e2d1a!important;background:#fde0d2!important;border-color:#e1aa92!important
+}
+html[data-genesis-theme][data-aurora] body #app.harbor #messageForm.genesis-compose:has(#voiceNote.harborVoiceRecording)::after{
+ content:"";flex-basis:100%;height:0;order:4
+}
+@media(max-width:330px){
+ html[data-genesis-theme][data-aurora] body #app.harbor #chat #messageForm.genesis-compose{gap:4px}
+}
+
+/* Keep conversations at the top of a real, height-constrained scroll area. */
+html[data-aurora] body #app.harbor>aside .desktopContacts{
+ display:flex;flex-direction:column;flex:1 1 0;align-self:stretch;
+ width:100%;min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+}
+html[data-aurora] body #app.harbor>aside .desktopContacts #contacts{
+ flex:1 0 74px;min-height:74px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;
+}
+#app.harbor .desktopContacts #ngAnnouncement{max-height:clamp(43px,16vh,118px)}
+#app.harbor #sameRoomSettings>#genesisIntroBanner{margin:4px 0 9px}
+@media(max-width:720px){
+ html[data-aurora] body #app.harbor>aside .desktopContacts{padding:0 2px}
+ #app.harbor .desktopContacts .packAccountMenu{flex:none;max-height:min(110px,20vh);overflow-y:auto}
+}
+@media(max-height:595px){
+ #app.harbor .desktopContacts #ngAnnouncement{max-height:clamp(42px,12vh,73px)}
+ #app.harbor .desktopContacts .ngActiveStrip{display:none}
+}
+@media(max-height:430px){
+ html[data-aurora] body #app.harbor>aside .desktopContacts{gap:4px}
+ #app.harbor .desktopContacts .harborInboxBrand{display:none}
+ #app.harbor .desktopContacts .genesisChatActions{margin-block:0}
+}

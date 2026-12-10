@@ -1,0 +1,26 @@
+/* Call Host uses existing account-scoped call state and the active Harbor theme. */
+#packHostDialog{width:min(100% - 22px,540px);max-width:100%;max-height:calc(100% - 22px);inset-inline:0;padding:0;margin:auto;background:var(--ps-panel,var(--harbor-white,#fffdf6));color:var(--ps-text,var(--harbor-ink,#152c35));border:1px solid var(--ps-line,var(--harbor-rule,#ded6c4));border-radius:20px;box-shadow:0 20px 65px #101c2b45;overflow:auto}
+#packHostDialog::backdrop{background:#12232cb8}
+#packHostDialog .packHostSurface{padding:clamp(14px,4vw,25px);background:none;color:inherit;margin:0;border:0;display:grid;gap:13px}
+#packHostDialog .packHostHeader,#packHostDialog .packHostOverview,#packHostDialog .packHostSwitch{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#packHostDialog .packHostHeader{align-items:flex-start}
+#packHostDialog .packHostKicker{font-size:.65rem;letter-spacing:.15em;font-weight:800;color:var(--ps-muted,#4e6167)}
+#packHostDialog #packHostTitle{font:700 clamp(1.32rem,5vw,2rem)/1.06 Georgia,serif;margin:5px 0 0;color:inherit}
+#packHostDialog .packHostOverview,#packHostDialog .packHostCurrent,#packHostDialog .packHostSwitch{padding:10px 12px;background:var(--ps-raised,var(--harbor-paper,#f9f5ea));border:1px solid var(--ps-line,#ded6c4);border-radius:12px;margin:0;min-width:0}
+#packHostDialog .packHostOverview div,#packHostDialog .packHostCurrent div{min-width:0}
+#packHostDialog .packHostOverview span,#packHostDialog .packHostCurrent span,#packHostDialog .packHostSwitch small{display:block;color:var(--ps-muted,#4e6167);font-size:.74rem;margin-bottom:3px}
+#packHostDialog .packHostOverview strong,#packHostDialog .packHostCurrent strong{display:block;font-size:.9rem;overflow-wrap:anywhere}
+#packHostDialog #packHostState{font-size:.75rem;white-space:nowrap;border-radius:7px;padding:6px 8px;background:#4e6167;color:#fffdf6}
+#packHostDialog #packHostState[data-state=ready]{background:#174c3d;color:#effaf1}
+#packHostDialog #packHostState[data-state=active]{background:#234b68;color:#f0faff}
+#packHostDialog #packHostState[data-state=issue]{background:#7d3220;color:#fff2eb}
+#packHostDialog .packHostCurrent{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#packHostDialog .packHostSwitch{margin:0;cursor:pointer;font-size:.88rem}
+#packHostDialog .packHostSwitch small{margin:3px 0 0}
+#packHostDialog .packHostSwitch input{width:19px;height:19px;flex:none;margin:0;accent-color:var(--ps-brand,#a63d23)}
+#packHostDialog .packHostActions{display:flex;gap:8px;flex-wrap:wrap}
+#packHostDialog button{min-height:38px;padding:6px 12px;flex:none;font-size:.84rem}
+#packHostDialog #packHostStatus,#packHostDialog .packHostHelp{color:var(--ps-muted,#4e6167);font-size:.81rem;line-height:1.42;margin:0;overflow-wrap:anywhere}
+#packHostDialog .packHostHelp{border-top:1px solid var(--ps-line,#ded6c4);padding-top:9px}
+#packHostDialog [hidden]{display:none!important}
+@media(max-width:360px){#packHostDialog .packHostCurrent{grid-template-columns:1fr}#packHostDialog .packHostSurface{gap:10px}#packHostDialog .packHostActions button{flex:1 0 auto}}
