@@ -311,3 +311,25 @@ html[data-pack-skin] body #auroraMaintenance .auroraGateCard { max-width: 520px;
   color: #f2f7ff;
 }
 #packInstallGuide[open] { top: 0; right: 0; bottom: 0; left: 0; }
+
+/* Same Room, Console Edition. Ordinary CSS works without grid or custom properties. */
+html[data-pack-console] body { background: #17141c; color: #fff4e6; }
+html[data-pack-console] .commandHeader { background: #201a25; border-color: #514154; }
+html[data-pack-console] .commandBrand small { color: #d8c7d3; }
+html[data-pack-console] #device { background: #2e2436; border-color: #6b5477; color: #e6d0fc; }
+html[data-pack-console] #device:before { background: #ddc5ff; }
+html[data-pack-console] .navTiles button { background: #2b2334; border-color: #685374; min-height: 81px; }
+html[data-pack-console] .navActions button { background: #2b2334; border-color: #685374; }
+html[data-pack-console] .navTiles button:hover, html[data-pack-console] .navActions button:hover { background: #453052; }
+html[data-pack-console] .nav button.auroraSelected { background: #493456; border-color: #dfc6ff; }
+html[data-pack-console] #app[data-console-page]:not([data-console-page="home"]) .navTiles button { min-height: 52px; }
+html[data-pack-console] #view .messages { background: #1b1620; border-color: #514154; }
+html[data-pack-console] .bubble { background: #2d2635; border-color: #514154; }
+html[data-pack-console] .bubble.mine { background: #463153; border-color: #725584; }
+html[data-pack-console] button:focus, html[data-pack-console] a:focus, html[data-pack-console] input:focus, html[data-pack-console] textarea:focus, html[data-pack-console] select:focus {
+  outline-color: #ffdf9f;
+}
+@media (min-width: 701px) and (max-height: 780px) {
+  html[data-pack-console] main { padding-top: 14px; }
+  html[data-pack-console] #view .messages { height: 270px; height: 38vh; min-height: 175px; }
+}

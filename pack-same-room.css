@@ -1,0 +1,142 @@
+/* Same Room: interface only. Theme, permissions, destination links and call transports stay in their original owners. */
+:root{--sr-frame:#201a25;--sr-panel:#2a2331;--sr-line:#514256;--sr-text:#fff4e6;--sr-muted:#d2bdc9;--sr-brand:#dec9ff;--sr-ink:#2b1e2e;--sr-ended:#fad2de}
+html[data-genesis-theme=genesis][data-aurora-tone=dark] #app.sameRoom{--ps-panel:#2a2331;--ps-raised:#332b3b;--ps-bg:#17141c;--ps-line:#514256;--ps-text:#fff4e6;--ps-muted:#d2bdc9;--ps-brand-soft:#382a45;--ps-green:#dec9ff;--ps-on:#2b1e2e;background:#1d1822;color:#fff4e6}
+#app.sameRoom .sameRoomRail,#app.sameRoom #sameRoomMobileApps{display:none}
+#app.sameRoom #welcome>.auroraDashTitle,#app.sameRoom #welcome>#auroraPinned,#app.sameRoom #welcome>.ngQuickLinks,#app.sameRoom #welcome>.desktopWelcomeActions,#app.sameRoom #welcome>.ngWelcomeStats{display:none!important}
+html[data-pack-skin] body #app.sameRoom #welcome{gap:12px}
+html[data-pack-skin] body #app.sameRoom #welcome #genesisWelcome{max-width:720px}
+#app.sameRoom #chat,#app.sameRoom #messages{min-height:0}
+html[data-genesis-theme] body #app.sameRoom #messages{padding-inline:clamp(12px,2.2vw,38px)}
+html[data-genesis-theme] body #app.sameRoom #chat>header{border-bottom:1px solid var(--ps-line,var(--border))}
+#app.sameRoom #alertLauncher,#app.sameRoom #hubFloatingButton{margin-right:0}
+#app.sameRoom #auroraLauncher{color:var(--ps-text,var(--sr-text));background:var(--ps-panel,var(--sr-panel));border:1px solid var(--ps-line,var(--sr-line));padding:12px 14px 16px;min-width:0;overscroll-behavior:contain;z-index:80}
+#app.sameRoom #auroraLauncher[open]{display:block}
+#app.sameRoom #auroraLauncher .auroraDashTitle{background:var(--ps-panel,var(--sr-panel));top:-12px;padding-block:8px;z-index:3}
+#app.sameRoom .sameRoomToolTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:9px}
+#app.sameRoom #auroraLauncher button{min-height:35px;min-width:0}
+#app.sameRoom .sameRoomToolTabs button[aria-pressed=true]{background:var(--ps-brand-soft,#4a355e);color:var(--ps-text,var(--sr-text));border-color:var(--ps-green,var(--sr-brand))}
+#app.sameRoom #auroraLauncher .auroraLauncherFilters{grid-template-columns:minmax(0,1fr);gap:5px;margin:7px 0}
+#app.sameRoom #auroraLauncher .auroraLauncherFilters :is(input,select){min-height:36px;padding:7px 9px}
+#app.sameRoom #sameRoomHiddenLabel{display:flex;align-items:center;gap:5px;font-size:12px;margin-bottom:6px}
+#app.sameRoom #sameRoomHiddenLabel input{margin:0}
+#app.sameRoom #auroraLauncher h3{font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:12px 0 6px;color:var(--ps-muted,var(--sr-muted))}
+html[data-pack-skin] body #app.sameRoom #auroraLauncher .auroraAppGrid,#sameRoomSettingsLinks{display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
+html[data-pack-skin] body #app.sameRoom #auroraLauncher button.sameRoomToolRow{display:grid;grid-template-columns:26px minmax(0,1fr) auto;grid-template-rows:auto;align-items:center;gap:6px;text-align:left;min-height:38px;padding:4px 6px!important;border-radius:8px;font-size:12px}
+#app.sameRoom #auroraLauncher button.sameRoomToolRow .auroraIcon{display:grid;grid-row:auto;width:25px;height:25px;font-size:14px;border-radius:6px}
+#app.sameRoom #auroraLauncher button.sameRoomToolRow .auroraIcon svg{width:16px;height:16px}
+#app.sameRoom #auroraLauncher button.sameRoomToolRow strong{min-width:0;overflow-wrap:anywhere}
+#app.sameRoom #auroraLauncher button.sameRoomToolRow small{font-size:9px;color:var(--ps-muted,var(--sr-muted))}
+#app.sameRoom #auroraLauncher .sameRoomCategories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+#app.sameRoom #auroraLauncher .sameRoomCategories button{padding:6px 3px;font-size:11px}
+#app.sameRoom #sameRoomChatTools{padding-top:7px}
+#app.sameRoom #sameRoomChatTools :is(.chatTools,.packComposeOptions){background:transparent;border:0;padding-inline:0}
+#app.sameRoom #sameRoomChatTools label{font-size:13px;overflow-wrap:anywhere}
+#app.sameRoom #sameRoomChatTools .chatTools{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+#app.sameRoom #sameRoomChatTools input[type=search]{max-width:100%;width:100%;min-width:0}
+#app.sameRoom #sameRoomPinSettings{margin-top:12px}
+#app.sameRoom #sameRoomPinSettings summary{cursor:pointer;font-size:13px}
+html[data-genesis-theme] body #app.sameRoom #chat #messageForm.genesis-compose{display:flex;flex-wrap:wrap;align-items:end}
+html[data-genesis-theme] body #app.sameRoom #messageForm.genesis-compose #genesisComposerMore{display:inline-flex!important;align-items:center;justify-content:center;min-width:40px;min-height:42px;order:1}
+html[data-genesis-theme] body #app.sameRoom #messageForm.genesis-compose>textarea{order:2;flex:1 1 100px;min-width:0;width:auto}
+html[data-genesis-theme] body #app.sameRoom #messageForm.genesis-compose>button[type=submit]{order:3;min-width:44px;min-height:42px;margin:0}
+html[data-genesis-theme] body #app.sameRoom #messageForm.genesis-compose>button[type=button]:not(#genesisComposerMore){display:none;order:5;min-width:40px;min-height:39px}
+html[data-genesis-theme] body #app.sameRoom #messageForm.genesis-compose.genesis-tools-open::after{content:'';flex-basis:100%;height:0;order:4}
+html[data-genesis-theme] body #app.sameRoom #messageForm.genesis-compose.genesis-tools-open>button[type=button]:not(#genesisComposerMore):not([hidden]){display:inline-flex!important;align-items:center;justify-content:center}
+@media(min-width:721px){
+ html[data-aurora] body #app.sameRoom{--sr-inbox:clamp(206px,22vw,277px);grid-template-columns:var(--sr-inbox) minmax(0,1fr) 53px}
+ html[data-aurora] body #app.sameRoom>aside{display:flex;grid-column:1;grid-row:1;background:var(--ps-panel,var(--sr-panel))}
+ html[data-aurora] body #app.sameRoom>aside .desktopRail{display:none}
+ html[data-aurora] body #app.sameRoom>aside .desktopContacts{display:flex;width:100%;min-height:0}
+ html[data-aurora] body #app.sameRoom>main{grid-column:2;grid-row:1}
+ html[data-aurora] body #app.sameRoom .sameRoomRail{display:flex;grid-column:3;grid-row:1;flex-direction:column;gap:5px;min-height:0;padding:8px 4px;background:var(--ps-panel,var(--sr-panel));border-inline-start:1px solid var(--ps-line,var(--sr-line))}
+ html[data-aurora] body #app.sameRoom .sameRoomRail button{min-height:39px;min-width:0;max-width:100%;padding:3px 1px!important;font-size:9.5px;font-weight:700;border-radius:8px;overflow-wrap:anywhere}
+ html[data-aurora] body #app.sameRoom .sameRoomRail #sameRoomAccount{margin-top:auto}
+}
+@media(min-width:960px){
+ html[data-aurora] body #app.sameRoom.sameRoomDockOpen{--sr-dock:clamp(255px,24vw,344px);grid-template-columns:var(--sr-inbox) minmax(0,1fr) var(--sr-dock) 53px}
+ html[data-aurora] body #app.sameRoom.sameRoomDockOpen .sameRoomRail{grid-column:4}
+ html[data-pack-skin] body #app.sameRoom #auroraLauncher[open]{grid-column:3;grid-row:1;position:static;inset:auto;align-self:stretch;width:100%;height:100%;max-width:none!important;max-height:none!important;margin:0;border-radius:0;overflow:auto;scrollbar-width:thin}
+}
+@media(max-width:959px){
+ html[data-pack-skin] body #app.sameRoom #auroraLauncher[open]{position:fixed;inset:auto 0 0 0;margin:0 auto;width:min(100%,560px);max-width:100%!important;max-height:calc(86vh - env(safe-area-inset-bottom))!important;max-height:calc(86dvh - env(safe-area-inset-bottom))!important;border-radius:18px 18px 0 0;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+ #app.sameRoom #auroraLauncher::backdrop{background:#11101abc}
+}
+@media(max-width:720px){
+ html[data-genesis-theme][data-aurora] body #app.sameRoom #chat>header #sameRoomMobileApps{display:inline-flex;justify-content:center;align-items:center;grid-row:auto;grid-column:auto;min-height:42px;width:100%;padding:4px!important;border-radius:10px;font-size:9px!important}
+ html[data-genesis-theme][data-aurora] body #app.sameRoom #chat>header .sameRoomLegacyPeerButton{display:none!important}
+ html[data-aurora] body #app.sameRoom #ngMobileTools{font-size:11px;padding-inline:5px}
+}
+/* One-to-one calls retain the actual videos, effects, settings, and capture state. */
+html[data-pack-skin] body #callPanel .callWindow{background:var(--sr-frame);color:var(--sr-text);border-color:var(--sr-line)}
+html[data-pack-skin] body #callPanel:not(.callMini):not(.callFullscreen) .callWindow{border-radius:21px;scrollbar-width:thin}
+html[data-pack-skin] body #callPanel:not(.callMini) .stage{background:radial-gradient(ellipse at 50% 30%,#4d3656,#211a2c 74%);border:1px solid var(--sr-line);border-radius:15px}
+html[data-pack-skin] body #callPanel .callMetrics{color:var(--sr-muted)}
+html[data-pack-skin] body #callPanel #callStatus{color:var(--sr-text)}
+html[data-pack-skin] body #callPanel .controls button,html[data-pack-skin] body #callPanel .callViewActions button{background:var(--sr-panel);border-color:var(--sr-line);color:var(--sr-text);border-radius:10px}
+html[data-pack-skin] body #callPanel .controls button[aria-pressed=true],html[data-pack-skin] body #callPanel .controls .good{background:var(--sr-brand);color:var(--sr-ink)}
+html[data-pack-skin] body #callPanel .controls .danger{background:var(--sr-ended);color:var(--sr-ink);border-color:var(--sr-ended)}
+html[data-pack-skin] body #callPanel.callMini{bottom:calc(12px + env(safe-area-inset-bottom));max-width:calc(100vw - 18px)}
+@media(min-width:721px){html[data-pack-skin] body #callPanel:not(.callMini) .controls{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}}
+@media(max-width:720px){
+ html[data-pack-skin] body #callPanel:not(.callMini) .controls{gap:5px}
+ html[data-pack-skin] body #callPanel:not(.callMini) .controls button{min-height:40px;padding-inline:7px;font-size:12px}
+ html[data-pack-skin] body.packCallDocked #app.sameRoom #chat #messageForm{padding-bottom:max(13px,env(safe-area-inset-bottom))}
+}
+/* Voice rooms use portraits; video rooms keep the native controls and use the same layout shell. */
+html[data-pack-skin] body #gc49Panel:not([hidden]){position:fixed;inset:0;grid-template-rows:auto minmax(0,1fr);background:var(--sr-frame);color:var(--sr-text);padding:clamp(10px,2vw,19px);padding-bottom:125px}
+#gc49Panel #gcCallHead{border-bottom:1px solid var(--sr-line);padding-bottom:6px}
+html[data-pack-skin] body #gc49Panel #gcCallActions{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:9px max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom));margin:0;justify-content:center;align-content:center;min-height:62px;background:var(--sr-frame);border-top:1px solid var(--sr-line)}
+html[data-pack-skin] body #gc49Panel #gcCallActions button{background:var(--sr-panel);color:var(--sr-text);border-color:var(--sr-line);border-radius:10px;font-size:12px;min-height:37px}
+html[data-pack-skin] body #gc49Panel #gcCallActions #gc49Leave{background:var(--sr-ended);color:var(--sr-ink);border-color:var(--sr-ended)}
+html[data-pack-skin] body #gc49Panel #gcCallActions #gcChatToggle[aria-expanded=true]{background:var(--sr-brand);color:var(--sr-ink)}
+html[data-pack-skin] body #gc49Panel #gc49Peers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:1080px;margin:0 auto}
+#sameRoomGroupView{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 auto 9px;max-width:1080px}
+#sameRoomGroupView button,#sameRoomGroupView select{min-height:33px;padding:5px 9px;color:var(--sr-text);background:var(--sr-panel);border:1px solid var(--sr-line);border-radius:8px}
+#sameRoomGroupView button[aria-pressed=true]{color:var(--sr-ink);background:var(--sr-brand)}
+#sameRoomGroupView label{font-size:12px;color:var(--sr-muted)}
+#sameRoomGroupView select{max-width:min(230px,50vw)}
+html[data-pack-skin] body #gc49Panel .gc49Card{position:relative;display:grid;justify-items:center;align-content:center;gap:6px;min-width:0;min-height:132px;padding:9px;background:radial-gradient(ellipse at 50% 20%,#48354f,#2d2336 76%);border:1px solid var(--sr-line);border-radius:12px}
+#gc49Panel .gc49Card strong,#gc49Panel .gc49Card small{max-width:100%;overflow-wrap:anywhere;text-align:center;margin:0;color:var(--sr-text)}
+#gc49Panel .gc49Card small{font-size:11px;color:var(--sr-muted)}
+.sameRoomCallAvatar{order:-1;display:grid;place-items:center;width:44px;height:44px;border:2px solid #e7d6f5;border-radius:50%;background:var(--sr-brand);color:var(--sr-ink);font-size:15px;font-weight:700}
+#gc49Panel .gc49Card:nth-child(3n+2) .sameRoomCallAvatar{background:#f5be91}
+#gc49Panel .gc49Card:nth-child(3n) .sameRoomCallAvatar{background:#b4e3cb}
+html[data-pack-skin] body #gc49Panel .gc49Card:not(.sameRoomHasVideo):not(.sameRoomMediaBlocked) video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+html[data-pack-skin] body #gc49Panel .gc49Card.sameRoomMediaBlocked:not(.sameRoomHasVideo) video{width:100%;height:36px;max-height:36px;background:var(--sr-frame)}
+html[data-pack-skin] body #gc49Panel .gc49Card.sameRoomHasVideo{align-content:start;min-height:0}
+html[data-pack-skin] body #gc49Panel .gc49Card.sameRoomHasVideo .sameRoomCallAvatar{display:none}
+html[data-pack-skin] body #gc49Panel .gc49Card.sameRoomHasVideo video{grid-row:1;width:100%;max-width:none;height:auto;max-height:30vh;object-fit:contain;background:#161219;border-radius:8px;aspect-ratio:16/9}
+html[data-pack-skin] body #gc49Panel.sameRoomFocus .sameRoomFocused{order:-1;grid-column:1/-1}
+html[data-pack-skin] body #gc49Panel.sameRoomFocus .sameRoomFocused video{max-height:46vh}
+#gc49Panel #gcChatAlert{bottom:76px}
+@media(min-width:721px){html[data-pack-skin] body #gc49Panel:not([hidden]){padding-bottom:76px}}
+@media(max-width:720px){
+ html[data-pack-skin] body #gc49Panel #gcCallActions{gap:4px}
+ html[data-pack-skin] body #gc49Panel #gcCallActions button{padding:6px 8px;min-height:36px;font-size:11px}
+ html[data-pack-skin] body #gc49Panel.gcChatOpen #gcCallLayout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(70px,28%) minmax(0,1fr)}
+ html[data-pack-skin] body #gc49Panel .gc49Card{min-height:97px}
+ html[data-pack-skin] body #gc49Panel.gcChatOpen .gc49Card video{max-height:11vh}
+ #gc49Panel #gcChatAlert{bottom:91px}
+}
+@media(max-width:720px) and (max-height:470px){
+ html[data-pack-skin] body #gc49Panel:not([hidden]){padding-bottom:73px}
+ html[data-pack-skin] body #gc49Panel.gcChatOpen #gcCallLayout{grid-template-columns:minmax(0,1fr) minmax(164px,40%);grid-template-rows:minmax(0,1fr)}
+}
+#gc49Panel .gc49Card.sameRoomSpeaking{border-color:#b4e3cb}
+#gc49Panel .gc49Card .sameRoomSpeaker{color:#b4e3cb;font-weight:700}
+@media(max-width:720px),(hover:none) and (pointer:coarse) and (max-height:600px){
+ html[data-pack-skin] body #callPanel.callMini{bottom:max(6px,env(safe-area-inset-bottom));max-width:none}
+}
+html[data-genesis-theme][data-pack-skin] body #callPanel:not(.callMini) .stage{background:radial-gradient(ellipse at 50% 30%,#4d3656,#211a2c 74%)!important}
+@media(min-width:721px) and (min-height:601px){
+ html[data-pack-skin] body:has(#app.sameRoom.chatOpen) #callPanel.callMini{right:65px;bottom:75px;width:min(375px,calc(100vw - 80px))}
+ html[data-pack-skin] body #callPanel.callMini .callWindow{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:7px;padding:5px 8px 5px 12px;text-align:left}
+ #callPanel.callMini .callIdentity{grid-area:1/1;min-width:0}
+ #callPanel.callMini .callIdentity>*{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #callPanel.callMini .callTop{grid-area:1/2}
+ #callPanel.callMini #activeControls{grid-area:1/3;margin:0}
+ #callPanel.callMini .callWindow>:not(.callIdentity,.callTop,.stage,#activeControls),#callPanel.callMini :is(#callType,#callFullscreen),#callPanel.callMini #activeControls>button:not(#hangup){display:none}
+ #callPanel.callMini :is(#callMinimize,#hangup){min-height:36px;font-size:12px;white-space:nowrap}
+ html[data-pack-skin] body #callPanel.callMini .stage{position:absolute;inset:0 auto auto 0;width:1px;height:1px;min-height:0;clip-path:inset(50%)}
+ body.packCallDocked #app.sameRoom #messages{padding-bottom:65px}
+}

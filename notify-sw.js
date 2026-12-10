@@ -7,7 +7,7 @@ const validId=s=>typeof s==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9
 const record=p=>p&&typeof p==='object'&&!Array.isArray(p)?p:{};
 const safeKind=k=>kinds.includes(k)?k:'';
 const allowedActions=k=>k==='group'?[{action:'reply',title:'Reply'}]:directKinds.includes(k)?[{action:'reply',title:'Reply'},{action:'voice',title:'Call'},{action:'video',title:'Video'}]:[];
-const iconPath='./genesis-192.png?v=dev5';
+const iconPath='./same-room-mark-192.png?v=1';
 self.addEventListener('push',e=>{
  let p={};try{p=record(e.data?.json())}catch{}
  e.waitUntil((async()=>{
@@ -15,16 +15,30 @@ self.addEventListener('push',e=>{
   const title=typeof p.title==='string'?p.title.slice(0,100):'The Pack';
   const body=typeof p.body==='string'?p.body.slice(0,300):'You have a new notification.';
   let icon=iconPath;try{const u=new URL(p.icon);if(u.origin==='https://fcefqdjjhmkwmavtrbop.supabase.co'&&u.pathname.startsWith('/storage/v1/object/sign/pack-avatars/'))icon=u.href}catch{}
-  const opts={body,icon,badge:'./genesis-badge.png?v=dev5',tag:typeof p.tag==='string'?p.tag.slice(0,128):'connecthub',data:{kind,source}};
+  const opts={body,icon,badge:'./same-room-mark-badge.png?v=1',tag:typeof p.tag==='string'?p.tag.slice(0,128):'connecthub',data:{kind,source}};
   const max=typeof Notification!=='undefined'?Number(Notification.maxActions)||0:0;
   const actions=source&&max>0?allowedActions(kind).slice(0,max):[];
   if(actions.length)opts.actions=actions;
   try{await self.registration.showNotification(title,opts)}catch{delete opts.actions;opts.icon=iconPath;await self.registration.showNotification(title,opts)}
-  if(source&&['message','group'].includes(kind)){try{for(const c of await self.clients.matchAll({type:'window',includeUncontrolled:true})){if(inScope(c.url))c.postMessage({type:'pack-read-incoming',kind,source})}}catch{}}
+  if(source&&['message','group','call','missed'].includes(kind)){
+   try{for(const c of await self.clients.matchAll({type:'window',includeUncontrolled:true})){
+    if(!inScope(c.url))continue;
+    if(['message','group'].includes(kind))try{c.postMessage({type:'pack-read-incoming',kind,source})}catch{}
+    if(mainTab(c.url))try{c.postMessage({type:'pack-push-delivered',kind,source})}catch{}
+   }}catch{}
+  }
   if(typeof p.receipt==='string'&&p.receipt.length>0&&p.receipt.length<=2048)try{await fetch('https://fcefqdjjhmkwmavtrbop.supabase.co/functions/v1/connecthub-push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'receipt',receipt:p.receipt})})}catch{}
  })());
 });
 function inScope(raw){try{const u=new URL(raw),scope=new URL(self.registration.scope);return u.origin===scope.origin&&u.pathname.startsWith(scope.pathname)}catch{return false}}
+self.addEventListener('pushsubscriptionchange',e=>{
+ e.waitUntil((async()=>{try{
+  for(const c of await self.clients.matchAll({type:'window',includeUncontrolled:true})){
+   if(inScope(c.url))try{c.postMessage({type:'pack-push-subscription-changed'})}catch{}
+  }
+ }catch{}})());
+});
+function mainTab(raw){try{const u=new URL(raw),base=new URL('./',self.registration.scope);return u.pathname===base.pathname||u.pathname===new URL('index.html',base).pathname}catch{return false}}
 self.addEventListener('notificationclick',e=>{
  e.notification.close();
  e.waitUntil((async()=>{
@@ -47,3 +61,5 @@ self.addEventListener('notificationclick',e=>{
   await self.clients.openWindow(u.href);
  })());
 });
+
+if(typeof importScripts==='function')importScripts('./pack-account-window-check.js?v=1');

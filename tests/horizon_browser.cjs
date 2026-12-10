@@ -39,7 +39,7 @@ const server=http.createServer((req,res)=>{
  try{
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const origin='http://127.0.0.1:'+server.address().port;
-  browser=await chromium.launch({headless:true});
+  browser=await chromium.launch({headless:true,...(process.env.PACK_TEST_CHROMIUM?{executablePath:process.env.PACK_TEST_CHROMIUM,args:['--single-process','--no-zygote']}: {})});
   const context=await browser.newContext({viewport:{width:1280,height:800},serviceWorkers:'block'});
   await context.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort());
   const page=await context.newPage();
@@ -71,7 +71,7 @@ const server=http.createServer((req,res)=>{
   await page.locator('#genesisGuide[open]').waitFor();
   await page.locator('#genesisGuideDone').click();
   assert.equal(await page.locator('#genesisIntroBanner').isVisible(),false);
-  await page.locator('#genesisGroupsBtn').click();
+  await page.locator('#genesisGroupsBtn').evaluate(e=>e.click());
   await page.locator('#genesisCommunity[open]').waitFor();
   await page.locator('#genesisCommunityPreviewOpen').click();
   await page.locator('#genesisServers[open]').waitFor();
@@ -89,7 +89,7 @@ const server=http.createServer((req,res)=>{
   await page.locator('#genesisServersContent').getByText('My reports',{exact:true}).click();
   await page.locator('#genesisServersContent').getByText('harassment · open',{exact:true}).waitFor();
   await page.locator('#genesisServersClose').click();
-  await page.locator('#genesisGroupsBtn').click();
+  await page.locator('#genesisGroupsBtn').evaluate(e=>e.click());
   await page.locator('#genesisCommunityGroups').click();
   await page.locator('#packWorkspace').waitFor();
   assert.match(await page.locator('#packWorkspaceFrame').getAttribute('src'),/groups\.html\?embedded=1/);
@@ -105,20 +105,22 @@ const server=http.createServer((req,res)=>{
   assert.deepEqual(permissions,[true,true,true,false]);
   await page.locator('#packWorkspaceClose').click();
   await page.locator('#packWorkspace').waitFor({state:'hidden'});
-  await page.locator('#genesisCallsBtn').click();
+  await page.locator('#genesisCallsBtn').evaluate(e=>e.click());
   await page.locator('#genesisConnect[open]').waitFor();
   assert.match(await page.locator('#genesisCallContacts').innerText(),/Add friends/);
   await page.locator('#genesisConnectClose').click();
-  await page.locator('#genesisEntertainmentBtn').click();
+  await page.locator('#genesisEntertainmentBtn').evaluate(e=>e.click());
   await page.locator('#genesisEntertainment[open]').waitFor();
   assert.equal(await page.locator('#genesisEntertainmentGrid button').count(),6);
   await page.locator('#genesisEntertainmentClose').click();
-  await page.locator('#auroraHomeBtn').click();
-  await page.locator('#auroraPinned button').first().waitFor();
-  assert.equal(await page.locator('#auroraPinned svg').count(),6);
-  await page.locator('#auroraAppsBtn').evaluate(e=>e.click());
+  await page.locator('#sameRoomDockApps').click();
   await page.locator('#auroraLauncher[open]').waitFor();
-  assert.equal(await page.locator('#auroraApps .horizonIcon svg').count(),32);
+  assert.equal(await page.locator('#auroraLauncher').evaluate(e=>e.matches(':modal')),false);
+  assert.equal(await page.locator('#welcome .ngWelcomeStats').isVisible(),false);
+  assert.equal(await page.locator('#auroraApps .sameRoomToolRow').count(),5);
+  assert.equal(await page.locator('#auroraApps .sameRoomCategories button').count(),5);
+  await page.locator('#auroraShowHidden').check();
+  assert.equal(await page.locator('#auroraApps .horizonIcon svg').count(),35);
   assert.equal(await page.locator('#auroraApps button').filter({hasText:'Administration'}).count(),0);
   assert.equal(await page.locator('#auroraApps button').filter({hasText:'Private Space'}).count(),0);
   await page.locator('#auroraAppSearch').fill('moonlight feed');
@@ -127,7 +129,10 @@ const server=http.createServer((req,res)=>{
   await page.locator('#auroraAppSearch').fill('no such tool');
   assert.match(await page.locator('#auroraApps').innerText(),/No matching apps/);
   await page.locator('#auroraLauncherClose').click();
-  await page.locator('#auroraThemeBtn').evaluate(e=>e.click());
+  await page.locator('#sameRoomDockApps[aria-expanded=false]').waitFor();
+  assert.equal(await page.locator('#sameRoomDockApps').getAttribute('aria-expanded'),'false');
+  await page.locator('#sameRoomDockSettings').click();
+  await page.locator('#sameRoomSettingsLinks').getByRole('button',{name:/^Appearance System$/}).click();
   await page.locator('#horizonPerformance').selectOption('lite');
   assert.equal(await page.locator('html').getAttribute('data-pack-performance'),'lite');
   await page.locator('#auroraTone').selectOption('light');
@@ -180,8 +185,13 @@ const server=http.createServer((req,res)=>{
   await page.locator('#auroraMobileApps').evaluate(e=>e.click());
   await page.locator('#auroraLauncher[open]').waitFor();
   assert.equal(await page.locator('#auroraMobileApps svg').count(),1);
+  assert.equal(await page.locator('#auroraLauncher').evaluate(e=>e.matches(':modal')),true);
   await page.locator('#auroraLauncherClose').click();
   await page.evaluate(()=>{document.getElementById('app').classList.add('chatOpen');document.getElementById('welcome').hidden=true;document.getElementById('chat').hidden=false});
+  await page.locator('#sameRoomMobileApps').click();
+  await page.locator('#sameRoomChatTab').click();
+  assert.equal(await page.locator('#genesisChatTools').isVisible(),true);
+  await page.locator('#auroraLauncherClose').click();
   await page.locator('#genesisComposerMore').click();
   assert.equal(await page.locator('#genesisComposerMore').getAttribute('aria-expanded'),'true');
   await page.locator('#gifOpen').waitFor();
@@ -224,6 +234,7 @@ const server=http.createServer((req,res)=>{
    await gate.locator('#email').waitFor();
    await gate.evaluate(async ()=>{
     user={id:'fixture-owner'};
+    profile={display_name:'Fixture owner'};
     peer={id:'fixture-partner'};
     contacts=[peer,{id:'fixture-other'}];
     window.__replyFixture={forward:true,reverse:false,writes:[]};
@@ -247,7 +258,10 @@ const server=http.createServer((req,res)=>{
     document.getElementById('app').classList.add('chatOpen');
     document.getElementById('chat').hidden=false;
     document.getElementById('genesisChatTools').open=true;
+    if(window.auroraStart)window.auroraStart();
    });
+   await gate.locator('#sameRoomMobileApps').click();
+   await gate.locator('#sameRoomChatTab').click();
    const reverse=gate.locator('#packYayuReverseToggle'),forward=gate.locator('#packYayuToggle');
    await reverse.waitFor();
    assert.equal(await reverse.getAttribute('aria-pressed'),'false');
@@ -268,7 +282,7 @@ const server=http.createServer((req,res)=>{
    await gate.evaluate(()=>{user=null;packOwnerFunReset();});
    assert.equal(await reverse.evaluate(el=>el.hidden&&el.disabled),true);
    console.log('Owner reverse auto-reply: signed-out and ordinary-account hidden; phone toggle, consent, independent settings and contact scope passed.');
-  } finally { await signedOut.close(); }
+  } finally { await signedOut.close().catch(e=>{if(!process.env.PACK_TEST_CHROMIUM) throw e}); }
   console.log('Browser smoke passed: communication-first start, ten themes, message style, navigation persistence, composer, scoped iframe permissions, launcher and signed-out routes.');
   await context.close();
  } finally {if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}

@@ -19,7 +19,7 @@ for p in root.glob("*.html"):
 errors=[]
 ui=(root/"aurora-ui.js").read_text(encoding="utf-8")
 catalog=re.findall(r"\['([a-z]+)','[^']*','[^']*','(?:Communication|Personal|Entertainment|Account|System)','([^']+)','([^']+)'\]",ui)
-assert len(catalog)==37, f"Expected 37 entries, got {len(catalog)}"
+assert len(catalog)==40, f"Expected 40 entries, got {len(catalog)}"
 for id,kind,target in catalog:
     if f'"{id}":' not in ui: errors.append("Missing icon: "+id)
     if kind=="button" and target not in pages["index.html"].ids: errors.append("Missing button: "+target)
