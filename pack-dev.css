@@ -3,3 +3,18 @@
 :root{--bg:#111318;--panel:#191c23;--border:#3c4350;--muted:#b1bac9;--ink:#f4f6fa;--green:#70d7ad;--amber:#ffca78;--red:#ff9b9b}
 header{background:#191c23}a{color:#a1c2ff}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #8cb4ff;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){button,a{transition:none!important}}
+
+/* Dock on larger displays; keep the same controls on a phone. */
+#accountInspector{position:fixed;inset:0 0 0 auto;margin:0;width:min(100%,34rem);max-width:none;height:100dvh;max-height:none;border:0;border-left:1px solid #416078;background:#152330;color:#e5eff5;box-shadow:-16px 0 40px #0008;padding:16px clamp(12px,4vw,25px);overscroll-behavior:contain;overflow:auto}
+#accountInspector::backdrop{background:#07141bbe}
+#accountInspector .inspectorHead{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:.65rem;background:#152330;padding:.75rem 0;border:0}
+#accountInspector .inspectorHead h2{margin:0}
+#accountInspector .inspectorHead p{margin:0 0 .2rem}
+.inspectorFields{display:flex;align-items:end;gap:.65rem;margin:.65rem 0;min-width:0}
+.inspectorFields label{flex:1;min-width:0;display:grid;gap:.3rem;font-size:.88rem}
+#accountInspector .inspectorFields input,#accountInspector .inspectorFields select{width:100%;min-height:44px;background:#0d1a26;border:1px solid #55778c;border-radius:7px;color:#f0f7f9;padding:.5rem;font:inherit}
+#accountInspector button{min-height:44px;flex:none}
+.inspectorGroup{margin:.85rem 0 0;padding:.7rem;border:1px solid #3f5b70;border-radius:10px;background:#11202c}
+.inspectorGroup h3{margin:.2rem 0 .5rem}
+.inspectorGroup .detail strong{text-align:right;overflow-wrap:anywhere}
+@media(max-width:360px){.inspectorGroup .detail{align-items:baseline;gap:.3rem}.inspectorGroup .detail span{min-width:0}}

@@ -22,3 +22,6 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Run isolated browser smoke test
         run: node tests/horizon_browser.cjs
+
+      - name: Verify owner-only account inspector
+        run: node tests/pack_account_inspector.cjs
