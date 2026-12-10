@@ -37,7 +37,7 @@ function dockView(mode){
  for(const [name,id] of Object.entries({apps:'sameRoomAppTools',chat:'sameRoomChatTools',settings:'sameRoomSettings'}))$(id).hidden=name!==mode;
  for(const [name,id] of Object.entries({apps:'sameRoomAppsTab',chat:'sameRoomChatTab',settings:'sameRoomSettingsTab'}))$(id).setAttribute('aria-pressed',String(name===mode));
  if(mode==='chat')renderThisChat();
- if(mode==='settings'){const host=$('sameRoomSettingsLinks');host.replaceChildren(...settingsIds.map(id=>catalog.find(c=>c[0]===id)).filter(c=>c&&permitted(c)).map(c=>labelTool(tile(c),c)))}
+ if(mode==='settings'){const host=$('sameRoomSettingsLinks'),switcher=button('Switch or add account',openDeviceAccounts);switcher.id='sameRoomMobileAccount';host.replaceChildren(switcher,...settingsIds.map(id=>catalog.find(c=>c[0]===id)).filter(c=>c&&permitted(c)).map(c=>labelTool(tile(c),c)))}
  if(mode==='apps')renderLauncher(true);
 }
 function renderThisChat(){
@@ -86,6 +86,7 @@ function launcher(group='',mode='apps',trigger=null){
  $('sameRoomDockApps').setAttribute('aria-expanded','true');
  $('auroraLauncherClose').focus();
 }
+function openDeviceAccounts(){close();if(window.PackDeviceAccounts?.open)window.PackDeviceAccounts.open();else openProfile()}
 function sameRoomSetup(){
  const panel=$('auroraLauncher'),header=$('chat').querySelector('header'),rail=node('nav');
  rail.className='sameRoomRail';rail.setAttribute('aria-label','Pack tools');
@@ -94,7 +95,7 @@ function sameRoomSetup(){
  apps.setAttribute('aria-controls','auroraLauncher');apps.setAttribute('aria-expanded','false');
  const chat=action('sameRoomDockChat','Open conversation tools','Chat',b=>launcher('','chat',b));
  const settings=action('sameRoomDockSettings','Open settings','Settings',b=>launcher('','settings',b));
- const me=action('sameRoomAccount','Open account tools','Profile',b=>{if(window.PackDeviceAccounts?.open)window.PackDeviceAccounts.open();else launcher('Account','apps',b)});me.dataset.packAccountSwitcher='true';
+ const me=action('sameRoomAccount','Open account tools','Profile',()=>openDeviceAccounts());me.dataset.packAccountSwitcher='true';
  rail.append(apps,chat,settings,me);app.append(panel,rail);
  const mobile=action('sameRoomMobileApps','Open apps and tools','Tools',b=>launcher('','apps',b));
  const peer=$('ngContactOpen');peer.classList.add('sameRoomLegacyPeerButton');header.insertBefore(mobile,peer);
