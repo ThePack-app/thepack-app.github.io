@@ -140,3 +140,13 @@ html[data-genesis-theme=genesis][data-harbor-tone][data-pack-skin] body #auroraT
 html[data-genesis-theme=genesis][data-harbor-tone][data-pack-skin] body #auroraTheme .horizonPerfSettings small{
  font-size:.84rem;line-height:1.45;
 }
+
+/* Real photos still fill the avatar; the color pair below is for text fallbacks. */
+html[data-genesis-theme=genesis][data-harbor-tone][data-pack-skin] body #app.harbor :is(#contacts .genesisContact .avatar,#chat>header #peerAvatar,#genesisResumeList .avatar){
+ background:var(--harbor-mint)!important;color:var(--harbor-ink)!important;
+ border:1px solid var(--harbor-rule)!important;font-weight:850!important;
+ -webkit-text-fill-color:currentColor!important;
+}
+html[data-genesis-theme=genesis][data-harbor-tone][data-pack-skin] body #app.harbor :is(#contacts .genesisContact .avatar,#chat>header #peerAvatar) img.packAvatarImage{
+ background:transparent!important;
+}

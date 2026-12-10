@@ -81,7 +81,8 @@ const server=http.createServer((req,res)=>{
    await row.hover();
    const computed=await row.evaluate(e=>{
     const label=e.querySelector('.genesisContactLabel'),fg=getComputedStyle(label).webkitTextFillColor||getComputedStyle(label).color;
-    return {text:label.textContent.trim(),fg,bg:getComputedStyle(e).backgroundColor,rect:label.getBoundingClientRect().width};
+    const av=e.querySelector('.avatar'),avCSS=getComputedStyle(av);
+    return {text:label.textContent.trim(),fg,bg:getComputedStyle(e).backgroundColor,rect:label.getBoundingClientRect().width,initials:av.textContent.trim(),avatarForeground:avCSS.webkitTextFillColor,avatarBackground:avCSS.backgroundColor};
    });
    const l=x=>[...x.matchAll(/[0-9.]+/g)].slice(0,3).reduce((sum,v,i)=>{
     const k=Number(v[0])/255;
@@ -89,6 +90,8 @@ const server=http.createServer((req,res)=>{
    },0);
    const [a,b]=[l(computed.fg),l(computed.bg)].sort((a,b)=>b-a);
    assert(computed.text&&computed.rect>10&&(a+.05)/(b+.05)>=4.5,JSON.stringify({palette,...computed}));
+   const [c,d]=[l(computed.avatarForeground),l(computed.avatarBackground)].sort((a,b)=>b-a);
+   assert(computed.initials&&(c+.05)/(d+.05)>=4.5,JSON.stringify({palette,...computed}));
   }
   console.log('Harbor hover keeps real inbox names legible in Light and Dark');
   console.log('Inbox measured');
