@@ -1,0 +1,95 @@
+/* Harbor operations. Deliberately spills into no other Pack surface. */
+html[data-harbor-operations] {
+  color-scheme:light; --bg:#f5f0df; --panel:#fffbef; --border:#c8c4b5; --ink:#192f38; --muted:#475e63;
+  --green:#235b48; --amber:#774100; --red:#a12231; --ops-link:#20516a; --ops-focus:#245b72;
+  --ops-nav:#132a34; --ops-nav-text:#fff4e3; --ops-soft:#eee9d9; --ops-rust:#9b3e28; --ops-on:#fff8ec;
+  --ops-alert:#fff1cf; --ops-alert-border:#bd8750; --ops-hover:#e0e8dd; --ops-field:#fffdf5;
+}
+html[data-harbor-operations][data-harbor-tone=dark] {
+  color-scheme:dark; --bg:#142b35; --panel:#203b45; --border:#54727b; --ink:#fff4e3; --muted:#c5d6d5;
+  --green:#b9eacf; --amber:#ffd29e; --red:#ffb5bb; --ops-link:#b8e4f8; --ops-focus:#a6dec6;
+  --ops-nav:#10242d; --ops-nav-text:#fff4e3; --ops-soft:#1a333d; --ops-rust:#efa17c; --ops-on:#301a14;
+  --ops-alert:#483522; --ops-alert-border:#aa7a4b; --ops-hover:#2d4e59; --ops-field:#182f39;
+}
+.harbor-operations { overflow-wrap:anywhere; }
+.harbor-operations main { max-width:1320px; padding:24px clamp(12px,3.5vw,40px) 32px; }
+.harbor-operations .ops-header { display:block; padding:0; border:0; background:var(--ops-nav); }
+.ops-header-inner { max-width:1320px; margin:auto; display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:space-between; padding:10px clamp(12px,3.5vw,40px); }
+.harbor-operations .brand { gap:9px; min-height:44px; color:var(--ops-nav-text); }
+.harbor-operations .brand img { width:42px; height:42px; }
+.harbor-operations .brand strong { font-size:18px; letter-spacing:-.025em; }
+.harbor-operations .brand small { color:#c2d6d7; font-size:11px; letter-spacing:.03em; }
+.harbor-operations .ops-header nav { gap:2px 12px; }
+.harbor-operations .ops-header nav a { color:var(--ops-nav-text); display:inline-flex; min-height:44px; align-items:center; }
+.harbor-operations .hero { margin:0 0 20px; gap:10px 20px; }
+.harbor-operations .hero h1 { font-family:Georgia,serif; font-size:clamp(34px,5vw,55px); font-weight:600; letter-spacing:-.045em; line-height:1.03; }
+.harbor-operations .hero p { margin:6px 0 0; color:var(--muted); }
+.harbor-operations .eyebrow,.harbor-operations .hero .eyebrow { color:var(--ops-rust); margin:0; letter-spacing:.11em; text-transform:uppercase; font-weight:800; }
+.harbor-operations .pill { border-color:var(--border); background:var(--panel); font-weight:650; }
+.harbor-operations a { color:var(--ops-link); }
+.harbor-operations .pill.good,.harbor-operations .good { color:var(--green); }
+.harbor-operations .pill.warn,.harbor-operations .warn { color:var(--amber); }
+.harbor-operations .bad { color:var(--red); }
+.harbor-operations button,.harbor-operations select,.harbor-operations input:not([type=checkbox]) { background:var(--ops-field); color:var(--ink); border:1px solid var(--border); border-radius:9px; }
+.harbor-operations button:hover:not(:disabled),.harbor-operations .ops-sections a:hover { background:var(--ops-hover); }
+.harbor-operations button.ops-primary { background:var(--ops-rust); border-color:var(--ops-rust); color:var(--ops-on); font-weight:760; }
+.harbor-operations button.ops-primary:hover:not(:disabled) { background:var(--ops-rust); filter:brightness(.9); }
+.harbor-operations :is(button,a,input,select):focus-visible { outline:2px solid var(--ops-focus); outline-offset:2px; }
+.harbor-operations .ops-header a:focus-visible { outline-color:#bce4d1; }
+.harbor-operations .ops-sections { gap:2px clamp(5px,2vw,18px); padding:2px 7px; background:var(--ops-soft); border:1px solid var(--border); border-radius:12px; }
+.harbor-operations .ops-sections a { display:inline-flex; align-items:center; min-height:44px; padding:0 8px; border-radius:8px; font-weight:690; }
+.harbor-operations .ops-area { margin:20px 0 14px; }
+.harbor-operations .ops-health-heading,.harbor-operations .ops-account,.harbor-operations .ops-actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px; }
+.harbor-operations .ops-health-heading,.harbor-operations .ops-account { justify-content:space-between; }
+.harbor-operations :is(.ops-health-heading,.ops-section-heading) h2 { font-size:clamp(23px,3.6vw,31px); font-weight:730; letter-spacing:-.028em; margin:3px 0; }
+.harbor-operations #updated { margin:3px 0 0; color:var(--muted); font-size:13px; }
+.harbor-operations .ops-actions label { display:inline-flex; align-items:center; gap:5px; min-height:44px; }
+.harbor-operations input[type=checkbox] { width:16px; height:16px; accent-color:var(--green); }
+.harbor-operations #alerts:not(:empty) { margin-top:12px; }
+.harbor-operations .alert { color:var(--amber); background:var(--ops-alert); border-color:var(--ops-alert-border); font-weight:600; }
+.harbor-operations .grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:12px 0 16px; }
+.harbor-operations :is(.panel,.metric) { padding:clamp(12px,1.8vw,21px); border-radius:13px; }
+.harbor-operations .metric { border-top:3px solid var(--border); }
+.harbor-operations .metric:has(.warn) { border-top-color:var(--amber); }
+.harbor-operations .metric strong { font-size:clamp(23px,3vw,32px); line-height:1.03; margin:8px 0; letter-spacing:-.035em; }
+.harbor-operations .metric small:first-child { color:var(--ink); font-weight:700; }
+.harbor-operations .detail { align-items:baseline; }
+.harbor-operations .detail > * { min-width:0; }
+.harbor-operations .detail strong { flex:0 1 auto; max-width:55%; }
+.harbor-operations .sectionTitle small { margin-bottom:8px; }
+.harbor-operations .links > a { display:inline-flex; align-items:center; min-height:44px; }
+.harbor-operations .legend { flex-wrap:wrap; }
+.harbor-operations .ops-section-heading { margin-bottom:9px; }
+.harbor-operations :is(.ops-account,#networkDiagnostics,#packSpookyLab,#shortcuts) { margin-bottom:13px; }
+.harbor-operations .ops-account h3,.harbor-operations .ops-account p { margin:0; }
+.harbor-operations .ops-account p { margin-top:3px; }
+.harbor-operations #networkImport { max-width:100%; min-height:44px; margin:5px 0 0; padding:8px; }
+.harbor-operations #networkImport::file-selector-button { color:var(--ink); background:var(--ops-soft); border:1px solid var(--border); border-radius:5px; padding:4px 8px; }
+.harbor-operations #accountInspector { background:var(--panel); color:var(--ink); border-color:var(--border); max-width:100%; height:100%; height:100dvh; max-height:100%; max-height:100dvh; }
+.harbor-operations #accountInspector .inspectorHead { background:var(--panel); }
+.harbor-operations #accountInspector .inspectorFields :is(input,select) { background:var(--ops-field); color:var(--ink); border-color:var(--border); }
+.harbor-operations #accountInspector input::placeholder { color:var(--muted); opacity:1; }
+.harbor-operations .inspectorGroup { background:var(--ops-soft); border-color:var(--border); }
+.harbor-operations .skip-link { position:absolute; z-index:20; left:8px; top:8px; transform:translateY(calc(-100% - 12px)); padding:10px; background:var(--panel); }
+.harbor-operations .skip-link:focus { transform:none; }
+@media(max-width:690px) { .harbor-operations .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .harbor-operations main { padding-top:18px; } }
+@media(max-width:370px) { .harbor-operations .ops-header-inner { gap:0 12px; } .harbor-operations .ops-actions { gap:5px 9px; } .harbor-operations .ops-sections a { padding-inline:6px; } }
+/* Keep the first health numbers in view on short Chromebook and phone screens. */
+@media (max-height:520px) and (min-width:691px) {
+  .harbor-operations main { padding-block:14px 24px; }
+  .harbor-operations .hero { margin-bottom:10px; }
+  .harbor-operations .hero h1 { font-size:clamp(29px,4vw,39px); }
+  .harbor-operations .ops-area { margin-top:12px; }
+  .harbor-operations .ops-header-inner { padding-block:4px; }
+  .harbor-operations .alert { padding:7px 12px; margin-bottom:5px; }
+  .harbor-operations #alerts:not(:empty) { margin-top:6px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+  .harbor-operations #alerts .alert:only-child { grid-column:1/-1; }
+  .harbor-operations .grid { margin-top:8px; }
+}
+@media (max-width:690px) {
+  .harbor-operations .hero { margin-bottom:12px; }
+  .harbor-operations .ops-area { margin-top:14px; }
+  .harbor-operations .ops-header-inner { padding-block:6px; }
+  .harbor-operations .ops-header nav { flex-wrap:nowrap; }
+  .harbor-operations .pill { padding:5px 9px; }
+}

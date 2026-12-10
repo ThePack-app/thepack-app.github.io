@@ -24,3 +24,36 @@
 #packHostDialog .packHostHelp{border-top:1px solid var(--ps-line,#ded6c4);padding-top:9px}
 #packHostDialog [hidden]{display:none!important}
 @media(max-width:360px){#packHostDialog .packHostCurrent{grid-template-columns:1fr}#packHostDialog .packHostSurface{gap:10px}#packHostDialog .packHostActions button{flex:1 0 auto}}
+
+/* Harbor's mode is authoritative here; the panel must not inherit legacy
+   dark card colors from the general app theme when Harbor Light is selected. */
+html[data-aurora][data-pack-skin][data-harbor-tone] body #packHostDialog{
+ background:var(--harbor-paper,#f9f5ea)!important;color:var(--harbor-ink,#152c35)!important;
+ border-color:var(--harbor-rule,#ded6c4)!important;
+}
+html[data-aurora][data-pack-skin][data-harbor-tone] body #packHostDialog :is(.packHostSurface,.packHostHeader,.packHostActions){
+ background:transparent!important;color:var(--harbor-ink,#152c35)!important;
+}
+html[data-aurora][data-pack-skin][data-harbor-tone] body #packHostDialog :is(.packHostOverview,.packHostCurrent,.packHostSwitch){
+ background:var(--harbor-white,#fffdf6)!important;color:var(--harbor-ink,#152c35)!important;
+ border-color:var(--harbor-rule,#ded6c4)!important;
+}
+html[data-aurora][data-pack-skin][data-harbor-tone] body #packHostDialog :is(#packHostTitle,#packHostAccount,#packHostParty,#packHostSource,.packHostSwitch strong){
+ color:var(--harbor-ink,#152c35)!important;-webkit-text-fill-color:currentColor!important;opacity:1!important;
+}
+html[data-aurora][data-pack-skin][data-harbor-tone] body #packHostDialog :is(.packHostKicker,.packHostOverview span,.packHostCurrent span,.packHostSwitch small,#packHostStatus,.packHostHelp){
+ color:var(--harbor-quiet,#4e6167)!important;-webkit-text-fill-color:currentColor!important;opacity:1!important;
+}
+html[data-aurora][data-pack-skin][data-harbor-tone] body #packHostDialog .packHostHelp{
+ border-color:var(--harbor-rule,#ded6c4)!important;
+}
+html[data-aurora][data-pack-skin][data-harbor-tone] body #packHostDialog :is(#packHostClose,#packHostDisable){
+ background-color:var(--harbor-inbox,#f1ead9)!important;color:var(--harbor-ink,#152c35)!important;
+ border-color:var(--harbor-rule,#ded6c4)!important;
+}
+html[data-aurora][data-pack-skin][data-harbor-tone] body #packHostDialog #packHostEnable{
+ background:#a63d23!important;color:#fff8ed!important;border-color:#a63d23!important;
+}
+html[data-aurora][data-pack-skin][data-harbor-tone=dark] body #packHostDialog #packHostEnable{
+ background:#e89570!important;color:#281b17!important;border-color:#e89570!important;
+}
