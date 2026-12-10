@@ -24,24 +24,17 @@ function extraScreenDraw(context, video, x, y, width, height) {
   context.drawImage(video, x + (width - frameWidth) / 2, y + (height - frameHeight) / 2, frameWidth, frameHeight);
 }
 
-async function extraScreenComposite(screen, camera, cameraTrack) {
+function extraScreenComposite(source, camera, cameraTrack) {
   const canvas = document.createElement('canvas');
   if (typeof canvas.captureStream !== 'function') return null;
   const context = canvas.getContext('2d', {alpha: false});
   if (!context) return null;
-  const source = document.createElement('video');
-  source.muted = true;
-  source.playsInline = true;
-  source.srcObject = screen;
   let output, timer;
   const stop = () => {
     clearInterval(timer);
-    source.pause();
-    source.srcObject = null;
     output?.getTracks().forEach(track => track.stop());
   };
   try {
-    await source.play();
     canvas.width = 1280;
     canvas.height = 720;
     const paint = () => {
@@ -69,8 +62,33 @@ async function extraScreenComposite(screen, camera, cameraTrack) {
   }
 }
 
+function extraScreenUnavailable() {
+  if (!window.isSecureContext) return 'Screen sharing requires HTTPS.';
+  if (typeof navigator.mediaDevices?.getDisplayMedia === 'function') return '';
+  if (/SamsungBrowser/i.test(navigator.userAgent)) {
+    return 'Samsung Internet can view shared screens. To share yours, join from a computer, such as a Chromebook.';
+  }
+  return 'To share your screen, join from a browser with screen capture, such as Chrome on a computer.';
+}
+
+function extraScreenStatus(text) {
+  const status = $('screenShareStatus');
+  status.textContent = text;
+  status.hidden = !text;
+}
+
+function extraScreenClearPreview(screen) {
+  const preview = $('screenPreview');
+  if (screen && preview.srcObject === screen) {
+    preview.srcObject = null;
+    preview.hidden = true;
+    $('callPanel').classList.remove('callSharing');
+  }
+}
+
 function extraScreenRelease(c) {
   c.screenComposite?.stop();
+  extraScreenClearPreview(c.share);
   for (const track of c.share?.getTracks() || []) {
     track.onended = null;
     track.stop();
@@ -88,43 +106,56 @@ function extraScreenButton(sharing) {
 
 async function extraScreen() {
   const c = call;
-  if (!c?.video || !c.pc) throw Error('Connect a video call first');
+  if (!c?.video) return;
   if (c.share) return extraScreenStop(c);
+  const unsupported = extraScreenUnavailable();
+  extraScreenStatus(unsupported);
+  if (unsupported) return;
   if (!stableConnected(c)) throw Error('Connect a video call first');
   if (c.recovery.mediaBusy) throw Error('Another media change is in progress');
   const camera = c.stream?.getVideoTracks()[0];
   const sender = c.pc.getSenders().find(item => item.track === camera);
   if (!sender) throw Error('No video track');
-  if (!navigator.mediaDevices?.getDisplayMedia) throw Error('Screen sharing is not supported here');
 
   c.recovery.mediaBusy = true;
   let screen, composite;
   try {
-    screen = await navigator.mediaDevices.getDisplayMedia({video: true, audio: false});
+    try {
+      screen = await navigator.mediaDevices.getDisplayMedia({video: true, audio: false});
+    } catch (error) {
+      if (call !== c) return;
+      if (error.name === 'NotAllowedError') {
+        extraScreenStatus('Screen sharing was canceled or blocked. Your call is still active.');
+        return;
+      }
+      if (error.name === 'NotSupportedError' || error.name === 'NotReadableError') {
+        extraScreenStatus('This browser could not share the selected screen. Try another source or join from a computer.');
+        return;
+      }
+      throw error;
+    }
     if (call !== c) return;
     const track = screen.getVideoTracks()[0];
     if (!track || track.readyState !== 'live') return;
-    const preview = $('localVideo');
-    composite = await extraScreenComposite(screen, preview, camera);
-    if (call !== c || track.readyState !== 'live') return;
+    const preview = $('screenPreview');
+    preview.srcObject = screen;
+    preview.hidden = false;
+    $('callPanel').classList.add('callSharing');
+    preview.play().catch(() => {});
+    composite = extraScreenComposite(preview, $('localVideo'), camera);
     await sender.replaceTrack(composite?.track || track);
     if (call !== c) return;
-    if (track.readyState !== 'live') {
-      await sender.replaceTrack(camera);
-      return;
-    }
     c.share = screen;
     c.screenComposite = composite;
     c.screenSender = sender;
     track.onended = () => extraScreenStop(c).catch(report);
-    if (!composite) {
-      preview.srcObject = screen;
-      notice('Sharing your screen only on this browser.');
-    }
     extraScreenButton(true);
+    if (!composite) extraScreenStatus('Your screen is shared. This browser could not add your camera to the share.');
+    if (track.readyState !== 'live') await extraScreenStop(c);
   } finally {
     if (c.share !== screen) {
       composite?.stop();
+      extraScreenClearPreview(screen);
       screen?.getTracks().forEach(track => track.stop());
     }
     c.recovery.mediaBusy = false;
@@ -134,14 +165,16 @@ async function extraScreen() {
 async function extraScreenStop(c) {
   if (!c.share || c.screenStopping) return;
   c.screenStopping = true;
+  c.recovery.mediaBusy = true;
   try {
     if (call === c) await c.screenSender?.replaceTrack(c.stream?.getVideoTracks()[0] || null);
   } finally {
     extraScreenRelease(c);
     c.screenStopping = false;
+    c.recovery.mediaBusy = false;
     if (call === c) {
-      $('localVideo').srcObject = c.stream;
       extraScreenButton(false);
+      extraScreenStatus('');
       c.recovery.lastMode = null;
       stableQuality(c).catch(() => {});
     }

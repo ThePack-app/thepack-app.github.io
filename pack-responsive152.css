@@ -432,3 +432,58 @@ body a.packGateSignIn {
   text-decoration: underline;
   text-underline-offset: .15em;
 }
+
+.callViewActions{display:flex;gap:6px}
+#screenShareStatus{font-size:.875rem;margin:8px 0}
+#callPanel .stage #screenPreview{inset:0;width:100%;height:100%}
+#callPanel.callSharing #remoteVideo:not(.audioOnly){
+ inset:auto 10px 10px auto;width:clamp(88px,28%,260px);height:32%;
+ z-index:2;border:2px solid #ffffff66;border-radius:12px;box-shadow:0 3px 12px #0009;
+}
+/* Keep the camera element playing for the outgoing screen-and-camera composition. */
+#callPanel.callSharing #localVideo{
+ inset:0 auto auto 0;width:1px;height:1px;padding:0;border:0;
+ clip-path:inset(50%);
+}
+@media(min-width:721px){
+ #callPanel.callSharing:not(.callMini) .stage #screenPreview{width:72%}
+ #callPanel.callSharing:not(.callMini) #remoteVideo:not(.audioOnly){inset:0 0 auto auto;width:28%;height:100%;border-radius:0;border:0;box-shadow:none}
+}
+
+html[data-pack-skin] body #callPanel.callFullscreen:not(.callMini){padding:0;overflow:hidden}
+html[data-pack-skin] body #callPanel.callFullscreen .callWindow{
+ width:100%;height:100%;max-width:none;max-height:none;
+ border:0;border-radius:0;display:flex;flex-direction:column;
+}
+html[data-pack-skin] body #callPanel.callFullscreen .callWindow>*{flex-shrink:0}
+html[data-pack-skin] body #callPanel.callFullscreen:not(.callMini) .stage{
+ flex:1 0 180px;height:auto;min-height:0;
+}
+#callPanel.callFullscreen .callIdentity{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+#callPanel.callFullscreen .callIdentity>*{margin:4px 0}
+
+@media(max-width:720px),(hover:none) and (pointer:coarse) and (max-height:600px){
+ body.packCallDocked{--call-bar-space:calc(64px + env(safe-area-inset-bottom))}
+ html[data-pack-skin] body #callPanel.callMini{
+  inset:auto max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));
+  width:auto;max-width:none;
+ }
+ html[data-pack-skin] body #callPanel.callMini .callWindow{
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto auto;
+  align-items:center;gap:6px;width:100%;padding:4px 6px 4px 10px;text-align:left;
+ }
+ #callPanel.callMini .callWindow>:not(.callIdentity,.callTop,.stage,#activeControls),
+ #callPanel.callMini :is(#callType,#callFullscreen),
+ #callPanel.callMini #activeControls>button:not(#hangup){display:none}
+ #callPanel.callMini .callIdentity{grid-area:1/1;min-width:0}
+ #callPanel.callMini .callIdentity>*{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #callPanel.callMini .callTop{grid-area:1/2}
+ #callPanel.callMini #activeControls{grid-area:1/3;margin:0}
+ #callPanel.callMini :is(#callMinimize,#hangup){min-height:44px;font-size:14px;padding:4px 9px;white-space:nowrap}
+ /* Clip the stage so the remote media element can keep playing audio. */
+ html[data-pack-skin] body #callPanel.callMini .stage{position:absolute;inset:0 auto auto 0;width:1px;height:1px;min-height:0;clip-path:inset(50%)}
+ html[data-pack-skin] body.packCallDocked #app{padding-bottom:var(--call-bar-space)}
+ body.packCallDocked #messages{padding-bottom:0}
+ body.packCallDocked .wpBody{padding-bottom:var(--call-bar-space)}
+ body.packCallDocked #packWorkspaceFrame{margin-bottom:var(--call-bar-space)}
+}

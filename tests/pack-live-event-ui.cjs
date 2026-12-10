@@ -7,7 +7,7 @@ const mod=(await import('@sparticuz/chromium')).default;
 const browser=await chromium.launch({executablePath:await mod.executablePath(),args:mod.args,headless:true});
 const root=process.cwd()+'/';
 const html=readFileSync(root+'index.html','utf8');
-assert.match(html,/pack-live-events\.js\?v=account-sync1.*app\.js\?v=live-events1/);
+assert.match(html,/pack-live-events\.js\?v=account-sync1.*app\.js\?v=[^"]+/);
 assert.match(readFileSync(root+'app.js','utf8'),/PackLiveEvents\?\.start\(\{client:db/);
 for(const [name,width,height,owner,reduced,auto] of [['Chromebook',1366,768,true,false],['phone',360,740,false,true],['phone landscape',667,375,false,false],['autoplay phone',375,750,false,true,true],['autoplay Chromebook',1366,768,false,false,true]]){
  const page=await browser.newPage({viewport:{width,height},reducedMotion:reduced?'reduce':'no-preference'});
