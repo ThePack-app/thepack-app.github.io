@@ -87,6 +87,18 @@ function launcher(group='',mode='apps',trigger=null){
  $('auroraLauncherClose').focus();
 }
 function openDeviceAccounts(){close();if(window.PackDeviceAccounts?.open)window.PackDeviceAccounts.open();else openProfile()}
+let harborProfileKey='';
+function paintHarborAccount(){
+ const avatar=$('harborAccountAvatar'),button=$('sameRoomAccount');
+ if(!avatar||!button)return;
+ const member=current()?profile:null,name=member?.display_name?.trim()||'';
+ const key=(member?user.id:'')+'\u001f'+name+'\u001f'+(member?.avatar_path||'');
+ if(key===harborProfileKey)return;
+ harborProfileKey=key;
+ avatar.textContent=name?name.split(/\s+/).slice(0,2).map(part=>Array.from(part)[0]||'').join('').toUpperCase():'P';
+ if(typeof photoAvatar==='function')photoAvatar(avatar,member);
+ button.title=name?'Switch or manage account: '+name:'Open account tools';
+}
 function sameRoomSetup(){
  const panel=$('auroraLauncher'),header=$('chat').querySelector('header'),rail=node('nav');
  rail.className='sameRoomRail';rail.setAttribute('aria-label','Pack tools');
@@ -96,7 +108,14 @@ function sameRoomSetup(){
  const chat=action('sameRoomDockChat','Open conversation tools','Chat',b=>launcher('','chat',b));
  const settings=action('sameRoomDockSettings','Open settings','Settings',b=>launcher('','settings',b));
  const me=action('sameRoomAccount','Open account tools','Profile',()=>openDeviceAccounts());me.dataset.packAccountSwitcher='true';
+ const accountAvatar=node('span','P');accountAvatar.id='harborAccountAvatar';accountAvatar.className='avatar';accountAvatar.setAttribute('aria-hidden','true');
+ me.prepend(accountAvatar);
+ for(const [target,id] of [[apps,'den'],[chat,'chats'],[settings,'settings']])target.prepend(horizonIcon(catalog.find(c=>c[0]===id)));
  rail.append(apps,chat,settings,me);app.append(panel,rail);
+ const inboxHeading=app.querySelector('.ngContactTitle'),brand=node('div');brand.className='harborInboxBrand';
+ const mark=node('img');mark.src='same-room-mark-32.png';mark.width=32;mark.height=32;mark.alt='';mark.decoding='async';
+ const lockup=node('div');lockup.append(node('strong','The Pack'),node('small','HARBOR'));
+ brand.append(mark,lockup);inboxHeading.before(brand);
  const mobile=action('sameRoomMobileApps','Open apps and tools','Tools',b=>launcher('','apps',b));
  const peer=$('ngContactOpen');peer.classList.add('sameRoomLegacyPeerButton');header.insertBefore(mobile,peer);
  const inbox=$('ngMobileTools');if(inbox){inbox.textContent='Tools';inbox.setAttribute('aria-label','Open apps and tools')}
@@ -104,7 +123,7 @@ function sameRoomSetup(){
  const empty=node('p','Open a conversation to see its tools.');empty.id='sameRoomChatEmpty';
  const profileAction=action('sameRoomChatProfile','Open conversation settings','Contact and conversation settings',()=>{close();peer.click()});
  host.append(empty,profileAction,details,options);details.open=true;
- new MutationObserver(()=>{if(app.hidden&&panel.open)panel.close();if(panel.open&&dockMode==='chat')renderThisChat()}).observe(app,{attributes:true,attributeFilter:['class','hidden']});
+ new MutationObserver(()=>{if(app.hidden&&panel.open)panel.close();if(panel.open&&dockMode==='chat')renderThisChat();paintHarborAccount()}).observe(app,{attributes:true,attributeFilter:['class','hidden']});
  const closeBtn=$('auroraLauncherClose');closeBtn.onclick=()=>panel.close();
  $('sameRoomAppsTab').onclick=()=>dockView('apps');$('sameRoomChatTab').onclick=()=>dockView('chat');$('sameRoomSettingsTab').onclick=()=>dockView('settings');
  panel.addEventListener('close',()=>{
@@ -115,7 +134,7 @@ function sameRoomSetup(){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.open&&panel.contains(document.activeElement)){e.preventDefault();panel.close();}});
  const onResize=()=>{if(panel.open)panel.close()};
  if(roomMedia.addEventListener)roomMedia.addEventListener('change',onResize);else roomMedia.addListener(onResize);
- app.classList.add('sameRoom');
+ app.classList.add('sameRoom','harbor');
 }
 function theme(){if(!uid)return;close();horizonPerfPaint();paintGenesisSettings();$('auroraTone').value=prefs.tone;$('auroraAccent').value=prefs.accent;$('auroraRadius').value=prefs.radius;$('auroraScale').value=prefs.scale;$('auroraTheme').showModal()}
 function update(){const tone=$('auroraTone').value;if(tone!==prefs.tone){chooseGenesisTheme(tone==='light'?'porcelain':'genesis');return}prefs=normalize({...prefs,tone,accent:$('auroraAccent').value,radius:$('auroraRadius').value,scale:$('auroraScale').value});save()}
@@ -152,7 +171,7 @@ const frame=$('packWorkspaceFrame');if(frame)frame.addEventListener('load',()=>{
 function wireGenesis(){wireGenesisGuide();for(const [id,action] of Object.entries({genesisCallsBtn:'calls',genesisGroupsBtn:'groups',genesisEntertainmentBtn:'entertainment',genesisOpenGroups:'groups',genesisAllApps:'apps'})){const e=$(id);if(e)e.onclick=()=>openGenesisSection(action)}$('genesisFindFriends').onclick=()=>$('friend50Open').click();$('genesisTheme').onchange=()=>chooseGenesisTheme($('genesisTheme').value);$('genesisMessageStyle').onchange=()=>{prefs.messageStyle=window.packGenesis.validStyle($('genesisMessageStyle').value);save()};const form=$('messageForm'),more=$('genesisComposerMore'),msg=$('message');if(form&&more&&msg){form.classList.add('genesis-compose');more.hidden=false;const refresh=()=>{form.dataset.typing=String(!!msg.value.trim())};msg.addEventListener('input',refresh);more.onclick=()=>{const open=form.classList.toggle('genesis-tools-open');more.setAttribute('aria-expanded',String(open));more.textContent=open?'−':'+'};form.addEventListener('submit',()=>{form.classList.remove('genesis-tools-open');more.setAttribute('aria-expanded','false');more.textContent='+';setTimeout(refresh,0)});refresh()}}
 
 function horizonNav(){const map={genesisCallsBtn:['calls','Calls'],genesisGroupsBtn:['groups','Communities'],genesisEntertainmentBtn:['arena','Entertainment'],auroraHomeBtn:['den','Home'],auroraChatsBtn:['chats','Chats'],auroraAppsBtn:['den','Apps'],auroraThemeBtn:['theme','Appearance'],auroraMobileHome:['den','Home'],auroraMobileChats:['chats','Chats'],auroraMobileCalls:['calls','Calls'],auroraMobileApps:['den','Apps'],auroraMobileMe:['theme','Me'],auroraMobileAlerts:['alerts','Notifications']};for(const [id,pair] of Object.entries(map)){const el=$(id);if(!el)continue;const c=catalog.find(x=>x[0]===pair[0]);if(!c)continue;const icon=horizonIcon(c);icon.className='horizonNavIcon';el.replaceChildren(icon,document.createTextNode(pair[1]));}}
-function tick(){const next=current();if(next===uid){if(uid&&prefs)dashboardIfChanged();return}uid=next;close();prefs=uid?load():defaults();apply();if(uid){app.classList.remove('auroraHome');dashboard();renderGenesisNav();paintIntro();$('genesisTheme').value=prefs.theme}}
+function tick(){const next=current();paintHarborAccount();if(next===uid){if(uid&&prefs)dashboardIfChanged();return}uid=next;close();prefs=uid?load():defaults();apply();if(uid){app.classList.remove('auroraHome');dashboard();renderGenesisNav();paintIntro();$('genesisTheme').value=prefs.theme}}
 let lastSig='';function dashboardIfChanged(){const sig=profile.display_name+':'+catalog.filter(permitted).map(c=>c[0]).join(',');if(sig!==lastSig){lastSig=sig;dashboard()}}
 for(const id of ['auroraHomeBtn','auroraMobileHome'])$(id).onclick=home;for(const id of ['auroraChatsBtn','auroraMobileChats'])$(id).onclick=chats;for(const id of ['auroraAppsBtn','auroraMobileApps','auroraCustomize'])$(id).onclick=launcher;for(const id of ['auroraThemeBtn','auroraMobileMe'])$(id).onclick=theme;$('auroraMobileCalls').onclick=()=>$('hubHistory').click();$('auroraMobileAlerts').onclick=()=>$('hubNotifications').click();$('auroraThemeClose').onclick=close;$('auroraAppSearch').oninput=()=>renderLauncher(true);$('auroraAppGroup').onchange=()=>renderLauncher(true);const legacy=$('auroraLegacyTools');legacy.classList.add('auroraToolsReady');legacy.querySelector('summary').onclick=e=>{e.preventDefault();launcher('')};for(const id of ['ngMobileTools','ngToolsOpen']){const b=$(id);if(b)b.onclick=()=>launcher('')}const accountMenu=document.querySelector('.packAccountMenu');if(accountMenu){const summary=accountMenu.querySelector('summary');summary.onclick=e=>{if(matchMedia('(min-width:721px)').matches){e.preventDefault();accountMenu.open=false;launcher('Account')}};}$('auroraShowHidden').onchange=()=>renderLauncher(true);for(const id of ['auroraTone','auroraAccent','auroraRadius','auroraScale'])$(id).oninput=update;$('auroraReset').onclick=()=>{prefs=defaults();save();theme()};$('contacts').addEventListener('click',()=>app.classList.remove('auroraHome'),true);$('back').addEventListener('click',()=>app.classList.remove('auroraHome'));window.auroraStart=tick;prefs=defaults();horizonNav();wireGenesis();sameRoomSetup();apply();horizonPerfPaint();if($('horizonPerformance'))$('horizonPerformance').onchange=()=>{if(window.packPerformance)window.packPerformance.set($('horizonPerformance').value);horizonPerfPaint()};setInterval(()=>{if(!document.hidden)tick()},1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});tick();
 })();

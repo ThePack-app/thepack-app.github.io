@@ -3,7 +3,7 @@ const code=fs.readFileSync(path.join(__dirname,'..','pack-tab-badge.js'),'utf8')
 const id='12345678-1234-1234-1234-123456789abc';
 const deferred=()=>{let resolve;const promise=new Promise(r=>resolve=r);return {promise,resolve}};
 function fixture(base='https://fixture.invalid/connecthub/'){
- const clean=new URL('same-room-mark-32.png?v=1',base).href,alert=new URL('same-room-mark-alert-32.png?v=1',base).href;
+ const clean=new URL('same-room-mark-32.png?v=harbor1',base).href,alert=new URL('same-room-mark-alert-32.png?v=harbor1',base).href;
  const icon={href:clean,getAttribute:()=>clean},handlers={};
  const document={hidden:true,getElementById:n=>n==='packTabIcon'?icon:null,addEventListener:(n,f)=>handlers[n]=f};
  const window={}, navigator={serviceWorker:{addEventListener:(n,f)=>handlers[n]=f}};

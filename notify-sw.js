@@ -7,7 +7,7 @@ const validId=s=>typeof s==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9
 const record=p=>p&&typeof p==='object'&&!Array.isArray(p)?p:{};
 const safeKind=k=>kinds.includes(k)?k:'';
 const allowedActions=k=>k==='group'?[{action:'reply',title:'Reply'}]:directKinds.includes(k)?[{action:'reply',title:'Reply'},{action:'voice',title:'Call'},{action:'video',title:'Video'}]:[];
-const iconPath='./same-room-mark-192.png?v=1';
+const iconPath='./same-room-mark-192.png?v=harbor1';
 self.addEventListener('push',e=>{
  let p={};try{p=record(e.data?.json())}catch{}
  e.waitUntil((async()=>{
@@ -15,7 +15,7 @@ self.addEventListener('push',e=>{
   const title=typeof p.title==='string'?p.title.slice(0,100):'The Pack';
   const body=typeof p.body==='string'?p.body.slice(0,300):'You have a new notification.';
   let icon=iconPath;try{const u=new URL(p.icon);if(u.origin==='https://fcefqdjjhmkwmavtrbop.supabase.co'&&u.pathname.startsWith('/storage/v1/object/sign/pack-avatars/'))icon=u.href}catch{}
-  const opts={body,icon,badge:'./same-room-mark-badge.png?v=1',tag:typeof p.tag==='string'?p.tag.slice(0,128):'connecthub',data:{kind,source}};
+  const opts={body,icon,badge:'./same-room-mark-badge.png?v=harbor1',tag:typeof p.tag==='string'?p.tag.slice(0,128):'connecthub',data:{kind,source}};
   const max=typeof Notification!=='undefined'?Number(Notification.maxActions)||0:0;
   const actions=source&&max>0?allowedActions(kind).slice(0,max):[];
   if(actions.length)opts.actions=actions;

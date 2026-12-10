@@ -34,14 +34,14 @@ html[data-flip] .flipOpenKey{display:block}
 html[data-flip] #hostBanner{font-size:12px;padding:4px;margin:3px 0}html[data-flip] #hostBanner small{font-size:10px}html[data-flip] #mirrorPanel video,html[data-flip] #mirrorPanel img,html[data-flip] #flipCallRoom video{max-width:100%;max-height:150px;display:block}html[data-flip] #flipCallRoom audio{width:100%;max-width:100%}html[data-flip] #flipIncoming{border:2px solid #ffdc70}html[data-flip] #flipCallRoom{border:2px solid #8acfff}html[data-flip] #hostPanel button,html[data-flip] #flipGroupCalls button{font-size:12px}html[data-flip] #mirrorPanel [hidden]{display:none!important}
 
 /* Keep Extreme Saver readable without loading desktop UI assets. */
-html[data-flip] body { background: #17141c; color: #fff4e6; }
-html[data-flip] .commandHeader { background: #201a25; border-color: #514154; }
-html[data-flip] .commandBrand small { color: #d8c7d3; }
-html[data-flip] .navTiles button, html[data-flip] .navActions button { background: #2b2334; border-color: #685374; }
-html[data-flip] .nav button.auroraSelected { background: #493456; border-color: #dfc6ff; }
-html[data-flip] #view .messages { background: #1b1620; border-color: #514154; }
-html[data-flip] .bubble { background: #2d2635; border-color: #514154; }
-html[data-flip] .bubble.mine { background: #463153; border-color: #725584; }
+html[data-flip] body { background: #10262d; color: #fff8e9; }
+html[data-flip] .commandHeader { background: #162e37; border-color: #49616a; }
+html[data-flip] .commandBrand small { color: #d7e6dc; }
+html[data-flip] .navTiles button, html[data-flip] .navActions button { background: #223f49; border-color: #65828a; }
+html[data-flip] .nav button.auroraSelected { background: #31505a; border-color: #e79063; }
+html[data-flip] #view .messages { background: #19303a; border-color: #49616a; }
+html[data-flip] .bubble { background: #223f49; border-color: #49616a; }
+html[data-flip] .bubble.mine { background: #315747; border-color: #6b8c79; }
 html[data-flip] #view .bubble, html[data-flip] #view .contactCard { word-wrap: break-word; }
 html[data-flip] .navTiles button, html[data-flip] .navActions button { overflow-wrap: break-word; }
 @media (max-width: 230px) {
@@ -49,3 +49,4 @@ html[data-flip] .navTiles button, html[data-flip] .navActions button { overflow-
   html[data-flip] .navActions button { width: 47%; }
   html[data-flip] .commandBrand strong { font-size: 16px; }
 }
+html[data-flip] .primaryButton { background: #e79063; border-color: #e79063; color: #351c12; }
