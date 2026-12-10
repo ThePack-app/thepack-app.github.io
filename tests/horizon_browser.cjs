@@ -67,6 +67,7 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('html').getAttribute('data-preview-contact'),'pending');
   await page.evaluate(()=>{contacts=[];ngPrefs=ngDefaults();unread.clear();ngRecent.clear();ngRenderSummary();ngSetFilter('all')});
   assert.equal(await page.locator('#app').evaluate(e=>e.classList.contains('auroraHome')),false);
+  await page.locator('#sameRoomDockSettings').click();
   await page.locator('#genesisIntroOpen').click();
   await page.locator('#genesisGuide[open]').waitFor();
   await page.locator('#genesisGuideDone').click();

@@ -99,6 +99,41 @@ function paintHarborAccount(){
  if(typeof photoAvatar==='function')photoAvatar(avatar,member);
  button.title=name?'Switch or manage account: '+name:'Open account tools';
 }
+function harborComposerIcons(){
+ const ns='http://www.w3.org/2000/svg';
+ const icons={
+  attachBtn:'M18.5 12.8l-5.9 5.9a4 4 0 0 1-5.7-5.7l7.3-7.3a2.5 2.5 0 0 1 3.6 3.5l-7.4 7.4a1 1 0 0 1-1.4-1.4l6.1-6.1',
+  voiceNote:'M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zm-3 5a6 6 0 0 0 12 0m-6 6v4m-3 0h6',
+  stop:'M8 8h8v8H8z M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20',
+  eclipseStickerOpen:'M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3m6 1v4m-2-2h4',
+  eclipseDrawOpen:'M3 21l4.2-1 12-12a2.1 2.1 0 0 0-3-3l-12 12L3 21zm11.6-14.4 2.8 2.8',
+  emojiBtn:'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18m-4 10a4 4 0 0 0 8 0M9 9h.03M15 9h.03'
+ };
+ function glyph(path){
+  const svg=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');
+  for(const [key,value] of Object.entries({viewBox:'0 0 24 24',width:'20',height:'20',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',focusable:'false'}))svg.setAttribute(key,value);
+  p.setAttribute('d',path);svg.append(p);return svg;
+ }
+ for(const id of Object.keys(icons)){
+  if(id==='stop'||id==='voiceNote')continue;
+  const b=$(id);if(!b)continue;b.classList.add('harborComposeIcon');b.replaceChildren(glyph(icons[id]));
+ }
+ const gif=$('gifOpen');if(gif){const badge=node('span','GIF');badge.className='harborGifBadge';gif.classList.add('harborComposeIcon');gif.replaceChildren(badge)}
+ const voice=$('voiceNote');if(!voice)return;
+ voice.classList.add('harborComposeIcon');
+ function paintVoice(recording){
+  voice.classList.toggle('harborVoiceRecording',recording);
+  const label=recording?'Stop recording voice note':'Record a voice note';
+  voice.title=label;voice.setAttribute('aria-label',label);voice.setAttribute('aria-pressed',String(recording));
+  voice.replaceChildren(glyph(recording?icons.stop:icons.voiceNote));
+ }
+ new MutationObserver(()=>{
+  // The existing recorder uses textContent for its state. Only consume that
+  // text mutation; our own SVG update is ignored.
+  if(voice.firstChild?.nodeType===3)paintVoice(voice.textContent.trim().endsWith('Stop'));
+ }).observe(voice,{childList:true});
+ paintVoice(false);
+}
 function sameRoomSetup(){
  const panel=$('auroraLauncher'),header=$('chat').querySelector('header'),rail=node('nav');
  rail.className='sameRoomRail';rail.setAttribute('aria-label','Pack tools');
@@ -111,7 +146,27 @@ function sameRoomSetup(){
  const accountAvatar=node('span','P');accountAvatar.id='harborAccountAvatar';accountAvatar.className='avatar';accountAvatar.setAttribute('aria-hidden','true');
  me.prepend(accountAvatar);
  for(const [target,id] of [[apps,'den'],[chat,'chats'],[settings,'settings']])target.prepend(horizonIcon(catalog.find(c=>c[0]===id)));
- rail.append(apps,chat,settings,me);app.append(panel,rail);
+ rail.append(me,apps,chat,settings);app.append(panel,rail);
+ // Keep the existing private entrance and permissions, but give the button a
+ // non-floating slot. On phones the same control lives inside Tools → Apps.
+ const lion=$('lionEntrance'),lionRoom=$('lionRoom');
+ if(lion&&lionRoom){
+  const lionWide=matchMedia('(min-width:721px)'),lionSlot=node('div');
+  lionSlot.className='harborLionTool';
+  $('sameRoomAppTools').prepend(lionSlot);
+  function parkLion(){
+   const wide=lionWide.matches;
+   (wide?rail:lionSlot).append(lion);
+   lion.classList.toggle('harborLionInRail',wide);
+   lion.classList.toggle('harborLionInTools',!wide);
+  }
+  if(lionWide.addEventListener)lionWide.addEventListener('change',parkLion);else lionWide.addListener(parkLion);
+  new MutationObserver(()=>{
+   if(lionRoom.hidden||!panel.open||lionWide.matches)return;
+   panel.close();requestAnimationFrame(()=>{if(!lionRoom.hidden)$('lionInput')?.focus()});
+  }).observe(lionRoom,{attributes:true,attributeFilter:['hidden']});
+  parkLion();
+ }
  const inboxHeading=app.querySelector('.ngContactTitle'),brand=node('div');brand.className='harborInboxBrand';
  const mark=node('img');mark.src='same-room-mark-32.png';mark.width=32;mark.height=32;mark.alt='';mark.decoding='async';
  const lockup=node('div');lockup.append(node('strong','The Pack'),node('small','HARBOR'));
@@ -123,6 +178,8 @@ function sameRoomSetup(){
  const empty=node('p','Open a conversation to see its tools.');empty.id='sameRoomChatEmpty';
  const profileAction=action('sameRoomChatProfile','Open conversation settings','Contact and conversation settings',()=>{close();peer.click()});
  host.append(empty,profileAction,details,options);details.open=true;
+ // The optional welcome guide stays available without displacing the inbox.
+ $('sameRoomSettings').prepend($('genesisIntroBanner'));
  new MutationObserver(()=>{if(app.hidden&&panel.open)panel.close();if(panel.open&&dockMode==='chat')renderThisChat();paintHarborAccount()}).observe(app,{attributes:true,attributeFilter:['class','hidden']});
  const closeBtn=$('auroraLauncherClose');closeBtn.onclick=()=>panel.close();
  $('sameRoomAppsTab').onclick=()=>dockView('apps');$('sameRoomChatTab').onclick=()=>dockView('chat');$('sameRoomSettingsTab').onclick=()=>dockView('settings');
@@ -134,7 +191,7 @@ function sameRoomSetup(){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.open&&panel.contains(document.activeElement)){e.preventDefault();panel.close();}});
  const onResize=()=>{if(panel.open)panel.close()};
  if(roomMedia.addEventListener)roomMedia.addEventListener('change',onResize);else roomMedia.addListener(onResize);
- app.classList.add('sameRoom','harbor');
+ harborComposerIcons();app.classList.add('sameRoom','harbor');
 }
 function theme(){if(!uid)return;close();horizonPerfPaint();paintGenesisSettings();$('auroraTone').value=prefs.tone;$('auroraAccent').value=prefs.accent;$('auroraRadius').value=prefs.radius;$('auroraScale').value=prefs.scale;$('auroraTheme').showModal()}
 function update(){const tone=$('auroraTone').value;if(tone!==prefs.tone){chooseGenesisTheme(tone==='light'?'porcelain':'genesis');return}prefs=normalize({...prefs,tone,accent:$('auroraAccent').value,radius:$('auroraRadius').value,scale:$('auroraScale').value});save()}
