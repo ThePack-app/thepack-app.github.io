@@ -93,3 +93,10 @@ html[data-harbor-operations][data-harbor-tone=dark] {
   .harbor-operations .ops-header nav { flex-wrap:nowrap; }
   .harbor-operations .pill { padding:5px 9px; }
 }
+/* Cap navigation at two rows even when the browser uses wider system fonts. */
+@media (max-width:430px) {
+  .harbor-operations .ops-sections { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2px; }
+  .harbor-operations .ops-sections a { justify-content:center; min-width:0; padding:0 3px; font-size:.86rem; text-align:center; overflow-wrap:anywhere; }
+  .harbor-operations .hero { gap:8px; }
+  .harbor-operations .ops-health-heading { gap:6px; }
+}
