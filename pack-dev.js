@@ -7,7 +7,7 @@ function detail(parent,label,value,cls){const d=node('div',undefined,'detail');d
 function metric(parent,label,val,sub,cls){const d=node('div',undefined,'metric');d.append(node('small',label),node('strong',val,cls),node('small',sub));parent.append(d)}
 function clear(id){const e=$(id);e.replaceChildren();return e}
 function badge(text,cls){$('connectionStatus').textContent=text;$('connectionStatus').className='pill '+cls}
-function gate(message){authorized=false;last=null;history=[];$('workspace').hidden=true;$('gate').hidden=false;$('gateText').textContent=message;badge('Access unavailable','warn')}
+function gate(message){authorized=false;closeInspector();last=null;history=[];$('workspace').hidden=true;$('gate').hidden=false;$('gateText').textContent=message;badge('Access unavailable','warn')}
 function render(d,latency){
  const a=d.accounts,p=d.presence,s=d.database,t=d.traffic,n=d.notifications,k=d.security,st=d.storage;
  const max=Number(s.max_connections),pct=max>0?100*Number(s.connections)/max:0,fail=Number(n.push.failed||0),alerts=clear('alerts');
@@ -38,7 +38,7 @@ function render(d,latency){
 }
 async function refresh(){
  if(busy)return;busy=true;$('refresh').disabled=true;
- try{if(!db){if(!window.CONNECTHUB||!window.supabase)throw Error('Client unavailable. Reload the official Pack website.');db=window.supabase.createClient(CONNECTHUB.url,CONNECTHUB.key);}
+ try{if(!db){if(!window.CONNECTHUB||!window.supabase)throw Error('Client unavailable. Reload the official Pack website.');db=window.supabase.createClient(CONNECTHUB.url,CONNECTHUB.key);db.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT')gate('Sign in to The Pack again.');});}
  const {data:auth,error:ae}=await db.auth.getSession();if(ae||!auth.session){gate('Sign into your designated Pack owner account first.');return}
  const start=performance.now(),r=await db.rpc('pack_dev_snapshot151'),latency=Math.round(performance.now()-start);
  if(r.error){if(r.error.code==='42501'||r.error.code==='PGRST301'){gate('Developer owner access required. Ordinary members cannot view this page.');return}throw Error(r.error.message)}
@@ -113,7 +113,82 @@ $('networkRun').onclick=networkRun;
 $('networkImport').onchange=async()=>{if(!authorized)return;networkImported=null;networkReport=null;$('networkExport').disabled=true;clear('networkResults');const f=$('networkImport').files[0];if(!f)return;try{if(f.size>262144)throw Error();networkImported=netClean(JSON.parse(await f.text()));if(!networkImported)throw Error();$('networkStatus').textContent='Call report loaded. Run local diagnostics.'}catch{$('networkStatus').textContent='Unsupported or oversized report. Use a direct-call HyperLink JSON export.'}};
 $('networkExport').onclick=()=>{if(!authorized||!networkReport)return;const url=URL.createObjectURL(new Blob([JSON.stringify(networkReport,null,2)],{type:'application/json'})),a=node('a');a.href=url;a.download='pack-network-diagnostics.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 
+// Query one profile at a time. This is deliberately not included in the dashboard export.
+let inspectorRequest=0;
+function closeInspector(){
+ const dialog=$('accountInspector');
+ if(!dialog)return;
+ ++inspectorRequest;
+ if(dialog.open)dialog.close();
+ $("inspectorInfo").replaceChildren();
+ $('inspectorAccounts').replaceChildren(new Option('Choose an account',''));
+ $('inspectorAccounts').disabled=$('inspectorReload').disabled=true;
+ $('inspectorQuery').value='';
+}
+function inspectorDate(value){return value&&Number.isFinite(Date.parse(value))?new Date(value).toLocaleString():'Not recorded';}
+function inspectorRender(d){
+ const root=clear('inspectorInfo'),a=d.account,dv=d.devices,r=d.receipts,ac=d.activity;
+ const group=(title,pairs)=>{const s=node('section',undefined,'inspectorGroup');s.append(node('h3',title));for(const [label,value] of pairs)detail(s,label,value);root.append(s);return s};
+ group('Account',[['Display name',a.display_name||'Not set'],['Username',a.username],['Account ID',a.id],
+  ['Access',a.active?'Approved':'Suspended'],['Role',a.role],['Joined',inspectorDate(a.created_at)],
+  ['Contacts limited to owner',a.owner_only_contacts?'Yes':'No'],['Expanded workspace',a.workspace_enabled?'Enabled':'Disabled'],
+  ['Visible presence',a.presence||'Not shown'],['Last visible heartbeat',inspectorDate(a.last_seen)]]);
+ group('Browser push',[['Registered subscriptions',fmt(dv.registered)],['Subscriptions with previews',fmt(dv.with_preview)],
+  ['Last registration',inspectorDate(dv.last_registration)],['Last test request',inspectorDate(dv.last_test)],
+  ['Provider accepted · 24h',fmt(ac.push_accepted)],['Failed attempts · 24h',fmt(ac.push_failed_attempts)],
+  ['Skipped · 24h',fmt(ac.push_skipped)],['Receipts issued · 24h',fmt(r.issued)],['Browser displayed · 24h',fmt(r.displayed)],['Last display',inspectorDate(r.last_display)]]);
+ const activity=group('Recorded activity · 24h',[['Sign-ins',fmt(ac.sign_ins)],['Direct messages sent',fmt(ac.direct_sent)],
+  ['Direct messages received',fmt(ac.direct_received)],['Group messages sent',fmt(ac.group_sent)],
+  ['Calls started',fmt(ac.calls_started)],['Calls answered',fmt(ac.calls_answered)]]);
+ activity.append(node('p','Counts reflect recorded events, not who read a message or watched a call.','muted'));
+ const jobs=group('Recent incoming push jobs · 24h',[]);
+ const names={message:'Direct message',group:'Group message',call:'Call',announcement:'Announcement',feed:'Feed',survey:'Survey',maintenance_down:'Maintenance',maintenance_up:'Back online'};
+ if(!d.jobs.length)jobs.append(node('p','No jobs recorded for this account in the last 24 hours.','muted'));
+ else for(const j of d.jobs)detail(jobs,(names[j.kind]||'Push')+' · '+inspectorDate(j.created_at),j.state+' · '+fmt(j.attempts)+' attempt(s)');
+ jobs.append(node('p','A finished job may have been skipped. Browser display is the stronger signal. Subscriptions do not identify which Chromebook received a push.','muted'));
+}
+async function inspectLookup(account=null){
+ const panel=$('accountInspector'),select=$('inspectorAccounts'),status=$('inspectorStatus');
+ if(!authorized||!panel.open)return;
+ const ticket=++inspectorRequest;
+ clear('inspectorInfo');
+ $('inspectorReload').disabled=true;
+ if(!account)select.disabled=true;
+ status.textContent=account?'Checking account…':'Searching accounts…';
+ try{
+  const r=await db.rpc('pack_dev_account_inspector',{p_account:account,p_query:account?null:$('inspectorQuery').value});
+  if(ticket!==inspectorRequest||!panel.open||!authorized)return;
+  if(r.error){
+   if(r.error.code==='42501'||r.error.code==='PGRST301'){gate('Developer owner access required. Sign back in to continue.');return;}
+   throw Error('Account diagnostics are unavailable.');
+  }
+  if(account){
+   if(!r.data?.account){status.textContent='Account not found.';return;}
+   inspectorRender(r.data);$('inspectorReload').disabled=false;
+   status.textContent='Checked '+inspectorDate(r.data.checked_at)+'.';
+  }else{
+   const rows=Array.isArray(r.data?.accounts)?r.data.accounts:[];
+   select.replaceChildren(new Option('Choose an account',''));
+   for(const a of rows)select.add(new Option((a.display_name||a.username)+' (@'+a.username+')'+(a.active?'':' · Suspended'),a.id));
+   select.disabled=!rows.length;
+   status.textContent=rows.length?rows.length+' match(es). Select an account.':'No matching accounts.';
+  }
+ }catch{
+  if(ticket===inspectorRequest&&panel.open)status.textContent='Account diagnostics are unavailable. Try again.';
+ }
+}
+$('openAccountInspector').onclick=()=>{
+ if(!authorized)return;
+ $('accountInspector').showModal();
+ void inspectLookup();
+};
+$('accountInspector').addEventListener('close',()=>{if(!$('accountInspector').open)closeInspector();});
+$('inspectorSearch').onsubmit=e=>{e.preventDefault();void inspectLookup();};
+$('inspectorAccounts').onchange=e=>{if(e.target.value)void inspectLookup(e.target.value);
+ else{++inspectorRequest;clear('inspectorInfo');$('inspectorReload').disabled=true;}};
+$('inspectorReload').onclick=()=>{if($('inspectorAccounts').value)void inspectLookup($('inspectorAccounts').value);};
+
 packSpookyWirePreview($('packSpookyLab'));
 $('refresh').onclick=refresh;$('retry').onclick=refresh;$('export').onclick=exportData;$('checkDeploy').onclick=checkDeploy;
-timer=setInterval(()=>{if(authorized&&$('auto').checked&&!document.hidden)refresh()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&authorized&&$('auto').checked)refresh()});window.addEventListener('pagehide',()=>clearInterval(timer));refresh();
+timer=setInterval(()=>{if(authorized&&$('auto').checked&&!document.hidden)refresh()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&authorized&&$('auto').checked)refresh()});window.addEventListener('pagehide',()=>{clearInterval(timer);closeInspector();});refresh();
 })();
