@@ -39,3 +39,9 @@ jobs:
         run: |
           node tests/pack-unified-inbox-browser.cjs
           node tests/harbor_workspace.cjs
+
+      - name: Verify Harbor owner layout, call presentation and camera sharing
+        run: |
+          node tests/harbor_dev.cjs
+          node tests/harbor_direct_share_layout.cjs
+          node tests/pack-screen-share.cjs

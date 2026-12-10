@@ -1,0 +1,68 @@
+/* Direct call presentation only. Keep media elements and shared effects mounted. */
+html[data-pack-skin][data-pack-skin] #callPanel:is([data-pack-call-mode=voice],[data-pack-call-mode=video]:not([data-pack-remote-video=playing]):not(.callSharing)):not(.callMini):not(.callFullscreen) .callWindow{
+ width:min(100%,430px);padding:clamp(10px,2.8vw,19px);
+}
+html[data-pack-skin][data-pack-skin] #callPanel:is([data-pack-call-mode=voice],[data-pack-call-mode=video]:not([data-pack-remote-video=playing]):not(.callSharing)):not(.callMini):not(.callFullscreen) .stage{
+ height:clamp(76px,18dvh,128px);min-height:0;border-radius:12px;
+}
+html[data-pack-skin] #callPanel[data-pack-call-mode]:not(.callMini) #callAvatar{
+ width:clamp(56px,13dvh,88px);height:clamp(56px,13dvh,88px);
+ min-width:0;min-height:0;position:relative;isolation:isolate;border-radius:50%;overflow:hidden;
+ color:#fff5e3;background:#294b57;border:2px solid #a0bdbd;font-size:clamp(22px,5dvh,34px);line-height:1;
+}
+html[data-pack-skin] #callPanel[data-pack-call-mode]:not(.callMini) #callAvatar img{
+ width:100%;height:100%;position:absolute;inset:0;object-fit:cover;border-radius:inherit;
+}
+html[data-pack-skin] #callPanel[data-pack-call-mode]:not(.callMini) .callIdentity h2{
+ margin:5px 0 2px;font-size:clamp(1.22rem,5vw,1.65rem);overflow-wrap:anywhere;
+}
+html[data-pack-skin] #callPanel[data-pack-call-mode]:not(.callMini) #callStatus{margin:2px 0 9px;line-height:1.25}
+html[data-pack-skin] #callPanel[data-pack-call-mode]:not(.callMini) .controls{
+ gap:5px;margin-top:8px;justify-content:center;
+}
+html[data-pack-skin] #callPanel[data-pack-call-mode]:not(.callMini) .controls button{
+ flex:0 1 auto;min-height:44px;white-space:normal;padding:6px 9px;
+}
+html[data-pack-skin] #callPanel[data-pack-call-mode]:not(.callMini) #callMinimize{min-height:44px}
+#packVoiceConnectionDetails{margin:7px 0 0;border-top:1px solid #8cb0b45c}
+#packVoiceConnectionDetails>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;color:inherit;font-size:.83rem}
+#packVoiceConnectionDetails>summary::before{content:"▸";font-size:1rem;line-height:1}
+#packVoiceConnectionDetails[open]>summary::before{content:"▾"}
+#packVoiceConnectionDetails>summary:focus-visible{outline:2px solid currentColor;outline-offset:-2px;border-radius:8px}
+#packVoiceConnectionDetails #callRecovery:not(:empty){display:block;margin:5px 0;overflow-wrap:anywhere}
+@media(max-width:359px){
+ html[data-pack-skin] #callPanel[data-pack-call-mode=voice]:not(.callMini) #activeControls:not([hidden]){
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ }
+ html[data-pack-skin] #callPanel[data-pack-call-mode=voice]:not(.callMini) #activeControls #hangup{grid-column:1/-1}
+}
+@media(max-height:450px){
+ html[data-pack-skin][data-pack-skin] #callPanel:is([data-pack-call-mode=voice],[data-pack-call-mode=video]:not([data-pack-remote-video=playing]):not(.callSharing)):not(.callMini):not(.callFullscreen) .stage{height:64px}
+ html[data-pack-skin] #callPanel[data-pack-call-mode]:not(.callMini) #callAvatar{width:54px;height:54px}
+}
+
+/* Track delivery can precede a rendered frame. Keep the waiting portrait and tiny local preview until playback. */
+#callPanel[data-pack-call-mode=video]:not([data-pack-remote-video=playing]):not(.callSharing):not(.callMini) #callAvatar[hidden]{
+ display:grid!important;
+}
+#callPanel[data-pack-call-mode=video]:not([data-pack-remote-video=playing]):not(.callSharing) #remoteVideo:not(.audioOnly){
+ opacity:0;pointer-events:none;
+}
+#callPanel[data-pack-call-mode=video]:not([data-pack-remote-video=playing]):not(.callSharing) #localVideo:not([hidden]){
+ width:22%;height:80%;max-width:72px;max-height:72px;right:6px;bottom:6px;
+}
+html[data-pack-skin][data-pack-skin] #callPanel[data-pack-call-mode=video][data-pack-remote-video=playing]:not(.callMini):not(.callFullscreen):not(.callSharing) .stage{
+ height:clamp(105px,35dvh,360px);min-height:0;
+}
+#callPanel[data-pack-call-mode=video][data-pack-remote-video=playing]:not(.callSharing) #remoteVideo:not(.audioOnly){
+ inset:0;width:100%;height:100%;object-fit:contain;
+}
+@media(max-width:420px){
+ html[data-pack-skin] #callPanel[data-pack-call-mode=video]:not(.callMini) #activeControls:not([hidden]){
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ }
+ html[data-pack-skin] #callPanel[data-pack-call-mode=video]:not(.callMini) #activeControls #hangup{grid-column:1/-1}
+}
+@media(max-height:450px){
+ html[data-pack-skin][data-pack-skin] #callPanel[data-pack-call-mode=video][data-pack-remote-video=playing]:not(.callMini):not(.callFullscreen):not(.callSharing) .stage{height:32dvh}
+}
