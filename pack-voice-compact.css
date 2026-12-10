@@ -66,3 +66,87 @@ html[data-pack-skin][data-pack-skin] #callPanel[data-pack-call-mode=video][data-
 @media(max-height:450px){
  html[data-pack-skin][data-pack-skin] #callPanel[data-pack-call-mode=video][data-pack-remote-video=playing]:not(.callMini):not(.callFullscreen):not(.callSharing) .stage{height:32dvh}
 }
+
+/* Harbor call workspace: render the same live media in chat, docked or full-screen. */
+#packCallSlot:not([hidden]){display:block;flex:0 0 auto;grid-column:1/-1;min-width:0}
+html[data-pack-skin] body #callPanel.packCallInChat:not(.callMini):not(.callFullscreen){
+ position:fixed!important;inset:auto!important;left:var(--pack-call-left)!important;top:var(--pack-call-top)!important;
+ width:var(--pack-call-width)!important;max-width:none!important;height:auto!important;min-height:0!important;
+ padding:0 8px!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;
+ overflow:visible;display:block;z-index:18;pointer-events:none;
+}
+html[data-pack-skin][data-pack-skin] body #callPanel.packCallInChat:not(.callMini):not(.callFullscreen) .callWindow{
+ width:100%!important;max-width:none;max-height:none;pointer-events:auto;
+ position:relative;overflow:visible;margin:0;padding:8px;border-radius:15px;
+}
+html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode]:not(.callMini) .callTop{
+ display:flex;justify-content:space-between;align-items:center;flex-wrap:nowrap;min-width:0;
+}
+#callPanel[data-pack-call-mode] .callTop #callType{flex:1;text-align:left;line-height:1.15}
+#callPanel[data-pack-call-mode] .callViewActions{flex:0 0 auto}
+#callPanel[data-pack-call-mode] #callStatus{color:#d4e1df}
+html[data-pack-skin] body #callPanel[data-pack-call-mode] .callWindow :is(button,summary){
+ color:#fff4e3!important;background:#264753!important;border-color:#64838a!important;
+}
+html[data-pack-skin] body #callPanel[data-pack-call-mode] .callWindow :is(button,summary):is(:hover,:focus-visible):not(:disabled){
+ color:#fff8e9!important;background:#365967!important;border-color:#a9c3bd!important;
+}
+html[data-pack-skin] body #callPanel[data-pack-call-mode] .callWindow :is(button,summary):focus-visible{
+ outline:2px solid #c3e8d7!important;outline-offset:2px;
+}
+html[data-pack-skin] body #callPanel[data-pack-call-mode] .callWindow :is(.danger,#decline){
+ color:#fff8e9!important;background:#923443!important;border-color:#c7727d!important;
+}
+html[data-pack-skin] body #callPanel[data-pack-call-mode] .callWindow :is(.danger,#decline):is(:hover,:focus-visible){
+ color:#fff8e9!important;background:#a13e4b!important;border-color:#f1a9ad!important;
+}
+html[data-pack-skin] body #callPanel[data-pack-call-mode] .callWindow #accept{
+ color:#142e27!important;background:#c0e1cb!important;border-color:#c0e1cb!important;
+}
+html[data-pack-skin] body #callPanel[data-pack-call-mode] .callWindow #accept:is(:hover,:focus-visible){
+ color:#142e27!important;background:#d9f0dc!important;border-color:#d9f0dc!important;
+}
+/* A signaled track and an enabled camera are not the same as a visible frame. */
+#callPanel[data-pack-call-mode=video]:not([data-pack-local-video=playing]) #localVideo,
+#callPanel[data-pack-call-mode=video]:not([data-pack-remote-video=playing]) #localVideo,
+#callPanel[data-pack-call-mode=video]:has(#camera[aria-pressed=true]) #localVideo{
+ visibility:hidden!important;pointer-events:none;
+}
+#callPanel[data-pack-call-mode=video]:not([data-pack-remote-video=playing]).callSharing #remoteVideo:not(.audioOnly){opacity:0;pointer-events:none}
+#callPanel[data-pack-call-mode=video][data-pack-remote-video=playing] #callAvatar{display:none!important}
+html[data-pack-skin][data-pack-skin] body #callPanel.packCallInChat:not(.callFullscreen):not(.callMini) .stage{
+ height:clamp(70px,19dvh,154px);min-height:0;margin:3px 0;
+}
+html[data-pack-skin][data-pack-skin] body #callPanel.packCallInChat:is(.callSharing,[data-pack-remote-video=playing]):not(.callFullscreen):not(.callMini) .stage{
+ height:clamp(98px,28dvh,280px);
+}
+html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode]:not(.callMini) #activeControls:not([hidden]){
+ display:flex;justify-content:center;gap:5px;margin:7px 0 0;flex-wrap:wrap;
+}
+html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode] #activeControls button{
+ flex:0 1 auto;min-height:44px;min-width:0;padding-inline:8px;
+}
+#callPanel #packVoiceConnectionDetails>summary{min-height:44px;border-radius:7px}
+#callPanel #packCallTools{
+ max-height:min(48dvh,385px);overflow:auto;padding:10px;margin:6px 0 0;
+ border:1px solid #64838a;border-radius:10px;background:#203b45;color:#fff4e3;text-align:left;
+}
+#callPanel.packCallInChat #packCallTools{
+ position:absolute;z-index:6;top:calc(100% - 4px);right:7px;width:min(94%,370px);
+ max-height:min(42dvh,320px);box-shadow:0 12px 26px #121a21aa;
+}
+#callPanel .packCallToolActions{display:flex;flex-wrap:wrap;gap:5px}
+#callPanel .packCallToolActions button{min-height:44px}
+#callPanel.callMini #packCallToolsToggle{display:none!important}
+@media(max-width:430px){
+ html[data-pack-skin][data-pack-skin] body #callPanel.packCallInChat:not(.callFullscreen):not(.callMini) .callWindow{padding:6px}
+ #callPanel[data-pack-call-mode] .callViewActions button{font-size:.7rem;padding-inline:5px;min-height:44px}
+}
+#callPanel.packCallInChat.packCallToolsUp #packCallTools{top:auto;bottom:7px}
+@media(max-width:550px) and (max-height:670px){
+ #chat:has(#packCallSlot:not([hidden])) :is(#genesisChatTools:not([open]),#packComposeOptions:not([open])){display:none}
+ html[data-pack-skin][data-pack-skin] body #callPanel.packCallInChat .callIdentity{display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap}
+ html[data-pack-skin][data-pack-skin] body #callPanel.packCallInChat .callIdentity :is(h2,p){margin:2px 0;font-size:.94rem}
+ html[data-pack-skin][data-pack-skin] body #callPanel.packCallInChat:not(.callFullscreen):not(.callMini) .stage{height:80px}
+ html[data-pack-skin][data-pack-skin] body #callPanel.packCallInChat:is(.callSharing,[data-pack-remote-video=playing]):not(.callFullscreen):not(.callMini) .stage{height:108px}
+}
