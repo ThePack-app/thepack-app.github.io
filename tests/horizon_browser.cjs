@@ -116,6 +116,11 @@ const server=http.createServer((req,res)=>{
   await page.locator('#sameRoomDockApps').click();
   await page.locator('#auroraLauncher[open]').waitFor();
   assert.equal(await page.locator('#auroraLauncher').evaluate(e=>e.matches(':modal')),false);
+  const dock=await page.locator('#auroraLauncher').boundingBox(),main=await page.locator('#app>main').boundingBox();
+  assert(dock&&main&&dock.x>=main.x+main.width-1&&dock.x+dock.width<1280,'Desktop Tools occupy the right grid column without covering chat');
+  await page.locator('#sameRoomChatTab').click();
+  await page.getByText('Open a conversation to see its tools.',{exact:true}).waitFor();
+  await page.locator('#sameRoomAppsTab').click();
   assert.equal(await page.locator('#welcome .ngWelcomeStats').isVisible(),false);
   assert.equal(await page.locator('#auroraApps .sameRoomToolRow').count(),5);
   assert.equal(await page.locator('#auroraApps .sameRoomCategories button').count(),5);
@@ -132,6 +137,7 @@ const server=http.createServer((req,res)=>{
   await page.locator('#sameRoomDockApps[aria-expanded=false]').waitFor();
   assert.equal(await page.locator('#sameRoomDockApps').getAttribute('aria-expanded'),'false');
   await page.locator('#sameRoomDockSettings').click();
+  await page.locator('#sameRoomMobileAccount').waitFor();
   await page.locator('#sameRoomSettingsLinks').getByRole('button',{name:/^Appearance System$/}).click();
   await page.locator('#horizonPerformance').selectOption('lite');
   assert.equal(await page.locator('html').getAttribute('data-pack-performance'),'lite');
@@ -191,6 +197,8 @@ const server=http.createServer((req,res)=>{
   await page.locator('#sameRoomMobileApps').click();
   await page.locator('#sameRoomChatTab').click();
   assert.equal(await page.locator('#genesisChatTools').isVisible(),true);
+  await page.locator('#sameRoomSettingsTab').click();
+  await page.locator('#sameRoomMobileAccount').waitFor();
   await page.locator('#auroraLauncherClose').click();
   await page.locator('#genesisComposerMore').click();
   assert.equal(await page.locator('#genesisComposerMore').getAttribute('aria-expanded'),'true');
