@@ -25,3 +25,6 @@ jobs:
 
       - name: Verify owner-only account inspector
         run: node tests/pack_account_inspector.cjs
+
+      - name: Verify Same Room call controls and responsive layouts
+        run: node tests/same_room_calls.cjs

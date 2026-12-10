@@ -1,0 +1,13 @@
+#packDeviceAccounts{color:var(--text,#f9edf3);background:var(--panel,#28212d);width:min(420px,calc(100% - 20px));max-height:calc(100dvh - 20px);border:1px solid var(--border,#55485a);border-radius:16px;padding:18px;box-sizing:border-box}
+#packDeviceAccounts::backdrop{background:#0e0b13a8}
+#packDeviceAccounts .pdaHead,.pdaAccountRow,.pdaActionRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#packDeviceAccounts .pdaHead h2{margin:0 auto 0 0;font-size:1.25rem}
+#packDeviceAccounts p,#pdaLoginHint{margin:9px 0;font-size:.88rem}
+#packDeviceAccounts .pdaList{display:grid;gap:6px;margin:14px 0}
+#packDeviceAccounts .pdaAccountRow{border:1px solid var(--border,#55485a);padding:8px;border-radius:10px}
+#packDeviceAccounts .pdaAccountName{min-width:94px;flex:1;overflow-wrap:anywhere}
+#packDeviceAccounts button,.pdaLoginButton{min-height:42px}
+#packDeviceAccounts [role=status]{min-height:1.2em;font-weight:600}
+.pdaLoginSaved{margin:12px 0 0;display:grid;gap:7px}
+.pdaLoginSaved select{max-width:100%;min-height:42px}
+.pdaLoginSaved[hidden]{display:none}

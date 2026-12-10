@@ -69,3 +69,30 @@ test('the latest group notification wins over a delayed older lookup', async () 
   await old;
   assert.deepEqual(actions, ['newer', 'groupText']);
 });
+
+test('granted browser permission automatically connects once',async()=>{const f=fixture();let n=0;const sub={endpoint:'fixture',toJSON:()=>({keys:{p256dh:'abc',auth:'def'}})};f.reg.pushManager.subscribe=async()=>{n++;return sub};await f.run("chPushInit('a')");assert.equal(n,1);assert.equal(f.run('chPushActive'),true);assert.equal(f.localStorage.getItem('ch-push-owner'),'a');assert.deepEqual(f.calls.map(x=>x.action),['key','register']);await f.run("chPushInit('a')");assert.equal(n,1)});
+test('automatic connection respects explicit opt out',async()=>{const f=fixture();let n=0;f.reg.pushManager.subscribe=async()=>{n++;throw Error('must not subscribe')};f.localStorage.setItem('pack-push-off:a','yes');await f.run("chPushInit('a')");assert.equal(n,0);assert.equal(f.run('chPushActive'),false)});
+test('failed automatic connection is not repeated on every focus',async()=>{const f=fixture();let n=0;f.reg.pushManager.subscribe=async()=>{n++;throw Error('browser refused')};await f.run("chPushInit('a')");await f.run("chPushInit('a')");assert.equal(n,1);assert.match(f.run('chPushError'),/browser refused/)});
+
+test('registration activation waits for exact scope, never another ready worker',async()=>{
+ const f=fixture();f.proposed={scope:'https://fixture.invalid/connecthub/',active:{state:'activating'}};
+ f.run("setTimeout(()=>proposed.active.state='activated',20)");
+ assert.equal(await f.run("chPushWaitActive(proposed,'https://fixture.invalid/connecthub/')"),f.proposed);
+ await assert.rejects(f.run("chPushWaitActive(proposed,'https://fixture.invalid/')"),/Incorrect service worker scope/);
+});
+test('Chromebook-facing diagnosis can restore server-confirmed connection without re-subscribing',async()=>{
+ const f=fixture();const statuses=[];f.statuses=statuses;f.navigator.userAgent='Mozilla/5.0 (X11; CrOS x86_64 16433.0.0) Chromium/133';
+ f.reg.pushManager.getSubscription=async()=>({endpoint:'fixture'});f.localStorage.setItem('ch-push-owner','a');
+ f.run("chPushAPI=async(action)=>({registered:action==='status'});chPushStatus=t=>statuses.push(t);");
+ await f.run('chPushDiagnose()');
+ assert.equal(f.run('chPushActive'),true);
+ assert.match(statuses.at(-1),/ChromeOS .*Server: registered.*Connected/);
+ f.localStorage.setItem('ch-push-owner','b');
+ await f.run('chPushDiagnose()');
+ assert.equal(f.run('chPushActive'),false);
+});
+test('transient notification-key network outage retries read only once',async()=>{
+ const f=fixture();
+ f.run("chPushAPI=async(action)=>{calls.push(action);if(calls.length===1)throw new TypeError('Failed to fetch');return {publicKey:'BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'}}");
+ const prepared=await f.run('chPushPrepare()');assert.equal(prepared.key.length,65);assert.deepEqual(f.calls,['key','key']);
+});
