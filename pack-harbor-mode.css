@@ -133,3 +133,10 @@ html[data-genesis-theme=genesis][data-harbor-tone][data-pack-skin] body #app.har
 html[data-harbor-group][data-genesis-theme=genesis] body #groupList .groupItem:is(:hover,:focus-visible) :is(strong,small){
  color:var(--harbor-ink)!important;-webkit-text-fill-color:currentColor!important;
 }
+
+html[data-genesis-theme=genesis][data-harbor-tone][data-pack-skin] body #auroraTheme .horizonPerfSettings :is(#horizonPerformanceStatus,small){
+ color:var(--harbor-quiet)!important;opacity:1!important;-webkit-text-fill-color:currentColor!important;
+}
+html[data-genesis-theme=genesis][data-harbor-tone][data-pack-skin] body #auroraTheme .horizonPerfSettings small{
+ font-size:.84rem;line-height:1.45;
+}
