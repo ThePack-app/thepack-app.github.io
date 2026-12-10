@@ -2,3 +2,10 @@
 #auroraMaintenance{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:20px;background:#151219;color:#fff4e6;text-align:center}
 #auroraMaintenance h1{margin:0;font:700 2rem/1.15 Arial,sans-serif}
 @media(min-width:680px){#auroraMaintenance h1{font-size:3rem}}
+
+#auroraMaintenance{flex-direction:column;gap:14px}
+#auroraMaintenanceCountdown[hidden]{display:none!important}
+#auroraMaintenanceCountdown{color:#e4d5de;max-width:100%;overflow-wrap:anywhere}
+#auroraMaintenanceCountdown p{margin:5px 0;font-size:.9rem;line-height:1.4}
+#auroraMaintenanceCountdown strong{color:#fff4e6}
+#auroraMaintenanceCountdown #auroraMaintenanceClock{color:#f7b99d;font-size:1.42rem;font-weight:bold;font-variant-numeric:tabular-nums}

@@ -7,12 +7,38 @@
   var admitted = false;
   var busy = false;
   var verification = 0;
+  var countdown = document.getElementById('auroraMaintenanceCountdown');
+  var clock = document.getElementById('auroraMaintenanceClock');
+  var starts = Date.UTC(2026, 11, 10, 15, 0);
+  var opens = Date.UTC(2026, 11, 10, 15, 45);
+  var confirmedWindow = false, countdownTimer = null, checkedAtZero = false;
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+  function updateClock() {
+    if(countdownTimer !== null) clearTimeout(countdownTimer);
+    countdownTimer = null;
+    if(!countdown || !clock) return;
+    var now = Date.now();
+    countdown.hidden = box.hidden || !confirmedWindow || now < starts || now > opens + 600000;
+    if(countdown.hidden) return;
+    var seconds = Math.ceil((opens - now) / 1000);
+    if(seconds <= 0) {
+      clock.textContent = 'Waiting for reopening confirmation…';
+      if(!checkedAtZero && !document.hidden) {
+        checkedAtZero = true;
+        setTimeout(check, 0);
+      }
+      return;
+    }
+    clock.textContent = two(Math.floor(seconds / 60)) + ':' + two(seconds % 60);
+    if(!document.hidden)countdownTimer = setTimeout(updateClock, 1000);
+  }
   // This exposes the normal sign-in form, not the app. The existing authenticated
   // pack_aurora_status check and database permissions still decide who may enter.
   var adminEntry = /(?:^|[?&])maintenance-admin=1(?:&|$)/.test(window.location.search);
 
   function paint() {
     box.hidden = locked !== true || admitted || adminEntry;
+    updateClock();
   }
 
   window.packAuroraAdmit = function () { admitted = true; paint(); };
@@ -43,6 +69,9 @@
       busy = false;
       if (ticket !== verification || !result || typeof result.locked !== 'boolean') return;
       locked = result.locked;
+      var changed = Date.parse(typeof result.changed_at === 'string' ? result.changed_at : '');
+      confirmedWindow = locked && changed >= starts && changed < opens;
+      if(!confirmedWindow)checkedAtZero = false;
       paint();
     };
     request.onerror = request.ontimeout = request.onabort = unavailable;
@@ -57,5 +86,5 @@
   paint();
   check();
   if (!document.documentElement.hasAttribute('data-flip')) setInterval(check, 15000);
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
+  document.addEventListener('visibilitychange', function () { updateClock(); if (!document.hidden) check(); });
 })();
