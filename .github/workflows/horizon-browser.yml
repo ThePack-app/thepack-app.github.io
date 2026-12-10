@@ -47,3 +47,4 @@ jobs:
           node tests/pack-screen-share.cjs
           node tests/harbor_call_workspace.cjs
           node tests/harbor_notice.cjs
+          node tests/harbor_auth.cjs

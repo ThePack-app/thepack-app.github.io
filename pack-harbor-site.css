@@ -86,3 +86,44 @@ html[data-harbor-site=app][data-harbor-tone]:is([data-genesis-theme=genesis],:no
 html[data-harbor-site=app][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body:has(:is(#app.chatOpen,#groupApp:not([hidden]))) #notice:not(:empty){
  bottom:calc(80px + env(safe-area-inset-bottom,0px));
 }
+
+/* Login is outside the chat shell, and old Eclipse overrides must not bleed through. */
+html[data-harbor-site=app][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(#auth,#profileSetup){
+ background:var(--harbor-paper)!important;color:var(--harbor-ink)!important;
+}
+html[data-harbor-site=app][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(#loginForm,#profileForm).panel{
+ --pack-auth-error:#8c2c24;
+ width:min(100%,440px);border:1px solid var(--harbor-rule)!important;
+ background:var(--harbor-white)!important;color:var(--harbor-ink)!important;
+ box-shadow:0 12px 38px #132a3218;gap:12px;
+ padding:clamp(16px,5vw,32px);backdrop-filter:none;
+}
+html[data-harbor-site=app][data-harbor-tone=dark]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(#loginForm,#profileForm).panel{--pack-auth-error:#ffc2ae}
+html[data-harbor-site=app][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(#loginForm,#profileForm) :is(h1,h2,label,strong){
+ color:var(--harbor-ink)!important;
+}
+html[data-harbor-site=app][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(#loginForm,#profileForm) :is(p,small,.ngLoginFooter){
+ color:var(--harbor-quiet)!important;
+}
+html[data-harbor-site=app][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(#loginForm,#profileForm) :is([role=alert],[aria-invalid=true]){
+ color:var(--pack-auth-error)!important;
+}
+html[data-harbor-site=app][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(#loginForm,#profileForm) :is(input:not([type=checkbox]):not([type=radio]),select,button:not(.primary)){
+ background:var(--harbor-inbox)!important;color:var(--harbor-ink)!important;border-color:var(--harbor-rule)!important;
+}
+html[data-harbor-site=app][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(#loginForm,#profileForm) input:-webkit-autofill{
+ -webkit-box-shadow:0 0 0 1000px var(--harbor-inbox) inset;
+ -webkit-text-fill-color:var(--harbor-ink);caret-color:var(--harbor-ink);
+}
+html[data-harbor-site=app][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(#loginForm,#profileForm) :is(button:not(.primary),select):hover{
+ background:var(--harbor-soft-pressed)!important;color:var(--harbor-ink)!important;
+}
+html[data-harbor-site=app][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(#loginForm,#profileForm) .primary{
+ color:var(--harbor-accent-text)!important;background:var(--harbor-rust)!important;border-color:var(--harbor-rust)!important;
+}
+html[data-harbor-site=app][data-harbor-tone=light]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(#loginForm,#profileForm) .primary:hover{background:#832f19!important}
+html[data-harbor-site=app][data-harbor-tone=dark]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(#loginForm,#profileForm) .primary:hover{background:#f5b694!important}
+html[data-harbor-site=app][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(#loginForm,#profileForm) a{color:var(--harbor-link)!important}
+html[data-harbor-site=app][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(#loginForm,#profileForm) :is(input,select,a,button):focus-visible{
+ outline:2px solid var(--harbor-focus)!important;outline-offset:2px;
+}
