@@ -45,3 +45,4 @@ jobs:
           node tests/harbor_dev.cjs
           node tests/harbor_direct_share_layout.cjs
           node tests/pack-screen-share.cjs
+          node tests/harbor_call_workspace.cjs

@@ -393,9 +393,68 @@ async function send(){if(extraRecord)throw Error('Stop recording before sending.
 async function subscribe(){if(channel)await db.removeChannel(channel);channel=db.channel('ch-'+user.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'ch_messages'},p=>onMessage(p.new)).on('postgres_changes',{event:'INSERT',schema:'public',table:'ch_calls'},p=>{if(user&&p.new?.recipient===user.id)findIncoming(p.new).catch(()=>packFastSignal())}).on('postgres_changes',{event:'INSERT',schema:'public',table:'ch_call_events'},p=>{if(call?.id===p.new.call_id)readEvents(call,p.new).catch(()=>stableSignalPoll(call));else if(!call)packFastSignal()}).subscribe(s=>{$('status').textContent=s==='SUBSCRIBED'?'● Live connection':'Syncing via polling…'})}
 async function poll(){if(!user||!profile||polling)return;const e=epoch;polling=true;try{if(call?.saved)await readEvents(call);if(e!==epoch)return;const a=check(await db.from('ch_accounts').select('active').eq('id',user.id).maybeSingle());if(!a?.active){await logout();notice('Your account is suspended or no longer approved.');return}if(e!==epoch)return;const own=check(await db.from('ch_profiles').select('display_name,avatar_path').eq('id',user.id).maybeSingle());if(e!==epoch)return;if(own&&(own.display_name!==profile.display_name||own.avatar_path!==profile.avatar_path)){profile={...profile,...own};$('me').textContent=profile.display_name;$('myAvatar').textContent=initials(profile.display_name);photoAvatar($('myAvatar'),profile)}await loadContacts();if(e!==epoch)return;await findIncoming();if(e!==epoch)return;await loadMessages();await hubTyping();locRefresh();hubTick();ngRefreshRecents().catch(()=>{});ngAnnouncements().catch(()=>{});extraLoad().catch(()=>{})}catch(e){if(e?.code==='PT503'||/administrator access only/i.test(e?.message||'')){if(call)cleanup(call);window.packAuroraDeny?.();location.reload();return}$('status').textContent='Sync interrupted';console.warn(e)}finally{polling=false}}
 function callStatus(s){const status=$('callStatus');if(status.textContent!==s)status.textContent=s}
+// Keep the media nodes mounted in one place as the call moves between chat, dock and full screen.
+let packCallLayoutFrame=0,packCallLayoutObservers=false;
+function packQueueCallLayout(){
+ if(!packCallLayoutFrame)packCallLayoutFrame=requestAnimationFrame(()=>{
+  packCallLayoutFrame=0;
+  const panel=$('callPanel'),chat=$('chat'),slot=$('packCallSlot'),app=$('app');
+  if(!panel||!slot||!chat||!app)return;
+  const fits=call&&peer?.id===call.other&&!chat.hidden&&!app.hidden&&app.classList.contains('chatOpen')&&!app.classList.contains('packInlineGroupOpen')&&matchMedia('(min-height:480px)').matches;
+  const wasDocked=panel.classList.contains('packCallInChat');
+  if(wasDocked&&!fits&&call&&!panel.hidden){packCallMinimize(true);}
+  const docked=!!(fits&&!panel.hidden&&!panel.classList.contains('callMini')&&!panel.classList.contains('callFullscreen')&&$('incomingControls').hidden);
+  panel.classList.toggle('packCallInChat',docked);
+  slot.hidden=!docked;
+  const details=$('packVoiceConnectionDetails'),tools=$('packCallTools'),controls=$('activeControls');
+  if(docked&&details&&details.parentNode!==tools){details.open=false;tools.append(details);}
+  if(!docked&&details&&details.parentNode===tools){details.open=false;controls.after(details);}
+  if(!docked){
+   slot.style.removeProperty('height');
+   panel.querySelector('.callWindow').setAttribute('aria-modal',panel.classList.contains('callMini')?'false':'true');
+   return;
+  }
+  const box=slot.getBoundingClientRect();
+  panel.style.setProperty('--pack-call-left',box.left+'px');
+  panel.style.setProperty('--pack-call-top',box.top+'px');
+  panel.style.setProperty('--pack-call-width',box.width+'px');
+  const h=panel.querySelector('.callWindow').offsetHeight+6;
+  panel.classList.toggle('packCallToolsUp',window.innerHeight-box.top-h<200);
+  if(slot.style.height!==h+'px')slot.style.height=h+'px';
+  panel.querySelector('.callWindow').setAttribute('aria-modal','false');
+ });
+}
+function packBindCallLayout(){
+ if(packCallLayoutObservers||!$('packCallSlot'))return;
+ packCallLayoutObservers=true;
+ const panel=$('callPanel');
+ const roots=[$('app'),$('chat'),panel];
+ if(typeof MutationObserver==='function'){
+  const observer=new MutationObserver(records=>{
+   // The slot height and panel coordinates may change without changing call state.
+   if(records.some(item=>item.attributeName!=='class'||!item.oldValue||item.target.className!==item.oldValue))packQueueCallLayout();
+  });
+  roots.forEach(el=>observer.observe(el,{attributes:true,attributeOldValue:true,attributeFilter:['hidden','class']}));
+  observer.observe($('messages'),{attributes:true,attributeFilter:['data-peer']});
+ }
+ if(typeof ResizeObserver==='function'){
+  const size=new ResizeObserver(packQueueCallLayout);
+  [roots[0],roots[1],panel.querySelector('.callWindow')].forEach(el=>size.observe(el));
+ }
+ window.addEventListener('resize',packQueueCallLayout);
+}
 function packDirectCallPresentation(video){
  const panel=$('callPanel'),details=$('packVoiceConnectionDetails'),stats=$('callStats'),status=$('callRecovery'),remote=$('remoteVideo');
  if(!details||!remote)return;
+ if($('packCallSlot')){packBindCallLayout();packQueueCallLayout();}
+ if($('packCallTools')){$('packCallTools').hidden=true;$('packCallToolsToggle').setAttribute('aria-expanded','false');}
+ const local=$('localVideo');delete panel.dataset.packLocalVideo;
+ if(local&&!local.dataset.packLocalPresentationBound){
+  const paintLocal=()=>{if(!local.paused&&local.readyState>=2&&local.videoWidth>0)panel.dataset.packLocalVideo='playing';};
+  for(const name of ['playing','loadeddata','resize','timeupdate'])local.addEventListener(name,paintLocal);
+  local.addEventListener('emptied',()=>{delete panel.dataset.packLocalVideo;});
+  local.dataset.packLocalPresentationBound='true';
+ }
  panel.dataset.packCallMode=video?'video':'voice';delete panel.dataset.packRemoteVideo;
  details.open=false;details.hidden=false;
  if(stats.parentNode!==details)details.append(panel.querySelector('.callMetrics'),stats,status);
@@ -505,7 +564,7 @@ async function readEvents(c,hint=null){
     }
   }
 }
-async function accept(){const c=call;if(!c||c.phase!=='ringing')return;ngStopTest();if($('ngPreflightDialog').open)$('ngPreflightDialog').close();c.phase='accepting';c.hyper.accepted=performance.now();show('callMinimize');show('callFullscreen',c.video);stopRing(c);show('incomingControls',false);show('activeControls');callStatus('Preparing your devices…');setDeadline(c,55000);try{const pc=await getMedia(c);await pc.setRemoteDescription(c.offer);await hyperDrain(c);await pc.setLocalDescription(await pc.createAnswer());if(c.offer?.packHyperlink!==1)await gather(pc);if(call!==c)return;const answer={...pc.localDescription.toJSON(),packHyperlink:1};await event(c,'answer',answer);if(call!==c)return;c.answerSentAt=performance.now();if(c.offer?.packHyperlink===1)hyperReady(c,answer);else hyperStop(c);if(stableConnected(c))stableState(c);else{c.phase='connecting';callStatus('Connecting…');setDeadline(c,45000)}}catch(e){if(call===c){if(!/already answered|duplicate key|Call expired/i.test(e.message||''))try{await event(c,'decline')}catch{}cleanup(c);report(e)}}}
+async function accept(){const c=call;if(!c||c.phase!=='ringing')return;ngStopTest();if($('ngPreflightDialog').open)$('ngPreflightDialog').close();c.phase='accepting';c.hyper.accepted=performance.now();show('callMinimize');show('callFullscreen',c.video);stopRing(c);show('incomingControls',false);show('activeControls');packQueueCallLayout();callStatus('Preparing your devices…');setDeadline(c,55000);try{const pc=await getMedia(c);await pc.setRemoteDescription(c.offer);await hyperDrain(c);await pc.setLocalDescription(await pc.createAnswer());if(c.offer?.packHyperlink!==1)await gather(pc);if(call!==c)return;const answer={...pc.localDescription.toJSON(),packHyperlink:1};await event(c,'answer',answer);if(call!==c)return;c.answerSentAt=performance.now();if(c.offer?.packHyperlink===1)hyperReady(c,answer);else hyperStop(c);if(stableConnected(c))stableState(c);else{c.phase='connecting';callStatus('Connecting…');setDeadline(c,45000)}}catch(e){if(call===c){if(!/already answered|duplicate key|Call expired/i.test(e.message||''))try{await event(c,'decline')}catch{}cleanup(c);report(e)}}}
 async function endCall(label='Call ended',kind='end'){const c=call;if(!c)return;cleanup(c);notice(label);if(c.saved)try{await event(c,kind)}catch(e){report(e)}}
 function cleanup(c){hyperSave(c);hyperStop(c);stableClear(c);if(call===c){funCallReset();pcReset()}extraScreenRelease(c);stopRing(c);clearTimeout(c.timeout);if(c.pc){c.pc.onconnectionstatechange=null;c.pc.ontrack=null;c.pc.close()}c.stream?.getTracks().forEach(t=>t.stop());packBgCleanup(c);if(call===c){call=null;for(const id of ['localVideo','remoteVideo'])$(id).srcObject=null;show('callPanel',false);packCallMinimize(false)}}
 function toggleTrack(kind){const tracks=call?.stream?.getTracks().filter(t=>t.kind===kind)||[];if(!tracks.length)return;if(tracks[0].readyState==='ended'){notice('Device disconnected. Open Devices and select it again.');return}const enabled=!tracks[0].enabled;tracks.forEach(t=>t.enabled=enabled);const control=$(kind==='audio'?'mute':'camera');control.textContent=kind==='audio'?(enabled?'Mute mic':'Unmute mic'):(enabled?'Camera off':'Camera on');control.setAttribute('aria-pressed',String(!enabled))}
@@ -554,12 +613,28 @@ function packCallMinimize(min) {
   const panel=$('callPanel'),button=$('callMinimize');
   packCallExitFullscreen();
   panel.classList.toggle('callMini',!!min);
-  button.textContent=min?'Restore':'− Minimize';
-  button.setAttribute('aria-label',min?'Restore call':'Minimize call');
+  button.textContent=min?'Return':'Minimize';
+  button.setAttribute('aria-label',min?'Return to call':'Minimize call');
   panel.querySelector('.callWindow').setAttribute('aria-modal',min?'false':'true');
   document.body.classList.toggle('packCallDocked',!!min&&!!call);
 }
 
+function packSetCallTools(open){
+ const tools=$('packCallTools'),toggle=$('packCallToolsToggle');
+ tools.hidden=!open;toggle.setAttribute('aria-expanded',String(open));
+}
+async function packReturnToCall(){
+ const active=call;
+ if(!active||active.phase==='ringing')return;
+ if(!$('callPanel').classList.contains('callMini')){packSetCallTools(false);packCallMinimize(true);return;}
+ if(peer?.id!==active.other||$('chat').hidden){
+  const contact=contacts.find(person=>person.id===active.other);
+  if(contact){
+   try{await selectPeer(contact);}catch(error){report(error);}
+  }
+ }
+ if(call===active)packCallMinimize(false);
+}
 function packWorkspaceClose(){const f=$('packWorkspaceFrame');$('packWorkspace').hidden=true;f.removeAttribute('src')}
 function packWorkspaceOpen(path){prStop();if(!['groups.html','den.html'].includes(path))return;if(call&&call.phase!=='ringing')packCallMinimize(true);$('packWorkspaceTitle').textContent=path==='groups.html'?'Group chats':'The Den';$('packWorkspace').hidden=false;const frame=$('packWorkspaceFrame'),url=path+'?embedded=1';window.PackHarborWorkspace?.configure(frame,url);frame.src=url}
 function packCallWireView(){
@@ -570,10 +645,8 @@ function packCallWireView(){
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&!e.defaultPrevented&&!document.fullscreenElement&&$('callPanel').classList.contains('callFullscreen'))packCallExitFullscreen();
   });
-  $('callMinimize').onclick=()=>{
-    if(call&&call.phase!=='ringing')packCallMinimize(!$('callPanel').classList.contains('callMini'));
-  };
+  $('callMinimize').onclick=packReturnToCall;
 }
-function packCallWire(){packCallWireView();pcWire();funCallWire();stableWire();packBgWire();$('callWatch').onclick=()=>{prStop();packCallMinimize(true);wpOpen().catch(e=>notice(e.message))};$('packWorkspaceClose').onclick=packWorkspaceClose;document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||!call||call.phase==='ringing'||e.ctrlKey||e.metaKey)return;const u=new URL(a.href,location.href),name=u.pathname.split('/').pop();if(u.origin!==location.origin)return;if(['groups.html','den.html'].includes(name)){e.preventDefault();wpClose();packWorkspaceOpen(name)}else if(name==='admin.html'){e.preventDefault();notice('End the call before opening administration.')}});window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==$('packWorkspaceFrame').contentWindow)return;if(e.data?.type==='pack-workspace-close')packWorkspaceClose();if(e.data?.type==='pack-workspace-watch'){packWorkspaceClose();wpOpen().catch(err=>notice(err.message))}});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&call?.pc)packBgResume('app-visible')})}
+function packCallWire(){packCallWireView();$('packCallToolsToggle').onclick=()=>packSetCallTools($('packCallTools').hidden);$('packCallTools').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();packSetCallTools(false);$('packCallToolsToggle').focus();}});pcWire();funCallWire();stableWire();packBgWire();$('callWatch').onclick=()=>{prStop();packCallMinimize(true);wpOpen().catch(e=>notice(e.message))};$('packWorkspaceClose').onclick=packWorkspaceClose;document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||!call||call.phase==='ringing'||e.ctrlKey||e.metaKey)return;const u=new URL(a.href,location.href),name=u.pathname.split('/').pop();if(u.origin!==location.origin)return;if(['groups.html','den.html'].includes(name)){e.preventDefault();wpClose();packWorkspaceOpen(name)}else if(name==='admin.html'){e.preventDefault();notice('End the call before opening administration.')}});window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==$('packWorkspaceFrame').contentWindow)return;if(e.data?.type==='pack-workspace-close')packWorkspaceClose();if(e.data?.type==='pack-workspace-watch'){packWorkspaceClose();wpOpen().catch(err=>notice(err.message))}});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&call?.pc)packBgResume('app-visible')})}
 
 function packWorldInvite(body){const m=typeof body==='string'&&body.match(/^\[WORLD:([0-9a-f-]{36})\]$/i);if(!m||!packUUID(m[1]))return null;const c=document.createElement('div');c.className='musicCard';const t=document.createElement('strong');t.textContent='🏡 Private 3D hangout invitation';const a=document.createElement('a');a.href='world.html?room='+m[1];a.textContent='Enter Pack World ↗';a.target='_blank';a.rel='noopener noreferrer';c.append(t,a);return c}
