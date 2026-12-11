@@ -7,7 +7,7 @@ const frameBox=$('clubFrame');
 let db=null, account=null, room=null, frame=null, manages=false, run=0, busy=false, readyTimer;
 function clearRoom(){
  clearTimeout(readyTimer); room=null; frame=null; manages=false;
- frameBox.replaceChildren();$('clubRoom').hidden=true;$('clubOwner').hidden=true;
+ frameBox.replaceChildren();window.PackBelmontPractice?.clearSeason();$('clubRoom').hidden=true;$('clubOwner').hidden=true;
  $('clubOwnerTip').hidden=true;$('clubMembers').disabled=true;
 }
 function showGate(title,text,{signIn=false,retry=false,create=false}={}){
@@ -19,6 +19,7 @@ function mount(id,manage){
  clearRoom();room=id;manages=manage;
  $('clubGate').hidden=true;$('clubRoom').hidden=false;$('clubOwner').hidden=!manage;$('clubOwnerTip').hidden=!manage;
  $('roomStatus').textContent='Opening chat…';
+ if(window.PackBelmontPractice)void window.PackBelmontPractice.loadSeason(db,account);
  const link=new URL('groups.html',location.href);
  link.searchParams.set('conversation',id);link.searchParams.set('inbox','1');
  frame=document.createElement('iframe');frame.title='Debate Club team chat';
@@ -96,5 +97,5 @@ if(window.supabase&&window.CONNECTHUB){
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh();});
 setInterval(()=>{if(!document.hidden)void refresh();},30000);
-void refresh();
+setTimeout(()=>void refresh(),0);
 })();

@@ -12,3 +12,14 @@ a{color:var(--accent)}button,.button{font:inherit;font-weight:650;border:1px sol
 .frame{margin:12px 0 16px;border:1px solid var(--edge);border-radius:18px;overflow:hidden;min-height:24px;background:var(--panel)}
 .frame iframe{display:block;width:100%;height:clamp(430px,68vh,760px);border:0}.prep summary{font-weight:750;cursor:pointer}.resourceGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;padding-top:16px}.resourceGrid a{display:inline-block;margin-top:.5em}
 @media(max-width:500px){.top{gap:8px;font-size:.66rem}.intro{padding:15px}.frame iframe{height:max(420px,70svh)}}
+
+/* Belmont accents live inside the Harbor shell. */
+:root{--bison:#9d2e39;--bisonTeal:#086368;--bisonPaper:#e5f2ed}
+html[data-harbor-tone=dark]{--bison:#ff9da5;--bisonTeal:#8fe4df;--bisonPaper:#214349}
+.intro{display:flex;justify-content:space-between;align-items:center;gap:14px;border-inline-start:5px solid var(--bisonTeal);background:linear-gradient(105deg,var(--bisonPaper),var(--panel))}
+.belmont-mark{flex:none;width:104px;height:104px;border:1px solid var(--bisonTeal);border-radius:20px;display:grid;place-content:center;text-align:center;background:var(--panel);color:var(--bisonTeal);box-shadow:inset 0 -4px var(--bison)}
+.belmont-mark span{font:850 2.5rem/1 system-ui}.belmont-mark small{font-size:.59rem;font-weight:800;letter-spacing:.09em;margin-top:.45rem}
+.club-jumps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.club-jumps a{display:inline-flex;align-items:center;min-height:44px;padding:7px 12px;border:1px solid var(--edge);border-radius:10px;background:var(--panel);font-weight:700;text-decoration:none}.club-jumps a:hover{background:var(--bisonPaper)}
+.club-section{margin-top:14px;scroll-margin-top:12px}.club-section h2{margin:.2rem 0}.season-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;list-style:none;padding:0}.season-list li{border:1px solid var(--edge);border-radius:12px;padding:12px}.season-list strong{color:var(--bisonTeal)}.season-list summary{font-weight:700;cursor:pointer;margin-top:8px}
+#round-phase{max-width:100%;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:7px;min-height:44px}#round-clock{display:block;font-size:clamp(2.5rem,11vw,4rem);font-weight:850;font-variant-numeric:tabular-nums;color:var(--bisonTeal);line-height:1.3}
+@media(max-width:500px){.belmont-mark{width:62px;height:65px;border-radius:12px}.belmont-mark span{font-size:1.65rem}.belmont-mark small{font-size:.43rem;letter-spacing:.02em}.intro h1{font-size:clamp(1.65rem,8vw,2.5rem)}}
