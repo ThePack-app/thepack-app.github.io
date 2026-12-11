@@ -42,6 +42,7 @@ form.onsubmit=async e=>{
   try{await openSession(session.user)}catch(e){packLoginError(e);throw e}
   $('password').value='';
   dlg.close();
+  if(typeof chPushAfterSignup==='function')try{chPushAfterSignup(session.user.id)}catch{}
  }catch(e){
   const detail=e.message||'Please try again.';
   status.textContent=created?'Account created, but sign-in couldn’t finish. '+detail:detail;

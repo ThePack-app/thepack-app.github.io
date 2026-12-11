@@ -2,11 +2,12 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const {chromium}=require('playwright');
 const script=fs.readFileSync(path.join(__dirname,'../push.js'));
 const key=Buffer.from([4,...Array(64).fill(0)]).toString('base64url');
-const html=`<!doctype html><button id="hubPermission">Enable from settings</button><p id="pushStatus"></p>
+const html=`<!doctype html><button id="hubPermission">Enable from settings</button><p id="pushStatus"></p><div id="app"></div>
 <script>
 let behavior='success', denied=false, registrationCalls=0, requested=0, subscriptions=0, allowRegistration, browserSubscription=null;
 const db={auth:{getSession:async()=>({data:{session:{user:{id:'fixture'},access_token:'fixture'}}})}};
 const CONNECTHUB={url:location.origin,key:'fixture'};
+const user={id:'fixture'};
 Object.defineProperty(window,'Notification',{value:{permission:'default',async requestPermission(){requested++;return this.permission=denied?'denied':'granted'}}});
 const worker={scope:location.origin+'/',active:{state:'activated'},pushManager:{
  async getSubscription(){return browserSubscription},
@@ -43,6 +44,9 @@ const server=http.createServer(async(req,res)=>{
   await page.setViewportSize({width,height:768});
   const open=async code=>{await page.goto(url);await page.waitForFunction(()=>chPushPrepared!==null);await page.evaluate(code);await popup.waitFor()};
   await open("behavior='server-wait'");
+  await page.evaluate(()=>chPushAfterSignup('fixture'));
+  await popup.getByText('Set up notifications for your new account',{exact:false}).waitFor();
+  assert.deepEqual(await page.evaluate(()=>[requested,subscriptions,registrationCalls]),[0,0,0]);
   await enable.click();
   await popup.getByText('Registering this device with The Pack…',{exact:true}).waitFor();
   assert.equal(await popup.isVisible(),true);assert.equal(await enable.isDisabled(),true);
@@ -67,6 +71,10 @@ const server=http.createServer(async(req,res)=>{
   await page.evaluate(()=>{behavior='success'});
   await enable.click();await popup.waitFor({state:'hidden'});
   assert.deepEqual(await page.evaluate(()=>[requested,subscriptions,registrationCalls]),[1,1,2]);
+  await open("Notification.permission='granted'");
+  await page.evaluate(async()=>{while(chPushPending)await chPushPending;chPushAfterSignup('fixture');});
+  await popup.waitFor({state:'hidden'});
+  assert.deepEqual(await page.evaluate(()=>[requested,subscriptions,registrationCalls]),[0,1,1]);
   console.log(width+': one-tap dismissal after successful setup, fresh-gesture fallback, blocked permission, and retryable server error passed');
  }
  assert.deepEqual(errors,[]);

@@ -1,5 +1,6 @@
 // Shared opt-out notification preferences. OS permission is requested only on a tap.
 let chPushRegistration=null,chPushRegistrationJob=null,chPushLastCheck=0,chPushActive=false,chPushOwner=null,chPushPending=null,chPushDismissed=false,chPushEpoch=0;
+let chPushSignupOwner=null;
 let chPushPrepared=null,chPushPreparing=null,chPushWorking=false,chPushError='',chPushStage='Not started',chPushWired=false,chPushTestReceipt=null,chPushTestRun=0,chPushTestBusy=false,chPushTestHasReceipt=false,chPushPreviewBusy=false,chPushAutoEpoch=-1;
 const chPushChromebook=()=>/CrOS\b/i.test(navigator.userAgent||'');
 const chPushDevice=()=>chPushSamsung()?'Samsung Internet':chPushChromebook()?'ChromeOS':'Browser';
@@ -18,6 +19,8 @@ function chPushHint(){if(window.packPhoneLabPreview)return 'Push setup is disabl
 function chPushBanner(){
  const el=document.getElementById('packPushBanner');if(!el)return;
  el.hidden=!chPushOwner||chPushActive||chPushOff()||chPushDismissed||window.parent!==window;
+ const newAccount=!!chPushOwner&&chPushSignupOwner===chPushOwner;
+ const title=el.querySelector('strong');if(title)title.textContent=newAccount?'🔔 Set up notifications for your new account':'🔔 Stay connected';
  const text=el.querySelector('p'),enable=el.querySelector('[data-push-enable]');
  if(enable){
   enable.disabled=chPushWorking||!chPushSupported();
@@ -25,8 +28,8 @@ function chPushBanner(){
  }
  if(!chPushSupported())text.textContent=chPushHint();
  else if(Notification.permission==='denied')text.textContent='Notifications are blocked. Allow The Pack in your browser or device settings, then tap Enable.';
- else if(chPushWorking||chPushError||chPushStage.startsWith('Permission granted. Tap Finish setup')||chPushStage.startsWith('Old connection removed'))text.textContent=chPushError||chPushStage;
- else text.textContent='Get messages and incoming call alerts even when you are away from The Pack.';
+ else if(chPushWorking||chPushError||chPushStage.startsWith('Permission granted. Tap Finish setup')||chPushStage.startsWith('Old connection removed')||chPushStage.startsWith('Automatic setup was blocked'))text.textContent=chPushError||chPushStage;
+ else text.textContent=newAccount?'Get message and call alerts on this device. Tap Enable notifications to connect it.':'Get messages and incoming call alerts even when you are away from The Pack.';
 }
 function chPushStatus(t){chPushPreviewUI();const n=document.getElementById('pushStatus');if(n)n.textContent=t;const b=document.getElementById('packPushState');if(b)b.textContent=t;const d=document.getElementById('pushDisable'),test=document.getElementById('pushTest');if(d)d.disabled=!chPushOwner||chPushOff();if(test)test.disabled=!chPushOwner||chPushWorking||chPushTestBusy;for(const id of ['hubPermission','enableGroupAlerts','pushRepair','pushLocalTest']){const e=document.getElementById(id);if(e)e.disabled=chPushWorking||!chPushOwner}chPushBanner()}
 // Wait for this registration, not for any worker that happens to control the page.
@@ -115,8 +118,17 @@ async function chPushEnable(){
   return await chPushRegister(sub,uid,epoch)
  }catch(e){if(uid===chPushOwner&&epoch===chPushEpoch)chPushFailure(e);return false}finally{chPushWorking=false;if(uid===chPushOwner&&epoch===chPushEpoch)chPushStatus(chPushError|| (chPushActive?'Background notifications enabled on this device. Send a test notification.':chPushStage));else if(chPushOwner)chPushInit(chPushOwner).catch(()=>{})}
 }
+function chPushAfterSignup(uid){
+ if(!uid||typeof user==='undefined'||user?.id!==uid||window.parent!==window||chPushOff(uid))return;
+ chPushSignupOwner=uid;
+ if(document.getElementById('app')?.hidden!==false)return;
+ chPushWire();
+ void chPushInit(uid).catch(()=>{});
+ chPushBanner();
+}
 async function chPushInit(uid){
  if(!uid)return;
+ if(chPushSignupOwner&&chPushSignupOwner!==uid)chPushSignupOwner=null;
  if(chPushOwner!==uid){chPushPending=null;chPushPrepared=null;chPushError='';chPushOwner=uid;chPushLastCheck=0;chPushResetTest();chPushActive=false;chPushDismissed=false;chPushEpoch++}
  if(window.parent!==window||chPushWorking)return;
  if(chPushPending)return chPushPending;
@@ -160,7 +172,7 @@ async function chPushRepair(){
 }
 async function chPushLocalTest(){if(Notification.permission!=='granted')throw Error('Allow notification permission first');const reg=await chPushReg();await reg.showNotification('The Pack · Local test',{body:'This device can display a local notification. The remote push test checks server delivery.',icon:'./same-room-mark-192.png?v=harbor1',tag:'pack-local-test'});chPushStatus('The browser accepted the local notification. Check your device’s notification panel; this does not test server delivery.')}
 async function chPushDisable(remember=true){if(window.packPhoneLabPreview)return;if(chPushWorking&&remember)return;const uid=chPushOwner;chPushError='';chPushPrepared=null;chPushResetTest();if(remember&&uid)localStorage.setItem('pack-push-off:'+uid,'yes');const epoch=++chPushEpoch;chPushPending=null;chPushActive=false;chPushStatus('Background notifications disabled on this device.');if(!chPushSupported()||!uid)return;const r=await chPushReg(),sub=await r.pushManager.getSubscription();if(uid!==chPushOwner||epoch!==chPushEpoch)return;if(sub&&localStorage.getItem('ch-push-owner')===uid){try{await chPushAPI('disable',{endpoint:sub.endpoint},uid,epoch)}finally{if(uid===chPushOwner&&epoch===chPushEpoch&&localStorage.getItem('ch-push-owner')===uid){await sub.unsubscribe();if(uid===chPushOwner&&epoch===chPushEpoch&&localStorage.getItem('ch-push-owner')===uid)localStorage.removeItem('ch-push-owner')}}}}
-async function chPushLogout(){const uid=chPushOwner;const p=chPushDisable(false);const epoch=chPushEpoch;try{await p}catch{}if(uid!==chPushOwner||epoch!==chPushEpoch)return;chPushPending=null;chPushOwner=null;chPushResetTest();chPushPrepared=null;chPushError='';chPushActive=false;chPushEpoch++;chPushBanner()}
+async function chPushLogout(){chPushSignupOwner=null;const uid=chPushOwner;const p=chPushDisable(false);const epoch=chPushEpoch;try{await p}catch{}if(uid!==chPushOwner||epoch!==chPushEpoch)return;chPushPending=null;chPushOwner=null;chPushResetTest();chPushPrepared=null;chPushError='';chPushActive=false;chPushEpoch++;chPushBanner()}
 async function chPushDiagnose(){if(!chPushSupported())throw Error(chPushHint());const uid=chPushOwner,epoch=chPushEpoch;const reg=await chPushReg(),sub=await reg.pushManager.getSubscription();const state=sub?await chPushTimeout(chPushAPI('status',{endpoint:sub.endpoint},uid,epoch),12000,'Notification status request timed out'):{registered:false};if(uid!==chPushOwner||epoch!==chPushEpoch)return state;const owned=!!sub&&localStorage.getItem('ch-push-owner')===uid, matches=!chPushPrepared||chPushSameKey(sub,chPushPrepared.key);chPushActive=!!(owned&&matches&&state.registered&&Notification.permission==='granted'&&!chPushOff(uid));
  if(chPushActive){chPushLastCheck=Date.now();chPushStage='Connected';chPushError='';}else if(chPushStage==='Connected')chPushStage='Not connected';let permission='unknown';try{if(chPushPrepared&&reg.pushManager.permissionState)permission=await reg.pushManager.permissionState({userVisibleOnly:true,applicationServerKey:chPushPrepared.key})}catch{}if(uid!==chPushOwner||epoch!==chPushEpoch)return state;chPushStatus(chPushDevice()+' · '+(chPushInstalled()?'Installed app':'Browser tab')+' · Permission: '+Notification.permission+' · Push permission: '+permission+' · Worker: '+(reg.active?'active':'inactive')+' · Subscription: '+(sub?'present':'missing')+' · Server: '+(state.registered?'registered':'not registered')+' · Opt-out: '+(chPushOff()?'on':'off')+(chPushError?' · Last error: '+chPushError:' · Setup: '+chPushStage)+(!chPushActive&&!chPushOff(uid)?' · Tap Enable notifications to connect; use Repair only if Enable fails.':''));return state}
 const chPushTestIntro='Check browser permission, device registration and delivery. Only this browser receives the test.';

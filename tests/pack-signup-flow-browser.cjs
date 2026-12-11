@@ -16,6 +16,8 @@ window.CONNECTHUB={url:location.origin,key:'fixture'};
 const cfg=CONNECTHUB;
 let db, user, profile, packLoginStage;
 let before=0, after=0, signIns=0, gates=0, blocked=false, failAuth=false;
+let signupPush=[];
+function chPushAfterSignup(id){signupPush.push([id,$('signup50Dialog').open,$('app').hidden]);}
 const mock={auth:{
  async signInWithPassword({email,password}){signIns++;
   if(email!=='newdebater@connecthub.example.com'||password!=='mysafepassword123')throw Error('Wrong credentials passed to sign-in');
@@ -74,7 +76,7 @@ const server=http.createServer(async(req,res)=>{
   await page.evaluate(()=>{failAuth=true});
   await page.locator('#signup50Submit').click();
   await page.getByText('Account created, but sign-in couldn’t finish. Sign-in unavailable',{exact:true}).waitFor();
-  assert.equal(calls,2);assert.equal(await page.locator('#signup50Dialog').evaluate(d=>d.open),true);
+  assert.equal(calls,2);assert.equal(await page.evaluate(()=>signupPush.length),0);assert.equal(await page.locator('#signup50Dialog').evaluate(d=>d.open),true);
   assert.equal(await page.locator('#signup50Submit').textContent(),'Retry sign-in');
   await page.evaluate(()=>{failAuth=false;blocked=true});
   await page.locator('#signup50Submit').click();
@@ -85,6 +87,7 @@ const server=http.createServer(async(req,res)=>{
   await page.locator('#signup50Submit').click();
   await page.locator('#signup50Dialog').waitFor({state:'hidden'});
   assert.equal(await page.locator('#app').isVisible(),true);
+  assert.deepEqual(await page.evaluate(()=>signupPush),[['account-fixture',false,false]]);
   assert.equal(await page.locator('#me').textContent(),'My Debater');assert.equal(calls,2);
   assert.equal(await page.locator('#signup50Password').inputValue(),'');
   assert.equal(await page.locator('#password').inputValue(),'');
