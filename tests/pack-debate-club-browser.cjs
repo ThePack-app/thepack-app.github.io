@@ -6,7 +6,7 @@ const html=fs.readFileSync(path.join(root,'debate.html'),'utf8').replace(/<scrip
  let mode=new URLSearchParams(location.search).get('fixture')||'owner',listener,writes=0;
  window.CONNECTHUB={url:'fixture',key:'fixture'};
  const auth={getUser:async()=>({data:{user:mode==='signedout'?null:{id:'${actor}'}}}),onAuthStateChange:cb=>{listener=cb}};
- window.supabase={createClient:()=>({auth,rpc:(name,args)=>({then:(resolve)=>{if(name==='pack_belmont_debate_schedule'){resolve({data:[{label:'Fixture tournament',when:'Thu · 5:00 p.m.',where:'Fixture venue',junior:'Junior topic',senior:'Senior topic'}]});return;} if(args.p_create){writes++;mode='owner';};resolve({data:mode==='setup'?{state:'setup'}:mode==='invite'?{state:'invite_required'}:{state:'member',room:'${room}',manage:mode==='owner'}})}})})};
+ window.supabase={createClient:()=>({auth,rpc:(name,args)=>({then:(resolve)=>{if(name==='pack_belmont_debate_schedule'){resolve({data:[{coach:'Fixture',label:'Fixture tournament',when:'Thu · 5:00 p.m.',where:'Fixture venue',junior:'Junior topic',senior:'Senior topic'}]});return;} if(args.p_create){writes++;mode='owner';};resolve({data:mode==='setup'?{state:'setup'}:mode==='invite'?{state:'invite_required'}:{state:'member',room:'${room}',manage:mode==='owner'}})}})})};
  </script><script defer src="pack-debate-club.js?v=3">`);
 const frame=`<!doctype html><section id="groupMessages">Only authorized group data</section><button id="groupMembers">Members</button><script>
  const me={id:'${actor}'},selected={id:'${room}'},membership=new Map([[selected.id,true]]),groups=[selected]; let groupChatRequest=0,rows=[];
@@ -42,19 +42,19 @@ const server=http.createServer((req,res)=>{
    assert.equal(await page.getByText('Practice and tournament resources').isVisible(),false);
    await page.goto(base+'/debate.html?fixture=setup');await page.getByRole('button',{name:'Create debate room'}).click();
    await page.getByRole('button',{name:'Manage members'}).click();
-   await page.getByText('Fixture tournament').waitFor(); await page.getByText('Resolutions').click();
+   await page.frameLocator('iframe').getByText('Manage invited accounts').waitFor();
+   await page.getByText('Coach Fixture').waitFor(); await page.getByRole('link',{name:'Tournaments'}).click(); await page.getByText('Fixture tournament').waitFor(); await page.getByText('Resolutions').click();
    await page.getByText('Junior: Junior topic').waitFor();
-   assert.equal(await page.locator('#round-phase option').count(),11);
+   await page.getByRole('link',{name:'Timer',exact:true}).click(); assert.equal(await page.locator('#round-phase option').count(),11);
    await page.locator('#round-phase').selectOption('2');assert.equal(await page.locator('#round-clock').innerText(),'3:00');
    await page.locator('#round-start').click();await page.getByRole('button',{name:'Pause',exact:true}).waitFor();
    await page.locator('#round-start').click();await page.getByRole('button',{name:'Resume',exact:true}).waitFor();
    await page.locator('#round-next').click();assert.equal(await page.locator('#round-clock').innerText(),'4:00');
-   await page.frameLocator('iframe').getByText('Manage invited accounts').waitFor();
    assert.equal(await page.evaluate(()=>writes),1);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
-   await page.getByText('Practice and tournament resources').click();
+   await page.getByRole('link',{name:'Resources',exact:true}).click();
    await page.getByText('Run a practice round').waitFor();
-   await page.getByText('Case and evidence builder').click();
+   await page.getByRole('link',{name:'Toolkit',exact:true}).click(); await page.getByText('Case and evidence builder').click();
    await page.locator('#kit-argument').fill('Test argument stays here');
    await page.getByText('Tournament day checklist').click();
    await page.locator('.kit-check input').first().check();
@@ -75,7 +75,7 @@ const server=http.createServer((req,res)=>{
    await page.getByRole('button',{name:'Confirm clear'}).click();
    assert.equal(await page.locator('#kit-argument').inputValue(),'');
    assert.equal(await page.locator('.kit-check input').first().isChecked(),false);
-   await page.locator('#kit-argument').fill('Erase on sign-out');
+   await page.locator('#kit-argument').fill('Erase on sign-out'); await page.getByRole('link',{name:'Chat',exact:true}).click(); await page.frameLocator('iframe').getByText('Manage invited accounts').waitFor();
    await page.evaluate(()=>{mode='signedout';listener('SIGNED_OUT',null)});
    await page.getByRole('link',{name:'Sign in to The Pack'}).waitFor();assert.equal(await page.locator('iframe').count(),0);assert.equal(await page.getByText('Fixture tournament').count(),0);
    assert.equal(await page.locator('#kit-argument').inputValue(),'');

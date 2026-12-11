@@ -13,13 +13,13 @@ document.addEventListener('DOMContentLoaded',()=>{
  const identity=()=>typeof user==='undefined'?null:user?.id;
  const button=document.createElement('button');
  button.type='button';button.id='packDebateChatRow';button.className='contact genesisContact';
- button.setAttribute('aria-label','Debate Club');
- button.innerHTML='<span class="avatar" aria-hidden="true">🎙</span><span class="contactText"><span class="genesisContactName"><span class="genesisContactLabel">Debate Club</span></span><small>Private team chat</small></span>';
+ button.setAttribute('aria-label','Belmont Debate Club');
+ button.innerHTML='<span class="avatar" aria-hidden="true" style="background:#fff"><img src="belmont-bison.webp" width="40" height="40" alt="" style="display:block;width:100%;height:100%;object-fit:contain;padding:2px"></span><span class="contactText"><span class="genesisContactName"><span class="genesisContactLabel">Belmont Debate</span></span><small>Private team chat</small></span>';
  let owner=null,state=null,version=0,checked=0,interrupted=false,watcher=null;
  const secondary=button.querySelector('small');
  function render(){
   const shown=!app.hidden&&!list.hidden&&owner&&owner===identity()&&state&&
-   (typeof ngFilter==='undefined'||ngFilter==='all')&&'debate club'.includes(search.value.trim().toLowerCase());
+   (typeof ngFilter==='undefined'||ngFilter==='all')&&['belmont debate','debate club','bison'].some(name=>name.includes(search.value.trim().toLowerCase()));
   const empty=list.querySelector(".genesisEmptyChats");if(empty)empty.hidden=!!shown;
   if(!shown){button.remove();return;}
   if(list.firstElementChild!==button)list.prepend(button);

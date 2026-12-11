@@ -22,7 +22,7 @@ start.onclick=()=>{
  if(!left)set(index);
  deadline=performance.now()+left;interval=setInterval(tick,150);start.textContent='Pause';note.textContent='';tick();
 };
-function clearSeason(){request++;$('season-list').replaceChildren();$('season-status').textContent='Checking the team schedule…';set(0);}
+function clearSeason(){request++;$('belmont-coach').hidden=true;$('belmont-coach').textContent='';$('season-list').replaceChildren();$('season-status').textContent='Checking the team schedule…';set(0);}
 function element(tag,text){const n=document.createElement(tag);n.textContent=text;return n}
 async function loadSeason(db,account){
  const token=++request, status=$('season-status'),list=$('season-list');
@@ -32,6 +32,8 @@ async function loadSeason(db,account){
   if(token!==request)return;
   if(r.error){status.textContent=['PGRST202','42883'].includes(r.error.code)?'The season schedule has not been posted yet.':'Could not load the schedule. Refresh the page to retry.';return;}
   if(!Array.isArray(r.data)||!r.data.length){status.textContent='No tournament dates are available for this account.';return;}
+  const coach=r.data[0]?.coach;
+  if(typeof coach==='string'&&coach.trim()){$('belmont-coach').textContent='Coach '+coach.trim().slice(0,80);$('belmont-coach').hidden=false;}
   for(const row of r.data){
    const card=document.createElement('li');
    card.append(element('strong',row.label),element('p',row.when+' ET · '+row.where));
@@ -43,5 +45,18 @@ async function loadSeason(db,account){
   status.textContent='Times are Eastern. From the 2026–27 competition schedule.';
  }catch{if(token===request)status.textContent='Could not load the schedule. Refresh the page to retry.'}
 }
+const nav=document.querySelector('.bison-nav'), panes=[...document.querySelectorAll('.club-pane')];
+function selectPane(){
+ const requested=location.hash.slice(1), active=panes.some(p=>p.id===requested)?requested:'team-chat';
+ for(const p of panes)p.hidden=p.id!==active;
+ nav.querySelectorAll('a').forEach(a=>{if(a.hash==='#'+active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+nav.addEventListener('click',event=>{
+ const a=event.target.closest('a');if(!a||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ if(location.hash!==a.hash)history.pushState(null,'',a.hash);
+ selectPane();
+});
+addEventListener('hashchange',selectPane);addEventListener('popstate',selectPane);selectPane();
 window.PackBelmontPractice={clearSeason,loadSeason};
 })();

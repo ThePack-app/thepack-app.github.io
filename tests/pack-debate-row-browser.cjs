@@ -37,8 +37,8 @@ const server=http.createServer((req,res)=>{
    await page.goto(base+'/?state='+state); assert.equal(await page.locator('#packDebateChatRow').count(),0);
   }
   await page.goto(base+'/?state=setup');
-  const row=page.locator('#contacts').getByRole('button',{name:'Debate Club'});
-  await row.waitFor();
+  const row=page.locator('#contacts').getByRole('button',{name:'Belmont Debate Club'});
+  await row.waitFor();assert.equal(await row.locator('img').getAttribute('src'),'belmont-bison.webp');
   assert.equal(await row.innerText().then(x=>x.includes('Set up your team chat')),true);
   await page.locator('#search').fill('wrong');
   assert.equal(await row.count(),0);

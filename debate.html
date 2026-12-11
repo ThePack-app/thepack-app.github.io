@@ -5,22 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#173740">
 <title>Belmont Debate · The Pack</title>
-<link rel="icon" href="same-room-mark.svg">
-<link rel="stylesheet" href="pack-debate.css?v=3">
+<link rel="icon" href="belmont-bison.webp">
+<link rel="stylesheet" href="pack-debate.css?v=4">
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script defer src="config.js?v=dualsupport2"></script>
 <script defer src="pack-harbor-mode.js?v=1"></script>
 <script defer src="pack-debate-club.js?v=3"></script>
-<script defer src="pack-belmont-practice.js?v=1"></script>
+<script defer src="pack-belmont-practice.js?v=2"></script>
 <script defer src="pack-belmont-toolkit.js?v=1"></script>
 </head>
 <body>
 <header class="top"><a class="back" href="./">← Chats</a><span>THE PACK <span class="sep">/</span> BELMONT DEBATE</span><span class="private">Invite only</span></header>
 <main>
-<section class="intro" aria-labelledby="heading">
- <div><p class="eyebrow">BELMONT HIGH SCHOOL · 2026–27</p><h1 id="heading">Belmont Debate</h1>
- <p>The Bison team room for Public Forum prep, practice rounds, and team chat.</p></div>
- <div class="belmont-mark" aria-hidden="true"><span>BD</span><small>BISON DEBATE</small></div>
+<section class="intro bison-masthead" aria-labelledby="heading">
+ <div class="bison-badge"><img src="belmont-bison.webp" alt="Belmont Bison" width="256" height="194"></div>
+ <div><p class="eyebrow">BELMONT HIGH SCHOOL <span aria-hidden="true">·</span> 2026–27</p><h1 id="heading">Belmont Debate</h1>
+ <p>Public Forum team room</p></div>
 </section>
 <section id="clubGate" class="card" aria-labelledby="gateTitle">
  <h2 id="gateTitle">Checking access</h2>
@@ -33,26 +33,30 @@
  <noscript>JavaScript is needed to sign in and open the room.</noscript>
 </section>
 <section id="clubRoom" hidden>
- <nav class="club-jumps" aria-label="Debate Club sections"><a href="#team-chat">Team chat</a><a href="#season">Tournaments</a><a href="#practice">Practice timer</a><a href="#toolkit">Team toolkit</a><a href="#resources">Resources</a></nav>
- <div class="roomtop" id="team-chat">
-  <div><h2>Team chat</h2><p id="roomStatus" role="status">Opening chat…</p></div>
+ <div class="bison-clubbar"><strong>Team space</strong><span id="belmont-coach" hidden></span></div>
+ <nav class="club-jumps bison-nav" aria-label="Belmont Debate sections">
+ <a href="#team-chat" aria-current="location">Chat</a><a href="#season">Tournaments</a>
+ <a href="#practice">Timer</a><a href="#toolkit">Toolkit</a><a href="#resources">Resources</a>
+ </nav>
+ <section class="club-pane bison-chat" id="team-chat" aria-labelledby="bison-chat-heading"><div class="roomtop">
+  <div><h2 id="bison-chat-heading">Team chat</h2><p id="roomStatus" role="status">Opening chat…</p></div>
   <div id="clubOwner" class="actions" hidden><button id="clubMembers" type="button" disabled>Manage members</button><button id="clubShare" type="button">Copy room link</button></div>
  </div>
- <p id="clubOwnerTip" class="tip" hidden>In Manage members, pick someone from your Pack contacts. Have new teammates sign up and add you as a Pack contact first. A link alone does not give anyone access.</p>
- <div id="clubFrame" class="frame"></div>
- <section class="card club-section" id="season" aria-labelledby="season-heading">
+ <details id="clubOwnerTip" class="tip" hidden><summary>How to add teammates</summary><p>Have new teammates sign up and add you as a Pack contact first. Then choose them in <strong>Manage members</strong>. A link alone doesn’t give anyone access.</p></details>
+ <div id="clubFrame" class="frame"></div></section>
+ <section class="card club-section club-pane" id="season" hidden aria-labelledby="season-heading">
  <p class="eyebrow">2026–27 SEASON</p><h2 id="season-heading">Tournament schedule</h2>
  <p id="season-status" role="status">Checking the team schedule…</p><ol id="season-list" class="season-list"></ol>
  <p>Confirm arrival times, eligibility, and last-minute changes with your coach.</p>
  </section>
- <section class="card club-section" id="practice" aria-labelledby="practice-heading">
+ <section class="card club-section club-pane" id="practice" hidden aria-labelledby="practice-heading">
  <p class="eyebrow">PUBLIC FORUM · PRACTICE</p><h2 id="practice-heading">Round timer</h2>
  <p>Use your team’s 11-part format. The speeches and crossfires total 33 minutes before any prep or breaks.</p>
  <p><label for="round-phase">Round segment</label> <select id="round-phase"></select></p>
  <output id="round-clock" role="timer" aria-live="off">4:00</output><p id="round-status" role="status"></p>
  <div class="actions"><button type="button" id="round-start">Start</button><button type="button" id="round-reset">Reset</button><button type="button" id="round-next">Next segment</button></div>
  </section>
-<section class="card club-section toolkit" id="toolkit" aria-labelledby="toolkit-title">
+<section class="card club-section toolkit club-pane" id="toolkit" hidden aria-labelledby="toolkit-title">
  <p class="eyebrow">BISON DEBATE · TEAM TOOLKIT</p><h2 id="toolkit-title">Get ready for your round</h2>
  <p>Open just what you need. Notes, checkmarks and scores stay on this page until you download or print them. They aren’t saved by The Pack or shared with teammates.</p>
  <details class="kit-card">
@@ -113,14 +117,14 @@
  <div class="kit-actions actions"><button type="button" id="kit-download">Download my notes</button><button type="button" id="kit-clear">Clear this page’s notes</button></div>
  <p id="kit-status" role="status"></p>
 </section>
-<details class="card prep club-section" id="resources">
-  <summary>Practice and tournament resources</summary>
+<section class="card prep club-section club-pane" id="resources" aria-labelledby="bison-resources-heading" hidden>
+  <h2 id="bison-resources-heading">Practice and tournament resources</h2>
   <div class="resourceGrid">
    <section><h3>Run a practice round</h3><p>Pick a resolution, prep both sides, and let two teammates try a short round. Have a third note the strongest argument on each side.</p></section>
    <section><h3>Build an argument</h3><p>Write your claim, explain why it holds, attach evidence you can cite, then say why it matters. Save likely rebuttals for practice.</p></section>
    <section><h3>Before a tournament</h3><p>Ask your coach which format, rules and schedule apply. Check the tournament listing before relying on a time or rule in chat.</p><a href="https://www.tabroom.com/" target="_blank" rel="noopener noreferrer">Open Tabroom ↗</a><br><a href="https://www.speechanddebate.org/" target="_blank" rel="noopener noreferrer">National Speech &amp; Debate Association ↗</a></section>
   </div>
- </details>
+ </section>
 </section>
 </main>
 </body></html>
