@@ -53,3 +53,8 @@
 #scout-guide.card{margin-top:18px;box-shadow:none;background:var(--bisonPaper)}
 #scout-guide h4{margin:0;font-size:.96rem;line-height:1.27}
 #scout-guide details{margin-top:10px;padding:10px;border:1px solid var(--edge);border-radius:9px;background:var(--panel)}
+/* Inputs must be distinguishable from their surrounding cards in both palettes. */
+html[data-belmont-native]{--belmont-control-edge:#638293}
+html[data-belmont-native][data-harbor-tone=dark]{--belmont-control-edge:#80a6bc}
+html[data-belmont-native] :is(#kit-ballot #kit-print :is(input,textarea),#team-search,#groupText,#messageSearch,#round-phase){border-color:var(--belmont-control-edge)}
+html[data-belmont-native] #groupMessages[data-wallpaper]:not([data-wallpaper=default]) :is(.stamp,.groupDate,.groupSender,.empty){color:var(--ink);background-color:var(--panel);text-shadow:none;border-radius:6px;padding-inline:5px}
