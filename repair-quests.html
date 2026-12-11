@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Repair Quests · The Pack</title><link rel="icon" href="same-room-mark-32.png"><link rel="stylesheet" href="repair-quests.css?v=2"><script defer src="repair-quests.js?v=2"></script></head>
+<body><header class="top"><div><a href="./"><img src="same-room-mark-32.png" width="32" height="32" alt=""> The Pack</a><span>HELP DESK TOOL</span></div></header>
+<main><section class="hero" aria-labelledby="pageTitle"><div><p class="eyebrow">TECH SUPPORT · PERSONAL QUEST LOG</p><h1 id="pageTitle">Repair Quests</h1><p>Log the issue while it’s fresh. Pick up where you left off.</p></div><div class="rank"><span class="eyebrow" id="rank">Level 1 · Bench Rookie</span><strong id="xp">0 XP</strong><progress id="levelProgress" value="0" max="100" aria-label="Progress to the next level"></progress><small id="nextLevel">100 XP to the next level</small></div></section>
+<p class="privacy"><strong>Saved in this browser only.</strong> Anyone using the same browser profile can open this log. Keep the official ticket in your work system and only enter details your help desk permits. Don’t add names, passwords or personal details.</p>
+<div class="workspace">
+<section class="panel" aria-labelledby="formTitle"><p class="eyebrow">FIELD NOTES</p><h2 id="formTitle" tabindex="-1">Log a repair</h2><form id="questForm">
+<label for="subject">Subject <span class="hint">Required</span></label><input id="subject" maxlength="100" required autocomplete="off" placeholder="e.g. Chromebook won’t charge">
+<div class="ids"><div><label for="bt">BT number</label><input id="bt" maxlength="40" autocomplete="off"></div><div><label for="sn">SN / serial number</label><input id="sn" maxlength="64" autocomplete="off"></div></div>
+<label for="ticket">Ticket number</label><input id="ticket" maxlength="40" autocomplete="off">
+<label for="diag">Diagnosis / issue</label><textarea id="diag" rows="4" maxlength="1600" placeholder="What’s wrong? What have you already checked?"></textarea>
+<label for="next">Next step <span class="hint">Optional</span></label><input id="next" maxlength="180" autocomplete="off" placeholder="e.g. Try a known-good charger">
+<label for="state">Status</label><select id="state"><option value="open">To diagnose</option><option value="working">In progress</option><option value="waiting">Waiting</option><option value="done">Resolved</option></select>
+<div class="form-actions"><button id="save" type="submit" disabled>Save quest</button><button id="cancel" class="quiet" type="button" hidden>Cancel edit</button></div></form>
+<p class="hint">A repair earns 25 XP when you mark it resolved. Reopening reverses the XP until it’s resolved again.</p>
+</section>
+<section class="panel log" aria-labelledby="logTitle"><div class="log-head"><div><p class="eyebrow">YOUR WORKBENCH</p><h2 id="logTitle">Quest log</h2></div><span class="counts" id="counts">0 active · 0 resolved</span></div>
+<div class="filters"><div><label for="search">Find a quest</label><input id="search" type="search" placeholder="Subject, BT, serial or ticket"></div><div><label for="filter">Show</label><select id="filter"><option value="all">All statuses</option><option value="active">Active only</option><option value="waiting">Waiting</option><option value="done">Resolved</option></select></div></div>
+<p id="notice" role="status" aria-live="polite"></p><div id="quests"></div>
+<noscript><p>Enable JavaScript to use Repair Quests. Nothing can be saved without it.</p></noscript></section>
+</div></main></body></html>
