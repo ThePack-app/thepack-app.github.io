@@ -1,6 +1,6 @@
 /* Aurora dashboard: local account-specific preferences, existing commands and links. */
 (function(){
-'use strict';const $=id=>document.getElementById(id),root=document.documentElement,app=$('app');let uid=null,prefs=null;
+'use strict';const $=id=>document.getElementById(id),root=document.documentElement,app=$('app');let uid=null,prefs=null,questAllowed=false,questAccessAt=0,questAccessEpoch=0;
 const catalog=[
 ['chats','💬','Messages','Communication','act','chats'],['connect','☎','Start a call','Communication','act','calls'],['communities','👥','Communities','Communication','act','groups'],['entertainment','✦','Entertainment hub','System','act','entertainment'],['calls','☎','Calls','Communication','button','hubHistory'],['groups','👥','Groups','Communication','url','groups.html'],['friends','＋','Friends','Communication','button','friend50Open'],['alerts','🔔','Notifications','Communication','button','hubNotifications'],['saved','☆','Saved messages','Communication','button','savedLibrary'],
 ['den','🐺','Dashboard','Personal','url','den.html'],['feed','🌙','Community Feed','Personal','url','den.html#post'],['studio','✦','Creative Studio','Personal','url','studio.html'],['repair-quests','🛠','Repair Quests','Personal','dock','repair-quests.html'],['location','📍','Location','Personal','button','locOpen'],['bond','💚','Private Space','Personal','bond','bond.html'],
@@ -9,7 +9,7 @@ const catalog=[
 const navChoices=['chats','calls','groups','apps','profile','entertainment','dashboard','notifications','theme'];const defaultNav=['chats','calls','groups','apps','profile'];
 const defaults=()=>({introSeen:false,experience:'personal',theme:'genesis',messageStyle:'genesis',nav:defaultNav.slice(),pins:['chats','calls','groups','friends','alerts','theme'],hidden:[],tone:'dark',accent:'#5eead4',radius:16,scale:100});
 function current(){return typeof user!=='undefined'&&user&&typeof profile!=='undefined'&&profile&&!app.hidden?user.id:null}
-function permitted(c){if(c[0]==='liveevents')return !!$('packLiveEvents')&&!$('packLiveEvents').hidden;if(c[4]==='admin')return !!$('adminLink')&&!$('adminLink').hidden;if(c[4]==='bond')return !!document.querySelector('[data-bond-access]:not([hidden])');if(c[0]==='bunny')return !!document.querySelector('[data-bond-access]:not([hidden])');return true}
+function permitted(c){if(c[0]==='repair-quests')return questAllowed;if(c[0]==='liveevents')return !!$('packLiveEvents')&&!$('packLiveEvents').hidden;if(c[4]==='admin')return !!$('adminLink')&&!$('adminLink').hidden;if(c[4]==='bond')return !!document.querySelector('[data-bond-access]:not([hidden])');if(c[0]==='bunny')return !!document.querySelector('[data-bond-access]:not([hidden])');return true}
 function contrast(hex){let h=hex.replace('#','');let rgb=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4));return (.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2])>.179?'#172035':'#ffffff'}
 function normalize(x){const d=defaults(),ids=catalog.map(c=>c[0]);if(!x||typeof x!=='object')return d;return {pins:Array.isArray(x.pins)?[...new Set(x.pins.filter(i=>ids.includes(i)))]:d.pins,hidden:Array.isArray(x.hidden)?[...new Set(x.hidden.filter(i=>ids.includes(i)&&!['chats','theme','settings'].includes(i)))]:[],introSeen:x.introSeen===true,experience:['personal','community','professional'].includes(x.experience)?x.experience:'personal',theme:window.packGenesis?.validTheme(x.theme||(x.tone==='light'?'porcelain':'genesis'))||'genesis',messageStyle:window.packGenesis?.validStyle(x.messageStyle)||'genesis',nav:normalizeNav(x.nav),tone:x.tone==='light'?'light':'dark',accent:/^#[0-9a-f]{6}$/i.test(x.accent||'')?x.accent:d.accent,radius:Math.min(28,Math.max(4,Number(x.radius)||16)),scale:Math.min(125,Math.max(85,Number(x.scale)||100))}}
 function normalizeNav(v){const a=Array.isArray(v)?[...new Set(v.filter(x=>navChoices.includes(x)))]:defaultNav.slice();for(const x of ['chats','apps'])if(!a.includes(x))a.unshift(x);for(const x of defaultNav)if(a.length<5&&!a.includes(x))a.push(x);if(a.length>5){while(a.length>5){const i=a.map(x=>!['chats','apps'].includes(x)).lastIndexOf(true);a.splice(i,1)}}return a}
@@ -41,7 +41,7 @@ function dockView(mode){
  if(mode==='apps')renderLauncher(true);
  $('sameRoomToolsTitle').textContent=mode==='quests'?'Repair Quests':'Tools';
  const frame=$('packQuestFrame');
- if(mode==='quests'&&!frame.hasAttribute('src'))frame.src='repair-quests.html?dock=1';
+ if(mode==='quests'){if(!frame.hasAttribute('src'))frame.src='repair-quests.html?dock=1';else frame.contentWindow?.postMessage('pack-repair-refresh',location.origin);}
  $('sameRoomQuestButton').setAttribute('aria-expanded',String(mode==='quests'));
 }
 function renderThisChat(){
@@ -154,7 +154,7 @@ function setupQuestChatRow(){
  function render(){
   const query=search.value.trim().toLowerCase();
   const inbox=typeof ngFilter==='undefined'||ngFilter==='all';
-  if(app.hidden||list.hidden||!current()||!inbox||
+  if(!questAllowed||app.hidden||list.hidden||!current()||!inbox||
      !['repair quests','help desk','quick entry','ticket log'].some(term=>term.includes(query))){
    row.remove();return;
   }
@@ -184,8 +184,8 @@ function sameRoomSetup(){
  const accountAvatar=node('span','P');accountAvatar.id='harborAccountAvatar';accountAvatar.className='avatar';accountAvatar.setAttribute('aria-hidden','true');
  me.prepend(accountAvatar);
  for(const [target,id] of [[apps,'den'],[chat,'chats'],[settings,'settings']])target.prepend(horizonIcon(catalog.find(c=>c[0]===id)));
- const quests=action('sameRoomQuestButton','Open Repair Quests','Quests',b=>{if(panel.open&&dockMode==='quests')panel.close();else launcher('','quests',b)});
- quests.setAttribute('aria-controls','auroraLauncher');quests.setAttribute('aria-expanded','false');
+ const quests=action('sameRoomQuestButton','Open Repair Quests','Quests',b=>{if(!questAllowed)return;if(panel.open&&dockMode==='quests')panel.close();else launcher('','quests',b)});
+ quests.hidden=true;quests.setAttribute('aria-controls','auroraLauncher');quests.setAttribute('aria-expanded','false');
  quests.prepend(horizonIcon(catalog.find(c=>c[0]==='repair-quests')));
  rail.append(me,apps,chat,quests,settings);app.append(panel,rail);refreshQuestChatRow=setupQuestChatRow();
  // Keep the existing private entrance and permissions, but give the button a
@@ -269,7 +269,14 @@ const frame=$('packWorkspaceFrame');if(frame)frame.addEventListener('load',()=>{
 function wireGenesis(){wireGenesisGuide();for(const [id,action] of Object.entries({genesisCallsBtn:'calls',genesisGroupsBtn:'groups',genesisEntertainmentBtn:'entertainment',genesisOpenGroups:'groups',genesisAllApps:'apps'})){const e=$(id);if(e)e.onclick=()=>openGenesisSection(action)}$('genesisFindFriends').onclick=()=>$('friend50Open').click();$('genesisTheme').onchange=()=>chooseGenesisTheme($('genesisTheme').value);$('genesisMessageStyle').onchange=()=>{prefs.messageStyle=window.packGenesis.validStyle($('genesisMessageStyle').value);save()};const form=$('messageForm'),more=$('genesisComposerMore'),msg=$('message');if(form&&more&&msg){form.classList.add('genesis-compose');more.hidden=false;const refresh=()=>{form.dataset.typing=String(!!msg.value.trim())};msg.addEventListener('input',refresh);more.onclick=()=>{const open=form.classList.toggle('genesis-tools-open');more.setAttribute('aria-expanded',String(open));more.textContent=open?'−':'+'};form.addEventListener('submit',()=>{form.classList.remove('genesis-tools-open');more.setAttribute('aria-expanded','false');more.textContent='+';setTimeout(refresh,0)});refresh()}}
 
 function horizonNav(){const map={genesisCallsBtn:['calls','Calls'],genesisGroupsBtn:['groups','Communities'],genesisEntertainmentBtn:['arena','Entertainment'],auroraHomeBtn:['den','Home'],auroraChatsBtn:['chats','Chats'],auroraAppsBtn:['den','Apps'],auroraThemeBtn:['theme','Appearance'],auroraMobileHome:['den','Home'],auroraMobileChats:['chats','Chats'],auroraMobileCalls:['calls','Calls'],auroraMobileApps:['den','Apps'],auroraMobileMe:['theme','Me'],auroraMobileAlerts:['alerts','Notifications']};for(const [id,pair] of Object.entries(map)){const el=$(id);if(!el)continue;const c=catalog.find(x=>x[0]===pair[0]);if(!c)continue;const icon=horizonIcon(c);icon.className='horizonNavIcon';el.replaceChildren(icon,document.createTextNode(pair[1]));}}
-function tick(){const next=current();paintHarborAccount();if(next===uid){if(uid&&prefs)dashboardIfChanged();return}uid=next;close();refreshQuestChatRow?.();prefs=uid?load():defaults();apply();if(uid){app.classList.remove('auroraHome');dashboard();renderGenesisNav();paintIntro();$('genesisTheme').value=prefs.theme}}
+function questGate(value){questAllowed=value;const shortcut=$('sameRoomQuestButton');if(shortcut)shortcut.hidden=!value;refreshQuestChatRow?.();if(!value&&dockMode==='quests'&&$('auroraLauncher').open)$('auroraLauncher').close();if(value&&$('auroraLauncher').open&&dockMode==='apps')renderLauncher();}
+async function verifyQuestOwner(owner){
+ if(!owner||$('adminLink')?.hidden||typeof db==='undefined'||!db?.rpc||Date.now()-questAccessAt<60000)return;
+ questAccessAt=Date.now();const token=questAccessEpoch;
+ try{const r=await db.rpc('pack_repair_quests',{p_account:owner,p_action:'access'});if(token===questAccessEpoch&&current()===owner)questGate(!r.error&&r.data?.ok===true);}
+ catch{if(token===questAccessEpoch&&current()===owner)questGate(false);}
+}
+function tick(){const next=current();paintHarborAccount();if(next===uid){if(uid&&prefs){void verifyQuestOwner(uid);dashboardIfChanged();}return}uid=next;questAccessAt=0;questAccessEpoch++;questGate(false);close();void verifyQuestOwner(uid);prefs=uid?load():defaults();apply();if(uid){app.classList.remove('auroraHome');dashboard();renderGenesisNav();paintIntro();$('genesisTheme').value=prefs.theme}}
 let lastSig='';function dashboardIfChanged(){const sig=profile.display_name+':'+catalog.filter(permitted).map(c=>c[0]).join(',');if(sig!==lastSig){lastSig=sig;dashboard()}}
 for(const id of ['auroraHomeBtn','auroraMobileHome'])$(id).onclick=home;for(const id of ['auroraChatsBtn','auroraMobileChats'])$(id).onclick=chats;for(const id of ['auroraAppsBtn','auroraMobileApps','auroraCustomize'])$(id).onclick=launcher;for(const id of ['auroraThemeBtn','auroraMobileMe'])$(id).onclick=theme;$('auroraMobileCalls').onclick=()=>$('hubHistory').click();$('auroraMobileAlerts').onclick=()=>$('hubNotifications').click();$('auroraThemeClose').onclick=close;$('auroraAppSearch').oninput=()=>renderLauncher(true);$('auroraAppGroup').onchange=()=>renderLauncher(true);const legacy=$('auroraLegacyTools');legacy.classList.add('auroraToolsReady');legacy.querySelector('summary').onclick=e=>{e.preventDefault();launcher('')};for(const id of ['ngMobileTools','ngToolsOpen']){const b=$(id);if(b)b.onclick=()=>launcher('')}const accountMenu=document.querySelector('.packAccountMenu');if(accountMenu){const summary=accountMenu.querySelector('summary');summary.onclick=e=>{if(matchMedia('(min-width:721px)').matches){e.preventDefault();accountMenu.open=false;launcher('Account')}};}$('auroraShowHidden').onchange=()=>renderLauncher(true);for(const id of ['auroraTone','auroraAccent','auroraRadius','auroraScale'])$(id).oninput=update;$('auroraReset').onclick=()=>{prefs=defaults();save();theme()};$('contacts').addEventListener('click',()=>app.classList.remove('auroraHome'),true);$('back').addEventListener('click',()=>app.classList.remove('auroraHome'));window.auroraStart=tick;prefs=defaults();horizonNav();wireGenesis();sameRoomSetup();apply();horizonPerfPaint();if($('horizonPerformance'))$('horizonPerformance').onchange=()=>{if(window.packPerformance)window.packPerformance.set($('horizonPerformance').value);horizonPerfPaint()};setInterval(()=>{if(!document.hidden)tick()},1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});tick();
 })();

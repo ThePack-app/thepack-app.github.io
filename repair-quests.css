@@ -4,3 +4,7 @@
 @media(max-width:720px){.workspace,.hero{grid-template-columns:minmax(0,1fr)}.rank{max-width:30rem}}@media(max-width:350px){.filters,.ids{grid-template-columns:1fr;gap:0}.top span{font-size:.64rem}}
 
 html.quest-compact main{padding:4px 3px 16px}.quest-compact .top,.quest-compact .hero,.quest-compact .log{display:none}.quest-compact .workspace{display:block}.quest-compact .panel{border:0;padding:8px}.quest-compact .privacy{margin:0 0 6px;padding:7px;font-size:.74rem}.quest-compact .ids{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.quest-compact label{font-size:.79rem}.quest-compact h2{font-size:1.16rem}.quest-compact input,.quest-compact select,.quest-compact textarea{margin-bottom:8px}.quest-compact #notice{margin-top:8px}
+
+.quest-sync p{margin:3px 0 6px}.sync-buttons{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0}.sync-buttons button{font-size:.82rem;min-height:38px;padding:5px 9px}.sync-buttons a{color:var(--brand);font-weight:700}.quest-sync small{color:var(--muted)}.quest-compact .sync-buttons button{padding-inline:6px;font-size:.75rem}
+
+#questGate a{color:var(--brand);font-weight:700;margin-right:10px}#questGate h1{font-size:clamp(1.5rem,5vw,2.5rem)}
