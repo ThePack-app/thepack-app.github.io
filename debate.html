@@ -45,15 +45,26 @@
 @media(max-width:720px){#gc49Panel #gcCallActions{margin-left:0}#gc49Panel.gcChatOpen #gcCallLayout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(85px,34%) minmax(0,1fr)}#gc49Panel #gcCallActions button{font-size:12px;padding:7px 9px}#gc49Panel #gcCallHead{gap:5px}#gcChatDrawer{border-radius:12px}#gc49Panel.gcChatOpen #gc49Local,#gc49Panel.gcChatOpen #gc49Peers video{max-height:16vh}}
 </style><style>#gc49Devices[hidden],#gc49Screen[hidden]{display:none!important}.gcHyperMetrics{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 12px;font-size:12px;color:#c8e3e8}.gcHyperMetrics strong{font-variant-numeric:tabular-nums;color:#fff}#gc49Devices{display:grid;gap:10px;padding:12px;border:1px solid #405361;border-radius:12px;background:#1b2934;margin:0 0 12px}#gc49Devices h3{margin:0;font-size:16px}#gc49Devices label{display:grid;gap:4px;font-size:13px}#gc49Devices label:has(input[type=checkbox]){display:flex;align-items:center}#gc49Devices select{max-width:100%;padding:8px;border-radius:8px;background:#263744;color:#fff;border:1px solid #405361}#gc49Devices small{color:#c7d6df;overflow-wrap:anywhere}.gcHyperActions{display:flex;flex-wrap:wrap;gap:5px}#gc49Devices button{background:#263744;color:#fff;border:1px solid #405361;border-radius:10px;margin:0}</style><link rel="stylesheet" href="pack-same-room.css?v=1"><link rel="stylesheet" href="pack-harbor.css?v=2"><link rel="stylesheet" href="pack-harbor-mode.css?v=4"><script defer src="pack-harbor-mode.js?v=1"></script><link rel="stylesheet" href="pack-unified-inbox.css?v=unified2-live">  <link rel="stylesheet" href="pack-harbor-site.css?v=3">
 
-<link rel="stylesheet" href="pack-debate.css?v=5"><link rel="stylesheet" href="pack-belmont-native.css?v=1"><link rel="stylesheet" href="pack-belmont-teams.css?v=contrast2">
-<script defer src="pack-belmont-practice.js?v=2"></script><script defer src="pack-belmont-toolkit.js?v=1"></script><script defer src="pack-belmont-teams.js?v=1"></script><script defer src="pack-belmont-native.js?v=2"></script></head>
+<link rel="stylesheet" href="pack-debate.css?v=5"><link rel="stylesheet" href="pack-belmont-native.css?v=1"><link rel="stylesheet" href="pack-belmont-teams.css?v=contrast2"><link rel="stylesheet" href="pack-belmont-layout.css?v=1">
+<link rel="stylesheet" href="pack-belmont-bracket.css?v=1"><script defer src="pack-belmont-bracket.js?v=1"></script><script defer src="pack-belmont-practice.js?v=3"></script><script defer src="pack-belmont-toolkit.js?v=1"></script><script defer src="pack-belmont-teams.js?v=1"></script><script defer src="pack-belmont-native.js?v=2"></script><script defer src="pack-belmont-layout.js?v=1"></script></head>
 <body><section id="packBoot" hidden class="packBoot" role="status" aria-live="polite" aria-label="The Pack startup"><div class="packBootInner"><div class="packBootLogo"><img src="same-room-mark.svg?v=harbor1" alt="The Pack logo"></div><p class="packBootBrand">THE PACK</p><h1 id="packBootGreeting">Welcome to The Pack</h1><p class="packBootTagline">YOUR PACK. YOUR SPACE.</p><div class="packBootTrack" aria-hidden="true"><i></i></div><p id="packBootStage">Starting up…</p><div class="packBootInfo"><div><span>RELEASE</span><strong id="packBootVersion">The Pack</strong></div><div><span>DEVICE</span><strong id="packBootDevice">Detecting…</strong></div><div><span>SOFTWARE</span><strong id="packBootSoftware">Detecting…</strong></div></div><button type="button" class="packBootSkip" onclick="document.getElementById('packBoot').hidden=true">Continue without splash</button></div></section>
 <header class="top"><a class="back" href="./">← Chats</a><span>THE PACK <span class="sep">/</span> BELMONT DEBATE</span><span class="private">Invite only</span></header>
-<main>
+<main id="bison-shell">
 <section class="intro bison-masthead" aria-labelledby="heading">
- <div class="bison-badge"><img src="belmont-bison.webp" alt="Belmont Bison" width="256" height="194"></div>
- <div><p class="eyebrow">BELMONT HIGH SCHOOL <span aria-hidden="true">·</span> <span class="bison-year">2026–27</span></p><h1 id="heading">Belmont Debate</h1>
- <p>Public Forum team room</p></div>
+ <div class="bison-banner-content">
+  <div class="bison-badge"><img src="belmont-bison.webp" alt="Belmont Bison" width="256" height="194"></div>
+  <div><p class="eyebrow">BELMONT HIGH SCHOOL</p><h1 id="heading">Belmont Debate</h1><p>Public Forum <span aria-hidden="true">·</span> <span class="bison-year">2026–27</span></p></div>
+ </div>
+ <div class="bison-banner-art" aria-hidden="true">
+  <svg viewBox="0 0 470 148" width="470" height="148" fill="none">
+   <path d="M316 0h154v148H194z" fill="#164e6e"/>
+   <path d="M439 0h31v148H316z" fill="#b21934"/>
+   <path d="M229 18h126l17 17m-143-17-23 23m119 84h53l33-33" stroke="#54b3d3" stroke-width="2" opacity=".68"/>
+   <path d="M185 38h132a12 12 0 0 1 12 12v35a12 12 0 0 1-12 12h-40l-20 16v-16h-72a12 12 0 0 1-12-12V50a12 12 0 0 1 12-12Z" fill="#0a2a42" stroke="#8bdaf1" stroke-width="2.5"/>
+   <path d="M199 58h102m-102 12h83m-83 12h52" stroke="#a4e4f4" stroke-width="3" stroke-linecap="round"/>
+   <path d="M134 64h32m-32 12h25m-25 12h14m161 23h31m-20 10h30" stroke="#f37788" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+ </div>
 </section>
 <section id="clubGate" class="card" aria-labelledby="gateTitle">
  <h2 id="gateTitle">Checking access</h2>
@@ -66,11 +77,12 @@
  <noscript>JavaScript is needed to sign in and open the room.</noscript>
 </section>
 <section id="clubRoom" hidden>
- <div class="bison-clubbar"><strong>Team space</strong><span id="belmont-coach" hidden></span></div>
+ <aside class="bison-rail"><div class="bison-clubbar"><strong>Club workspace</strong><span id="belmont-coach" hidden></span></div>
  <nav class="club-jumps bison-nav" aria-label="Belmont Debate sections">
- <a href="#team-chat" aria-current="location">Chat</a><a href="#season">Tournaments</a>
- <a href="#belmont-teams">Teams</a><a href="#practice">Timer</a><a href="#toolkit">Toolkit</a><a href="#resources">Resources</a>
- </nav>
+ <a href="#team-chat" aria-current="location"><span class="bison-nav-number" aria-hidden="true">01</span><span class="bison-nav-copy">Chat<small aria-hidden="true">Team conversation</small></span></a><a href="#season"><span class="bison-nav-number" aria-hidden="true">02</span><span class="bison-nav-copy">Tournaments<small aria-hidden="true">Schedule & bracket</small></span></a>
+ <a href="#belmont-teams"><span class="bison-nav-number" aria-hidden="true">03</span><span class="bison-nav-copy">Teams<small aria-hidden="true">Partners & contacts</small></span></a><a href="#practice"><span class="bison-nav-number" aria-hidden="true">04</span><span class="bison-nav-copy">Timer<small aria-hidden="true">Practice clock</small></span></a><a href="#toolkit"><span class="bison-nav-number" aria-hidden="true">05</span><span class="bison-nav-copy">Toolkit<small aria-hidden="true">Prep & scoring</small></span></a><a href="#resources"><span class="bison-nav-number" aria-hidden="true">06</span><span class="bison-nav-copy">Resources<small aria-hidden="true">Scouting & guides</small></span></a>
+ </nav></aside>
+ <div class="bison-workspace">
  <section class="club-pane bison-chat" id="team-chat" aria-label="Belmont team chat"><p id="roomStatus" class="tip" role="status" hidden></p><div id="notice" role="status"></div><div id="gate" hidden></div><div id="groupApp" hidden><aside hidden><div class="brand"><div class="logo"><img src="same-room-mark.svg?v=harbor1" alt="The Pack logo"></div><div><strong>The Pack</strong><small>GROUP SPACES</small></div></div><a class="navLink" href="den.html">Dashboard</a><a class="navLink" href="./">← Direct messages</a><a class="navLink" href="index.html?location=1">📍 Location sharing</a><button id="createGroup" class="primary">＋ Create group</button><input id="groupSearch" type="search" placeholder="Find a group" aria-label="Find a group"><div id="groupList"></div><footer><strong id="myName"></strong><small id="syncStatus">Connecting…</small><details class="desktopGroupSettings"><summary>Audio &amp; notifications</summary><button id="packAudioOpen">🔊 Sound &amp; read aloud</button><label class="switchRow"><span>Show sender name, profile photo and message text on this device's notifications</span><input type="checkbox" data-pack-preview></label><small>Anyone looking at your lock screen may see these details. Disappearing message text stays hidden.</small><button id="enableGroupAlerts">Enable background alerts</button><div class="pushControls"><button id="pushTest" type="button" disabled>Send test notification</button> <button id="pushDisable" type="button" disabled>Disable on this device</button><a class="adminLink" href="notifications.html">🔔 Notification Center &amp; phone backup</a><a class="adminLink" href="email.html">✉️ Email notifications &amp; replies</a><p id="pushStatus" role="status" style="font-size:13px;overflow-wrap:anywhere"></p></div></details></footer></aside><div class="belmont-chat-column"><section id="groupWelcome"><div class="logo"><img src="same-room-mark.svg?v=harbor1" alt="The Pack logo"></div><h1>Group conversations</h1><p>Create a group for your friends, family, games or community.</p><button id="welcomeCreate" class="primary">Create your first group</button></section><section id="groupChat" hidden><header><button id="groupBack" aria-label="Back" hidden>←</button><div class="groupAvatar" id="groupIcon"></div><div class="grow"><strong id="groupName">Team chat</strong><small id="groupDescription"></small></div><button id="groupMute">🔔</button><button id="groupMembers" type="button">Members</button><button id="groupSettings">⚙</button></header><div class="groupTools"><button id="gc49Voice" type="button">Group voice</button><button id="gc49Video" type="button">Group video</button><button id="gc49Join" type="button" hidden>Join group call</button><small id="gc49GroupState">Checking call…</small><button id="clubShare" type="button" hidden>Copy room link</button><small id="gc49Permission" role="alert" hidden style="flex-basis:100%;white-space:normal"></small><a id="gc49OpenDirect" href="groups.html" target="_blank" rel="noopener" hidden>Open Groups in a new tab</a><details class="belmont-chat-tools"><summary>Conversation tools</summary><div><button id="gc49TestMic" type="button">Test microphone</button><button id="gc49TestVideo" type="button">Test camera &amp; mic</button><input id="messageSearch" type="search" placeholder="Search messages…" aria-label="Search recent group messages"><button id="groupExport">Export recent chat</button><button id="bgOpen" type="button">🎨 Background</button></div></details></div><div id="pinnedBar" hidden></div><div id="groupMessages" role="log" aria-live="polite"></div><div class="genesisJumpRow"><button id="genesisJumpLatest" type="button" hidden>↓ Latest messages</button></div><div id="groupReply" hidden><span id="groupReplyText"></span><button id="cancelGroupReply">✕</button></div><div id="announcementBar" hidden>📢 Announcement mode: only the group owner can post.</div><div id="groupAttachment" class="composeBar" hidden><img id="groupAttachmentPreview" class="packPhotoPreview" alt="Image preview" hidden><span id="groupAttachmentName"></span><button id="groupClearAttachment" type="button">✕</button></div><p id="groupSendStatus" role="status" hidden></p><form id="groupSend"><input type="file" id="groupFile" accept="image/jpeg,image/png,image/webp,image/gif" hidden><button id="groupAttach" type="button" aria-label="Attach image">📎</button><button id="gifOpen" type="button" aria-label="Choose GIF">GIF</button><button id="groupEmoji" type="button" aria-label="Insert emoji">😊</button><textarea id="groupText" maxlength="4000" required placeholder="Message the group or paste an image…" aria-label="Message the group"></textarea><button id="groupSendBtn" class="primary">Send ➤</button></form></section></div></div>
 <dialog id="createDialog"><form id="createForm"><div class="dialogTop"><h2>Create group</h2><button id="cancelCreate" type="button">✕</button></div><label>Group name<input id="newGroupName" maxlength="60" required></label><label>Icon<select id="newGroupIcon"></select></label><label>Description<textarea id="newGroupDesc" maxlength="300" rows="2"></textarea></label><strong>Add members</strong><div id="newGroupPeople" class="peopleList"></div><small>Added members can read the group's existing messages. You can remove members later.</small><button id="createSubmit" class="primary">Create group</button></form></dialog>
 <dialog id="membersDialog"><div class="dialogTop"><h2>Group members</h2><button id="closeMembers">✕</button></div><div id="memberList"></div><form id="inviteForm" hidden><label>Add a member<select id="inviteSelect" required></select></label><button class="primary">Add member</button></form></dialog>
@@ -174,7 +186,7 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 </script></section>
  <section class="card club-section club-pane" id="season" hidden aria-labelledby="season-heading">
- <p class="eyebrow">2026–27 SEASON</p><h2 id="season-heading">Tournament schedule</h2>
+ <p class="eyebrow">2026–27 SEASON</p><h2 id="season-heading">Tournament bracket</h2>
  <p id="season-status" role="status">Checking the team schedule…</p><ol id="season-list" class="season-list"></ol>
  <p>Confirm arrival times, eligibility, and last-minute changes with your coach.</p>
  </section>
@@ -185,18 +197,24 @@ document.addEventListener('DOMContentLoaded',function(){
  <p>Use Pack contact requests to start a private chat. Team pairing doesn’t automatically add a contact. The roster stays inside the club.</p>
  <ul class="team-roster" id="team-directory" aria-label="Club members"></ul>
  </section>
- <section class="card club-section club-pane" id="practice" hidden aria-labelledby="practice-heading">
- <p class="eyebrow">PUBLIC FORUM · PRACTICE</p><h2 id="practice-heading">Round timer</h2>
- <p>Use your team’s 11-part format. The speeches and crossfires total 33 minutes before any prep or breaks.</p>
- <p><label for="round-phase">Round segment</label> <select id="round-phase"></select></p>
- <output id="round-clock" role="timer" aria-live="off">4:00</output><p id="round-status" role="status"></p>
- <div class="actions"><button type="button" id="round-start">Start</button><button type="button" id="round-reset">Reset</button><button type="button" id="round-next">Next segment</button></div>
+ <section class="card club-section club-pane" id="practice" aria-labelledby="practice-heading" hidden>
+ <header class="workbench-heading"><div><p class="eyebrow">PUBLIC FORUM PRACTICE</p><h2 id="practice-heading">Round timer</h2></div><span class="bison-chip">11 segments · 33 min</span></header>
+ <div class="round-deck">
+  <div class="round-stage">
+   <div class="round-stage-top"><label for="round-phase">Round segment</label><select id="round-phase"></select></div>
+   <div class="round-clock-area"><p class="eyebrow" id="round-counter">SEGMENT 01 / 11</p><output id="round-clock" role="timer" aria-live="off">4:00</output><p id="round-status" role="status"></p></div>
+   <progress id="round-meter" aria-label="Time elapsed in this segment" value="0" max="240"></progress>
+   <div class="actions round-controls"><button type="button" id="round-start">Start</button><button type="button" id="round-reset">Reset</button><button type="button" id="round-next">Next segment</button></div>
+  </div>
+  <section class="round-lineup" aria-labelledby="lineup-title"><h3 id="lineup-title">Round order</h3><p>Choose a segment to set its clock.</p><ol id="round-lineup-list"></ol></section>
+ </div>
+ <p class="round-footnote">Total time is for speeches and crossfires. Confirm prep time and breaks with the judge.</p>
  </section>
 <section class="card club-section toolkit club-pane" id="toolkit" hidden aria-labelledby="toolkit-title">
  <p class="eyebrow">BISON DEBATE · TEAM TOOLKIT</p><h2 id="toolkit-title">Get ready for your round</h2>
- <p>Open just what you need. Notes, checkmarks and scores stay on this page until you download or print them. They aren’t saved by The Pack or shared with teammates.</p>
- <details class="kit-card">
-  <summary><strong>Tournament day checklist</strong><span>Before you leave, at check-in, and after the round</span></summary>
+ <p>Choose a tool to work on one thing at a time. Download or print your work before leaving; notes aren’t saved to The Pack.</p>
+ <div class="bison-tool-picker" data-bison-picker aria-label="Choose a Toolkit tool"><button type="button" data-bison-tool="kit-checklist-panel" aria-controls="kit-checklist-panel" aria-pressed="true">Checklist</button><button type="button" data-bison-tool="kit-case-panel" aria-controls="kit-case-panel" aria-pressed="false">Case builder</button><button type="button" data-bison-tool="kit-flow-panel" aria-controls="kit-flow-panel" aria-pressed="false">Round flow</button><button type="button" data-bison-tool="kit-ballot" aria-controls="kit-ballot" aria-pressed="false">Scorecard</button></div><section class="kit-card bison-tool-pane" id="kit-checklist-panel" aria-labelledby="kit-checklist-panel-heading">
+<header class="bison-tool-heading"><h3 id="kit-checklist-panel-heading">Tournament day checklist</h3><p>Before you leave, at check-in, and after the round</p></header>
   <div class="kit-columns">
    <section><h3>Before you leave</h3>
     <label class="kit-check"><input type="checkbox"> Confirm arrival time, venue, entry and transportation with your coach.</label>
@@ -209,9 +227,9 @@ document.addEventListener('DOMContentLoaded',function(){
     <label class="kit-check"><input type="checkbox"> Afterward, review the ballot with your partner and pick one fix to practice.</label>
    </section>
   </div>
- </details>
- <details class="kit-card">
-  <summary><strong>Case and evidence builder</strong><span>Prepare both sides and keep sources easy to find</span></summary>
+ </section>
+ <section class="kit-card bison-tool-pane" id="kit-case-panel" aria-labelledby="kit-case-panel-heading" hidden>
+<header class="bison-tool-heading"><h3 id="kit-case-panel-heading">Case and evidence builder</h3><p>Prepare both sides and keep sources easy to find</p></header>
   <div class="kit-columns">
    <label>Resolution<input type="text" id="kit-topic" maxlength="350" placeholder="Paste the exact resolution"></label>
    <label>Side<select id="kit-side"><option value="">Choose a side</option><option>Pro</option><option>Con</option></select></label>
@@ -221,9 +239,9 @@ document.addEventListener('DOMContentLoaded',function(){
    <label>Weighing<textarea id="kit-weigh" rows="4" maxlength="4000" placeholder="Which impact is bigger, more likely, or sooner? Explain why that difference matters in this round."></textarea></label>
   </div>
   <p>Keep one clear claim per card. Check that your quotation supports the claim in context, and keep the original citation available.</p>
- </details>
- <details class="kit-card">
-  <summary><strong>Round flow and crossfire</strong><span>Track what was said, answered, and left standing</span></summary>
+ </section>
+ <section class="kit-card bison-tool-pane" id="kit-flow-panel" aria-labelledby="kit-flow-panel-heading" hidden>
+<header class="bison-tool-heading"><h3 id="kit-flow-panel-heading">Round flow and crossfire</h3><p>Track what was said, answered, and left standing</p></header>
   <div class="kit-columns">
    <label>Their claim and warrant<textarea id="kit-theirs" rows="4" maxlength="4000" placeholder="Write down their main claim and why they say it’s true."></textarea></label>
    <label>Our response and their reply<textarea id="kit-response" rows="4" maxlength="4000" placeholder="Which part did we dispute? Did they answer it?"></textarea></label>
@@ -231,9 +249,9 @@ document.addEventListener('DOMContentLoaded',function(){
    <label>Summary and final focus<textarea id="kit-focus" rows="4" maxlength="4000" placeholder="Pick the one or two issues that decide the round. Carry them from summary to final focus."></textarea></label>
   </div>
   <div class="kit-columns kit-role"><p><strong>Speaker 1:</strong> Make the case clear, then narrow the round in summary.</p><p><strong>Speaker 2:</strong> Answer their strongest case in rebuttal, then explain why your side wins in final focus.</p></div>
- </details>
- <details class="kit-card" id="kit-ballot">
-  <summary><strong>Practice judge scorecard</strong><span>Score the round, write feedback, or print a blank copy</span></summary>
+ </section>
+ <section class="kit-card bison-tool-pane" id="kit-ballot" aria-labelledby="kit-ballot-heading" hidden>
+<header class="bison-tool-heading"><h3 id="kit-ballot-heading">Practice judge scorecard</h3><p>Score the round, write feedback, or print a blank copy</p></header>
   <div id="kit-print">
    <h3>Belmont Debate · Practice scorecard</h3>
    <p>Unofficial practice rubric. Score each area from 0 to 5. Use the official tournament ballot at competition.</p>
@@ -249,19 +267,15 @@ document.addEventListener('DOMContentLoaded',function(){
    <label>One improvement for next time<textarea id="kit-improve" rows="3" maxlength="4000" placeholder="What is one specific thing to practice before the next round?"></textarea></label>
   </div>
   <div class="actions"><button id="kit-print-button" type="button">Print blank scorecard</button></div>
- </details>
+ </section>
  <div class="kit-actions actions"><button type="button" id="kit-download">Download my notes</button><button type="button" id="kit-clear">Clear this page’s notes</button></div>
  <p id="kit-status" role="status"></p>
 </section>
-<section class="card prep club-section club-pane" id="resources" aria-labelledby="bison-resources-heading" hidden>
-  <h2 id="bison-resources-heading">Practice and tournament resources</h2>
-  <div class="resourceGrid">
+<section class="card prep club-section club-pane" id="resources" aria-labelledby="bison-resources-heading" hidden><header class="workbench-heading"><div><p class="eyebrow">BELMONT DEBATE</p><h2 id="bison-resources-heading">Resources</h2></div><button type="button" id="resources-full" aria-pressed="false">Read full guide</button></header><p>Open a short guide, or read the complete guide in one view.</p><div class="bison-tool-picker" data-bison-picker aria-label="Resource sections"><button type="button" data-bison-tool="resource-start" aria-controls="resource-start" aria-pressed="true">Quick start</button><button type="button" data-bison-tool="scout-guide" aria-controls="scout-guide" aria-pressed="false">Matchup prep</button><button type="button" data-bison-tool="resource-schools" aria-controls="resource-schools" aria-pressed="false">Schools</button><button type="button" data-bison-tool="resource-topics" aria-controls="resource-topics" aria-pressed="false">Topics</button><button type="button" data-bison-tool="resource-review" aria-controls="resource-review" aria-pressed="false">Team roles & review</button></div><section class="bison-resource-pane" id="resource-start" aria-labelledby="resource-start-heading"><h3 id="resource-start-heading">Practice and tournament basics</h3><div class="resourceGrid">
    <section><h3>Run a practice round</h3><p>Pick a resolution, prep both sides, and let two teammates try a short round. Have a third note the strongest argument on each side.</p></section>
    <section><h3>Build an argument</h3><p>Write your claim, explain why it holds, attach evidence you can cite, then say why it matters. Save likely rebuttals for practice.</p></section>
    <section><h3>Before a tournament</h3><p>Ask your coach which format, rules and schedule apply. Check the tournament listing before relying on a time or rule in chat.</p><a href="https://www.tabroom.com/" target="_blank" rel="noopener noreferrer">Open Tabroom ↗</a><br><a href="https://www.speechanddebate.org/" target="_blank" rel="noopener noreferrer">National Speech &amp; Debate Association ↗</a></section>
-  </div><section class="card club-section" id="scout-guide" aria-labelledby="scout-title">
-<p class="eyebrow">BELMONT DEBATE · MATCHUP PREP</p><h2 id="scout-title">Scout the argument, not the school</h2>
-<p><strong>Local schools to prepare for:</strong> Stivers School for the Arts, Meadowdale Career Technology Center, Paul Laurence Dunbar High School, Thurgood Marshall High School, and David H. Ponitz Career Technology Center. We don’t have verified current pairings or team tendencies. Confirm opponents with your coach and the official postings.</p>
+  </div></section><section class="bison-resource-pane" id="scout-guide" aria-labelledby="scout-guide-heading" hidden><h3 id="scout-guide-heading">Scout the argument, not the school</h3><p><strong>Local schools to prepare for:</strong> Stivers School for the Arts, Meadowdale Career Technology Center, Paul Laurence Dunbar High School, Thurgood Marshall High School, and David H. Ponitz Career Technology Center. We don’t have verified current pairings or team tendencies. Confirm opponents with your coach and the official postings.</p>
 <h3>Draw a practice scenario</h3><p>Pick one at random, whichever school you’re preparing for. These are drills, not claims about a school’s style.</p>
 <div class="resourceGrid">
 <section><h4>Make the ballot easy</h4><p>Give a two-minute final focus to someone who missed the round. Ask them to repeat your one reason to vote Belmont. If they can’t, put it first, cut a weaker point and try again.</p><p><strong>Try:</strong> “Even if they prove X, our impact matters more because Y.” Explain why Y is true.</p></section>
@@ -270,18 +284,46 @@ document.addEventListener('DOMContentLoaded',function(){
 <section><h4>Stay clear under crossfire pressure</h4><p>Answer in one sentence first, then give one reason. If a question assumes something you don’t accept, name the assumption and answer the fair version.</p><p><strong>Ask:</strong> “What fact would have to be true for your conclusion to follow?”</p></section>
 <section><h4>Answer one strong argument</h4><p>Have a partner defend one point through the round. Challenge the link between the claim and impact. Then compare the likelihood, size, or timing of each side’s impact.</p><p><strong>Try:</strong> “Their harm is possible. Our evidence shows why ours is more likely.”</p></section>
 </div>
-<h3>Work as a two-person team</h3><p><strong>Speaker 1:</strong> Own the opening and narrow the round in summary. <strong>Speaker 2:</strong> Own rebuttal and carry those same issues into final focus. Swap in practice. Between speeches, pass a short note: <em>their best point → our answer → why ours matters more.</em></p>
-<h3>Rounds 1–2 topic lab</h3>
+</section><section class="bison-resource-pane" id="resource-schools" aria-labelledby="resource-schools-heading" hidden>
+ <h3 id="resource-schools-heading">Research by school</h3>
+ <p>School facts are not scouting reports. I found no verified public high-school Public Forum results or current pairings for these five. The drills below are Belmont practice ideas, not predictions about opponents. Check the <a href="https://www.tabroom.com/index/circuit/calendar.mhtml?circuit_id=279" target="_blank" rel="noopener noreferrer">league calendar</a> and the coach for official pairings.</p>
+ <details name="bison-school" class="school-dossier"><summary>Stivers School for the Arts</summary>
+  <p><strong>Verified:</strong> Its high-school theatre magnet includes improvisation, vocal interpretation and stagecraft. That describes the program, not its debaters. Don’t confuse Stivers middle-school entries with high-school results.</p>
+  <p><strong>Belmont drill · replay the ballot:</strong> Speaker 1 gives a two-minute summary with one voting issue. Speaker 2 uses the same issue in final focus and compares both sides’ evidence. A listener writes one sentence explaining the decision. If it isn’t the issue you picked, rehearse again.</p>
+  <a href="https://dps.k12.oh.us/wp-content/uploads/2025/03/Theatre-High-School-Audition-Prep-25.pdf" target="_blank" rel="noopener noreferrer">DPS theatre program guide</a>
+ </details>
+ <details name="bison-school" class="school-dossier"><summary>Meadowdale Career Technology Center</summary>
+  <p><strong>Verified:</strong> DPS lists career-tech pathways including game design and robotics. Sinclair also lists Meadowdale in its Educational Talent Search program. Neither source establishes an opponent’s debate style.</p>
+  <p><strong>Belmont drill · test the mechanism:</strong> Speaker 1 turns a claim into three links: proposal, behavior, outcome. Speaker 2 checks which link the source actually measured and rehearses a 20-second answer to the weakest one.</p>
+  <a href="https://dps.k12.oh.us/wp-content/uploads/2024/07/CTE-Overview-2023.pdf#page=1" target="_blank" rel="noopener noreferrer">DPS career-tech guide</a> · <a href="https://www.sinclair.edu/academics/educational-talent-search/" target="_blank" rel="noopener noreferrer">Sinclair Educational Talent Search</a>
+ </details>
+ <details name="bison-school" class="school-dossier"><summary>Paul Laurence Dunbar High School</summary>
+  <p><strong>Verified:</strong> Sinclair lists Dunbar in the College Credit Plus school directory and Educational Talent Search. These programs aren’t evidence of tournament performance.</p>
+  <p><strong>Belmont drill · compare evidence:</strong> Speaker 1 records each source’s year, population and finding. Speaker 2 explains which study fits the resolution better and why. Both speakers use the same one-sentence comparison.</p>
+  <a href="https://www.sinclair.edu/academics/ccp/contacts/" target="_blank" rel="noopener noreferrer">Sinclair school directory</a> · <a href="https://www.sinclair.edu/academics/educational-talent-search/" target="_blank" rel="noopener noreferrer">Sinclair Educational Talent Search</a>
+ </details>
+ <details name="bison-school" class="school-dossier"><summary>Thurgood Marshall High School</summary>
+  <p><strong>Verified:</strong> The Ohio STEM Learning Network describes inquiry and problem-based instruction in its grades 9–12 program. This is school context, not a scouting claim about its debaters.</p>
+  <p><strong>Belmont drill · precise crossfire:</strong> Speaker 1 asks one short, neutral question at a time. Speaker 2 writes down the exact answer and works it accurately into rebuttal. Switch roles and repeat.</p>
+  <a href="https://osln.org/schools/thurgood-marshall-high-school/" target="_blank" rel="noopener noreferrer">Ohio STEM Learning Network</a>
+ </details>
+ <details name="bison-school" class="school-dossier"><summary>David H. Ponitz Career Technology Center</summary>
+  <p><strong>Verified:</strong> NCES lists Ponitz under that official school name. DPS documents applied programs including automotive technology and allied health. None of this tells us what the debate team will run.</p>
+  <p><strong>Belmont drill · feasibility and tradeoffs:</strong> Speaker 1 draws a short rollout timeline: who acts, who pays, and when. Speaker 2 picks one realistic barrier and explains which side’s impact is more likely despite it.</p>
+  <a href="https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=390438400823" target="_blank" rel="noopener noreferrer">NCES school profile</a> · <a href="https://dps.k12.oh.us/wp-content/uploads/2024/07/CTE-Overview-2023.pdf#page=2" target="_blank" rel="noopener noreferrer">DPS career-tech guide</a>
+ </details>
+ <p><strong>After an actual round:</strong> Record the division, resolution, side, strongest opposing argument, and the reason the judge gave. Keep those observations separate from guesses; you don’t need personal student details.</p>
+</section>
+<section class="bison-resource-pane" id="resource-topics" aria-labelledby="resource-topics-heading" hidden><h3 id="resource-topics-heading">Resolution practice</h3><h3>Rounds 1–2 topic lab</h3>
 <div class="resourceGrid">
 <section><h4>Junior · equal treatment</h4><p>Agree what “upheld” means and what period you’re debating. Pro can build a dated case that changes expanded equal treatment. Con can test where those promises were not carried out.</p><p><strong>Ask:</strong> “Does this show progress toward the principle, or that the principle was actually upheld?”</p></section>
 <section><h4>Senior · officials blocking people on social media</h4><p>Pro: show an official using government authority who blocked a critic from a public discussion. Con: distinguish a personal account or post. <em>Lindke v. Freed</em> addresses when a block counts as government action; that does not make every block unconstitutional.</p><p><strong>Ask:</strong> “Which post was official, what gave the official authority, and why was the person blocked?”</p></section>
 </div>
 <details><summary>Later-round practice</summary><p><strong>Round 3 and semifinals:</strong> Juniors can compare how slavery shaped labor, trade, and governing institutions across two colonies. Seniors can test the benefits of paid work experience against transportation, scheduling, and access barriers. Identify who would pay for enough placements.</p><p><strong>Finals:</strong> Juniors can compare one technology’s pace with the ability to use it responsibly. Seniors can test what a data center moratorium covers, how long it lasts, and whether targeted permits could address environmental and infrastructure concerns without a full pause.</p><p>Check Tournaments for the exact resolutions.</p></details>
+</section><section class="bison-resource-pane" id="resource-review" aria-labelledby="resource-review-heading" hidden><h3 id="resource-review-heading">Working as a pair</h3><h3>Work as a two-person team</h3><p><strong>Speaker 1:</strong> Own the opening and narrow the round in summary. <strong>Speaker 2:</strong> Own rebuttal and carry those same issues into final focus. Swap in practice. Between speeches, pass a short note: <em>their best point → our answer → why ours matters more.</em></p>
 <h3>After a real round</h3><p>Record the resolution and side, the strongest opposing claim and source, your response, what the ballot said mattered, and one drill for next time. Keep observations and predictions separate. Record arguments, not personal student details.</p>
-<p><a href="https://dps.k12.oh.us/wp-content/uploads/2025/08/2025rtaguidetoride.pdf#page=5" target="_blank" rel="noopener noreferrer">DPS school list</a> · <a href="https://www.tabroom.com/index/tourn/main.mhtml?site_id=5675&amp;tourn_id=41644" target="_blank" rel="noopener noreferrer">Official DUZD tournament listing</a> · <a href="https://www.supremecourt.gov/opinions/23pdf/22-611_ap6c.pdf" target="_blank" rel="noopener noreferrer">Supreme Court opinion</a></p>
-</section>
-
- </section>
+</section><footer class="resource-sources" aria-label="Reference links"><p><a href="https://dps.k12.oh.us/wp-content/uploads/2025/08/2025rtaguidetoride.pdf#page=5" target="_blank" rel="noopener noreferrer">DPS school list</a> · <a href="https://www.tabroom.com/index/tourn/main.mhtml?site_id=5675&amp;tourn_id=41644" target="_blank" rel="noopener noreferrer">Official DUZD tournament listing</a> · <a href="https://www.supremecourt.gov/opinions/23pdf/22-611_ap6c.pdf" target="_blank" rel="noopener noreferrer">Supreme Court opinion</a></p></footer></section>
+</div>
 </section>
 </main>
 </body></html>

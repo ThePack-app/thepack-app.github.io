@@ -1,0 +1,33 @@
+#season-list.belmont-bracket{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;list-style:none;padding:0;margin:14px 0 18px;--bb-line:var(--bisonTeal,var(--accent));--bb-gap:28px}
+#season-list.belmont-bracket :is(h3,h4,h5){color:var(--ink);margin:0;line-height:1.25}
+#season-list.belmont-bracket h3{font-size:1.15rem}#season-list.belmont-bracket :is(h4,h5){font-size:1rem}
+#season-list.belmont-bracket>.bb-section{min-width:0;padding:clamp(10px,2vw,18px);background:var(--bg);border:1px solid var(--edge);border-radius:13px;color:var(--ink);overflow-wrap:anywhere}
+#season-list.belmont-bracket .bb-muted{color:var(--muted);font-size:.91rem;margin:.35em 0}
+#season-list.belmont-bracket :is(.bb-qualifiers,.bb-matches,.bb-sides){list-style:none;margin:0;padding:0;min-width:0}
+#season-list.belmont-bracket .bb-qualifiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+#season-list.belmont-bracket :is(.bb-round,.bb-match){min-width:0;padding:10px 12px;border:1px solid var(--edge);border-radius:10px;background:var(--panel)}
+#season-list.belmont-bracket .bb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--bb-gap);margin-top:14px}
+#season-list.belmont-bracket .bb-column{min-width:0;display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:8px}
+#season-list.belmont-bracket .bb-matches{display:grid;gap:12px;align-self:stretch}
+#season-list.belmont-bracket .bb-semis .bb-matches{grid-template-rows:repeat(2,1fr)}
+#season-list.belmont-bracket .bb-finals .bb-matches{align-items:center}
+#season-list.belmont-bracket .bb-match{display:grid;gap:8px;position:relative}
+#season-list.belmont-bracket .bb-sides{display:grid;gap:4px}
+#season-list.belmont-bracket .bb-sides>li{border:0;background:var(--bisonPaper);padding:7px 9px;border-radius:5px;color:var(--ink)}
+#season-list.belmont-bracket .bb-topics{margin-top:6px;color:var(--ink)}
+#season-list.belmont-bracket .bb-topics summary{color:var(--bisonTeal,var(--accent));cursor:pointer;font-weight:650;padding-block:4px}
+#season-list.belmont-bracket .bb-topics p{color:var(--muted)}
+#season-list.belmont-bracket .bb-schedule-line+.bb-schedule-line{margin-top:.65rem;padding-top:.45rem;border-top:1px solid var(--edge)}
+#season-list.belmont-bracket .bb-feeder::after,#season-list.belmont-bracket .bb-title-match::before{content:'';position:absolute;pointer-events:none}
+#season-list.belmont-bracket .bb-feeder::after{inset-inline-start:100%;width:calc(var(--bb-gap)/2);height:calc(50% + 7px);border-inline-end:2px solid var(--bb-line);box-sizing:border-box}
+#season-list.belmont-bracket .bb-feeder:first-child::after{top:50%;border-top:2px solid var(--bb-line)}
+#season-list.belmont-bracket .bb-feeder:last-child::after{bottom:50%;border-bottom:2px solid var(--bb-line)}
+#season-list.belmont-bracket .bb-title-match::before{top:50%;inset-inline-end:100%;width:calc(var(--bb-gap)/2 + 2px);border-top:2px solid var(--bb-line)}
+@supports not (grid-template-rows:subgrid){#season-list.belmont-bracket .bb-column{grid-row:auto;grid-template-rows:auto auto 1fr}}
+@media(max-width:620px){
+ #season-list.belmont-bracket :is(.bb-qualifiers,.bb-grid){grid-template-columns:minmax(0,1fr)}
+ #season-list.belmont-bracket .bb-column{grid-row:auto;grid-template-rows:auto;row-gap:6px}
+ #season-list.belmont-bracket .bb-finals{margin-top:18px;padding-top:13px;border-top:2px solid var(--bb-line);position:relative}
+ #season-list.belmont-bracket .bb-finals::before{content:'';height:18px;position:absolute;inset-inline-start:50%;top:-20px;border-inline-start:2px solid var(--bb-line)}
+ #season-list.belmont-bracket .bb-feeder::after,#season-list.belmont-bracket .bb-title-match::before{display:none}
+}

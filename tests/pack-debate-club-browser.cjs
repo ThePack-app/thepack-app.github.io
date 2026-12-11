@@ -42,7 +42,7 @@ window.supabase={createClient:()=>({
    if(args.p_action==='contact')contact='outgoing';
    return result({ok:true,members:[{id:other,display_name:'Allowed teammate',can_pair:true,contact}],pair:team});
   }
-  if(name==='pack_belmont_debate_schedule')return result([{label:'Fixture tournament',when:'Tomorrow',where:'Fixture',junior:'Topic',senior:'Topic',coach:'Fixture'}]);
+  if(name==='pack_belmont_debate_schedule')return result([{label:'Round 1',when:'Fixture qualifier',where:'Fixture',junior:'Topic',senior:'Topic',coach:'Fixture'},{label:'Round 3 and semifinals',when:'Fixture semifinals',where:'Fixture',junior:'One',senior:'Two'},{label:'Finals',when:'Fixture final',where:'Fixture',junior:'Three',senior:'Four'},{label:'Fixture tournament',when:'Tomorrow',where:'Fixture',junior:'Topic',senior:'Topic'}]);
   return result([]);
  }
 })};
@@ -88,6 +88,10 @@ const server=http.createServer((req,res)=>{
   if(process.env.BELMONT_NATIVE_SCREENSHOT)await page.screenshot({path:'native-'+width+'.png'});
   await page.getByRole('link',{name:'Tournaments'}).click();
   await page.getByText('Fixture tournament').waitFor();
+  await page.locator('.bb-semis').getByText('Seed #4',{exact:true}).waitFor();
+  await page.locator('.bb-finals').getByText('Winner of Semifinal B',{exact:true}).waitFor();
+  assert.equal(await page.getByText('Fixture semifinals',{exact:false}).count(),2);
+  if(process.env.BELMONT_LAYOUT_SCREENSHOT)await page.screenshot({path:'bracket-'+width+'.png'});
   assert.equal(await page.locator('#groupChat').isVisible(),false);
   await page.getByRole('link',{name:'Teams',exact:true}).click();
   await page.getByRole('button',{name:'Request partner'}).click();
@@ -100,9 +104,23 @@ const server=http.createServer((req,res)=>{
   await page.getByRole('heading',{name:'Your team of two'}).waitFor();
   await page.getByRole('button',{name:'Send contact request'}).first().click();
   await page.getByText('Contact request pending').first().waitFor();
-  await page.getByRole('link',{name:'Resources',exact:true}).click();await page.getByText('Scout the argument, not the school').waitFor();
+  await page.getByRole('link',{name:'Resources',exact:true}).click();
+  assert.equal(await page.locator('.bison-resource-pane:visible').count(),1);
+  await page.getByRole('button',{name:'Matchup prep',exact:true}).click();
+  await page.getByText('Scout the argument, not the school').waitFor();
+  await page.getByRole('button',{name:'Schools',exact:true}).click();await page.getByText('Stivers School for the Arts',{exact:true}).click();await page.getByText('DPS theatre program guide',{exact:true}).waitFor();
+  assert.equal(await page.locator('.bison-resource-pane:visible').count(),1);
+  await page.getByRole('button',{name:'Read full guide',exact:true}).click();assert.equal(await page.locator('.bison-resource-pane:visible').count(),5);
+  await page.getByRole('button',{name:'Show one section',exact:true}).click();assert.equal(await page.locator('.bison-resource-pane:visible').count(),1);
   await page.getByRole('link',{name:'Timer',exact:true}).click();await page.locator('#round-clock').waitFor();
-  await page.getByRole('link',{name:'Toolkit',exact:true}).click();await page.getByText('Practice judge scorecard').click();
+  assert.equal(await page.locator('#round-lineup-list button').count(),11);
+  assert.equal(await page.locator('#practice .workbench-heading').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
+  if(process.env.BELMONT_LAYOUT_SCREENSHOT)await page.screenshot({path:'timer-'+width+'.png'});
+  await page.getByRole('button',{name:/First crossfire/}).click();assert.equal(await page.locator('#round-clock').innerText(),'3:00');
+  await page.locator('#round-start').click();await page.getByRole('button',{name:'Pause',exact:true}).waitFor();
+  await page.locator('#round-start').click();await page.getByRole('button',{name:'Resume',exact:true}).waitFor();
+  await page.locator('#round-next').click();assert.equal(await page.locator('#round-clock').innerText(),'4:00');
+  await page.getByRole('link',{name:'Toolkit',exact:true}).click();await page.getByRole('button',{name:'Scorecard',exact:true}).click();await page.getByText('Practice judge scorecard',{exact:true}).waitFor();assert.equal(await page.locator('.bison-tool-pane:visible').count(),1);
   const tracks=await page.locator('.kit-scores').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(/ +/).length);
   assert.equal(tracks,width>900?5:2);
   await page.getByRole('link',{name:'Chat',exact:true}).click();await page.getByText('Hello from native chat',{exact:true}).waitFor();

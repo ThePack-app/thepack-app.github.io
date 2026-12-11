@@ -22,7 +22,7 @@ start.onclick=()=>{
  if(!left)set(index);
  deadline=performance.now()+left;interval=setInterval(tick,150);start.textContent='Pause';note.textContent='';tick();
 };
-function clearSeason(){request++;$('belmont-coach').hidden=true;$('belmont-coach').textContent='';$('season-list').replaceChildren();$('season-status').textContent='Checking the team schedule…';set(0);}
+function clearSeason(){request++;window.PackBelmontBracket?.clear();$('belmont-coach').hidden=true;$('belmont-coach').textContent='';$('season-list').replaceChildren();$('season-status').textContent='Checking the team schedule…';set(0);}
 function element(tag,text){const n=document.createElement(tag);n.textContent=text;return n}
 async function loadSeason(db,account){
  const token=++request, status=$('season-status'),list=$('season-list');
@@ -34,7 +34,8 @@ async function loadSeason(db,account){
   if(!Array.isArray(r.data)||!r.data.length){status.textContent='No tournament dates are available for this account.';return;}
   const coach=r.data[0]?.coach;
   if(typeof coach==='string'&&coach.trim()){$('belmont-coach').textContent='Coach '+coach.trim().slice(0,80);$('belmont-coach').hidden=false;}
-  for(const row of r.data){
+  if(window.PackBelmontBracket)window.PackBelmontBracket.render(r.data);
+  else for(const row of r.data){
    const card=document.createElement('li');
    card.append(element('strong',row.label),element('p',row.when+' ET · '+row.where));
    if(row.note)card.append(element('p',row.note));
