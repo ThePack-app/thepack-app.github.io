@@ -1,0 +1,35 @@
+/* The actual group composer, message list and controls inherit Belmont's palette. */
+html[data-belmont-native]{background:var(--bg);color:var(--ink)}
+html[data-belmont-native] body{background:var(--bg);color:var(--ink);min-height:100vh;height:auto;overflow:auto}
+html[data-belmont-native] .bison-chat{padding:0;min-width:0;overflow:clip;isolation:isolate}
+html[data-belmont-native] #groupApp:not([hidden]){display:block;height:auto;width:100%;min-width:0;overflow:visible}
+html[data-belmont-native] #groupApp>aside,html[data-belmont-native] #groupWelcome{display:none!important}
+html[data-belmont-native] .belmont-chat-column{display:block;width:100%;min-width:0}
+html[data-belmont-native] #groupChat:not([hidden]){display:flex;height:clamp(440px,65vh,700px);min-height:0;width:100%;background:var(--panel);color:var(--ink)}
+html[data-belmont-native] #groupChat>header{position:relative;top:auto;display:flex;align-items:center;justify-content:flex-start;gap:7px;flex-wrap:wrap;padding:10px 13px;background:var(--panel);color:var(--ink);border-bottom:1px solid var(--edge)}
+html[data-belmont-native] #groupChat>header .grow{flex:1 1 90px;min-width:0}
+html[data-belmont-native] #groupName{display:block;font-size:1.06rem}
+html[data-belmont-native] #groupDescription{display:block;color:var(--muted)}
+html[data-belmont-native] #groupIcon{font-size:0;background:#fff url(belmont-bison.webp) center/90% auto no-repeat;border-color:var(--edge);width:42px;height:42px}
+html[data-belmont-native] #groupChat .groupTools{flex-wrap:wrap;background:var(--bisonPaper);border-color:var(--edge);padding:6px 12px}
+html[data-belmont-native] #groupChat button:not(.messageAction){background:var(--panel);color:var(--bisonTeal);border-color:var(--edge);font-size:.85rem;min-height:35px;padding:5px 9px}
+html[data-belmont-native] #groupChat #groupSendBtn{background:var(--accent);color:var(--on);border-color:var(--accent);min-height:42px}
+html[data-belmont-native] .belmont-chat-tools{flex-basis:100%;font-size:.84rem}
+html[data-belmont-native] .belmont-chat-tools summary{color:var(--bisonTeal);cursor:pointer;padding:4px 0}
+html[data-belmont-native] .belmont-chat-tools div{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:4px}
+html[data-belmont-native] #groupMessages{min-height:0;background-color:var(--bg);color:var(--ink);padding-inline:clamp(10px,2vw,24px)}
+html[data-belmont-native] #groupMessages .empty,html[data-belmont-native] #groupChat :is(small,.groupDate){color:var(--muted)}
+html[data-belmont-native] #groupMessages .bubble{background:var(--panel);color:var(--ink);border:1px solid var(--edge)}
+html[data-belmont-native] #groupMessages .mine .bubble{background:var(--bisonPaper);color:var(--ink)}
+html[data-belmont-native] #groupSend,html[data-belmont-native] :is(#groupReply,#pinnedBar,#announcementBar){background:var(--panel);color:var(--ink);border-color:var(--edge)}
+html[data-belmont-native] #groupText,html[data-belmont-native] #messageSearch{background:var(--bg);color:var(--ink);border-color:var(--edge)}
+html[data-belmont-native] #groupText::placeholder,html[data-belmont-native] #messageSearch::placeholder{color:var(--muted);opacity:1}
+html[data-belmont-native] dialog{background:var(--panel);color:var(--ink);border:1px solid var(--edge)}
+html[data-belmont-native] dialog :is(input,textarea,select){background:var(--bg);color:var(--ink);border-color:var(--edge)}
+html[data-belmont-native] #roomStatus:not([hidden]){padding:4px 12px}
+@media(max-width:520px){html[data-belmont-native] #groupChat:not([hidden]){height:clamp(440px,66svh,700px)}html[data-belmont-native] #groupChat>header{padding:7px}html[data-belmont-native] #groupIcon{width:34px;height:34px}html[data-belmont-native] #groupChat>header button{min-height:40px}}
+
+html[data-belmont-native] body #groupChat #groupMessages:is(:not([data-wallpaper]),[data-wallpaper=default]){background:var(--bg)!important;color:var(--ink)}
+html[data-belmont-native] #groupMessages .stamp{color:var(--muted)}
+html[data-belmont-native] #groupMessages .messageActions button{font-size:.76rem;min-height:30px;padding:3px 7px}
+html[data-belmont-native] #groupChat #groupSend textarea{min-height:44px;max-height:100px;resize:vertical}
