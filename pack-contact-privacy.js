@@ -3,7 +3,8 @@ const PackContactPrivacy=window.PackContactPrivacy=(()=>{
   const absent=e=>e?.code==='PGRST202'||e?.code==='42883';
   const dialog=()=>document.getElementById('ngContactDialog');
   let selection=null;
-  const rpc=(name,args)=>db.rpc(name,args);
+  // PostgREST builders have then(), but not catch(). Normalize them for UI error handling.
+  const rpc=async (name,args)=>db.rpc(name,args);
 
   async function overlayPresence(profiles){
     if(!profiles.length)return profiles;
