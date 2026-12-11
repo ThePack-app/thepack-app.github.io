@@ -58,3 +58,6 @@ html[data-harbor-tone=dark]{--bg:#0d2232;--panel:#153348;--ink:#f6fbff;--muted:#
 .bison-chat .tip summary{cursor:pointer;color:var(--accent);font-weight:650}.bison-chat .tip p{margin-top:4px}
 #clubShare{background:var(--panel);color:var(--accent)}
 @media(max-width:475px){.bison-nav{gap:2px;padding:4px}.bison-nav a{font-size:clamp(.68rem,2.8vw,.83rem)}.bison-chat .frame iframe{height:clamp(390px,65svh,680px)}}
+
+.bison-year{white-space:nowrap}
+@media(max-width:365px){.bison-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.bison-nav a{font-size:.78rem}}
