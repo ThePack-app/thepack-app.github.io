@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-harbor-site="page" data-pack-skin>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173740">
+<title>Debate Club · The Pack</title>
+<link rel="icon" href="same-room-mark.svg">
+<link rel="stylesheet" href="pack-debate.css?v=1">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script defer src="config.js?v=dualsupport2"></script>
+<script defer src="pack-harbor-mode.js?v=1"></script>
+<script defer src="pack-debate-club.js?v=1"></script>
+</head>
+<body>
+<header class="top"><a class="back" href="./">← Chats</a><span>THE PACK <span class="sep">/</span> DEBATE CLUB</span><span class="private">Invite only</span></header>
+<main>
+<section class="intro" aria-labelledby="heading">
+ <p class="eyebrow">TEAM SPACE</p>
+ <h1 id="heading">Debate Club</h1>
+ <p>Talk with the team, prep your next round, and keep tournament plans in one place.</p>
+</section>
+<section id="clubGate" class="card" aria-labelledby="gateTitle">
+ <h2 id="gateTitle">Checking access</h2>
+ <p id="gateText" role="status">Checking your Pack account…</p>
+ <div class="actions">
+  <a id="signIn" class="button" href="./?open-debate=1" hidden>Sign in to The Pack</a>
+  <button id="clubCreate" type="button" hidden>Create debate room</button>
+  <button id="clubRetry" type="button" hidden>Check again</button>
+ </div>
+ <noscript>JavaScript is needed to sign in and open the room.</noscript>
+</section>
+<section id="clubRoom" hidden>
+ <div class="roomtop">
+  <div><h2>Team chat</h2><p id="roomStatus" role="status">Opening chat…</p></div>
+  <div id="clubOwner" class="actions" hidden><button id="clubMembers" type="button" disabled>Manage members</button><button id="clubShare" type="button">Copy room link</button></div>
+ </div>
+ <p id="clubOwnerTip" class="tip" hidden>In Manage members, pick someone from your Pack contacts. Have new teammates sign up and add you as a Pack contact first. A link alone does not give anyone access.</p>
+ <div id="clubFrame" class="frame"></div>
+ <details class="card prep">
+  <summary>Practice and tournament resources</summary>
+  <div class="resourceGrid">
+   <section><h3>Run a practice round</h3><p>Pick a resolution, prep both sides, and let two teammates try a short round. Have a third note the strongest argument on each side.</p></section>
+   <section><h3>Build an argument</h3><p>Write your claim, explain why it holds, attach evidence you can cite, then say why it matters. Save likely rebuttals for practice.</p></section>
+   <section><h3>Before a tournament</h3><p>Ask your coach which format, rules and schedule apply. Check the tournament listing before relying on a time or rule in chat.</p><a href="https://www.tabroom.com/" target="_blank" rel="noopener noreferrer">Open Tabroom ↗</a></section>
+  </div>
+ </details>
+</section>
+</main>
+</body></html>
