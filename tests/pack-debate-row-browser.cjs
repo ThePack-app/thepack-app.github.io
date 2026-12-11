@@ -4,6 +4,10 @@ const root=path.resolve(__dirname,'..');
 const fixture=`<script>
  const params=new URLSearchParams(location.search);
  let user, ngFilter='all', call=null, calls=0, authHandler;
+ let directOpened=null, friendsOpened=0;
+ window.packFriend50={open(){friendsOpened++}};
+ function selectPeer(target){directOpened=target.id}
+
  const db={auth:{onAuthStateChange(fn){authHandler=fn;return {}}},rpc(name,args){
   if(name!=='pack_debate_club'||args.p_create!==false)throw Error('expected read-only club lookup');
   calls++;return Promise.resolve({data:{state:params.get('state')||'member'}});
@@ -51,6 +55,18 @@ const server=http.createServer((req,res)=>{
   assert.equal(await row.count(),0);
   await page.goto(base+'/?state=member');
   await row.waitFor();
+  const handoffs=await page.evaluate(async()=>{
+   const c={id:'10000000-0000-4000-8000-000000000006'};
+   const send=(who,action)=>{sessionStorage.setItem('pack-belmont-handoff',JSON.stringify({owner:who,target:c.id,action}));};
+   send('wrong-account','message');await packOpenBelmontContact([c],user.id);
+   const ignored=directOpened===null;
+   send(user.id,'message');await packOpenBelmontContact([c],user.id);
+   const opened=directOpened===c.id;
+   send(user.id,'message');await packOpenBelmontContact([],user.id);
+   send(user.id,'requests');await packOpenBelmontContact([c],user.id);
+   return {ignored,opened,friendsOpened,consumed:!sessionStorage.getItem('pack-belmont-handoff')};
+  });
+  assert.deepEqual(handoffs,{ignored:true,opened:true,friendsOpened:2,consumed:true});
   await page.evaluate(()=>{call={}});
   await row.click();assert.equal(new URL(page.url()).pathname,'/');
   await page.evaluate(()=>{call=null});

@@ -1,0 +1,55 @@
+.bison-team-heading{display:flex;align-items:start;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.bison-team-heading p{max-width:53rem}
+.belmont-pair{margin:12px 0 18px;padding:13px 16px;border:1px solid var(--edge);border-left:4px solid var(--bison);border-radius:12px;background:var(--bisonPaper)}
+.belmont-pair .team-actions{margin-top:9px}
+.team-roster-head{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#team-search{background:var(--bg);color:var(--ink);border:1px solid var(--edge);border-radius:9px;padding:8px;min-height:42px;max-width:100%}
+.team-roster{list-style:none;margin:9px 0 0;padding:0}
+.team-member{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:9px;padding:10px 4px;border-top:1px solid var(--edge)}
+.team-avatar{display:grid;place-content:center;background:var(--bisonPaper);color:var(--bisonTeal);font-weight:800;border-radius:12px;width:38px;height:38px}
+.team-identity strong,.team-identity small{display:block;overflow-wrap:anywhere}
+.team-identity small,.team-note{color:var(--muted);font-size:.88rem}
+.team-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.team-actions .team-action{min-height:40px;padding:7px 9px;font-size:.88rem}
+#team-status:not(:empty){padding:6px 0;color:var(--bisonTeal)}
+#scout-guide h3{margin:.65em 0 .25em}#scout-guide .resourceGrid section{background:var(--bg);border:1px solid var(--edge);border-radius:10px;padding:10px 12px}
+#scout-guide .resourceGrid section h3{margin:0}
+@media(max-width:600px){
+ .team-member{grid-template-columns:auto minmax(0,1fr)}.team-member .team-actions{grid-column:2}
+}
+
+@media(min-width:481px){.bison-nav{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:480px){.bison-nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#kit-ballot #kit-print{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;padding:clamp(12px,2.2vw,22px);border:1px solid var(--edge);border-radius:14px;background:var(--panel)}
+#kit-ballot #kit-print>:not(label){grid-column:1/-1}
+#kit-ballot #kit-print>h3{font-size:clamp(1.12rem,2vw,1.42rem);line-height:1.22;letter-spacing:-.015em}
+#kit-ballot #kit-print>p{margin:0;font-size:.9rem;line-height:1.45}
+#kit-ballot .kit-scores{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:3px 0 0}
+#kit-ballot .kit-scores>label{display:grid;grid-template-rows:1fr auto;align-items:end;gap:7px;min-width:0;padding:9px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font-size:.85rem;line-height:1.25;overflow-wrap:anywhere}
+#kit-ballot .kit-scores input[data-score]{margin:0;width:100%;max-width:none!important;min-height:42px;border-radius:7px;text-align:center;font-weight:750;font-variant-numeric:tabular-nums}
+#kit-ballot #kit-total{margin:1px 0 2px;padding:8px 11px;border-inline-start:3px solid var(--accent);border-radius:6px;background:var(--bg);color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+#kit-ballot #kit-print>label{display:grid;grid-template-rows:auto 1fr;gap:4px;font-size:.9rem}
+#kit-ballot #kit-print>label textarea{margin:0;min-height:96px;height:100%;font-size:.92rem;line-height:1.45}
+#kit-ballot #kit-print-button{margin-top:0}
+@media(max-width:900px){
+ #kit-ballot .kit-scores{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #kit-ballot .kit-scores>label{grid-column:span 2}
+ #kit-ballot .kit-scores>label:nth-last-child(-n+2){grid-column:span 3}
+}
+@media(max-width:540px){
+ #kit-ballot #kit-print{grid-template-columns:minmax(0,1fr);gap:9px}
+ #kit-ballot .kit-scores{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #kit-ballot .kit-scores>label,#kit-ballot .kit-scores>label:nth-last-child(-n+2){grid-column:auto}
+ #kit-ballot .kit-scores>label:last-child{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(70px,30%);grid-template-rows:auto;align-items:center}
+ #kit-ballot #kit-print>label textarea{min-height:90px}
+}
+@media print{
+ body.kit-print-only>#kit-print-blank{max-width:none;margin:0;padding:10mm 8mm;font:11pt/1.4 system-ui,sans-serif}
+ #kit-print-blank h1{margin:0 0 4mm;padding-bottom:3mm;border-bottom:2px solid #203d50;font:750 21pt/1.2 system-ui,sans-serif;letter-spacing:-.025em}
+ #kit-print-blank ol{margin:4mm 0;padding-inline-start:7mm}
+ #kit-print-blank li{margin:0;padding:2mm 0;border-bottom:1px solid #bbb;break-inside:avoid}
+ #kit-print-blank .line{height:7mm}
+}
+#scout-guide.card{margin-top:18px;box-shadow:none;background:var(--bisonPaper)}
+#scout-guide h4{margin:0;font-size:.96rem;line-height:1.27}
+#scout-guide details{margin-top:10px;padding:10px;border:1px solid var(--edge);border-radius:9px;background:var(--panel)}

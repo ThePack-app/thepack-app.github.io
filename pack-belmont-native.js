@@ -12,7 +12,7 @@ function gate(title,message,{signIn=false,retry=false,create=false}={}){
 function revoke(){
  ++token;room=null;account=null;manages=false;started=false;
  el('clubRoom').hidden=true;el('groupApp').hidden=true;
- window.PackBelmontPractice?.clearSeason();window.PackBelmontToolkit?.clear();
+ window.PackBelmontPractice?.clearSeason();window.PackBelmontToolkit?.clear();window.PackBelmontTeams?.clear();
  for(const dialog of el('clubRoom').querySelectorAll('dialog[open]'))dialog.close();
  try{
   clearInterval(timer); if(channel){const old=channel;channel=null;setTimeout(()=>void db.removeChannel(old),0);}
@@ -71,7 +71,7 @@ async function verify(create=false){
    }
    showOwner();
    el('roomStatus').hidden=true;
-   el('clubGate').hidden=true;el('clubRoom').hidden=false;
+   el('clubGate').hidden=true;el('clubRoom').hidden=false;window.PackBelmontTeams?.enter(db,account);
    if(!el('team-chat').hidden)void markRead().catch(()=>{});
    return;
   }

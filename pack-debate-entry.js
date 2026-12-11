@@ -69,3 +69,17 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh()});
  void refresh();
 });
+
+window.packOpenBelmontContact=async function(contacts,uid){
+ let next;try{
+  const value=sessionStorage.getItem('pack-belmont-handoff');
+  if(!value)return;
+  sessionStorage.removeItem('pack-belmont-handoff');next=JSON.parse(value);
+ }catch{return;}
+ if(!uid||next?.owner!==uid)return;
+ if(next.action==='requests'){window.packFriend50?.open();return;}
+ if(next.action!=='message'||(typeof call!=='undefined'&&call))return;
+ const contact=contacts.find(c=>c.id===next.target);
+ if(!contact){if(typeof notice==='function')notice('Accept the contact request in Pack before starting a direct chat.');window.packFriend50?.open();return;}
+ try{await selectPeer(contact)}catch{if(typeof notice==='function')notice('Could not open that contact. Try again from Chats.');}
+};

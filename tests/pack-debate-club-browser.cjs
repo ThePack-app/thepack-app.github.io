@@ -4,7 +4,8 @@ const root=path.resolve(__dirname,'..');
 const uid='10000000-0000-4000-8000-000000000001', room='10000000-0000-4000-8000-000000000002', other='10000000-0000-4000-8000-000000000003';
 const fixture=`
 (()=>{
-let mode=new URLSearchParams(location.search).get('fixture')||'owner',authChange,log=[],created=0,sends=0;
+let mode=new URLSearchParams(location.search).get('fixture')||'owner',authChange,log=[],created=0,sends=0,team=null,contact='available';
+const pairId='10000000-0000-4000-8000-000000000004';
 if(sessionStorage.getItem('fixtureSignedOut'))mode='out';
 const uid='${uid}',rid='${room}',other='${other}',now=new Date().toISOString();
 const group={id:rid,name:'Debate Club',owner_id:mode==='member'?other:uid,description:'Private team',icon:'💬',announcement_only:false};
@@ -34,11 +35,18 @@ window.supabase={createClient:()=>({
  rpc:async(name,args)=>{
   log.push(['rpc',name]);
   if(name==='pack_debate_club'){if(args.p_create){mode='owner';created++;}return result(mode==='setup'?{state:'setup'}:mode==='invite'?{state:'invite_required'}:{state:'member',room:rid,manage:mode==='owner'});}
+  if(name==='pack_belmont_teams'){
+   if(args.p_action==='invite')team={id:pairId,status:'pending',inviter:uid,invitee:other};
+   if(args.p_action==='accept')team={...team,status:'active'};
+   if(['cancel','decline','leave'].includes(args.p_action))team=null;
+   if(args.p_action==='contact')contact='outgoing';
+   return result({ok:true,members:[{id:other,display_name:'Allowed teammate',can_pair:true,contact}],pair:team});
+  }
   if(name==='pack_belmont_debate_schedule')return result([{label:'Fixture tournament',when:'Tomorrow',where:'Fixture',junior:'Topic',senior:'Topic',coach:'Fixture'}]);
   return result([]);
  }
 })};
-window.fixtureTest={log,rid,get sent(){return sends},get created(){return created},signOut(){authChange('SIGNED_OUT',null)}};
+window.fixtureTest={log,rid,incoming(){team={id:pairId,status:'pending',inviter:other,invitee:uid}},get sent(){return sends},get created(){return created},signOut(){authChange('SIGNED_OUT',null)}};
 })();
 `;
 const server=http.createServer((req,res)=>{
@@ -62,7 +70,7 @@ const server=http.createServer((req,res)=>{
    await page.goto(base+'/debate.html?fixture='+state+'&conversation='+other);
    await page.getByRole('heading',{name:state==='out'?'Sign in to continue':'Invite required'}).waitFor();
    assert.equal(await page.getByText('Existing team message').count(),0);
-   assert.equal(await page.evaluate(()=>fixtureTest.log.some(k=>k[0]==='ch_group_messages')),false);
+   assert.equal(await page.getByRole('link',{name:'Teams',exact:true}).isVisible(),false);
   }
   await page.goto(base+'/debate.html?fixture=setup');
   await page.getByRole('button',{name:'Create debate room'}).click();
@@ -81,8 +89,22 @@ const server=http.createServer((req,res)=>{
   await page.getByRole('link',{name:'Tournaments'}).click();
   await page.getByText('Fixture tournament').waitFor();
   assert.equal(await page.locator('#groupChat').isVisible(),false);
+  await page.getByRole('link',{name:'Teams',exact:true}).click();
+  await page.getByRole('button',{name:'Request partner'}).click();
+  await page.getByText('Waiting for Allowed teammate to accept.').waitFor();
+  await page.getByRole('button',{name:'Cancel request'}).click();
+  await page.getByText('Partner request canceled.').waitFor();
+  await page.evaluate(()=>fixtureTest.incoming());
+  await page.getByRole('button',{name:'Refresh',exact:true}).click();
+  await page.getByRole('button',{name:'Accept partner'}).click();
+  await page.getByRole('heading',{name:'Your team of two'}).waitFor();
+  await page.getByRole('button',{name:'Send contact request'}).first().click();
+  await page.getByText('Contact request pending').first().waitFor();
+  await page.getByRole('link',{name:'Resources',exact:true}).click();await page.getByText('Scout the argument, not the school').waitFor();
   await page.getByRole('link',{name:'Timer',exact:true}).click();await page.locator('#round-clock').waitFor();
-  await page.getByRole('link',{name:'Toolkit',exact:true}).click();await page.getByText('Practice judge scorecard').waitFor();
+  await page.getByRole('link',{name:'Toolkit',exact:true}).click();await page.getByText('Practice judge scorecard').click();
+  const tracks=await page.locator('.kit-scores').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(/ +/).length);
+  assert.equal(tracks,width>900?5:2);
   await page.getByRole('link',{name:'Chat',exact:true}).click();await page.getByText('Hello from native chat',{exact:true}).waitFor();
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   await page.evaluate(()=>{sessionStorage.setItem('fixtureSignedOut','1');fixtureTest.signOut();});
