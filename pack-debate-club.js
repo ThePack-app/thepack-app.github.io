@@ -7,7 +7,7 @@ const frameBox=$('clubFrame');
 let db=null, account=null, room=null, frame=null, manages=false, run=0, busy=false, readyTimer;
 function clearRoom(){
  clearTimeout(readyTimer); room=null; frame=null; manages=false;
- frameBox.replaceChildren();window.PackBelmontPractice?.clearSeason();$('clubRoom').hidden=true;$('clubOwner').hidden=true;
+ frameBox.replaceChildren();window.PackBelmontPractice?.clearSeason();window.PackBelmontToolkit?.clear();$('clubRoom').hidden=true;$('clubOwner').hidden=true;
  $('clubOwnerTip').hidden=true;$('clubMembers').disabled=true;
 }
 function showGate(title,text,{signIn=false,retry=false,create=false}={}){

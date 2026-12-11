@@ -2,12 +2,12 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..');
 const actor='10000000-0000-4000-8000-000000000001',room='10000000-0000-4000-8000-000000000002';
-const html=fs.readFileSync(path.join(root,'debate.html'),'utf8').replace(/<script\b[^>]*><\/script>/g,tag=>tag.includes('pack-debate-club.js')||tag.includes('pack-belmont-practice.js')?tag:'').replace('<script defer src="pack-debate-club.js?v=2">',`<script>
+const html=fs.readFileSync(path.join(root,'debate.html'),'utf8').replace(/<script\b[^>]*><\/script>/g,tag=>tag.includes('pack-debate-club.js')||tag.includes('pack-belmont-practice.js')||tag.includes('pack-belmont-toolkit.js')?tag:'').replace('<script defer src="pack-debate-club.js?v=3">',`<script>
  let mode=new URLSearchParams(location.search).get('fixture')||'owner',listener,writes=0;
  window.CONNECTHUB={url:'fixture',key:'fixture'};
  const auth={getUser:async()=>({data:{user:mode==='signedout'?null:{id:'${actor}'}}}),onAuthStateChange:cb=>{listener=cb}};
  window.supabase={createClient:()=>({auth,rpc:(name,args)=>({then:(resolve)=>{if(name==='pack_belmont_debate_schedule'){resolve({data:[{label:'Fixture tournament',when:'Thu · 5:00 p.m.',where:'Fixture venue',junior:'Junior topic',senior:'Senior topic'}]});return;} if(args.p_create){writes++;mode='owner';};resolve({data:mode==='setup'?{state:'setup'}:mode==='invite'?{state:'invite_required'}:{state:'member',room:'${room}',manage:mode==='owner'}})}})})};
- </script><script defer src="pack-debate-club.js?v=2">`);
+ </script><script defer src="pack-debate-club.js?v=3">`);
 const frame=`<!doctype html><section id="groupMessages">Only authorized group data</section><button id="groupMembers">Members</button><script>
  const me={id:'${actor}'},selected={id:'${room}'},membership=new Map([[selected.id,true]]),groups=[selected]; let groupChatRequest=0,rows=[];
  const owns=()=>parent.eval("mode==='owner'");
@@ -54,15 +54,38 @@ const server=http.createServer((req,res)=>{
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
    await page.getByText('Practice and tournament resources').click();
    await page.getByText('Run a practice round').waitFor();
+   await page.getByText('Case and evidence builder').click();
+   await page.locator('#kit-argument').fill('Test argument stays here');
+   await page.getByText('Tournament day checklist').click();
+   await page.locator('.kit-check input').first().check();
+   await page.getByText('Practice judge scorecard').click();
+   const scores=page.locator('[data-score]');
+   for(let i=0;i<5;i++)await scores.nth(i).fill(String(i+1));
+   await page.getByText('15 / 25 points').waitFor();
+   await scores.first().fill('8');await page.getByText('Enter whole numbers from 0 to 5.').waitFor();
+   await scores.first().fill('1');
+   const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Download my notes'}).click()]);
+   const exported=fs.readFileSync(await download.path(),'utf8');
+   assert.match(exported,/Test argument stays here/);assert.match(exported,/15 \/ 25 points/);
+   await page.evaluate(()=>{window.print=()=>{window.fixturePrint=document.getElementById('kit-print-blank').innerText;window.dispatchEvent(new Event('afterprint'));}});
+   await page.getByRole('button',{name:'Print blank scorecard'}).click();
+   assert.match(await page.evaluate(()=>window.fixturePrint),/Unofficial practice rubric/);
+   assert.doesNotMatch(await page.evaluate(()=>window.fixturePrint),/Test argument stays here/);
+   await page.getByRole('button',{name:'Clear this page’s notes'}).click();
+   await page.getByRole('button',{name:'Confirm clear'}).click();
+   assert.equal(await page.locator('#kit-argument').inputValue(),'');
+   assert.equal(await page.locator('.kit-check input').first().isChecked(),false);
+   await page.locator('#kit-argument').fill('Erase on sign-out');
    await page.evaluate(()=>{mode='signedout';listener('SIGNED_OUT',null)});
    await page.getByRole('link',{name:'Sign in to The Pack'}).waitFor();assert.equal(await page.locator('iframe').count(),0);assert.equal(await page.getByText('Fixture tournament').count(),0);
+   assert.equal(await page.locator('#kit-argument').inputValue(),'');
    await page.goto(base+'/debate.html?fixture=member');
    await page.getByText('Private group chat').waitFor();
    assert.equal(await page.getByRole('button',{name:'Manage members'}).isVisible(),false);
    await page.evaluate(()=>{window.postMessage({type:'pack-debate-manage',group:'${room}',account:'${actor}'},location.origin)});
    assert.equal(await page.frameLocator('iframe').getByText('Only authorized group data').count(),1);
    assert.deepEqual(errors,[]);
-   console.log(width+'x'+height+': signed-out and invite gates, owner creation/membership controls, member chat, and account reset passed');
+   console.log(width+'x'+height+': signed-out and invite gates, owner creation/membership controls, member chat, timer, toolkit export, scoring, print, and account reset passed');
   }
  }finally{await browser?.close();server.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

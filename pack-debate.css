@@ -23,3 +23,19 @@ html[data-harbor-tone=dark]{--bison:#ff9da5;--bisonTeal:#8fe4df;--bisonPaper:#21
 .club-section{margin-top:14px;scroll-margin-top:12px}.club-section h2{margin:.2rem 0}.season-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;list-style:none;padding:0}.season-list li{border:1px solid var(--edge);border-radius:12px;padding:12px}.season-list strong{color:var(--bisonTeal)}.season-list summary{font-weight:700;cursor:pointer;margin-top:8px}
 #round-phase{max-width:100%;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:7px;min-height:44px}#round-clock{display:block;font-size:clamp(2.5rem,11vw,4rem);font-weight:850;font-variant-numeric:tabular-nums;color:var(--bisonTeal);line-height:1.3}
 @media(max-width:500px){.belmont-mark{width:62px;height:65px;border-radius:12px}.belmont-mark span{font-size:1.65rem}.belmont-mark small{font-size:.43rem;letter-spacing:.02em}.intro h1{font-size:clamp(1.65rem,8vw,2.5rem)}}
+
+.toolkit .kit-card{margin-top:12px;padding:0 13px 12px;border:1px solid var(--edge);border-radius:13px;background:var(--bg)}
+.toolkit .kit-card:not([open]){padding-bottom:0}
+.kit-card summary{padding:12px 0;cursor:pointer;color:var(--ink)}
+.kit-card summary span{display:block;margin-left:1.25em;color:var(--muted);font-size:.88rem}
+.kit-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px}
+.toolkit label{display:block;font-weight:650;min-width:0}.kit-check{font-weight:450!important;padding:7px 0;line-height:1.4}
+.kit-check input{margin-right:7px;accent-color:var(--accent)}.toolkit h3{font-size:1.02rem}
+.toolkit textarea,.toolkit input:not([type=checkbox]),.toolkit select{display:block;width:100%;max-width:100%;font:inherit;font-size:1rem;font-weight:400;min-height:42px;color:var(--ink);background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:8px;margin:3px 0 6px}
+.toolkit textarea{resize:vertical}.toolkit textarea::placeholder,.toolkit input::placeholder{color:var(--muted);opacity:1}
+.toolkit :is(input,textarea,select):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kit-actions{margin-top:14px}.kit-role p{background:var(--bisonPaper);border-radius:9px;padding:10px}
+.kit-scores{margin-top:10px}.kit-scores input{max-width:115px!important}
+#kit-print-blank{display:none}
+@media print{body.kit-print-only>*{display:none!important}body.kit-print-only>#kit-print-blank{display:block!important;background:white;color:black;padding:15mm;font:12pt/1.5 Georgia,serif}
+#kit-print-blank h1{font:700 23pt Georgia,serif}#kit-print-blank p{margin:.6em 0}#kit-print-blank li{margin:6px 0}#kit-print-blank .line{border-bottom:1px solid #888;height:25px}}

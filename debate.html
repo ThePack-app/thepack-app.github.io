@@ -6,12 +6,13 @@
 <meta name="theme-color" content="#173740">
 <title>Belmont Debate · The Pack</title>
 <link rel="icon" href="same-room-mark.svg">
-<link rel="stylesheet" href="pack-debate.css?v=2">
+<link rel="stylesheet" href="pack-debate.css?v=3">
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script defer src="config.js?v=dualsupport2"></script>
 <script defer src="pack-harbor-mode.js?v=1"></script>
-<script defer src="pack-debate-club.js?v=2"></script>
+<script defer src="pack-debate-club.js?v=3"></script>
 <script defer src="pack-belmont-practice.js?v=1"></script>
+<script defer src="pack-belmont-toolkit.js?v=1"></script>
 </head>
 <body>
 <header class="top"><a class="back" href="./">← Chats</a><span>THE PACK <span class="sep">/</span> BELMONT DEBATE</span><span class="private">Invite only</span></header>
@@ -32,7 +33,7 @@
  <noscript>JavaScript is needed to sign in and open the room.</noscript>
 </section>
 <section id="clubRoom" hidden>
- <nav class="club-jumps" aria-label="Debate Club sections"><a href="#team-chat">Team chat</a><a href="#season">Tournaments</a><a href="#practice">Practice timer</a><a href="#resources">Resources</a></nav>
+ <nav class="club-jumps" aria-label="Debate Club sections"><a href="#team-chat">Team chat</a><a href="#season">Tournaments</a><a href="#practice">Practice timer</a><a href="#toolkit">Team toolkit</a><a href="#resources">Resources</a></nav>
  <div class="roomtop" id="team-chat">
   <div><h2>Team chat</h2><p id="roomStatus" role="status">Opening chat…</p></div>
   <div id="clubOwner" class="actions" hidden><button id="clubMembers" type="button" disabled>Manage members</button><button id="clubShare" type="button">Copy room link</button></div>
@@ -51,6 +52,67 @@
  <output id="round-clock" role="timer" aria-live="off">4:00</output><p id="round-status" role="status"></p>
  <div class="actions"><button type="button" id="round-start">Start</button><button type="button" id="round-reset">Reset</button><button type="button" id="round-next">Next segment</button></div>
  </section>
+<section class="card club-section toolkit" id="toolkit" aria-labelledby="toolkit-title">
+ <p class="eyebrow">BISON DEBATE · TEAM TOOLKIT</p><h2 id="toolkit-title">Get ready for your round</h2>
+ <p>Open just what you need. Notes, checkmarks and scores stay on this page until you download or print them. They aren’t saved by The Pack or shared with teammates.</p>
+ <details class="kit-card">
+  <summary><strong>Tournament day checklist</strong><span>Before you leave, at check-in, and after the round</span></summary>
+  <div class="kit-columns">
+   <section><h3>Before you leave</h3>
+    <label class="kit-check"><input type="checkbox"> Confirm arrival time, venue, entry and transportation with your coach.</label>
+    <label class="kit-check"><input type="checkbox"> Save both cases and your source list offline.</label>
+    <label class="kit-check"><input type="checkbox"> Pack charger, pen, paper, water, and anything your coach asks for.</label>
+   </section>
+   <section><h3>At the tournament</h3>
+    <label class="kit-check"><input type="checkbox"> Verify partner, division, pairing and room.</label>
+    <label class="kit-check"><input type="checkbox"> Confirm side, speaker order, prep allowance and timing with the judge.</label>
+    <label class="kit-check"><input type="checkbox"> Afterward, review the ballot with your partner and pick one fix to practice.</label>
+   </section>
+  </div>
+ </details>
+ <details class="kit-card">
+  <summary><strong>Case and evidence builder</strong><span>Prepare both sides and keep sources easy to find</span></summary>
+  <div class="kit-columns">
+   <label>Resolution<input type="text" id="kit-topic" maxlength="350" placeholder="Paste the exact resolution"></label>
+   <label>Side<select id="kit-side"><option value="">Choose a side</option><option>Pro</option><option>Con</option></select></label>
+   <label>Argument<textarea id="kit-argument" rows="5" maxlength="4000" placeholder="Claim: What do you want the judge to accept?&#10;Reason: Why is it true?&#10;Impact: Who is affected and how?"></textarea></label>
+   <label>Evidence<textarea id="kit-evidence" rows="5" maxlength="4000" placeholder="Author or organization, title, date, link, page, and the exact words or numbers you plan to use."></textarea></label>
+   <label>Likely answer and your reply<textarea id="kit-answer" rows="4" maxlength="4000" placeholder="What will the other side say? Answer their reasoning, not just their conclusion."></textarea></label>
+   <label>Weighing<textarea id="kit-weigh" rows="4" maxlength="4000" placeholder="Which impact is bigger, more likely, or sooner? Explain why that difference matters in this round."></textarea></label>
+  </div>
+  <p>Keep one clear claim per card. Check that your quotation supports the claim in context, and keep the original citation available.</p>
+ </details>
+ <details class="kit-card">
+  <summary><strong>Round flow and crossfire</strong><span>Track what was said, answered, and left standing</span></summary>
+  <div class="kit-columns">
+   <label>Their claim and warrant<textarea id="kit-theirs" rows="4" maxlength="4000" placeholder="Write down their main claim and why they say it’s true."></textarea></label>
+   <label>Our response and their reply<textarea id="kit-response" rows="4" maxlength="4000" placeholder="Which part did we dispute? Did they answer it?"></textarea></label>
+   <label>Crossfire questions<textarea id="kit-crossfire" rows="4" maxlength="4000" placeholder="What assumption does this rely on? Which source shows that? Who is affected and how soon?"></textarea></label>
+   <label>Summary and final focus<textarea id="kit-focus" rows="4" maxlength="4000" placeholder="Pick the one or two issues that decide the round. Carry them from summary to final focus."></textarea></label>
+  </div>
+  <div class="kit-columns kit-role"><p><strong>Speaker 1:</strong> Make the case clear, then narrow the round in summary.</p><p><strong>Speaker 2:</strong> Answer their strongest case in rebuttal, then explain why your side wins in final focus.</p></div>
+ </details>
+ <details class="kit-card" id="kit-ballot">
+  <summary><strong>Practice judge scorecard</strong><span>Score the round, write feedback, or print a blank copy</span></summary>
+  <div id="kit-print">
+   <h3>Belmont Debate · Practice scorecard</h3>
+   <p>Unofficial practice rubric. Score each area from 0 to 5. Use the official tournament ballot at competition.</p>
+   <div class="kit-columns kit-scores">
+    <label>Argument and reasoning<input type="number" min="0" max="5" step="1" data-score="Argument and reasoning" inputmode="numeric"></label>
+    <label>Evidence and source use<input type="number" min="0" max="5" step="1" data-score="Evidence and source use" inputmode="numeric"></label>
+    <label>Rebuttal and crossfire<input type="number" min="0" max="5" step="1" data-score="Rebuttal and crossfire" inputmode="numeric"></label>
+    <label>Weighing and final focus<input type="number" min="0" max="5" step="1" data-score="Weighing and final focus" inputmode="numeric"></label>
+    <label>Clarity and delivery<input type="number" min="0" max="5" step="1" data-score="Clarity and delivery" inputmode="numeric"></label>
+   </div>
+   <p id="kit-total" role="status">No scores entered · 25 points possible</p>
+   <label>Reason for the decision<textarea id="kit-decision" rows="4" maxlength="4000" placeholder="Which issue decided the round, and why?"></textarea></label>
+   <label>One improvement for next time<textarea id="kit-improve" rows="3" maxlength="4000" placeholder="What is one specific thing to practice before the next round?"></textarea></label>
+  </div>
+  <div class="actions"><button id="kit-print-button" type="button">Print blank scorecard</button></div>
+ </details>
+ <div class="kit-actions actions"><button type="button" id="kit-download">Download my notes</button><button type="button" id="kit-clear">Clear this page’s notes</button></div>
+ <p id="kit-status" role="status"></p>
+</section>
 <details class="card prep club-section" id="resources">
   <summary>Practice and tournament resources</summary>
   <div class="resourceGrid">
