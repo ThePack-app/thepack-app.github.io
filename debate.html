@@ -45,15 +45,15 @@
 @media(max-width:720px){#gc49Panel #gcCallActions{margin-left:0}#gc49Panel.gcChatOpen #gcCallLayout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(85px,34%) minmax(0,1fr)}#gc49Panel #gcCallActions button{font-size:12px;padding:7px 9px}#gc49Panel #gcCallHead{gap:5px}#gcChatDrawer{border-radius:12px}#gc49Panel.gcChatOpen #gc49Local,#gc49Panel.gcChatOpen #gc49Peers video{max-height:16vh}}
 </style><style>#gc49Devices[hidden],#gc49Screen[hidden]{display:none!important}.gcHyperMetrics{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 12px;font-size:12px;color:#c8e3e8}.gcHyperMetrics strong{font-variant-numeric:tabular-nums;color:#fff}#gc49Devices{display:grid;gap:10px;padding:12px;border:1px solid #405361;border-radius:12px;background:#1b2934;margin:0 0 12px}#gc49Devices h3{margin:0;font-size:16px}#gc49Devices label{display:grid;gap:4px;font-size:13px}#gc49Devices label:has(input[type=checkbox]){display:flex;align-items:center}#gc49Devices select{max-width:100%;padding:8px;border-radius:8px;background:#263744;color:#fff;border:1px solid #405361}#gc49Devices small{color:#c7d6df;overflow-wrap:anywhere}.gcHyperActions{display:flex;flex-wrap:wrap;gap:5px}#gc49Devices button{background:#263744;color:#fff;border:1px solid #405361;border-radius:10px;margin:0}</style><link rel="stylesheet" href="pack-same-room.css?v=1"><link rel="stylesheet" href="pack-harbor.css?v=2"><link rel="stylesheet" href="pack-harbor-mode.css?v=4"><script defer src="pack-harbor-mode.js?v=1"></script><link rel="stylesheet" href="pack-unified-inbox.css?v=unified2-live">  <link rel="stylesheet" href="pack-harbor-site.css?v=3">
 
-<link rel="stylesheet" href="pack-debate.css?v=5"><link rel="stylesheet" href="pack-belmont-native.css?v=1"><link rel="stylesheet" href="pack-belmont-teams.css?v=contrast2"><link rel="stylesheet" href="pack-belmont-layout.css?v=1">
-<link rel="stylesheet" href="pack-belmont-bracket.css?v=1"><script defer src="pack-belmont-bracket.js?v=1"></script><script defer src="pack-belmont-practice.js?v=3"></script><script defer src="pack-belmont-toolkit.js?v=1"></script><script defer src="pack-belmont-teams.js?v=1"></script><script defer src="pack-belmont-native.js?v=2"></script><script defer src="pack-belmont-layout.js?v=1"></script></head>
+<link rel="stylesheet" href="pack-debate.css?v=5"><link rel="stylesheet" href="pack-belmont-native.css?v=1"><link rel="stylesheet" href="pack-belmont-teams.css?v=contrast2"><link rel="stylesheet" href="pack-belmont-layout.css?v=2">
+<link rel="stylesheet" href="pack-belmont-bracket.css?v=1"><script defer src="pack-belmont-bracket.js?v=1"></script><script defer src="pack-belmont-practice.js?v=3"></script><script defer src="pack-belmont-toolkit.js?v=1"></script><script defer src="pack-belmont-teams.js?v=1"></script><script defer src="pack-belmont-coach.js?v=1"></script><script defer src="pack-belmont-native.js?v=3"></script><script defer src="pack-belmont-layout.js?v=1"></script></head>
 <body><section id="packBoot" hidden class="packBoot" role="status" aria-live="polite" aria-label="The Pack startup"><div class="packBootInner"><div class="packBootLogo"><img src="same-room-mark.svg?v=harbor1" alt="The Pack logo"></div><p class="packBootBrand">THE PACK</p><h1 id="packBootGreeting">Welcome to The Pack</h1><p class="packBootTagline">YOUR PACK. YOUR SPACE.</p><div class="packBootTrack" aria-hidden="true"><i></i></div><p id="packBootStage">Starting up…</p><div class="packBootInfo"><div><span>RELEASE</span><strong id="packBootVersion">The Pack</strong></div><div><span>DEVICE</span><strong id="packBootDevice">Detecting…</strong></div><div><span>SOFTWARE</span><strong id="packBootSoftware">Detecting…</strong></div></div><button type="button" class="packBootSkip" onclick="document.getElementById('packBoot').hidden=true">Continue without splash</button></div></section>
 <header class="top"><a class="back" href="./">← Chats</a><span>THE PACK <span class="sep">/</span> BELMONT DEBATE</span><span class="private">Invite only</span></header>
 <main id="bison-shell">
 <section class="intro bison-masthead" aria-labelledby="heading">
  <div class="bison-banner-content">
   <div class="bison-badge"><img src="belmont-bison.webp" alt="Belmont Bison" width="256" height="194"></div>
-  <div><p class="eyebrow">BELMONT HIGH SCHOOL</p><h1 id="heading">Belmont Debate</h1><p>Public Forum <span aria-hidden="true">·</span> <span class="bison-year">2026–27</span></p></div>
+  <div><p class="eyebrow">BELMONT HIGH SCHOOL</p><h1 id="heading">Belmont Debate</h1><p><span id="belmont-banner-subtitle">Public Forum</span> <span aria-hidden="true">·</span> <span class="bison-year">2026–27</span></p></div>
  </div>
  <div class="bison-banner-art" aria-hidden="true">
   <svg viewBox="0 0 470 148" width="470" height="148" fill="none">
@@ -77,6 +77,24 @@
  <noscript>JavaScript is needed to sign in and open the room.</noscript>
 </section>
 <section id="clubRoom" hidden>
+<section class="card bison-coach-card" id="belmont-coach-notice" hidden aria-label="Coach updates">
+ <h2>Coach updates</h2><p id="belmont-announcement" hidden></p>
+ <div id="belmont-practice-note" hidden><h3>Practice plan</h3><p id="belmont-practice-text"></p></div>
+ <button type="button" id="belmont-edit" hidden>Edit Belmont page</button>
+</section>
+<dialog class="card" id="belmont-editor" aria-labelledby="belmont-editor-title">
+ <form id="belmont-editor-form">
+ <h2 id="belmont-editor-title">Edit Belmont page</h2>
+ <p>Changes are visible to invited Belmont members. They don’t send a notification or change the official schedule.</p>
+ <label>Banner subtitle<input name="subtitle" maxlength="80" required></label>
+ <label>Banner color<select name="palette"><option value="navy">Belmont navy</option><option value="red">Bison red</option></select></label>
+ <label>Announcement<textarea name="announcement" maxlength="500" rows="3"></textarea></label>
+ <label>Practice plan<textarea name="practice" maxlength="1000" rows="4"></textarea></label>
+ <p id="belmont-editor-status" role="status"></p>
+ <div class="actions"><button type="submit">Save changes</button><button type="button" id="belmont-editor-close">Close</button><button type="button" id="belmont-editor-reload" hidden>Reload current version</button></div>
+ </form>
+</dialog>
+
  <aside class="bison-rail"><div class="bison-clubbar"><strong>Club workspace</strong><span id="belmont-coach" hidden></span></div>
  <nav class="club-jumps bison-nav" aria-label="Belmont Debate sections">
  <a href="#team-chat" aria-current="location"><span class="bison-nav-number" aria-hidden="true">01</span><span class="bison-nav-copy">Chat<small aria-hidden="true">Team conversation</small></span></a><a href="#season"><span class="bison-nav-number" aria-hidden="true">02</span><span class="bison-nav-copy">Tournaments<small aria-hidden="true">Schedule & bracket</small></span></a>
