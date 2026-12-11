@@ -8,8 +8,8 @@
 #bison-shell .bison-masthead p:last-child{color:#c5e9f4;font-size:.9rem}
 .bison-banner-art{position:absolute;right:0;inset-block:-1px;display:flex;justify-content:flex-end;width:min(47%,500px);pointer-events:none;overflow:hidden}
 .bison-banner-art svg{height:100%;width:auto;flex:none;max-width:none}
-#clubRoom{display:grid;grid-template-columns:204px minmax(0,1fr);gap:16px;align-items:start}
-.bison-rail{min-width:0;border:1px solid var(--edge);background:var(--panel);border-radius:12px;padding:8px}
+#clubRoom{display:grid;grid-template-columns:204px minmax(0,1fr);grid-template-areas:"rail workspace";gap:16px;align-items:start}
+.bison-rail{grid-area:rail;min-width:0;border:1px solid var(--edge);background:var(--panel);border-radius:12px;padding:8px}
 #clubRoom .bison-clubbar{display:flex;align-items:start;gap:3px;flex-direction:column;padding:8px 9px;border-bottom:1px solid var(--edge);margin:0 0 5px}
 #clubRoom .bison-clubbar strong{font-size:.77rem;letter-spacing:.08em;text-transform:uppercase}
 #clubRoom .bison-clubbar span{font-size:.79rem}
@@ -19,7 +19,7 @@
 .bison-nav-number{display:grid;place-items:center;flex:none;width:27px;height:27px;border-radius:6px;background:var(--bisonPaper);color:var(--bisonTeal);font-size:.68rem;font-variant-numeric:tabular-nums}
 .bison-nav-copy{line-height:1.14;font-size:.9rem;color:var(--ink);font-weight:750}
 .bison-nav-copy small{display:block;color:var(--muted);font-size:.7rem;margin-top:3px;font-weight:450}
-.bison-workspace{min-width:0}
+.bison-workspace{grid-area:workspace;min-width:0}
 .bison-workspace>.club-pane{border-top-width:1px;border-radius:12px;margin:0}
 .bison-workspace>.card{padding:clamp(12px,2vw,22px);box-shadow:none}
 .workbench-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:0 0 10px}
@@ -91,9 +91,14 @@ html[data-belmont-native] #clubRoom .bison-workspace header:is(.bison-team-headi
 html[data-belmont-native] #clubRoom .bison-workspace header:is(.bison-team-heading,.workbench-heading,.bison-tool-heading) :is(h2,h3){color:var(--ink)}
 html[data-belmont-native] #clubRoom .bison-workspace header:is(.bison-team-heading,.workbench-heading,.bison-tool-heading) p{color:var(--muted)}
 html[data-belmont-native] #bison-shell .bison-masthead[data-palette=red]{background:linear-gradient(110deg,#531027,#791830 62%,#132c40)}
-html[data-belmont-native] #clubRoom .bison-coach-card{margin:0 0 1rem;padding:1rem;overflow-wrap:anywhere}
+html[data-belmont-native] #clubRoom .bison-coach-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.5rem .75rem;margin:0 0 .75rem;padding:clamp(.7rem,1.5vw,1rem);overflow-wrap:anywhere}
+html[data-belmont-native] #clubRoom .bison-coach-card[hidden]{display:none}
+.bison-coach-card h2{grid-column:1;grid-row:1;margin:0;font-size:clamp(1rem,2vw,1.25rem)}
+.bison-coach-card #belmont-edit{grid-column:2;grid-row:1}
+.bison-coach-card :is(#belmont-announcement,#belmont-practice-note){grid-column:1/-1;margin:0}
+@media(max-width:400px){.bison-coach-card #belmont-edit{font-size:.8rem;padding-inline:.55rem}}
 html[data-belmont-native] #clubRoom .bison-coach-card p{white-space:pre-wrap}
-html[data-belmont-native] #clubRoom #belmont-editor{max-width:44rem}
+html[data-belmont-native] #clubRoom #belmont-editor{width:min(44rem,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto}
 html[data-belmont-native] #clubRoom #belmont-editor form{display:grid;gap:.8rem}
 html[data-belmont-native] #clubRoom #belmont-editor label{display:grid;gap:.35rem}
 html[data-belmont-native] #clubRoom #belmont-editor :is(input,textarea,select){width:100%;color:var(--ink);background:var(--panel);border-color:var(--edge)}
