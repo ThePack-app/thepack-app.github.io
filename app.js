@@ -116,10 +116,10 @@ async function loadMessages(page) {
     .order('created_at', {ascending: false}).order('id', {ascending: false})
     .limit(messagePageSize + 1);
   if (history !== messageHistory || peer?.id !== contact || user?.id !== owner || request !== genesisMessageRequest || generation !== genesisChatGeneration || (!page && revision !== genesisMessageRevision)) return false;
-  let rows = check(result);
+  let rows = check(result).filter(row=>!packDMDeleteIsLocallyGone(row));
   const arrivals = page && !before ? history.latestArrivals : null;
   if (arrivals?.size) {
-    const merged = new Map(arrivals);
+    const merged = new Map([...arrivals].filter(([,row])=>!packDMDeleteIsLocallyGone(row)));
     for (const row of rows) merged.set(row.id, row);
     rows = [...merged.values()].sort((a, b) => compareMessageOrder(b, a));
   }
@@ -149,7 +149,9 @@ async function loadMessages(page) {
   photoPrune('ch-media', windowRows.filter(row => !row.removed).map(row => row.attachment_path));
   paintMessageHistory();
   if (changed) {
+    const priorReply = extraReply && messages.has(extraReply.id) ? extraReply.id : null;
     messages = new Map(windowRows.reverse().map(row => [row.id, row]));
+    if (priorReply && !messages.has(priorReply)) { extraReply = null; extraComposer(); }
     renderMessages();
   }
   return true;
@@ -362,6 +364,7 @@ async function packOwnerFunReverseToggle(){
 }
 
 function onMessage(message) {
+  if (packDMDeleteIsLocallyGone(message)) return;
   if (message.removed || (message.expires_at && Date.parse(message.expires_at) <= Date.now())) return;
   if (!user || ![message.sender, message.recipient].includes(user.id)) return;
   ngRecentMessage(message);

@@ -13,7 +13,7 @@ async function extraReact(m,emoji){const old=extraReactions.find(x=>x.message_id
 async function extraSave(m){if(extraSaved.has(m.id)){check(await db.from('ch_saved').delete().eq('message_id',m.id).eq('user_id',user.id));extraSaved.delete(m.id);notice('Removed from saved messages')}else{check(await db.from('ch_saved').insert({message_id:m.id}));extraSaved.add(m.id);notice('Message saved')}renderMessages()}
 async function extraDownload(m){const blob=check(await db.storage.from('ch-media').download(m.attachment_path));const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=m.attachment_name;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)}
 async function extraPreview(m){const box=$('mediaContent');box.replaceChildren();$('mediaTitle').textContent=m.attachment_name;$('mediaDialog').showModal();const blob=check(await db.storage.from('ch-media').download(m.attachment_path));if(!$('mediaDialog').open)return;const type=m.attachment_type;let node;if(type.startsWith('image/')){node=document.createElement('img');node.alt=m.attachment_name}else if(type.startsWith('audio/')){node=document.createElement('audio');node.controls=true}else if(type.startsWith('video/')){node=document.createElement('video');node.controls=true;node.playsInline=true}else{box.append(extraButton('Download file',()=>extraDownload(m)));return}const url=URL.createObjectURL(blob);node.src=url;box.append(node);$('mediaDialog').addEventListener('close',()=>{node.removeAttribute('src');URL.revokeObjectURL(url)},{once:true})}
-function extraDecorate(m,row,b,t){if(m.reply_to&&!m.removed){const quoted=messages.get(m.reply_to);const text=quoted?extraSummary(quoted).slice(0,150):'Earlier message';const q=quoted?.removed?document.createElement('div'):extraButton(text,()=>openReplyTarget(m.reply_to));q.className='quote genesisReplyQuote';q.textContent=text;if(q.tagName==='BUTTON')q.setAttribute('aria-label','Go to original message: '+text);b.prepend(q)}if(m.removed){b.classList.add('removed');return}if(m.edited_at)t.append(' · Edited');if(m.expires_at)t.append(' · Disappears '+new Date(m.expires_at).toLocaleString());if(m.attachment_path){const file=document.createElement('div');file.className='fileCard';file.append(document.createTextNode('📎 '+m.attachment_name),extraButton('Open',()=>extraPreview(m)),extraButton('Download',()=>extraDownload(m)));if(m.attachment_type?.startsWith('image/'))b.append(photoInline('ch-media',m.attachment_path,m.attachment_name,()=>extraPreview(m)));b.append(file)}const reactions=extraReactions.filter(x=>x.message_id===m.id);if(reactions.length){const line=document.createElement('div');line.className='reactionLine';for(const emoji of [...new Set(reactions.map(x=>x.emoji))]){line.append(extraButton(emoji+' '+reactions.filter(x=>x.emoji===emoji).length,()=>extraReact(m,emoji)))}row.append(line)}const actions=document.createElement('div');actions.className='messageActions';actions.append(packSpeakButton(m,m.sender===user.id?profile.display_name:nameFor(m.sender)),extraButton('↩ Reply',()=>{extraReply=m;extraComposer();$('message').focus()}),extraButton('☺ React',()=>{const el=$('reactionGrid');el.replaceChildren(...extraEmoji.map(e=>extraButton(e,async()=>{$('reactionDialog').close();await extraReact(m,e)})));$('reactionDialog').showModal()}),extraButton(extraSaved.has(m.id)?'★ Saved':'☆ Save',()=>extraSave(m)));if(!m.attachment_path&&!m.expires_at)actions.append(extraButton('Forward',()=>packForward(m)));if(m.sender===user.id){actions.append(extraButton('Edit',()=>{ $('editMessageValue').value=m.body;$('editMessageDialog').dataset.id=m.id;$('editMessageDialog').showModal()}),extraButton('Remove',async()=>{if(!confirm('Remove this message for both participants?'))return;const r=check(await db.from('ch_messages').update({removed:true}).eq('id',m.id).select().single());applyMessageUpdate(r)}))}row.append(actions)}
+function extraDecorate(m,row,b,t){if(m.reply_to&&!m.removed){const quoted=messages.get(m.reply_to);const text=quoted?extraSummary(quoted).slice(0,150):'Earlier message';const q=quoted?.removed?document.createElement('div'):extraButton(text,()=>openReplyTarget(m.reply_to));q.className='quote genesisReplyQuote';q.textContent=text;if(q.tagName==='BUTTON')q.setAttribute('aria-label','Go to original message: '+text);b.prepend(q)}if(m.removed){b.classList.add('removed');const actions=document.createElement('div');actions.className='messageActions';packDMDeleteButtons(m,actions);if(actions.childElementCount)row.append(actions);return}if(m.edited_at)t.append(' · Edited');if(m.expires_at)t.append(' · Disappears '+new Date(m.expires_at).toLocaleString());if(m.attachment_path){const file=document.createElement('div');file.className='fileCard';file.append(document.createTextNode('📎 '+m.attachment_name),extraButton('Open',()=>extraPreview(m)),extraButton('Download',()=>extraDownload(m)));if(m.attachment_type?.startsWith('image/'))b.append(photoInline('ch-media',m.attachment_path,m.attachment_name,()=>extraPreview(m)));b.append(file)}const reactions=extraReactions.filter(x=>x.message_id===m.id);if(reactions.length){const line=document.createElement('div');line.className='reactionLine';for(const emoji of [...new Set(reactions.map(x=>x.emoji))]){line.append(extraButton(emoji+' '+reactions.filter(x=>x.emoji===emoji).length,()=>extraReact(m,emoji)))}row.append(line)}const actions=document.createElement('div');actions.className='messageActions';actions.append(packSpeakButton(m,m.sender===user.id?profile.display_name:nameFor(m.sender)),extraButton('↩ Reply',()=>{extraReply=m;extraComposer();$('message').focus()}),extraButton('☺ React',()=>{const el=$('reactionGrid');el.replaceChildren(...extraEmoji.map(e=>extraButton(e,async()=>{$('reactionDialog').close();await extraReact(m,e)})));$('reactionDialog').showModal()}),extraButton(extraSaved.has(m.id)?'★ Saved':'☆ Save',()=>extraSave(m)));if(!m.attachment_path&&!m.expires_at)actions.append(extraButton('Forward',()=>packForward(m)));if(m.sender===user.id){actions.append(extraButton('Edit',()=>{ $('editMessageValue').value=m.body;$('editMessageDialog').dataset.id=m.id;$('editMessageDialog').showModal()}),extraButton('Remove',async()=>{if(!confirm('Remove this message for both participants?'))return;const r=check(await db.from('ch_messages').update({removed:true}).eq('id',m.id).select().single());applyMessageUpdate(r)}))}packDMDeleteButtons(m,actions);row.append(actions)}
 async function extraLibrary(kind){const me=user.id,d=$('libraryDialog'),box=$('libraryList');$('libraryTitle').textContent=kind==='saved'?'Saved messages':'Shared files';box.replaceChildren();d.showModal();let rows;if(kind==='saved'){const refs=check(await db.from('ch_saved').select('message_id').order('created_at',{ascending:false}).limit(100));rows=refs.length?check(await db.from('ch_messages').select('*').in('id',refs.map(x=>x.message_id)).eq('removed',false).order('created_at',{ascending:false})):[]}else if(peer){const id=peer.id;rows=check(await db.from('ch_messages').select('*').or('and(sender.eq.'+me+',recipient.eq.'+id+'),and(sender.eq.'+id+',recipient.eq.'+me+')').not('attachment_path','is',null).eq('removed',false).order('created_at',{ascending:false}).limit(100))}else rows=[];if(user?.id!==me||!d.open)return;for(const m of rows){const row=document.createElement('div');row.className='libraryRow';const t=document.createElement('strong');t.textContent=extraSummary(m);const sub=document.createElement('small');sub.textContent=new Date(m.created_at).toLocaleString();row.append(t,sub);if(m.attachment_path)row.append(extraButton('Open attachment',()=>{d.close();return extraPreview(m)}));row.append(extraButton('Open conversation',async()=>{const id=m.sender===me?m.recipient:m.sender;const c=contacts.find(x=>x.id===id);if(!c)throw Error('Contact not available');d.close();await selectPeer(c)}));box.append(row)}if(!rows.length)box.textContent='Nothing here yet.'}
 async function extraRecordVoice(){if(extraRecord){extraRecord.stop();return}if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('Voice recording is not supported by this browser');const dest=peer?.id,me=user?.id;const stream=await navigator.mediaDevices.getUserMedia({audio:true});if(!peer||peer.id!==dest||user?.id!==me){stream.getTracks().forEach(t=>t.stop());return}extraRecordStream=stream;let rec;try{rec=new MediaRecorder(stream)}catch(e){stream.getTracks().forEach(t=>t.stop());throw e}const chunks=[];extraRecord=rec;rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>{clearTimeout(extraRecordTimer);stream.getTracks().forEach(t=>t.stop());extraRecord=null;extraRecordStream=null;$('voiceNote').textContent='🎙';if(peer?.id!==dest||user?.id!==me||!chunks.length)return;try{const type=(rec.mimeType||chunks[0].type).split(';')[0],ext=type.includes('mp4')?'m4a':type.includes('ogg')?'ogg':'webm';extraChoose(new File(chunks,'voice-note-'+Date.now()+'.'+ext,{type}));notice('Voice note ready. Press Send to share.')}catch(e){report(e)}};rec.start();$('voiceNote').textContent='⏹ Stop';extraRecordTimer=setTimeout(()=>{if(rec.state==='recording')rec.stop()},60000)}
 function extraStopRecord(){if(extraRecord?.state==='recording'){extraRecord.onstop=null;extraRecord.stop()}extraRecordStream?.getTracks().forEach(t=>t.stop());clearTimeout(extraRecordTimer);extraRecord=null;extraRecordStream=null;$('voiceNote').textContent='🎙'}
@@ -214,3 +214,64 @@ let packForwardText='';
 function packForward(m){if(!contacts.length)throw Error('No contacts available');packForwardText=m.body;const s=$('forwardContact');s.replaceChildren(...contacts.map(c=>new Option(c.display_name,c.id)));$('forwardPreview').textContent=m.body;$('forwardDialog').showModal()}
 $('forwardCancel').onclick=()=>$('forwardDialog').close();
 $('forwardForm').onsubmit=e=>{e.preventDefault();safe(async()=>{const dest=$('forwardContact').value;if(!contacts.some(c=>c.id===dest)||!packForwardText)throw Error('Contact unavailable');const row=check(await db.from('ch_messages').insert({recipient:dest,body:('Forwarded message:\n'+packForwardText).slice(0,4000)}).select().single());$('forwardDialog').close();packForwardText='';notice('Message forwarded');onMessage(row)})()};
+
+/* Explicit, server-authorized direct-message removal. */
+let packDMDeleteAccess = { actor: null, generation: -1, allowed: false };
+function packDMDeleteRights() {
+  const actor = user?.id, generation = ngRecentGeneration;
+  if (!actor) return false;
+  if (packDMDeleteAccess.actor !== actor || packDMDeleteAccess.generation !== generation) {
+    packDMDeleteAccess = {actor, generation, allowed:false, retryAt:0, pending:false, removed:new Set()};
+  }
+  const state = packDMDeleteAccess;
+  if (!state.pending && Date.now() >= state.retryAt) {
+    state.pending = true;
+    state.retryAt = Date.now()+120000;
+    Promise.resolve(db.rpc('pack_dm_delete_v1',{p_mode:'status'})).then(result => {
+      if (packDMDeleteAccess !== state || user?.id !== actor || ngRecentGeneration !== generation) return;
+      const allowed = !result.error && result.data === true;
+      if (allowed !== state.allowed) {
+        state.allowed = allowed;
+        if (peer) renderMessages();
+      }
+      if (result.error) state.retryAt = Date.now()+30000;
+    }).catch(()=>{state.retryAt = Date.now()+30000}).finally(()=>{state.pending=false});
+  }
+  return state.allowed;
+}
+function packDMDeleteIsLocallyGone(message) {
+  return packDMDeleteAccess.actor === user?.id && packDMDeleteAccess.generation === ngRecentGeneration
+    && packDMDeleteAccess.removed?.has(message.id);
+}
+function packDMDeleteButtons(message, actions) {
+  if (!packDMDeleteRights()) return;
+  const actor = user.id, generation = ngRecentGeneration;
+  if (message.sender !== actor && message.recipient !== actor) return;
+  const operation = async mode => {
+    const choice = mode === 'both'
+      ? 'Permanently delete this message from both Pack chat histories? This cannot be undone. Copies already sent in notifications, forwarded, downloaded, or saved outside this chat may still exist.'
+      : 'Remove this message from your Pack chat on all your devices? The other person keeps their copy. You cannot undo this in The Pack.';
+    if (!confirm(choice) || user?.id !== actor || ngRecentGeneration !== generation) return;
+    const result = await db.rpc('pack_dm_delete_v1',{p_mode:mode,p_message:message.id});
+    if (user?.id !== actor || ngRecentGeneration !== generation) return;
+    if (result.error || result.data !== true) { notice('Deletion not confirmed. Refresh the conversation before retrying.'); return; }
+    const gone = packDMDeleteAccess.removed;
+    if (gone.size >= 256) gone.delete(gone.values().next().value);
+    gone.add(message.id);
+    genesisMessageRevision++;
+    messageHistory.latestArrivals?.delete(message.id);
+    messages.delete(message.id);
+    if (extraReply?.id === message.id) { extraReply = null; extraComposer(); }
+    extraSaved.delete(message.id);
+    extraReactions = extraReactions.filter(item=>item.message_id!==message.id);
+    const contact = message.sender === actor ? message.recipient : message.sender;
+    if (ngRecent.get(contact)?.id === message.id) ngRecent.delete(contact);
+    renderContacts();
+    if (peer?.id === contact) renderMessages();
+    ngRefreshRecents(true).catch(()=>{});
+    hubInbox().catch(()=>{});
+    notice(mode === 'both' ? 'Deleted from both Pack chats.' : 'Removed from your chat.');
+  };
+  if (message.sender === actor) actions.append(extraButton('Permanently delete for both',()=>operation('both')));
+  actions.append(extraButton('Remove from my chat',()=>operation('mine')));
+}
