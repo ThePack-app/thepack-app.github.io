@@ -12,14 +12,21 @@
   return result.data;
  }
  function paint(user,res) {
-  for(const item of ['login','owner','member','switch','enter']) show(item,false);
+  for(const item of ['login','owner','member','switch','enter','archiveSection']) show(item,false);
   if (!user) {show('login',true);say('Sign in to approve or use a maintenance pass.');return;}
   show('switch',true);
   if(res.role==='owner') {show('owner',true);show('enter',true);say(res.approved?'One browser session is approved.':'No browser session is approved.');}
   else if(res.role==='member') {show('member',!res.approved);show('enter',res.approved);say(res.approved?'This browser session is approved.':'This browser session needs a one-time code.');}
   else say('This account is not eligible for a maintenance pass.');
  }
- async function refresh(){const x=await client.auth.getSession();if(x.error)throw Error('Could not verify your sign-in.');const user=x.data.session?.user;paint(user,user?await call('status'):null);}
+ async function refresh(){
+  const x=await client.auth.getSession();if(x.error)throw Error('Could not verify your sign-in.');
+  const user=x.data.session?.user, state=user?await call('status'):null;paint(user,state);
+  if(state?.role==='member') {
+   const a=await client.rpc('pack_archive_my_dms_once',{p_action:'available'});
+   if(!a.error&&a.data===true)show('archiveSection',true);
+  }
+ }
  let busy=false;
  const go=fn=>async event=>{
   event.preventDefault();if(busy)return;busy=true;
@@ -46,6 +53,17 @@
   const r=await call('redeem',code);
   if(r.approved!==true){say('That code didn’t work. Ask the owner for a fresh one.');return;}
   await refresh();
+ });
+ $('archive').onclick=go(async ()=>{
+  const original=(await client.auth.getUser()).data?.user?.id;
+  if(!original){show('archiveSection',false);say('Sign in to your own account first.');return;}
+  if(!confirm('Archive all direct messages sent or received so far from your view on every device? You cannot restore them in The Pack. Other people keep their copies. This does not change groups or future messages.'))return;
+  const current=(await client.auth.getUser()).data?.user?.id;
+  if(current!==original){show('archiveSection',false);say('The account changed. Refresh and try again.');return;}
+  const r=await client.rpc('pack_archive_my_dms_once',{p_action:'archive'});
+  if(r.error||r.data!==true){await refresh();say('Archive not confirmed. Refresh before trying again.');return;}
+  show('archiveSection',false);
+  say('Your existing DMs are archived from your view. Refresh any open Pack tabs.');
  });
  $('switch').onclick=go(async ()=>{
   show('result',false);$('issued').value='';
