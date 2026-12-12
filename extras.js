@@ -208,19 +208,21 @@ async function extraScreenStop(c) {
     }
   }
 }
-function extraWire(){photoPaste($('message'),extraChoose);button('attachBtn',()=>$('filePicker').click());$('filePicker').onchange=safe(()=>extraChoose($('filePicker').files[0]));button('clearAttachment',()=>{extraFile=null;$('filePicker').value='';extraComposer()});button('cancelReply',()=>{extraReply=null;extraComposer()});button('voiceNote',extraRecordVoice);button('savedLibrary',()=>extraLibrary('saved'));button('sharedLibrary',()=>extraLibrary('files'));for(const [id,d] of [['closeLibrary','libraryDialog'],['closeMedia','mediaDialog'],['closeReact','reactionDialog'],['cancelEditMessage','editMessageDialog']])button(id,()=>$(d).close());form('editMessageForm',async()=>{const id=$('editMessageDialog').dataset.id,body=$('editMessageValue').value.trim();if(!body)return;const r=check(await db.from('ch_messages').update({body}).eq('id',id).select().single());applyMessageUpdate(r);if($('editMessageDialog').open&&$('editMessageDialog').dataset.id===id)$('editMessageDialog').close()});button('screenShare',extraScreen)}
+function extraWire(){extraWireForward();photoPaste($('message'),extraChoose);button('attachBtn',()=>$('filePicker').click());$('filePicker').onchange=safe(()=>extraChoose($('filePicker').files[0]));button('clearAttachment',()=>{extraFile=null;$('filePicker').value='';extraComposer()});button('cancelReply',()=>{extraReply=null;extraComposer()});button('voiceNote',extraRecordVoice);button('savedLibrary',()=>extraLibrary('saved'));button('sharedLibrary',()=>extraLibrary('files'));for(const [id,d] of [['closeLibrary','libraryDialog'],['closeMedia','mediaDialog'],['closeReact','reactionDialog'],['cancelEditMessage','editMessageDialog']])button(id,()=>$(d).close());form('editMessageForm',async()=>{const id=$('editMessageDialog').dataset.id,body=$('editMessageValue').value.trim();if(!body)return;const r=check(await db.from('ch_messages').update({body}).eq('id',id).select().single());applyMessageUpdate(r);if($('editMessageDialog').open&&$('editMessageDialog').dataset.id===id)$('editMessageDialog').close()});button('screenShare',extraScreen)}
 
 let packForwardText='';
 function packForward(m){if(!contacts.length)throw Error('No contacts available');packForwardText=m.body;const s=$('forwardContact');s.replaceChildren(...contacts.map(c=>new Option(c.display_name,c.id)));$('forwardPreview').textContent=m.body;$('forwardDialog').showModal()}
-$('forwardCancel').onclick=()=>$('forwardDialog').close();
-$('forwardForm').onsubmit=e=>{e.preventDefault();safe(async()=>{const dest=$('forwardContact').value;if(!contacts.some(c=>c.id===dest)||!packForwardText)throw Error('Contact unavailable');const row=check(await db.from('ch_messages').insert({recipient:dest,body:('Forwarded message:\n'+packForwardText).slice(0,4000)}).select().single());$('forwardDialog').close();packForwardText='';notice('Message forwarded');onMessage(row)})()};
+function extraWireForward(){
+if($('forwardCancel'))$('forwardCancel').onclick=()=>$('forwardDialog').close();
+if($('forwardForm'))$('forwardForm').onsubmit=e=>{e.preventDefault();safe(async()=>{const dest=$('forwardContact').value;if(!contacts.some(c=>c.id===dest)||!packForwardText)throw Error('Contact unavailable');const row=check(await db.from('ch_messages').insert({recipient:dest,body:('Forwarded message:\n'+packForwardText).slice(0,4000)}).select().single());$('forwardDialog').close();packForwardText='';notice('Message forwarded');onMessage(row)})()};
+}
 
 /* Explicit, server-authorized direct-message removal. */
-let packDMDeleteAccess = { actor: null, generation: -1, allowed: false };
+var packDMDeleteAccess;
 function packDMDeleteRights() {
   const actor = user?.id, generation = ngRecentGeneration;
   if (!actor) return false;
-  if (packDMDeleteAccess.actor !== actor || packDMDeleteAccess.generation !== generation) {
+  if (!packDMDeleteAccess || packDMDeleteAccess.actor !== actor || packDMDeleteAccess.generation !== generation) {
     packDMDeleteAccess = {actor, generation, allowed:false, retryAt:0, pending:false, removed:new Set()};
   }
   const state = packDMDeleteAccess;
@@ -240,7 +242,7 @@ function packDMDeleteRights() {
   return state.allowed;
 }
 function packDMDeleteIsLocallyGone(message) {
-  return packDMDeleteAccess.actor === user?.id && packDMDeleteAccess.generation === ngRecentGeneration
+  return !!packDMDeleteAccess && packDMDeleteAccess.actor === user?.id && packDMDeleteAccess.generation === ngRecentGeneration
     && packDMDeleteAccess.removed?.has(message.id);
 }
 function packDMDeleteButtons(message, actions) {
