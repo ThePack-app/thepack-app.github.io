@@ -331,7 +331,7 @@ function packAiReset(){
 }
 function packAiPaint(s){
   const loading=packAiBusy||!s;
-  $('packAiStatus').textContent=!s?'Checking availability…':!s.available?'Automatic AI replies are not enabled for this rollout.':s.bothOptedIn?(s.live?'You have both opted in. Start the Opposite bot in this chat to use AI.':'You have both opted in. Live AI replies are still off pending the API test.'):s.myOptIn?'Waiting for the other person to opt in.':'You have not opted in. No messages go to OpenAI until both opt in and live replies are enabled.';
+  $('packAiStatus').textContent=!s?'Checking availability…':!s.available?'Automatic AI replies are not enabled for this rollout.':s.bothOptedIn?(s.live?'You have both opted in. Start the Opposite bot in this chat to use AI.':'You have both opted in. Live AI replies are still off pending the API test.'):s.myOptIn?'Waiting for the other person to opt in.':'You have not opted in. No messages go to Cloudflare AI until both opt in and live replies are enabled.';
   $('packAiCheckRow').hidden=!s?.available||s.myOptIn;
   $('packAiJoin').hidden=!s?.available||s.myOptIn;
   $('packAiJoin').disabled=loading||!$('packAiGuardian').checked;
