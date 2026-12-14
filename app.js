@@ -269,6 +269,7 @@ function packOwnerFunPaint(){
   $('packYayuToggle').disabled=packOwnerFun.busy===true||packOwnerFun.forwardLoading;
   $('packRepeatText').hidden=!allowed;
   $('packYayuToggle').hidden=!partner;
+  if($('packOppositeOpen'))$('packOppositeOpen').hidden=!partner;
   $('packYayuToggle').textContent='Yayu auto-reply: '+(packOwnerFun.enabled?'ON · Always on':'OFF');
   $('packYayuToggle').setAttribute('aria-pressed',String(packOwnerFun.enabled));
   const reverse=$('packYayuReverseToggle');
@@ -282,6 +283,7 @@ function packOwnerFunPaint(){
   }
 }
 function packOwnerFunReset(){
+  if($('packOppositeDialog')?.open)$('packOppositeDialog').close();
   packOwnerFun=packOwnerFunState(packOwnerFun.run+1);
   packOwnerFunPaint();
 }
@@ -317,6 +319,61 @@ async function packOwnerFunReverseLoad(state){
     if(packOwnerFun===state&&user?.id===state.owner)state.reverseFailed=true;
   }finally{
     if(packOwnerFun===state&&user?.id===state.owner)packOwnerFunPaint();
+  }
+}
+function packOppositeContext(){
+  return !!user&&user.id===packOwnerFun.owner&&!!peer&&peer.id===packOwnerFun.partner&&contacts.some(c=>c.id===peer.id);
+}
+let packOppositeRequest=0, packOppositeSnapshot=null;
+function packOppositeControls(busy){
+  for(const id of ['packOppositeEnabled','packOppositeRules','packOppositeSave','packOppositeOff'])$(id).disabled=busy;
+}
+function packOppositeRender(result){
+  if(!result||typeof result.enabled!=='boolean'||!result.rules||Array.isArray(result.rules)||typeof result.rules!=='object')throw Error('Could not load Opposite bot settings.');
+  packOppositeSnapshot=result;
+  $('packOppositeEnabled').checked=result.enabled;
+  $('packOppositeRules').value=Object.entries(result.rules).map(([k,v])=>k+' => '+v).join('\n');
+  $('packOppositeStatus').textContent=result.enabled?'On for this chat':'Off';
+}
+async function packOppositeOpen(){
+  if(!packOppositeContext())return;
+  const call=++packOppositeRequest,dialog=$('packOppositeDialog');
+  packOppositeSnapshot=null;
+  $('packOppositeStatus').textContent='Checking settings…';
+  $('packOppositeRules').value='';$('packOppositeEnabled').checked=false;
+  packOppositeControls(true);if(!dialog.open)dialog.showModal();
+  try{
+    const result=check(await db.rpc('pack_opposite_settings'));
+    if(call!==packOppositeRequest||!dialog.open||!packOppositeContext())return;
+    packOppositeRender(result);packOppositeControls(false);
+  }catch(e){if(call===packOppositeRequest&&dialog.open)$('packOppositeStatus').textContent='Could not load the bot. Close and try again.';}
+}
+async function packOppositeSave(turnOff){
+  if(!packOppositeContext()||!packOppositeSnapshot)return;
+  const dialog=$('packOppositeDialog'),call=++packOppositeRequest;
+  const p_enabled=turnOff?false:$('packOppositeEnabled').checked;
+  const args={p_enabled};
+  if(!turnOff){
+    const p_rules=Object.create(null);
+    for(const line of $('packOppositeRules').value.split(/\r?\n/)){
+      if(!line.trim())continue;
+      const at=line.indexOf('=>'), key=line.slice(0,at).trim().toLowerCase(),value=line.slice(at+2).trim();
+      if(at<1||!key||key.length>80||value.length>160||Object.hasOwn(p_rules,key))throw Error('Use unique trigger => reply lines (up to 80 / 160 characters).');
+      p_rules[key]=value;
+    }
+    if(Object.keys(p_rules).length>20)throw Error('Use up to 20 rules.');
+    args.p_rules=p_rules;
+  }
+  if(p_enabled&&!packOppositeSnapshot.enabled&&!confirm('Turn on automatic replies in this chat? Enable only if your contact is okay with them.'))return;
+  $('packOppositeStatus').textContent='Saving…';packOppositeControls(true);
+  try{
+    const result=check(await db.rpc('pack_opposite_settings',args));
+    if(call!==packOppositeRequest||!dialog.open||!packOppositeContext())return;
+    packOppositeRender(result);notice(result.enabled?'Opposite bot is on for this chat.':'Opposite bot is off.');
+  }catch(e){
+    if(call===packOppositeRequest&&dialog.open)$('packOppositeStatus').textContent=e?.message||'Could not save. Try again.';
+  }finally{
+    if(call===packOppositeRequest&&dialog.open&&packOppositeContext())packOppositeControls(false);
   }
 }
 function packOwnerFunRepeat(){
@@ -573,7 +630,7 @@ function cleanup(c){hyperSave(c);hyperStop(c);stableClear(c);if(call===c){funCal
 function toggleTrack(kind){const tracks=call?.stream?.getTracks().filter(t=>t.kind===kind)||[];if(!tracks.length)return;if(tracks[0].readyState==='ended'){notice('Device disconnected. Open Devices and select it again.');return}const enabled=!tracks[0].enabled;tracks.forEach(t=>t.enabled=enabled);const control=$(kind==='audio'?'mute':'camera');control.textContent=kind==='audio'?(enabled?'Mute mic':'Unmute mic'):(enabled?'Camera off':'Camera on');control.setAttribute('aria-pressed',String(!enabled))}
 async function logout(options){window.PackUnifiedInbox?.reset();window.PackLiveEvents?.stop();packOwnerFunReset();hyperPeers.clear();try{sessionStorage.removeItem('pack-hyperlink-last-call')}catch{};packTurnReset();packForgetChatHistory();resetMessageHistory();window.packAuroraReset?.();window.packFriend50?.close();window.packLion403?.reset();eclipseReset();ngReset();$('message').value='';prStop();bgClear();if($('musicDialog').open)$('musicDialog').close();packBootFail();wpStop();packWorkspaceClose();vaMediaRelease();vaCancel();locAutoOff();locStopSession();photoSession(null);$('photoDialog').close();$('photoEditor').replaceChildren();$('myAvatar').replaceChildren();$('peerAvatar').replaceChildren();await chPushLogout();extraStopRecord();extraReset();extraReactions=[];extraSaved.clear();for(const id of ['libraryDialog','mediaDialog','reactionDialog','editMessageDialog','forwardDialog','notificationActionDialog'])if($(id).open)$(id).close();hubStop();if(call)await endCall();epoch++;clearInterval(timer);clearInterval(callSignalTimer);if(channel)await db.removeChannel(channel);channel=null;try{sessionStorage.removeItem('pack-hyperlink-last-call')}catch{}check(await db.auth.signOut(options?.deviceAccountSwitch===true?{scope:'local'}:undefined));user=profile=peer=null;contacts=[];messages.clear();seenMessages.clear();seenCalls.clear();unread.clear();$('app').classList.remove('chatOpen');show('chat',false);show('welcome');show('app',false);show('profileSetup',false);show('auth');$('authError').textContent=''}
 async function init(){packLoginStage='Session check';packBootStage('Checking your session…');const session=check(await packClient().auth.getSession())?.session;if(session){const data=check(await db.auth.getUser());await openSession(data?.user)}}
-button('packRepeatText',packOwnerFunRepeat);button('packYayuToggle',packOwnerFunToggle);if($('packYayuReverseToggle'))button('packYayuReverseToggle',packOwnerFunReverseToggle);form('loginForm',login);form('profileForm',saveProfile);form('messageForm',send);button('refresh',loadContacts);button('changePassword',()=>{$('passwordForm').reset();$('passwordDialog').showModal()});button('cancelPassword',()=>$('passwordDialog').close());$('passwordDialog').addEventListener('close',()=>$('passwordForm').reset());form('passwordForm',async()=>{const p=$('newOwnPassword').value;if(p!==$('confirmOwnPassword').value)throw Error('Passwords do not match');if(Array.from(p).length<8||new TextEncoder().encode(p).length>72)throw Error('Use at least 8 characters and no more than 72 UTF-8 bytes');const b=$('passwordForm').querySelector('button');if(b.disabled)return;b.disabled=true;try{check(await db.auth.updateUser({password:p}));$('passwordDialog').close();notice('Password changed')}finally{b.disabled=false}});button('logout',logout);button('setupLogout',logout);button('voice',()=>dial(false));button('video',()=>dial(true));button('accept',accept);button('decline',()=>endCall('Call declined','decline'));button('hangup',()=>endCall());button('mute',()=>toggleTrack('audio'));button('camera',()=>toggleTrack('video'));button('back',()=>packCloseChat());
+if($('packOppositeOpen')){button('packOppositeOpen',packOppositeOpen);button('packOppositeClose',()=>$('packOppositeDialog').close());button('packOppositeOff',()=>packOppositeSave(true));form('packOppositeForm',()=>packOppositeSave(false));$('packOppositeDialog').addEventListener('close',()=>{packOppositeRequest++;packOppositeSnapshot=null;});}button('packRepeatText',packOwnerFunRepeat);button('packYayuToggle',packOwnerFunToggle);if($('packYayuReverseToggle'))button('packYayuReverseToggle',packOwnerFunReverseToggle);form('loginForm',login);form('profileForm',saveProfile);form('messageForm',send);button('refresh',loadContacts);button('changePassword',()=>{$('passwordForm').reset();$('passwordDialog').showModal()});button('cancelPassword',()=>$('passwordDialog').close());$('passwordDialog').addEventListener('close',()=>$('passwordForm').reset());form('passwordForm',async()=>{const p=$('newOwnPassword').value;if(p!==$('confirmOwnPassword').value)throw Error('Passwords do not match');if(Array.from(p).length<8||new TextEncoder().encode(p).length>72)throw Error('Use at least 8 characters and no more than 72 UTF-8 bytes');const b=$('passwordForm').querySelector('button');if(b.disabled)return;b.disabled=true;try{check(await db.auth.updateUser({password:p}));$('passwordDialog').close();notice('Password changed')}finally{b.disabled=false}});button('logout',logout);button('setupLogout',logout);button('voice',()=>dial(false));button('video',()=>dial(true));button('accept',accept);button('decline',()=>endCall('Call declined','decline'));button('hangup',()=>endCall());button('mute',()=>toggleTrack('audio'));button('camera',()=>toggleTrack('video'));button('back',()=>packCloseChat());
 button('messageHistoryEarlier', () => {
   if (messageHistory.earlier) return openMessagePage({before: messageHistory.earlier, newer: [...messageHistory.newer, messageHistory.before]});
 });
