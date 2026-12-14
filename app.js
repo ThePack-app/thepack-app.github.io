@@ -370,7 +370,7 @@ function packOppositeContext(){
   return !!user&&user.id===packOwnerFun.owner&&!!peer&&peer.id===packOwnerFun.partner&&contacts.some(c=>c.id===peer.id);
 }
 let packOppositeRequest=0,packOppositeSnapshot=null,packOppositeCommandBusy=false;
-let packOppositeCursor=null,packOppositeSource=null,packOppositeMiss=null,packOppositeMissNext=0,packOppositeMissGeneration=0;
+let packOppositeCursor=null,packOppositeMiss=null,packOppositeMissNext=0,packOppositeMissGeneration=0;
 function packOppositeControls(busy){
   for(const id of ['packOppositeStart','packOppositeRuleTrigger','packOppositeRuleReply','packOppositeSave','packOppositeOff','packOppositeRemove','packOppositeMore'])$(id).disabled=busy;
 }
@@ -393,7 +393,6 @@ async function packOppositeList(call,append=false){
       const li=document.createElement('li'),edit=document.createElement('button');
       edit.type='button';edit.textContent=row.trigger+' → '+(row.reply||'Stay quiet');
       edit.title='Edit this rule';edit.addEventListener('click',()=>{
-        packOppositeSource=null;
         $('packOppositeRuleTrigger').value=row.trigger;
         $('packOppositeRuleReply').value=row.reply;
         $('packOppositeRuleReply').focus();
@@ -403,10 +402,10 @@ async function packOppositeList(call,append=false){
     packOppositeCursor=result.next;more.hidden=!result.next;
   }finally{if(call===packOppositeRequest)more.disabled=false;}
 }
-async function packOppositeOpen(prefill='',source=null){
+async function packOppositeOpen(prefill=''){
   if(!packOppositeContext())return;
   const call=++packOppositeRequest,dialog=$('packOppositeDialog');
-  packOppositeSnapshot=null;packOppositeCursor=null;packOppositeSource=source;
+  packOppositeSnapshot=null;packOppositeCursor=null;
   $('packOppositeStatus').textContent='Checking settings…';
   $('packOppositeRuleTrigger').value=prefill;$('packOppositeRuleReply').value='';
   $('packOppositeAiDraft').hidden=true;$('packOppositeAiDraft').value='';
@@ -434,12 +433,10 @@ async function packOppositeSave(mode){
     }else{
       const k=$('packOppositeRuleTrigger').value.trim(), reply=$('packOppositeRuleReply').value.trim();
       if(!k)throw Error('Enter the phrase to match.');
-      const source=mode!=='remove'?packOppositeSource:null;
-      const result=check(await db.rpc('pack_opposite_teach',{p_action:mode==='remove'?'remove':'put',p_key:k,p_reply:reply,p_message:source}));
+      check(await db.rpc('pack_opposite_teach',{p_action:mode==='remove'?'remove':'put',p_key:k,p_reply:reply}));
       if(call!==packOppositeRequest||!dialog.open||!packOppositeContext())return;
       if(mode==='remove'){$('packOppositeRuleTrigger').value='';$('packOppositeRuleReply').value='';}
-      packOppositeSource=null;
-      $('packOppositeStatus').textContent=mode==='remove'?'Rule removed.':result?.posted?'Rule saved and reply sent.':source?'Rule saved. No reply sent (message already answered, expired, skipped, or bot unavailable).':'Rule saved for future messages.';
+      $('packOppositeStatus').textContent=mode==='remove'?'Rule removed.':'Rule saved for future messages.';
       await packOppositeList(call);
     }
   }catch(e){if(call===packOppositeRequest&&dialog.open)$('packOppositeStatus').textContent=e?.message||'Could not save. Try again.';}
@@ -460,7 +457,7 @@ async function packOppositeCheckMiss(message){
   try{
     const result=check(await db.rpc('pack_opposite_teach',{p_action:'miss',p_message:message.id}));
     if(result?.trigger&&scope===packOwnerFun&&generation===packOppositeMissGeneration&&peer?.id===chat&&packOppositeContext()&&hubVisible()&&box.hidden&&!$('packOppositeDialog').open){
-      packOppositeMiss={trigger:result.trigger,id:message.id};box.hidden=false;
+      packOppositeMiss=result.trigger;box.hidden=false;
     }
   }catch{}
 }
@@ -474,7 +471,7 @@ function packOppositeDraftPrompt(){
 function packOppositeTeachMiss(){
   const cue=packOppositeMiss;
   packOppositeDismissMiss(true);
-  if(cue&&packOppositeContext())return packOppositeOpen(cue.trigger,cue.id);
+  if(cue&&packOppositeContext())return packOppositeOpen(cue);
 }
 const packOppositeCommandPattern=/^\/bot(?:\s|$)/i;
 function packOppositeRuleKey(s){
@@ -774,7 +771,7 @@ function cleanup(c){hyperSave(c);hyperStop(c);stableClear(c);if(call===c){funCal
 function toggleTrack(kind){const tracks=call?.stream?.getTracks().filter(t=>t.kind===kind)||[];if(!tracks.length)return;if(tracks[0].readyState==='ended'){notice('Device disconnected. Open Devices and select it again.');return}const enabled=!tracks[0].enabled;tracks.forEach(t=>t.enabled=enabled);const control=$(kind==='audio'?'mute':'camera');control.textContent=kind==='audio'?(enabled?'Mute mic':'Unmute mic'):(enabled?'Camera off':'Camera on');control.setAttribute('aria-pressed',String(!enabled))}
 async function logout(options){window.PackUnifiedInbox?.reset();window.PackLiveEvents?.stop();packOwnerFunReset();hyperPeers.clear();try{sessionStorage.removeItem('pack-hyperlink-last-call')}catch{};packTurnReset();packForgetChatHistory();resetMessageHistory();window.packAuroraReset?.();window.packFriend50?.close();window.packLion403?.reset();eclipseReset();ngReset();$('message').value='';prStop();bgClear();if($('musicDialog').open)$('musicDialog').close();packBootFail();wpStop();packWorkspaceClose();vaMediaRelease();vaCancel();locAutoOff();locStopSession();photoSession(null);$('photoDialog').close();$('photoEditor').replaceChildren();$('myAvatar').replaceChildren();$('peerAvatar').replaceChildren();await chPushLogout();extraStopRecord();extraReset();extraReactions=[];extraSaved.clear();for(const id of ['libraryDialog','mediaDialog','reactionDialog','editMessageDialog','forwardDialog','notificationActionDialog'])if($(id).open)$(id).close();hubStop();if(call)await endCall();epoch++;clearInterval(timer);clearInterval(callSignalTimer);if(channel)await db.removeChannel(channel);channel=null;try{sessionStorage.removeItem('pack-hyperlink-last-call')}catch{}check(await db.auth.signOut(options?.deviceAccountSwitch===true?{scope:'local'}:undefined));user=profile=peer=null;contacts=[];messages.clear();seenMessages.clear();seenCalls.clear();unread.clear();$('app').classList.remove('chatOpen');show('chat',false);show('welcome');show('app',false);show('profileSetup',false);show('auth');$('authError').textContent=''}
 async function init(){packLoginStage='Session check';packBootStage('Checking your session…');const session=check(await packClient().auth.getSession())?.session;if(session){const data=check(await db.auth.getUser());await openSession(data?.user)}}
-if($('packOppositeOpen')){button('packOppositeOpen',()=>packOppositeOpen());button('packOppositeHeader',()=>packOppositeOpen());button('packOppositeStart',()=>packOppositeSave('start'));button('packOppositeClose',()=>$('packOppositeDialog').close());button('packOppositeOff',()=>packOppositeSave('stop'));form('packOppositeForm',()=>packOppositeSave('rules'));button('packOppositeRemove',()=>packOppositeSave('remove'));button('packOppositeMore',()=>packOppositeList(packOppositeRequest,true));button('packOppositeTeachAdd',packOppositeTeachMiss);button('packOppositeAiPrompt',packOppositeDraftPrompt);button('packOppositeTeachDismiss',()=>packOppositeDismissMiss(true));$('packOppositeDialog').addEventListener('close',()=>{packOppositeRequest++;packOppositeSnapshot=null;packOppositeSource=null;});}if($('packAiOpen')){button('packAiOpen',packAiShow);button('packAiClose',()=>$('packAiDialog').close());button('packAiLeave',()=>packAiConsent(false));form('packAiForm',()=>packAiConsent(true));$('packAiGuardian').addEventListener('change',()=>packAiPaint(packAiScope?.s));}button('packRepeatText',packOwnerFunRepeat);button('packYayuToggle',packOwnerFunToggle);if($('packYayuReverseToggle'))button('packYayuReverseToggle',packOwnerFunReverseToggle);form('loginForm',login);form('profileForm',saveProfile);form('messageForm',send);button('refresh',loadContacts);button('changePassword',()=>{$('passwordForm').reset();$('passwordDialog').showModal()});button('cancelPassword',()=>$('passwordDialog').close());$('passwordDialog').addEventListener('close',()=>$('passwordForm').reset());form('passwordForm',async()=>{const p=$('newOwnPassword').value;if(p!==$('confirmOwnPassword').value)throw Error('Passwords do not match');if(Array.from(p).length<8||new TextEncoder().encode(p).length>72)throw Error('Use at least 8 characters and no more than 72 UTF-8 bytes');const b=$('passwordForm').querySelector('button');if(b.disabled)return;b.disabled=true;try{check(await db.auth.updateUser({password:p}));$('passwordDialog').close();notice('Password changed')}finally{b.disabled=false}});button('logout',logout);button('setupLogout',logout);button('voice',()=>dial(false));button('video',()=>dial(true));button('accept',accept);button('decline',()=>endCall('Call declined','decline'));button('hangup',()=>endCall());button('mute',()=>toggleTrack('audio'));button('camera',()=>toggleTrack('video'));button('back',()=>packCloseChat());
+if($('packOppositeOpen')){button('packOppositeOpen',()=>packOppositeOpen());button('packOppositeHeader',()=>packOppositeOpen());button('packOppositeStart',()=>packOppositeSave('start'));button('packOppositeClose',()=>$('packOppositeDialog').close());button('packOppositeOff',()=>packOppositeSave('stop'));form('packOppositeForm',()=>packOppositeSave('rules'));button('packOppositeRemove',()=>packOppositeSave('remove'));button('packOppositeMore',()=>packOppositeList(packOppositeRequest,true));button('packOppositeTeachAdd',packOppositeTeachMiss);button('packOppositeAiPrompt',packOppositeDraftPrompt);button('packOppositeTeachDismiss',()=>packOppositeDismissMiss(true));$('packOppositeDialog').addEventListener('close',()=>{packOppositeRequest++;packOppositeSnapshot=null;});}if($('packAiOpen')){button('packAiOpen',packAiShow);button('packAiClose',()=>$('packAiDialog').close());button('packAiLeave',()=>packAiConsent(false));form('packAiForm',()=>packAiConsent(true));$('packAiGuardian').addEventListener('change',()=>packAiPaint(packAiScope?.s));}button('packRepeatText',packOwnerFunRepeat);button('packYayuToggle',packOwnerFunToggle);if($('packYayuReverseToggle'))button('packYayuReverseToggle',packOwnerFunReverseToggle);form('loginForm',login);form('profileForm',saveProfile);form('messageForm',send);button('refresh',loadContacts);button('changePassword',()=>{$('passwordForm').reset();$('passwordDialog').showModal()});button('cancelPassword',()=>$('passwordDialog').close());$('passwordDialog').addEventListener('close',()=>$('passwordForm').reset());form('passwordForm',async()=>{const p=$('newOwnPassword').value;if(p!==$('confirmOwnPassword').value)throw Error('Passwords do not match');if(Array.from(p).length<8||new TextEncoder().encode(p).length>72)throw Error('Use at least 8 characters and no more than 72 UTF-8 bytes');const b=$('passwordForm').querySelector('button');if(b.disabled)return;b.disabled=true;try{check(await db.auth.updateUser({password:p}));$('passwordDialog').close();notice('Password changed')}finally{b.disabled=false}});button('logout',logout);button('setupLogout',logout);button('voice',()=>dial(false));button('video',()=>dial(true));button('accept',accept);button('decline',()=>endCall('Call declined','decline'));button('hangup',()=>endCall());button('mute',()=>toggleTrack('audio'));button('camera',()=>toggleTrack('video'));button('back',()=>packCloseChat());
 button('messageHistoryEarlier', () => {
   if (messageHistory.earlier) return openMessagePage({before: messageHistory.earlier, newer: [...messageHistory.newer, messageHistory.before]});
 });
