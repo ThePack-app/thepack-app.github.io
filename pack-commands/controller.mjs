@@ -1,6 +1,6 @@
-import { commands, parse, valid } from './registry.mjs';
+import { commands, parse, valid } from './registry.mjs?v=2';
 import { el, button, pick } from './dom.mjs';
-import { feed } from './feed.mjs';
+import { feed } from './feed.mjs?v=2';
 const all = [...commands.values()];
 const effects = all.filter((c) => c.kind === 'effect' && c.id !== 'surprise');
 const clean = (v, list) => (Array.isArray(v) ? v.filter((id) => list.has(id)) : []);
@@ -25,9 +25,11 @@ export function mount({ input, box, send, context }) {
   document.body.append(panel);
   const status = el('div', 'pc-error');
   status.setAttribute('role', 'status');
-  const state = { input, box, send, context, fail, play, open, hide };
+  const state = { input, box, send, context, fail, play, open, hide, setAccess };
   const stream = feed(state);
   let ctx = null,
+    beta = null,
+    checking = null,
     mode = '',
     category = '',
     index = 0,
@@ -50,6 +52,8 @@ export function mount({ input, box, send, context }) {
       replay = null;
       lastTime = 0;
       busy = false;
+      beta = null;
+      checking = null;
       ctx = next;
       if (ctx) {
         favorites = clean(read(ctx.owner + '.stars', []), commands);
@@ -86,12 +90,15 @@ export function mount({ input, box, send, context }) {
   function open(title, body, kind = 'tool', extra) {
     mode = kind;
     const header = el('div', 'pc-head');
-    header.append(el('strong', '', title));
+    const heading = el('strong', '', title);
+    if (title === 'Pack Commands') heading.append(el('small', 'pc-beta', 'Beta testing'));
+    header.append(heading);
     if (extra) header.append(extra);
     header.append(
       button(
         '×',
         () => {
+          ++action;
           hide();
           input.focus();
         },
@@ -130,19 +137,132 @@ export function mount({ input, box, send, context }) {
       input.dispatchEvent(new Event('input', { bubbles: true }));
     }
   }
+  function permitted() {
+    return beta === 'owner' || beta === 'tester';
+  }
+  function available(c) {
+    return c?.available(ctx, beta);
+  }
+  function setAccess(next) {
+    if (!['owner', 'tester', 'viewer'].includes(next) || next === beta) return;
+    const previous = beta;
+    beta = next;
+    if (previous && previous !== 'viewer') {
+      ++action;
+      closeEffect?.();
+      replay = null;
+      document.querySelector('.pc-clock')?.remove();
+      if (mode !== 'menu') hide();
+    }
+    if (mode === 'menu' || mode === 'locked') {
+      category = '';
+      index = 0;
+      menu();
+    }
+  }
+  async function accessRequest(op) {
+    const { data, error } = await ctx.rpc({
+      p_owner: ctx.owner,
+      p_dest: ctx.dest,
+      p_group: ctx.group,
+      p_op: op,
+      p_data: {},
+    });
+    if (error || !['owner', 'tester', 'viewer'].includes(data?.beta)) throw Error('Access unavailable');
+    return data;
+  }
+  // Only share an in-flight check within this chat. Recheck on each new
+  // command, including private previews that will never create a post.
+  async function checkAccess(token) {
+    const key = ctx.key;
+    const request = (checking ??= accessRequest('access'));
+    try {
+      const result = await request;
+      if (action !== token || key !== context()?.key) return false;
+      setAccess(result.beta);
+      if (!permitted()) menu();
+      return permitted();
+    } catch {
+      if (action === token && key === context()?.key) {
+        beta = null;
+        accessNotice('Couldn’t check beta access. Try again when you’re connected.');
+      }
+      return false;
+    } finally {
+      if (checking === request) checking = null;
+    }
+  }
+  function accessNotice(text) {
+    const body = el('div', 'pc-content', text);
+    open('Pack Commands', body, 'locked', button('Settings', prefs));
+  }
+  function reviewAccess(op, draft) {
+    const key = ctx.key,
+      person = ctx.label(ctx.dest),
+      allow = op === 'allow';
+    const body = el('div', 'pc-content');
+    body.append(
+      el(
+        'strong',
+        '',
+        (allow ? 'Allow ' : 'Remove access for ') + person + (allow ? ' to use Pack Commands?' : '?'),
+      ),
+      el(
+        'span',
+        '',
+        allow
+          ? 'They’ll be able to start commands in all their chats. Only you can invite testers.'
+          : 'They’ll lose command access in all their chats. They can still watch shared effects.',
+      ),
+      el('small', '', 'Private change · No message will be sent.'),
+    );
+    const controls = el('div', 'pc-actions');
+    const cancel = button('Cancel', () => {
+      hide();
+      input.focus();
+    });
+    const confirm = button(
+      allow ? 'Allow access' : 'Revoke access',
+      async () => {
+        if (!confirm.isConnected || confirm.disabled || key !== context()?.key || beta !== 'owner') return;
+        cancel.disabled = confirm.disabled = true;
+        try {
+          const result = await accessRequest(op);
+          if (key !== context()?.key || !confirm.isConnected) return;
+          if (result.beta !== 'owner' || result.allowed !== allow) throw Error('Unconfirmed');
+          clear(draft);
+          hide();
+          ctx.notice(person + (allow ? ' can now use Pack Commands.' : ' can now only view shared effects.'));
+        } catch {
+          if (key === context()?.key && confirm.isConnected) {
+            cancel.disabled = confirm.disabled = false;
+            fail('Couldn’t confirm the access change. Try again.');
+          }
+        }
+      },
+      'pc-btn pc-primary',
+    );
+    controls.append(confirm, cancel);
+    body.append(controls);
+    open('Beta testing', body, 'review');
+  }
   function inputChanged() {
     sync();
     if (busy) return;
     ++action;
     category = '';
     index = 0;
-    if (ctx?.writable && parse(input.value)) menu();
-    else hide();
+    if (!ctx?.writable || !parse(input.value)) return hide();
+    if (beta) return menu();
+    open('Pack Commands', el('div', 'pc-content', 'Checking beta access…'), 'checking');
+    void checkAccess(action).then((ok) => {
+      if (ok && mode === 'checking') menu();
+    });
   }
   function shortlist(q) {
-    const visible = all.filter((c) => c.available(ctx));
+    const visible = all.filter(available);
     const list = category === 'Recent' ? recent : category === 'Starred' ? favorites : null;
-    if (list) return list.map((id) => commands.get(id)).filter((c) => c.available(ctx));
+    if (list) return list.map((id) => commands.get(id)).filter(available);
     if (category) return visible.filter((c) => c.category === category);
     if (!q) return visible;
     return visible
@@ -167,6 +287,8 @@ export function mount({ input, box, send, context }) {
     }
   }
   function menu() {
+    if (!permitted())
+      return accessNotice('Only approved testers can start commands. You can still watch shared effects.');
     const q = parse(input.value) || { id: '', arg: '' };
     const body = el('div', 'pc-menu');
     const tabs = el('div', 'pc-tabs');
@@ -174,7 +296,7 @@ export function mount({ input, box, send, context }) {
       'All',
       'Starred',
       'Recent',
-      ...new Set(all.filter((c) => c.available(ctx)).map((c) => c.category)),
+      ...new Set(all.filter(available).map((c) => c.category)),
     ]) {
       const tab = button(
         label,
@@ -311,6 +433,8 @@ export function mount({ input, box, send, context }) {
     sync();
     const c = commands.get(id);
     if (!ctx || c?.kind !== 'effect' || !valid(c, arg)) return;
+    if (preview && !remote && !(await checkAccess(++action))) return;
+    if (!remote && !permitted()) return;
     if (id === 'surprise') {
       const random = pick(effects.filter((c) => !c.sample));
       id = random.id;
@@ -353,7 +477,15 @@ export function mount({ input, box, send, context }) {
     }
   }
   async function post(data, draft, btn) {
-    if (busy || !btn.isConnected || !ctx?.shared || !ctx.writable || context()?.key !== ctx.key) return;
+    if (
+      !permitted() ||
+      busy ||
+      !btn.isConnected ||
+      !ctx?.shared ||
+      !ctx.writable ||
+      context()?.key !== ctx.key
+    )
+      return;
     if (ctx.disappearing()) return fail('Turn off disappearing messages before sharing a command card.');
     const key = ctx.key;
     busy = true;
@@ -385,11 +517,15 @@ export function mount({ input, box, send, context }) {
       return fail('Bot commands are available in supported direct chats.');
     if (!ctx?.writable || !q || busy) return;
     if (send.disabled) return fail('Wait for the current message to finish.');
+    if (!(await checkAccess(++action))) return;
     const c = commands.get(q.id);
-    if (!c?.available(ctx)) {
+    if (!available(c)) {
       category = '';
       index = 0;
       menu();
+      if (c?.category === 'Beta access' && beta === 'owner') {
+        return fail('Open a direct chat with the person whose beta access you want to change.');
+      }
       if (q.id) fail('No available /' + q.id + '. Try Tab to complete a suggestion.');
       return;
     }
@@ -407,6 +543,7 @@ export function mount({ input, box, send, context }) {
       fail('Try ' + c.example + (options[c.rule] ? ' · ' + options[c.rule] : ''));
       return;
     }
+    if (c.category === 'Beta access') return reviewAccess(c.id, draft);
     if (c.preview) return play(c.id, q.arg);
     if (c.id === 'packreplay') {
       if (!replay) return fail('Play an effect here first.');
@@ -423,7 +560,11 @@ export function mount({ input, box, send, context }) {
         if (['help', 'commandbook'].includes(c.id)) {
           write('/');
           if (c.id === 'help')
-            fail('Choose a command or search after /. Review is private. Use // for a literal slash.');
+            fail(
+              beta === 'owner'
+                ? 'Search after /. Use /allow or /revoke in a direct chat to manage beta access.'
+                : 'Choose a command or search after /. Review is private. Use // for a literal slash.',
+            );
           return;
         }
         if (c.id === 'pet' || c.id === 'packmascot') {
@@ -432,7 +573,7 @@ export function mount({ input, box, send, context }) {
             choices.append(
               button(pet === 'bunny' ? '🐰' : pet, async () => {
                 const { animate } = await import('./effects.mjs');
-                if (key !== context()?.key || !choices.isConnected) return;
+                if (key !== context()?.key || !choices.isConnected || !(await checkAccess(++action))) return;
                 mascot = pet;
                 save(ctx.owner + '.mascot', pet);
                 hide();
@@ -476,8 +617,10 @@ export function mount({ input, box, send, context }) {
     }
   }
   document.addEventListener('pointerdown', (e) => {
-    if (!panel.contains(e.target) && e.target !== input && !e.target.closest('.pc-stage') && !panel.hidden)
+    if (!panel.contains(e.target) && e.target !== input && !e.target.closest('.pc-stage') && !panel.hidden) {
+      ++action;
       hide();
+    }
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && e.target !== input && (!panel.hidden || closeEffect)) {

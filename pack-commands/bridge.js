@@ -33,7 +33,7 @@
     };
   };
   let controller, loading;
-  const url = new URL('controller.mjs', document.currentScript.src);
+  const url = new URL('controller.mjs?v=2', document.currentScript.src);
   function load() {
     return (loading ??= import(url.href)
       .then((mod) => {

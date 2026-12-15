@@ -14,8 +14,10 @@ function add(category, kind, lines) {
       rule,
       sample,
       example: '/' + id + (sample ? ' ' + sample : ''),
-      available: (ctx) =>
-        (category !== 'Belmont' || ctx.belmont) && ((kind !== 'invite' && kind !== 'vote') || ctx.shared),
+      available: (ctx, beta) =>
+        (category !== 'Beta access' || (beta === 'owner' && !ctx.group)) &&
+        (category !== 'Belmont' || ctx.belmont) &&
+        ((kind !== 'invite' && kind !== 'vote') || ctx.shared),
       preview: kind === 'effect' ? (run, arg) => run(id, arg) : null,
     });
   }
@@ -85,6 +87,13 @@ surprise~🎲~Play a random effect`,
 );
 add('Goofy', 'local', 'pet~🐾~Choose a mascot');
 add('Chat tools', 'local', 'help~📖~Open the command guide');
+add(
+  'Beta access',
+  'local',
+  `
+allow~🔑~Give this contact beta access
+revoke~🔒~Remove this contact’s beta access`,
+);
 add(
   'Chat tools',
   'card',

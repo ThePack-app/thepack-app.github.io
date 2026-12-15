@@ -1,4 +1,4 @@
-import { commands, valid } from './registry.mjs';
+import { commands, valid } from './registry.mjs?v=2';
 import { el, button } from './dom.mjs';
 
 // Separate from message inserts: no push, speech, read receipts or bot triggers.
@@ -58,6 +58,7 @@ export function feed(ui) {
             : data,
       });
       if (seq !== sequence || ctx.key !== context()?.key || document.hidden) return;
+      if (!error) ui.setAccess(result?.beta);
       if (!error && result?.unchanged && fingerprint && fingerprint === result.fingerprint) {
         watermark = Date.parse(result.now);
         return;
@@ -94,7 +95,8 @@ export function feed(ui) {
           'pc-by',
           ctx.label(item.author) +
             ' · ' +
-            new Date(created).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }),
+            new Date(created).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) +
+            ' · Beta testing',
         );
         if (c.kind === 'effect') {
           b.append(

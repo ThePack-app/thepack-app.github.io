@@ -51,6 +51,17 @@
   letter-spacing: -0.02em;
   flex: 1;
 }
+.pc-head .pc-beta {
+  display: inline-block;
+  margin-inline-start: 6px;
+  padding: 2px 7px;
+  background: var(--tint);
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
 .pc-head strong:before {
   content: '/';
   font-weight: 900;
