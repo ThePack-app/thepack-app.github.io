@@ -4,6 +4,7 @@ if(!((packOrigin==="https://wyattggg2009.github.io" && window.location.pathname.
   window.location.replace("https://wyattggg2009.github.io/connecthub/");
 }else{
 window.CONNECTHUB={url:"https://fcefqdjjhmkwmavtrbop.supabase.co",key:"sb_publishable_UMCWad2TwG17RxuidexGxw_5mJo5I2d",iceServers:[{urls:["stun:stun.l.google.com:19302","stun:stun1.l.google.com:19302"]}]};
+window.CONNECTHUB.packCommands = true;
 /* Isolated Phone Lab auth: only the verified same-origin parent supplies a temporary store. */
 (function () {
   if (window.parent === window) return;
