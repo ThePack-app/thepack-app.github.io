@@ -1,0 +1,8 @@
+#maintenanceHistory { margin-block:1.4rem; border-block:1px solid var(--ps-line,var(--border)); padding:1rem 0 }
+#historyEvents { padding:0; list-style:none; max-height:32rem; overflow:auto }
+#historyEvents li { display:flex; gap:.85rem; align-items:flex-start; padding:.9rem 0; border-top:1px solid var(--ps-line,var(--border)); overflow-wrap:anywhere }
+#historyEvents li>div { min-width:0 }
+#historyEvents span, #historyEvents img { display:grid; place-items:center; width:2.6rem; height:2.6rem; border-radius:50%; object-fit:cover; flex:none; background:rgba(127,127,127,.14) }
+#historyEvents small { display:block }
+#historyEvents p { margin:.35rem 0 }
+#maintenanceReason { width:100%; margin:.45rem 0 1rem }
