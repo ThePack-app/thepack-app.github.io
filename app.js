@@ -852,3 +852,87 @@ function packCallWireView(){
 function packCallWire(){packCallWireView();$('packCallToolsToggle').onclick=()=>packSetCallTools($('packCallTools').hidden);$('packCallTools').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();packSetCallTools(false);$('packCallToolsToggle').focus();}});pcWire();funCallWire();stableWire();packBgWire();$('callWatch').onclick=()=>{prStop();packCallMinimize(true);wpOpen().catch(e=>notice(e.message))};$('packWorkspaceClose').onclick=packWorkspaceClose;document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||!call||call.phase==='ringing'||e.ctrlKey||e.metaKey)return;const u=new URL(a.href,location.href),name=u.pathname.split('/').pop();if(u.origin!==location.origin)return;if(['groups.html','den.html'].includes(name)){e.preventDefault();wpClose();packWorkspaceOpen(name)}else if(name==='admin.html'){e.preventDefault();notice('End the call before opening administration.')}});window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==$('packWorkspaceFrame').contentWindow)return;if(e.data?.type==='pack-workspace-close')packWorkspaceClose();if(e.data?.type==='pack-workspace-watch'){packWorkspaceClose();wpOpen().catch(err=>notice(err.message))}});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&call?.pc)packBgResume('app-visible')})}
 
 function packWorldInvite(body){const m=typeof body==='string'&&body.match(/^\[WORLD:([0-9a-f-]{36})\]$/i);if(!m||!packUUID(m[1]))return null;const c=document.createElement('div');c.className='musicCard';const t=document.createElement('strong');t.textContent='🏡 Private 3D hangout invitation';const a=document.createElement('a');a.href='world.html?room='+m[1];a.textContent='Enter Pack World ↗';a.target='_blank';a.rel='noopener noreferrer';c.append(t,a);return c}
+
+
+/* Direct conversation export — read-only, local text output. */
+(function wireConversationExport(){
+  const toolsBox=$('genesisChatTools')?.querySelector('.chatTools');
+  if(!toolsBox)return;
+  const open=document.createElement('button');
+  open.type='button';open.id='packExportChat';open.textContent='Export conversation';
+  toolsBox.append(open);
+  const dialog=document.createElement('dialog');
+  dialog.id='packExportDialog';
+  dialog.setAttribute('aria-labelledby','packExportTitle');
+  dialog.style.maxWidth='min(94vw, 620px)';
+  dialog.innerHTML='<h2 id="packExportTitle">Export conversation</h2><p id="packExportPeer"></p><label>Time range<select id="packExportRange"><option value="1">Last 24 hours</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="all">All available history</option></select></label><p>Text only. Deleted and disappearing messages are excluded. Attachments are marked, not downloaded. Only share the export with people you trust.</p><button type="button" class="primary" id="packExportPrepare">Prepare text</button><p id="packExportStatus" role="status" aria-live="polite"></p><label id="packExportPreviewLabel" hidden>Conversation preview<textarea id="packExportPreview" readonly rows="9" style="width:100%;max-width:100%;box-sizing:border-box"></textarea></label><div class="chatTools"><button type="button" id="packExportCopy" disabled>Copy text</button><button type="button" id="packExportDownload" disabled>Download .txt</button><button type="button" id="packExportClose">Close</button></div>';
+  document.body.append(dialog);
+  const range=$('packExportRange'),preview=$('packExportPreview'),status=$('packExportStatus'),prepare=$('packExportPrepare'),copy=$('packExportCopy'),download=$('packExportDownload');
+  let context=null,run=0;
+  function current(c){
+    return !!c&&dialog.open&&user?.id===c.owner&&peer?.id===c.contact&&genesisChatGeneration===c.generation&&!$('app').hidden&&!$('chat').hidden&&contacts.some(x=>x.id===c.contact)&&!window.PackUnifiedInbox?.active();
+  }
+  function clear(){
+    ++run;preview.value='';$('packExportPreviewLabel').hidden=true;copy.disabled=download.disabled=true;prepare.disabled=false;status.textContent='';
+  }
+  function invalidate(){clear();context=null;if(dialog.open)dialog.close()}
+  open.addEventListener('click',()=>{
+    if(!user||!peer||$('chat').hidden||$('app').hidden||!contacts.some(x=>x.id===peer.id)||window.PackUnifiedInbox?.active())return;
+    clear();context={owner:user.id,contact:peer.id,generation:genesisChatGeneration,ownName:profile?.display_name||'Me',peerName:ngName(peer)};
+    $('packExportPeer').textContent='Chat with '+context.peerName;
+    range.value='1';
+    if(!dialog.open)dialog.showModal();
+  });
+  range.addEventListener('change',clear);
+  $('packExportClose').addEventListener('click',invalidate);
+  dialog.addEventListener('close',()=>{if(!dialog.open){clear();context=null}});
+  const observer=new MutationObserver(()=>{if(dialog.open&&!current(context))invalidate()});
+  observer.observe($('app'),{attributes:true,attributeFilter:['hidden','class']});
+  observer.observe($('chat'),{attributes:true,attributeFilter:['hidden']});
+  prepare.addEventListener('click',async()=>{
+    const c=context;
+    if(!current(c)){invalidate();return}
+    clear();const token=run;prepare.disabled=true;
+    const selected=range.value,upper=new Date().toISOString(),lower=selected==='all'?null:new Date(Date.parse(upper)-Number(selected)*86400000).toISOString();
+    const rows=[];let before=null;
+    try{
+      for(let page=0;;page++){
+        if(token!==run||!current(c))return;
+        status.textContent='Reading conversation… '+rows.length+' messages';
+        let query=db.from('ch_messages').select('id,sender,recipient,created_at,body,removed,expires_at,attachment_path')
+          .or(messagePageFilter(c.owner,c.contact,before,false))
+          .is('expires_at',null).eq('removed',false).lte('created_at',upper);
+        if(lower)query=query.gte('created_at',lower);
+        const batch=check(await query.order('created_at',{ascending:false}).order('id',{ascending:false}).limit(100));
+        if(token!==run||!current(c))return;
+        if(!Array.isArray(batch))throw Error('Invalid response.');
+        for(const row of batch)if(((row.sender===c.owner&&row.recipient===c.contact)||(row.sender===c.contact&&row.recipient===c.owner))&&!row.removed&&!row.expires_at&&!packDMDeleteIsLocallyGone(row))rows.push(row);
+        if(batch.length<100)break;
+        if(page>=199)throw Error('This range is too large. Choose a shorter time range.');
+        before=batch[batch.length-1];
+      }
+      if(token!==run||!current(c))return;
+      const cleanName=s=>String(s).replace(/[\r\n]+/g,' ');
+      const lines=rows.sort(compareMessageOrder).map(row=>{
+        const body=row.attachment_path&&row.body==='Attachment'?'':String(row.body||'');
+        return '['+new Date(row.created_at).toISOString()+'] '+cleanName(row.sender===c.owner?c.ownName:c.peerName)+': '+body+(row.attachment_path?' [Attachment omitted]':'');
+      });
+      preview.value='The Pack — Conversation with '+cleanName(c.peerName)+'\nTimes in UTC • '+rows.length+' messages\n\n'+lines.join('\n');
+      $('packExportPreviewLabel').hidden=false;copy.disabled=download.disabled=false;
+      status.textContent=rows.length+' messages ready. Review before sharing.';
+    }catch(error){
+      if(token===run&&current(c))status.textContent=error?.message==='This range is too large. Choose a shorter time range.'?error.message:'Export could not be completed. Please retry.';
+    }finally{if(token===run&&current(c))prepare.disabled=false}
+  });
+  copy.addEventListener('click',async()=>{
+    if(!current(context)){invalidate();return}
+    try{await navigator.clipboard.writeText(preview.value);if(current(context))status.textContent='Copied to clipboard.'}
+    catch{if(current(context)){preview.focus();preview.select();status.textContent='Text selected. Use your device’s Copy command.'}}
+  });
+  download.addEventListener('click',()=>{
+    if(!current(context)){invalidate();return}
+    const url=URL.createObjectURL(new Blob([preview.value],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');
+    a.href=url;a.download='pack-conversation-'+new Date().toISOString().slice(0,10)+'.txt';
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+})();
