@@ -139,7 +139,8 @@ async function extraScreen() {
   let screen, composite;
   try {
     try {
-      screen = await navigator.mediaDevices.getDisplayMedia({video: true, audio: false});
+      const shareTabAudio = $('screenShareAudio')?.checked === true;
+      screen = await navigator.mediaDevices.getDisplayMedia({video: true, audio: shareTabAudio ? { suppressLocalAudioPlayback: false } : false });
     } catch (error) {
       if (call !== c) return;
       if (error.name === 'NotAllowedError') {
@@ -174,11 +175,14 @@ async function extraScreen() {
     c.share = screen;
     c.screenComposite = composite;
     c.screenSender = sender;
+    const sharedAudioTrack = screen.getAudioTracks().find(item => item.readyState === 'live');
+    c.screenAudioSender = sharedAudioTrack ? c.pc.addTrack(sharedAudioTrack, screen) : null;
     track.onended = () => extraScreenStop(c).catch(report);
     extraScreenButton(true);
-    extraScreenStatus(composite
+    const audioShared = !!c.screenAudioSender;
+    extraScreenStatus((composite
       ? 'Your screen is shared. Your camera appears in the corner only while it is on.'
-      : 'Your screen is shared without your camera on this browser.');
+      : 'Your screen is shared without your camera on this browser.') + (shareTabAudio ? (audioShared ? ' Tab audio is being shared.' : ' The selected source did not provide tab audio; choose a Chrome tab and enable Share tab audio.') : ''));
     if (track.readyState !== 'live') await extraScreenStop(c);
   } finally {
     if (c.share !== screen) {
@@ -195,7 +199,13 @@ async function extraScreenStop(c) {
   c.screenStopping = true;
   c.recovery.mediaBusy = true;
   try {
-    if (call === c) await c.screenSender?.replaceTrack(c.stream?.getVideoTracks()[0] || null);
+    if (call === c) {
+      await c.screenSender?.replaceTrack(c.stream?.getVideoTracks()[0] || null);
+      if (c.screenAudioSender) {
+        try { c.pc?.removeTrack(c.screenAudioSender); } catch {}
+        c.screenAudioSender = null;
+      }
+    }
   } finally {
     extraScreenRelease(c);
     c.screenStopping = false;
