@@ -15,8 +15,12 @@ function makeContext(search = '') {
   const listeners = {};
   const appended = [];
   const removed = [];
-  const header = { append: node => appended.push(node) };
-  const groupHeader = { append: node => appended.push(node) };
+  const addNode = node => {
+    appended.push(node);
+    if (node.id) elements.set(node.id, node);
+  };
+  const header = { append: addNode };
+  const groupHeader = { append: addNode };
   const elements = new Map();
   const body = {
     classList: {
@@ -29,10 +33,23 @@ function makeContext(search = '') {
   const document = {
     body,
     querySelector: selector => selector === '#groupChat > header' ? groupHeader : header,
-    getElementById: id => elements.get(id) || null
+    getElementById: id => elements.get(id) || null,
+    createElement: tag => ({
+      tagName: tag.toUpperCase(),
+      id: '',
+      type: '',
+      textContent: '',
+      attributes: {},
+      handlers: {},
+      setAttribute(name, value) { this.attributes[name] = value; },
+      addEventListener(name, fn) { this.handlers[name] = fn; },
+      click() { this.handlers.click?.(); },
+      remove() { removed.push(this.id); if (this.id) elements.delete(this.id); }
+    })
   };
   const context = {
     URL,
+    URLSearchParams,
     navigator: { serviceWorker: { addEventListener: (name, fn) => { listeners[name] = fn; } } },
     document,
     location: {
@@ -64,7 +81,8 @@ test('direct and group reply routes have focused mobile composer styling', () =>
   assert.match(css, /#packQuickReplyExit/);
   assert.match(css, /#packQuickReplyGroupExit/);
   assert.match(css, /env\(safe-area-inset-bottom\)/);
-  assert.match(css, /@media \(max-width: 680px\)/);
+  assert.match(css, /height: 100dvh/);
+  assert.match(css, /@media \(min-width: 681px\)/);
 });
 
 test('quick reply mode exposes a Full Pack action and can be exited', () => {
