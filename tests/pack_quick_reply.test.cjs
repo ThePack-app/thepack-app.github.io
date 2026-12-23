@@ -9,11 +9,11 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const routeSource = read('pack-notification-route.js');
 const uuid = '12345678-1234-1234-1234-123456789abc';
 
-function makeContext(search = '') {
+function makeContext(search = '', dialogOpen = false) {
   const listeners = {};
   const elements = new Map();
   const dialog = {
-    open: false,
+    open: dialogOpen,
     shown: false,
     closed: false,
     close() { this.closed = true; this.open = false; },
@@ -52,7 +52,7 @@ function makeContext(search = '') {
 }
 
 async function runDirectMessageRoute(action) {
-  const f = makeContext('?notification=message&source=' + uuid + '&action=' + action);
+  const f = makeContext('?notification=message&source=' + uuid + '&action=' + action, ['open','reply'].includes(action));
   const contact = {id:'contact-id',display_name:'Test contact'};
   Object.assign(f.context, {
     user:{id:'me'}, hubGeneration:1, contacts:[contact], peer:null, call:null,
