@@ -168,3 +168,44 @@ test('Voice and Video notification actions retain the call confirmation dialog',
     assert.match(result.elements.get('notificationActionText').textContent, new RegExp(action));
   }
 });
+
+async function runGroupMessageRoute(action) {
+  const f = makeContext('?notification=group&source=' + uuid + '&action=' + action);
+  let focused = false, openedId = null;
+  f.elements.set('groupText', { focus() { focused = true; } });
+  Object.assign(f.context, {
+    me: { id: 'me' },
+    groups: [{ id: 'group-id' }],
+    selected: null,
+    check: result => result?.data ?? result,
+    db: {
+      from: () => ({
+        select() { return this; },
+        eq() { return this; },
+        maybeSingle: async () => ({ data: { group_id: 'group-id', removed: false }, error: null })
+      })
+    },
+    openGroup: async id => { openedId = id; f.context.selected = { id }; },
+    notice: message => { throw Error(message); }
+  });
+  await f.context.packRouteGroup();
+  return { ...f, focused, openedId };
+}
+
+test('group notification body tap and Reply action open the focused group composer', async () => {
+  for (const action of ['open', 'reply']) {
+    const result = await runGroupMessageRoute(action);
+    assert.equal(result.openedId, 'group-id');
+    assert.equal(result.focused, true);
+    assert.equal(result.classes.has('packQuickReplyMode'), true);
+    assert.equal(result.classes.has('packQuickReplyGroupMode'), true);
+    assert.equal(result.appended[0].textContent, 'Full Pack');
+  }
+});
+
+test('group notification fallback offers Reply when service-worker actions are supported', () => {
+  const source = read('groups.js');
+  assert.match(source, /opts\.actions=\[\{action:'reply',title:'Reply'\}\]/);
+  assert.match(source, /searchParams\.set\('notification','group'\)/);
+  assert.match(source, /searchParams\.set\('action','reply'\)/);
+});
