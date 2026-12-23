@@ -1,0 +1,22 @@
+name: Pack Quick Reply checks
+on:
+  push:
+    branches:
+      - feature/notification-quick-reply-view
+  pull_request:
+    branches:
+      - main
+      - feature/notification-quick-reply-view
+permissions:
+  contents: read
+jobs:
+  quick-reply:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run Quick Reply tests
+        run: node --test tests/pack_quick_reply.test.cjs tests/genesis_worker.test.cjs
