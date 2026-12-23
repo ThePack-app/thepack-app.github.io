@@ -3,6 +3,28 @@ const packUUID = value => typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}
 const packDirectNotificationKinds = ['message', 'call', 'missed'];
 let packRouteGeneration = 0;
 
+// Notification replies use the existing signed-in chat composer. This compact
+// view removes navigation and extra tools, while keeping the full Pack one tap away.
+function packQuickReplyMode(enabled) {
+  const header = document.querySelector('#chat > header');
+  const existing = document.getElementById('packQuickReplyExit');
+  if (!enabled) {
+    document.body.classList.remove('packQuickReplyMode');
+    existing?.remove();
+    return;
+  }
+  document.body.classList.add('packQuickReplyMode');
+  if (header && !existing) {
+    const button = document.createElement('button');
+    button.id = 'packQuickReplyExit';
+    button.type = 'button';
+    button.textContent = 'Full Pack';
+    button.setAttribute('aria-label', 'Return to the full Pack');
+    button.addEventListener('click', () => packQuickReplyMode(false));
+    header.append(button);
+  }
+}
+
 function packRouteParams() {
   const params = new URLSearchParams(location.search);
   return {kind: params.get('notification'), id: params.get('source'), action: params.get('action') || 'open'};
@@ -64,6 +86,7 @@ async function packRouteDirect() {
     const dialog = $('notificationActionDialog');
     if (route.action === 'reply') {
       if (dialog.open) dialog.close();
+      packQuickReplyMode(true);
       $('message').focus();
       return;
     }
