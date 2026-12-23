@@ -127,7 +127,7 @@ async function packRouteGroup() {
     const message = check(result);
     if (!message || message.removed || !groups.some(group => group.id === message.group_id)) throw Error('Group message no longer available');
     await openGroup(message.group_id);
-    if (current() && selected?.id === message.group_id && route.action === 'reply') {
+    if (current() && selected?.id === message.group_id && ['open', 'reply'].includes(route.action)) {
       packQuickReplyMode(true, true);
       $('groupText').focus();
     }
