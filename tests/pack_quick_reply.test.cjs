@@ -105,14 +105,22 @@ test('group quick reply mode selects the group chat header', () => {
   assert.equal(f.appended[0].id, 'packQuickReplyGroupExit');
 });
 
-test('a direct-message Reply notification opens the authenticated composer', async () => {
-  const f = makeContext('?notification=message&source=' + uuid + '&action=reply');
+async function runDirectMessageRoute(action) {
+  const f = makeContext('?notification=message&source=' + uuid + '&action=' + action);
   const contact = { id: 'contact-id', display_name: 'Test contact' };
-  let focused = false;
-  const dialog = { open: false, close() {}, showModal() {} };
-  const messageInput = { focus() { focused = true; } };
+  let focused = false, dialogClosed = false, dialogShown = false;
+  const dialog = {
+    open: true,
+    close() { dialogClosed = true; this.open = false; },
+    showModal() { dialogShown = true; this.open = true; }
+  };
   f.elements.set('notificationActionDialog', dialog);
-  f.elements.set('message', messageInput);
+  f.elements.set('message', { focus() { focused = true; } });
+  f.elements.set('notificationActionName', { textContent: '' });
+  f.elements.set('notificationReply', { onclick: null });
+  f.elements.set('notificationVoice', { onclick: null });
+  f.elements.set('notificationVideo', { onclick: null });
+  f.elements.set('notificationActionText', { textContent: '' });
 
   Object.assign(f.context, {
     user: { id: 'me' },
@@ -138,7 +146,25 @@ test('a direct-message Reply notification opens the authenticated composer', asy
   });
 
   await f.context.packRouteDirect();
-  assert.equal(focused, true);
-  assert.equal(f.classes.has('packQuickReplyMode'), true);
-  assert.equal(f.appended[0].textContent, 'Full Pack');
+  return { ...f, focused, dialogClosed, dialogShown, dialog };
+}
+
+test('both body-tap and Reply notification actions open the focused direct-message composer', async () => {
+  for (const action of ['open', 'reply']) {
+    const result = await runDirectMessageRoute(action);
+    assert.equal(result.focused, true, action + ' should focus the composer');
+    assert.equal(result.classes.has('packQuickReplyMode'), true, action + ' should enter quick reply view');
+    assert.equal(result.appended[0].textContent, 'Full Pack');
+    assert.equal(result.dialogShown, false, action + ' should not show the old reply/call popup');
+  }
+});
+
+test('Voice and Video notification actions retain the call confirmation dialog', async () => {
+  for (const action of ['voice', 'video']) {
+    const result = await runDirectMessageRoute(action);
+    assert.equal(result.focused, false, action + ' should not switch to reply view');
+    assert.equal(result.classes.has('packQuickReplyMode'), false);
+    assert.equal(result.dialogShown, true, action + ' should show call confirmation');
+    assert.match(result.elements.get('notificationActionText').textContent, new RegExp(action));
+  }
 });
