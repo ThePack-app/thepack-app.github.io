@@ -64,7 +64,7 @@ async function packRouteDirect() {
     const dialog = $('notificationActionDialog');
     // Message notifications open the ordinary conversation, never a reply popup.
     // The explicit Reply action only focuses the normal composer in that conversation.
-    if (route.kind === 'message') {
+    if (route.kind === 'message' && ['open', 'reply'].includes(route.action)) {
       if (dialog.open) dialog.close();
       if (route.action === 'reply') $('message').focus();
       return;
