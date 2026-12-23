@@ -52,6 +52,7 @@ function makeContext(search = '') {
     URLSearchParams,
     navigator: { serviceWorker: { addEventListener: (name, fn) => { listeners[name] = fn; } } },
     document,
+    $: id => elements.get(id) || null,
     location: {
       href: 'https://thepack-app.github.io/' + search,
       search
