@@ -3,20 +3,22 @@ const packUUID = value => typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}
 const packDirectNotificationKinds = ['message', 'call', 'missed'];
 let packRouteGeneration = 0;
 
-// Notification replies use the existing signed-in chat composer. This compact
+// Notification replies use the existing signed-in composer. The compact
 // view removes navigation and extra tools, while keeping the full Pack one tap away.
-function packQuickReplyMode(enabled) {
-  const header = document.querySelector('#chat > header');
-  const existing = document.getElementById('packQuickReplyExit');
+function packQuickReplyMode(enabled, group = false) {
+  const header = document.querySelector(group ? '#groupChat > header' : '#chat > header');
+  const id = group ? 'packQuickReplyGroupExit' : 'packQuickReplyExit';
   if (!enabled) {
-    document.body.classList.remove('packQuickReplyMode');
-    existing?.remove();
+    document.body.classList.remove('packQuickReplyMode', 'packQuickReplyGroupMode');
+    document.getElementById('packQuickReplyExit')?.remove();
+    document.getElementById('packQuickReplyGroupExit')?.remove();
     return;
   }
   document.body.classList.add('packQuickReplyMode');
-  if (header && !existing) {
+  document.body.classList.toggle('packQuickReplyGroupMode', group);
+  if (header && !document.getElementById(id)) {
     const button = document.createElement('button');
-    button.id = 'packQuickReplyExit';
+    button.id = id;
     button.type = 'button';
     button.textContent = 'Full Pack';
     button.setAttribute('aria-label', 'Return to the full Pack');
@@ -123,7 +125,10 @@ async function packRouteGroup() {
     const message = check(result);
     if (!message || message.removed || !groups.some(group => group.id === message.group_id)) throw Error('Group message no longer available');
     await openGroup(message.group_id);
-    if (current() && selected?.id === message.group_id && route.action === 'reply') $('groupText').focus();
+    if (current() && selected?.id === message.group_id && route.action === 'reply') {
+      packQuickReplyMode(true, true);
+      $('groupText').focus();
+    }
   } catch (error) {
     if (current()) notice(error.message || String(error));
   }
