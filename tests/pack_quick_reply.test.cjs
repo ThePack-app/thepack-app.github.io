@@ -212,7 +212,7 @@ test('group notification fallback offers Reply when service-worker actions are s
 
 test('plain browser direct-message notifications route their click to Quick Reply', async () => {
   const calls = [];
-  const fakeWindow = { packPhoneLabPreview: false, focus() { calls.push('focus'); } };
+  const fakeWindow = { packPhoneLabPreview: false, Notification: FakeNotification, focus() { calls.push('focus'); } };
   function FakeNotification(title, options) {
     this.title = title;
     this.options = options;
