@@ -62,9 +62,11 @@ async function packRouteDirect() {
     await selectPeer(contact);
     if (!current() || peer?.id !== other) return;
     const dialog = $('notificationActionDialog');
-    if (route.action === 'reply') {
+    // Message notifications open the ordinary conversation, never a reply popup.
+    // The explicit Reply action only focuses the normal composer in that conversation.
+    if (route.kind === 'message' && ['open', 'reply'].includes(route.action)) {
       if (dialog.open) dialog.close();
-      $('message').focus();
+      if (route.action === 'reply') $('message').focus();
       return;
     }
     $('notificationActionName').textContent = contact.display_name;
@@ -100,7 +102,9 @@ async function packRouteGroup() {
     const message = check(result);
     if (!message || message.removed || !groups.some(group => group.id === message.group_id)) throw Error('Group message no longer available');
     await openGroup(message.group_id);
-    if (current() && selected?.id === message.group_id && route.action === 'reply') $('groupText').focus();
+    if (current() && selected?.id === message.group_id && route.action === 'reply') {
+      $('groupText').focus();
+    }
   } catch (error) {
     if (current()) notice(error.message || String(error));
   }
