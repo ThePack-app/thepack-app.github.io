@@ -86,7 +86,9 @@ async function packRouteDirect() {
     await selectPeer(contact);
     if (!current() || peer?.id !== other) return;
     const dialog = $('notificationActionDialog');
-    if (route.action === 'reply') {
+    // A normal tap on a direct-message notification should go straight to
+    // the focused composer too. Voice and Video actions keep their call dialog.
+    if (route.kind === 'message' && ['open', 'reply'].includes(route.action)) {
       if (dialog.open) dialog.close();
       packQuickReplyMode(true);
       $('message').focus();
