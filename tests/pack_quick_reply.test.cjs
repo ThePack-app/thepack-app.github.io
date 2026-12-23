@@ -110,7 +110,7 @@ async function runDirectMessageRoute(action) {
   const contact = { id: 'contact-id', display_name: 'Test contact' };
   let focused = false, dialogClosed = false, dialogShown = false;
   const dialog = {
-    open: true,
+    open: ['open', 'reply'].includes(action),
     close() { dialogClosed = true; this.open = false; },
     showModal() { dialogShown = true; this.open = true; }
   };
