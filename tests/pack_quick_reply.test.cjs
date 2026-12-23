@@ -209,3 +209,53 @@ test('group notification fallback offers Reply when service-worker actions are s
   assert.match(source, /searchParams\.set\('notification','group'\)/);
   assert.match(source, /searchParams\.set\('action','reply'\)/);
 });
+
+test('plain browser direct-message notifications route their click to Quick Reply', async () => {
+  const calls = [];
+  const fakeWindow = { packPhoneLabPreview: false, focus() { calls.push('focus'); } };
+  function FakeNotification(title, options) {
+    this.title = title;
+    this.options = options;
+    this.close = () => calls.push('close');
+    FakeNotification.last = this;
+  }
+  FakeNotification.permission = 'granted';
+  const hubSource = read('hub.js');
+  const start = hubSource.indexOf('async function hubNotify');
+  const end = hubSource.indexOf('function hubPresence', start);
+  const functionSource = hubSource.slice(start, end).trim();
+  const context = {
+    window: fakeWindow,
+    Notification: FakeNotification,
+    document: { hidden: true },
+    user: { id: 'me' },
+    hubGeneration: 4,
+    hubPrefs: { desktop: true },
+    hubWorker: null,
+    contacts: [],
+    chPushActive: false,
+    chPushOff: () => false,
+    chPushPreview: () => false,
+    db: { storage: { from: () => ({ createSignedUrl: async () => ({ error: true }) }) } },
+    location: { href: 'https://thepack-app.github.io/', search: '' },
+    history: { state: null, replaceState(_state, _title, href) {
+      context.location.href = href;
+      context.location.search = new URL(href).search;
+    }},
+    URL,
+    packRouteDirect: async () => calls.push('route')
+  };
+  vm.createContext(context);
+  vm.runInContext(functionSource + ';globalThis.runNotify=hubNotify;', context);
+  await context.runNotify('A new message', 'Hello', 'message-' + uuid, 'sender');
+  const notification = FakeNotification.last;
+  assert.ok(notification);
+  notification.onclick();
+  assert.deepEqual(calls, ['focus', 'close']);
+  const params = new URL(context.location.href).searchParams;
+  assert.equal(params.get('notification'), 'message');
+  assert.equal(params.get('source'), uuid);
+  assert.equal(params.get('action'), 'reply');
+  await new Promise(resolve => setImmediate(resolve));
+  assert.ok(calls.includes('route'));
+});
