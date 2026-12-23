@@ -251,11 +251,10 @@ test('plain browser direct-message notifications route their click to Quick Repl
   const notification = FakeNotification.last;
   assert.ok(notification);
   notification.onclick();
-  assert.deepEqual(calls, ['focus', 'close']);
+  assert.deepEqual(calls, ['focus', 'close', 'route']);
   const params = new URL(context.location.href).searchParams;
   assert.equal(params.get('notification'), 'message');
   assert.equal(params.get('source'), uuid);
   assert.equal(params.get('action'), 'reply');
-  await new Promise(resolve => setImmediate(resolve));
   assert.ok(calls.includes('route'));
 });
