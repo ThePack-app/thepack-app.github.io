@@ -13,7 +13,7 @@ function makeContext(search = '') {
   const listeners = {};
   const elements = new Map();
   const dialog = {
-    open: true,
+    open: false,
     shown: false,
     closed: false,
     close() { this.closed = true; this.open = false; },
