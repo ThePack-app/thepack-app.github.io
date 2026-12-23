@@ -205,7 +205,8 @@ test('group notification body tap and Reply action open the focused group compos
 
 test('group notification fallback offers Reply when service-worker actions are supported', () => {
   const source = read('groups.js');
-  assert.match(source, /opts\.actions=\[\{action:'reply',title:'Reply'\}\]/);
+  assert.match(source, /showNotification\(title,\{\.\.\.opts,actions:\[\{action:'reply',title:'Reply'\}\]\}\)/);
+  assert.match(source, /catch\{await registration\.showNotification\(title,opts\)\}/);
   assert.match(source, /searchParams\.set\('notification','group'\)/);
   assert.match(source, /searchParams\.set\('action','reply'\)/);
 });
