@@ -1,0 +1,254 @@
+/* Nostalgia Mode — Pack Mail: a full email-client presentation for the existing conversation. */
+#packNostalgiaThread[hidden],#packNostalgiaCompose[hidden]{display:none!important}
+.packNostalgiaToggle{
+ flex:0 0 auto;min-width:38px;min-height:36px;padding:5px 9px;border:1px solid #d5c9b7;border-radius:9px;
+ background:#fffdf7;color:#334b48;font:700 12px/1.2 system-ui,sans-serif;cursor:pointer
+}
+.packNostalgiaToggle[aria-pressed=true]{background:#dce8dc;border-color:#9eaf9c;color:#2e4b3b}
+.packNostalgiaToggle:disabled{opacity:.45;cursor:not-allowed}
+.packNostalgiaSideToggle{margin-left:auto;white-space:nowrap}
+.packNostalgiaChatToggle{font-size:17px;min-width:38px;padding:4px}
+#app.packNostalgiaMode{
+ --pn-shell:#f0eee8;--pn-sidebar:#f7f6f2;--pn-paper:#fff;--pn-ink:#202a33;--pn-muted:#65727d;
+ --pn-line:#dfe3e7;--pn-hover:#f0f4f8;--pn-accent:#356c56;--pn-accent-soft:#e7f1eb;
+ color-scheme:light;background:var(--pn-shell)
+}
+#app.packNostalgiaMode aside{background:var(--pn-sidebar)!important;border-right:1px solid var(--pn-line)!important;color:var(--pn-ink)!important}
+#app.packNostalgiaMode aside .ngContactTitle{border-bottom:1px solid var(--pn-line);padding-bottom:12px}
+#app.packNostalgiaMode aside .ngContactTitle h1{font-size:22px!important;font-weight:650!important;letter-spacing:-.03em;color:var(--pn-ink)!important}
+#app.packNostalgiaMode aside .sectionTitle{font-size:10px!important;color:var(--pn-muted)!important;letter-spacing:.12em}
+#app.packNostalgiaMode aside .genesisChatActions input{background:#fff!important;color:var(--pn-ink)!important;border:1px solid var(--pn-line)!important;border-radius:22px!important}
+#app.packNostalgiaMode aside #contacts{padding-top:7px}
+#app.packNostalgiaMode aside #contacts .genesisContact{
+ display:flex;gap:11px;align-items:center;text-align:left;min-height:67px;padding:10px 11px;margin:2px 0;
+ background:transparent!important;border:1px solid transparent!important;border-radius:9px!important;color:var(--pn-ink)!important
+}
+#app.packNostalgiaMode aside #contacts .genesisContact:hover{background:var(--pn-hover)!important}
+#app.packNostalgiaMode aside #contacts .genesisContact.selected{background:#e7edf1!important;border-color:#d7e0e6!important}
+#app.packNostalgiaMode aside #contacts .genesisContact :is(strong,small,.genesisContactName){color:var(--pn-ink)!important}
+#app.packNostalgiaMode aside .ngActiveStrip,
+#app.packNostalgiaMode aside .ngTabs,
+#app.packNostalgiaMode aside .genesisFolderRow,
+#app.packNostalgiaMode aside #ngAnnouncement{display:none!important}
+#app.packNostalgiaMode aside .packAccountMenu{border-top:1px solid var(--pn-line);color:var(--pn-muted)}
+#app.packNostalgiaMode aside .packAccountMenu summary{color:var(--pn-muted)}
+#app.packNostalgiaMode main{background:var(--pn-shell)}
+#app.packNostalgiaMode #chat{height:100%;background:var(--pn-paper)!important;color:var(--pn-ink)!important;overflow:hidden}
+#app.packNostalgiaMode #chat>header{display:none!important}
+#packNostalgiaThread{
+ display:flex;flex:0 0 auto;flex-direction:column;gap:0;background:var(--pn-paper);color:var(--pn-ink);
+ border-bottom:1px solid var(--pn-line);min-width:0
+}
+.packMailToolbar{
+ display:flex;align-items:center;gap:13px;min-height:58px;padding:8px clamp(14px,2.6vw,30px);
+ border-bottom:1px solid var(--pn-line);background:#fff
+}
+.packMailToolbar button{cursor:pointer}
+.packMailBack,.packMailIconButton,.packMailExit{
+ display:grid;place-items:center;min-width:38px;min-height:38px;border:0;border-radius:50%;
+ background:transparent;color:#56636d;font:500 21px/1 system-ui,sans-serif
+}
+.packMailBack:hover,.packMailIconButton:hover{background:#f0f3f5}
+.packMailExit{
+ margin-left:auto;min-width:auto;padding:0 13px;border:1px solid var(--pn-line);border-radius:8px;
+ font:600 12px/1 system-ui,sans-serif
+}
+.packMailExit:hover{background:#f1f4f6}
+.packMailBrand{display:flex;align-items:center;gap:9px;min-width:0;color:var(--pn-ink)}
+.packMailBrandIcon{display:grid;place-items:center;width:31px;height:31px;border-radius:9px;background:#e7f1eb;color:#356c56;font-size:17px}
+.packMailBrand strong{font:750 12px/1 system-ui,sans-serif;letter-spacing:.1em}
+.packMailBrand small{font:600 9px/1.2 system-ui,sans-serif;letter-spacing:.1em;color:var(--pn-muted)}
+.packMailHeading{padding:21px clamp(18px,4vw,48px) 13px;background:#fff}
+.packMailEyebrow{margin-bottom:5px;color:#77828c;font:700 9px/1.2 system-ui,sans-serif;letter-spacing:.14em}
+.packMailSubject{margin:0;color:#202a33;font:500 clamp(22px,3vw,29px)/1.2 system-ui,sans-serif;letter-spacing:-.035em}
+.packMailSubtitle{margin:6px 0 0;color:#66727c;font:13px/1.4 system-ui,sans-serif}
+.packMailThreadMeta{
+ display:flex;align-items:center;gap:12px;padding:11px clamp(18px,4vw,48px);
+ border-top:1px solid #edf0f2;background:#fff
+}
+.packMailMetaIcon{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:50%;background:#e7f1eb;color:#356c56;font-size:16px}
+.packMailMetaText{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}
+.packMailMetaText strong{font:650 12px/1.3 system-ui,sans-serif;color:#29343c}
+.packMailMetaText span{font:11px/1.3 system-ui,sans-serif;color:#74808a}
+.packMailPrivate{color:#72818a;font:11px/1.3 system-ui,sans-serif}
+.packMailUtility{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+ padding:10px clamp(18px,4vw,48px);border-top:1px solid #edf0f2;background:#fbfcfd
+}
+.packMailFolders{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+.packMailFolder{
+ min-height:32px;padding:6px 12px;border:0;border-bottom:2px solid transparent;
+ background:transparent;color:#5f6c75;font:600 12px/1.2 system-ui,sans-serif;cursor:pointer
+}
+.packMailFolder:hover{background:#f0f3f5;border-radius:6px}
+.packMailFolder[aria-pressed=true]{color:#356c56;border-bottom-color:#356c56}
+#packNostalgiaSearch{
+ width:min(260px,100%);min-height:35px;padding:7px 13px;border:1px solid #dfe4e8;border-radius:20px;
+ outline:none;background:#f5f7f8;color:#29343c;font:12px/1.3 system-ui,sans-serif
+}
+#packNostalgiaSearch:focus{border-color:#7da58f;box-shadow:0 0 0 2px #e4f0e8}
+.packMailThreadNote{margin:0;padding:6px clamp(18px,4vw,48px) 9px;background:#fbfcfd;color:#87919a;font:10px/1.35 system-ui,sans-serif}
+#app.packNostalgiaMode #locBanner,
+#app.packNostalgiaMode #genesisChatTools,
+#app.packNostalgiaMode #packOppositeMiss,
+#app.packNostalgiaMode #packCallSlot,
+#app.packNostalgiaMode #typingLine,
+#app.packNostalgiaMode #genesisJumpLatest,
+#app.packNostalgiaMode .genesisJumpRow,
+#app.packNostalgiaMode .packComposeOptions{display:none!important}
+#app.packNostalgiaMode #messageHistory{
+ display:flex;align-items:center;gap:7px;padding:6px 18px;background:#f8fafb;color:#66727c;border-bottom:1px solid var(--pn-line)
+}
+#app.packNostalgiaMode #messageHistory button{
+ min-height:30px;padding:5px 10px;border:1px solid var(--pn-line);border-radius:6px;background:#fff;color:#4c5d66;font:600 11px system-ui,sans-serif
+}
+#app.packNostalgiaMode #messages{
+ flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:stretch;gap:0;
+ padding:13px clamp(14px,3vw,34px) 24px;background:#f6f8fa!important;color:var(--pn-ink);
+ background-image:none!important;overscroll-behavior:contain
+}
+#app.packNostalgiaMode #messages .ngDate{
+ align-self:center;margin:8px 0 12px;padding:5px 11px;border:1px solid #e0e5e9;border-radius:20px;
+ background:#fff;color:#77838d;font:600 10px/1.2 system-ui,sans-serif
+}
+#app.packNostalgiaMode #messages .bubbleRow{
+ position:relative;display:flex;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
+ width:min(100%,940px);max-width:940px;margin:0 auto 12px!important;padding:0;
+ overflow:visible;border:1px solid #e1e6e9;border-radius:10px;background:#fff!important;
+ color:#202a33;box-shadow:0 1px 2px rgba(30,50,65,.04)
+}
+#app.packNostalgiaMode #messages .bubbleRow.mine{
+ align-self:stretch;margin-left:auto!important;margin-right:auto!important;
+ border-color:#dce7e0;background:#fff!important
+}
+#app.packNostalgiaMode .packNostalgiaMailHead{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;
+ padding:12px 16px 10px;border-bottom:1px solid #edf0f2;background:#fff;border-radius:10px 10px 0 0
+}
+#app.packNostalgiaMode .packMailSender{display:flex;align-items:center;gap:11px;min-width:0}
+#app.packNostalgiaMode .packNostalgiaAvatar{
+ display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;overflow:hidden;border-radius:50%;
+ background:#e5eee8;color:#365c49;font:700 13px/1 system-ui,sans-serif
+}
+#app.packNostalgiaMode .packNostalgiaAvatar img{width:100%;height:100%;object-fit:cover}
+#app.packNostalgiaMode .packMailSenderNames{display:flex;flex-direction:column;gap:3px;min-width:0}
+#app.packNostalgiaMode .packMailSenderNames strong{overflow-wrap:anywhere;color:#202a33;font:650 13px/1.25 system-ui,sans-serif}
+#app.packNostalgiaMode .packMailSenderNames span{color:#6e7a84;font:11px/1.25 system-ui,sans-serif}
+#app.packNostalgiaMode .packMailMessageDetails{display:flex;align-items:center;gap:12px;flex:none}
+#app.packNostalgiaMode .packMailMessageDetails time{color:#6c7882;font:11px/1.3 system-ui,sans-serif}
+#app.packNostalgiaMode .packMailReply{
+ min-height:29px;padding:5px 9px;border:1px solid #dfe4e7;border-radius:6px;
+ background:#fff;color:#52626d;font:600 10px/1.2 system-ui,sans-serif;cursor:pointer
+}
+#app.packNostalgiaMode .packMailReply:hover{background:#f1f5f3;border-color:#bfd3c5}
+#app.packNostalgiaMode #messages .bubble{
+ display:block;align-self:stretch;width:auto;max-width:none!important;box-sizing:border-box;
+ margin:0!important;padding:19px 22px 21px!important;border:0!important;border-radius:0!important;
+ background:#fff!important;color:#29343c!important;box-shadow:none!important;
+ font:14px/1.68 Arial,Helvetica,sans-serif!important;white-space:pre-wrap;overflow-wrap:anywhere
+}
+#app.packNostalgiaMode #messages .bubble.removed{color:#7f8990!important;font-style:italic}
+#app.packNostalgiaMode #messages .ngStampRow{
+ display:flex;align-items:center;justify-content:flex-end;gap:7px;min-height:32px;
+ padding:3px 14px 8px;border-top:1px solid #f0f2f4;background:#fff;border-radius:0 0 10px 10px
+}
+#app.packNostalgiaMode #messages .packMailDeliveryStatus{margin:0;color:#87929a!important;font:10px/1.3 system-ui,sans-serif}
+#app.packNostalgiaMode #messages .ngMessageMore{
+ min-width:28px;min-height:26px;border:0;border-radius:5px;background:transparent;color:#6d7b83;font-size:15px
+}
+#app.packNostalgiaMode #messages .messageActions{
+ display:flex;flex-wrap:wrap;gap:6px;padding:7px 14px;background:#fafbfc;border-top:1px solid #edf0f2
+}
+#app.packNostalgiaMode #messages .messageActions button{
+ min-height:29px;padding:5px 9px;border:1px solid #dfe5e8;border-radius:6px;background:#fff;color:#52616b;font-size:11px
+}
+#app.packNostalgiaMode #messages .quote{
+ margin:10px 0;padding:9px 12px;border-left:3px solid #8cad98;background:#f4f7f5;color:#617169;
+ font:12px/1.5 system-ui,sans-serif
+}
+#app.packNostalgiaMode #messages .fileCard{
+ display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px;padding:10px;border:1px solid #e2e7ea;border-radius:8px;background:#fafcfd
+}
+#app.packNostalgiaMode #messages .reactionLine{padding:8px 20px;background:#fff}
+#app.packNostalgiaMode #messages .genesisTimelineEmpty{
+ margin:30px auto;padding:24px;text-align:center;border:1px solid #e1e6e9;border-radius:10px;background:#fff;color:#66727c
+}
+.packNostalgiaCompose{
+ flex:0 0 auto;padding:0 clamp(14px,3vw,34px) 11px;background:#f6f8fa;color:#24333a
+}
+.packMailComposeHead{
+ display:flex;align-items:center;justify-content:space-between;padding:11px 15px 8px;
+ border:1px solid #dfe5e8;border-bottom:0;border-radius:10px 10px 0 0;background:#fff
+}
+.packMailComposeHead strong{color:#25343b;font:650 13px/1.25 system-ui,sans-serif}
+.packMailComposeHead span{color:#87939a;font:700 9px/1 system-ui,sans-serif;letter-spacing:.12em}
+.packMailComposeFields{padding:0 15px 8px;border:1px solid #dfe5e8;border-top:0;background:#fff}
+.packMailField{display:flex;gap:12px;align-items:baseline;min-width:0;padding:7px 0;border-bottom:1px solid #edf0f2}
+.packMailField:last-child{border-bottom:0}
+.packMailField>span{width:54px;flex:none;color:#7b8790;font:11px/1.3 system-ui,sans-serif}
+.packMailField strong{min-width:0;overflow-wrap:anywhere;color:#293940;font:12px/1.4 system-ui,sans-serif}
+.packMailComposeHint{margin:0;padding:0 15px 9px;border:1px solid #dfe5e8;border-top:0;border-radius:0 0 10px 10px;background:#fff;color:#77838b;font:10px/1.4 system-ui,sans-serif}
+#app.packNostalgiaMode #replyBar,
+#app.packNostalgiaMode #attachmentBar{
+ margin:0 clamp(14px,3vw,34px);padding:8px 12px;background:#fff;border:1px solid #dfe5e8;color:#52616a
+}
+#app.packNostalgiaMode #messageForm{
+ display:flex;align-items:flex-end;gap:7px;flex:0 0 auto;margin:0 clamp(14px,3vw,34px) 14px;
+ padding:10px;border:1px solid #dfe5e8;border-radius:0 0 10px 10px;background:#fff
+}
+#app.packNostalgiaMode #messageForm textarea{
+ flex:1 1 auto;min-height:42px;max-height:150px;resize:vertical;padding:10px 12px;
+ border:1px solid #dfe4e7;border-radius:7px;background:#fff;color:#25343b;
+ font:14px/1.5 Arial,Helvetica,sans-serif
+}
+#app.packNostalgiaMode #messageForm button{
+ min-width:34px;min-height:36px;border-radius:7px
+}
+#app.packNostalgiaMode #messageForm button.primary{
+ min-width:80px;padding:7px 14px;background:#356c56!important;color:#fff!important;border-color:#356c56!important;
+ font:650 12px/1.2 system-ui,sans-serif
+}
+#app.packNostalgiaMode #messageForm button.primary>span[aria-hidden=true]{display:none}
+#app.packNostalgiaMode #messageForm button#voiceNote,
+#app.packNostalgiaMode #messageForm button#eclipseStickerOpen,
+#app.packNostalgiaMode #messageForm button#eclipseDrawOpen{display:none!important}
+#app.packNostalgiaMode #messageForm button#attachBtn{font-size:17px;background:#f7f9fa}
+#app.packNostalgiaMode #messageForm button#emojiBtn{font-size:16px}
+#app.packNostalgiaMode #messageForm button#gifOpen{font-size:11px}
+#app.packNostalgiaMode #packNostalgiaSearch:focus-visible,
+#app.packNostalgiaMode button:focus-visible{outline:2px solid #7ca88e;outline-offset:2px}
+@media(max-width:800px){
+ .packMailBrand small,.packMailIconButton{display:none}
+ .packMailToolbar{gap:8px;min-height:52px;padding:6px 10px}
+ .packMailHeading{padding:15px 15px 10px}
+ .packMailThreadMeta,.packMailUtility{padding-inline:15px}
+ .packMailThreadNote{padding-inline:15px}
+ .packMailUtility{align-items:stretch}
+ #packNostalgiaSearch{width:100%}
+ #app.packNostalgiaMode #messages{padding:9px}
+ #app.packNostalgiaMode #messages .bubbleRow{margin-bottom:8px!important}
+ #app.packNostalgiaMode #messages .bubble{padding:15px 15px 17px!important}
+ #app.packNostalgiaMode .packMailMessageDetails time{font-size:9px}
+ #app.packNostalgiaMode .packMailReply{display:none}
+ .packNostalgiaCompose{padding-inline:9px}
+ #app.packNostalgiaMode #messageForm{margin-inline:9px}
+}
+@media(max-width:430px){
+ .packMailSubject{font-size:22px}
+ .packMailPrivate{display:none}
+ .packMailFolders{width:100%}
+ .packMailFolder{flex:1}
+ .packMailMessageDetails{flex-direction:column;align-items:flex-end!important;gap:4px!important}
+ .packNostalgiaSideToggle{font-size:10px;padding:4px 6px}
+}
+@media print{
+ body:has(#app.packNostalgiaMode) #app>aside,
+ body:has(#app.packNostalgiaMode) .packMobileNav,
+ body:has(#app.packNostalgiaMode) .packMailToolbar,
+ body:has(#app.packNostalgiaMode) #messageForm,
+ body:has(#app.packNostalgiaMode) #packNostalgiaCompose{display:none!important}
+ body:has(#app.packNostalgiaMode) #app{display:block;height:auto!important}
+ body:has(#app.packNostalgiaMode) #chat{height:auto!important;overflow:visible!important}
+ body:has(#app.packNostalgiaMode) #messages{overflow:visible!important;background:#fff!important}
+ body:has(#app.packNostalgiaMode) #messages .bubbleRow{break-inside:avoid;box-shadow:none!important}
+}
