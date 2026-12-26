@@ -51,14 +51,14 @@ function build(){
  var heading=make('div',undefined,'packMailHeading');
  var eyebrow=make('div','CONVERSATION','packMailEyebrow');
  subjectTitle=make('h1','Our first hello','packMailSubject');
- var sub=make('p','A little mailbox for the messages that started your story.','packMailSubtitle');
+ var sub=make('p','A little mailbox for the messages that started your story. Each letter keeps its own headers.','packMailSubtitle');
  heading.append(eyebrow,subjectTitle,sub);
 
  var meta=make('div',undefined,'packMailThreadMeta');
  var metaIcon=make('span','✉','packMailMetaIcon');
  var metaText=make('div',undefined,'packMailMetaText');
- fromLine=make('strong','From: '+myName());
- toLine=make('span','To: '+peerName());
+ fromLine=make('strong','Between: '+myName()+' and '+peerName());
+ toLine=make('span','Shared private Pack thread');
  metaText.append(fromLine,toLine);
  meta.append(metaIcon,metaText,make('span','Private thread','packMailPrivate'));
 
@@ -83,7 +83,7 @@ function build(){
 
  compose=make('section',undefined,'packNostalgiaCompose');compose.id='packNostalgiaCompose';compose.hidden=true;
  var composeHead=make('div',undefined,'packMailComposeHead');
- composeHead.append(make('strong','New message'),make('span','PACK MAIL'));
+ composeHead.append(make('strong','Reply'),make('span','PACK MAIL'));
  var fields=make('div',undefined,'packMailComposeFields');
  function field(label,cls){
   var wrap=make('div',undefined,'packMailField');
@@ -120,12 +120,24 @@ function applyFilter(next){
  box.dataset.packNostalgiaFilter=next;
  folderButtons.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mailFilter===next))});
 }
+function formatMailDate(value){
+ var date=new Date(value);
+ if(Number.isNaN(date.getTime()))return 'Date unavailable';
+ return date.toLocaleString([],{weekday:'long',month:'long',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'});
+}
+function addDetailRow(list,label,value){
+ var item=make('div',undefined,'packMailDetailRow');
+ item.append(make('dt',label),make('dd',value||'Unavailable'));
+ list.append(item);
+}
 function decorateMessages(){
  if(!active())return;
- var box=$('messages'),rows=box?.querySelectorAll('.bubbleRow')||[];
+ var rows=Array.from($('messages')?.querySelectorAll('.bubbleRow')||[]);
  var me=myName(),other=peerName();
- rows.forEach(function(row){
-  var mine=row.classList.contains('mine'),from=mine?me:other,to=mine?other:'me';
+ rows.forEach(function(row,index){
+  var mine=row.classList.contains('mine'),from=mine?me:other,to=mine?other:me;
+  var rawDate=row.dataset.pcTime||'';
+  var date=new Date(rawDate);
   var head=row.querySelector('.packNostalgiaMailHead');
   if(!head){
    head=make('div',undefined,'packNostalgiaMailHead');
@@ -135,25 +147,43 @@ function decorateMessages(){
    var names=make('div',undefined,'packMailSenderNames');
    names.append(make('strong',from),make('span','to '+to));
    sender.append(avatar,names);
-   var details=make('div',undefined,'packMailMessageDetails');
-   var date=make('time','');
+   var actions=make('div',undefined,'packMailMessageDetails');
+   var time=make('time','');
    var reply=makeButton('Reply','Write a reply to this conversation','packMailReply',function(){
     $('message')?.focus();$('message')?.scrollIntoView({block:'nearest',behavior:'smooth'});
    });
-   details.append(date,reply);head.append(sender,details);row.insertBefore(head,row.firstChild);
+   actions.append(time,reply);head.append(sender,actions);row.insertBefore(head,row.firstChild);
+
+   var disclosure=make('details',undefined,'packMailExpandedDetails');
+   var summary=make('summary','Show details');
+   var list=make('dl',undefined,'packMailDetailList');
+   addDetailRow(list,'From',from+' (Pack account)');
+   addDetailRow(list,'To',to+' (Pack account)');
+   addDetailRow(list,'Date',formatMailDate(rawDate));
+   addDetailRow(list,'Subject',index===0?'Our first hello':'Re: Our first hello');
+   disclosure.append(summary,list,make('p','This is a private Pack message, displayed in email format.','packMailHeaderNote'));
+   var body=row.querySelector('.bubble');
+   if(body)body.before(disclosure);else head.after(disclosure);
   }
   var nameNode=head.querySelector('.packMailSenderNames strong');
   var toNode=head.querySelector('.packMailSenderNames span');
   var timeNode=head.querySelector('time');
   if(nameNode)setText(nameNode,from);
   if(toNode)setText(toNode,'to '+to);
-  var dateValue=row.dataset.pcTime?new Date(row.dataset.pcTime):null;
-  if(timeNode&&dateValue&&!Number.isNaN(dateValue.getTime())){
-   timeNode.dateTime=dateValue.toISOString();
-   setText(timeNode,dateValue.toLocaleString([],{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}));
+  if(timeNode&&date&&!Number.isNaN(date.getTime())){
+   timeNode.dateTime=date.toISOString();
+   setText(timeNode,date.toLocaleString([],{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}));
+  }
+  var list=row.querySelector('.packMailDetailList');
+  if(list){
+   var dds=list.querySelectorAll('dd');
+   if(dds[0])setText(dds[0],from+' (Pack account)');
+   if(dds[1])setText(dds[1],to+' (Pack account)');
+   if(dds[2])setText(dds[2],formatMailDate(rawDate));
+   if(dds[3])setText(dds[3],index===0?'Our first hello':'Re: Our first hello');
   }
   var stamp=row.querySelector('.ngStampRow .stamp');
-  if(stamp){stamp.classList.add('packMailDeliveryStatus')}
+  if(stamp)stamp.classList.add('packMailDeliveryStatus');
  });
 }
 function paint(){
@@ -173,7 +203,7 @@ function paint(){
  if(send)setText(send,enabled?'Send':original.sendLabel);
  if(enabled){
   var me=myName(),other=peerName();
-  setText(fromLine,'From: '+me);setText(toLine,'To: '+other);
+  setText(fromLine,'Between: '+me+' and '+other);setText(toLine,'Shared private Pack thread');
   setText(composeFrom,me);setText(composeTo,other);setText(composeSubject,'Re: Our first hello');
   applyFilter(filters[id]||'all');decorateMessages();
  }else if($('messages'))delete $('messages').dataset.packNostalgiaFilter;
