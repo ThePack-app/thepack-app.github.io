@@ -192,7 +192,7 @@ html[data-genesis-theme] body #auroraRail button{width:100%;min-height:44px}
 html[data-genesis-theme] body #auroraRail .brand{gap:8px}
 html[data-genesis-theme] body #auroraRail .brand strong{font-size:13px}
 html[data-genesis-theme] body #auroraRail button[aria-current=page]{border-color:var(--ps-green)!important;background:var(--ps-brand-soft)!important}
-html[data-genesis-theme] body #app .packMobileNav{grid-template-columns:repeat(5,minmax(0,1fr))}
+html[data-genesis-theme] body #app .packMobileNav{grid-template-columns:repeat(6,minmax(0,1fr))}
 html[data-genesis-theme] body .packMobileNav button[aria-current=page]{background:var(--ps-brand-soft)!important;color:var(--ps-brand-ink)!important}
 #genesisNavEditor{display:grid;gap:8px;margin:12px 0}
 #genesisNavEditor label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:0;align-items:center}
