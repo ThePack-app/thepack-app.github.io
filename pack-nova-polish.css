@@ -2125,3 +2125,10 @@ html[data-harbor-site="app"] body #callPanel.callMini.overlay{
     max-width:calc(100vw - 20px)!important;
   }
 }
+
+/* Preserve app-controlled hidden states while using a custom flex inbox shell. */
+html[data-harbor-site="app"] body #app.harbor .desktopContacts #contacts[hidden],
+html[data-harbor-site="app"] body #app.harbor .desktopContacts #packInboxGroups[hidden],
+html[data-harbor-site="app"] body #app.harbor .desktopContacts #packInboxDirect[hidden]{
+  display:none!important;
+}
