@@ -509,7 +509,11 @@ html[data-harbor-site="app"] body #app .harborInboxBrand,
 html[data-harbor-site="app"] body #app .packNostalgiaToggle {
   display: none !important;
 }
-html[data-harbor-site="app"] body #welcome {
+html[data-harbor-site="app"] body #welcome[hidden],
+html[data-harbor-site="app"] body #chat[hidden] {
+  display: none !important;
+}
+html[data-harbor-site="app"] body #welcome:not([hidden]) {
   display: grid !important;
   place-items: center !important;
   align-content: center !important;
