@@ -2717,3 +2717,46 @@ html[data-pack-skin] body #callPanel[data-pack-call-mode="voice"] #hold{border-r
     min-height:100px!important;
   }
 }
+
+/* Landscape phone calls: truly collapse hidden control rows and keep the active toolbar on one line. */
+@media(max-height:450px) and (min-width:721px){
+ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"] #incomingControls[hidden],
+ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"] #activeControls[hidden],
+ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"] #callKeypadPanel[hidden],
+ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"] #packCallTools[hidden],
+ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"] #screenShareStatus[hidden]{
+  display:none!important;
+ }
+ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"] #activeControls{
+  display:grid!important;
+  grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  grid-auto-flow:column!important;
+  grid-auto-rows:48px!important;
+  align-content:start!important;
+  gap:6px!important;
+  min-height:48px!important;
+  height:48px!important;
+  margin:0!important;
+  padding:2px 0!important;
+ }
+ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"] #activeControls #camera[hidden],
+ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"] #activeControls #screenShare[hidden]{
+  display:none!important;
+ }
+ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"] #activeControls button{
+  width:100%!important;
+  min-width:0!important;
+  min-height:44px!important;
+  height:44px!important;
+  padding:3px 5px!important;
+ }
+ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"] .callTop{
+  min-height:28px!important;
+  height:28px!important;
+ }
+ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"] #callMinimize{
+  min-height:28px!important;
+  height:28px!important;
+  padding:2px 8px!important;
+ }
+}
