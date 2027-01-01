@@ -140,3 +140,46 @@ html[data-genesis-theme][data-pack-skin] body #callPanel:not(.callMini) .stage{b
  html[data-pack-skin] body #callPanel.callMini .stage{position:absolute;inset:0 auto auto 0;width:1px;height:1px;min-height:0;clip-path:inset(50%)}
  body.packCallDocked #app.sameRoom #messages{padding-bottom:65px}
 }
+
+/* Nova Meet-style group room: a full stage, clean participant tiles, and a fixed call toolbar. */
+html[data-pack-skin] body #gc49Panel:not([hidden]){display:grid!important;z-index:1400!important;grid-template-rows:auto minmax(0,1fr)!important;padding:18px 22px calc(88px + env(safe-area-inset-bottom))!important;overflow:hidden!important;background:#202124!important;color:#f1f3f4!important}
+html[data-pack-skin] body #gc49Panel #gcCallHead{display:flex!important;min-height:58px;align-items:center;justify-content:space-between;gap:18px;padding:0 2px 13px!important;border-bottom:1px solid #3c4043!important}
+html[data-pack-skin] body #gc49Panel #gcCallHead h2{margin:0!important;color:#f1f3f4!important;font-size:19px;font-weight:700;letter-spacing:-.02em}
+html[data-pack-skin] body #gc49Panel #gcCallHead p{margin:4px 0 0;color:#bdc1c6!important;font-size:12px}
+html[data-pack-skin] body #gc49Panel #gcCallActions{position:fixed!important;left:50%;bottom:max(14px,env(safe-area-inset-bottom));right:auto!important;display:flex!important;width:max-content;max-width:calc(100vw - 24px);transform:translateX(-50%);align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:10px 12px!important;border:1px solid #46484b!important;border-radius:22px!important;background:#292a2d!important;box-shadow:0 12px 36px #0007}
+html[data-pack-skin] body #gc49Panel #gcCallActions button{display:inline-flex;min-width:54px;min-height:48px;align-items:center;justify-content:center;padding:9px 12px!important;border:1px solid transparent!important;border-radius:15px!important;background:#3c4043!important;color:#f1f3f4!important;font-size:12px!important;font-weight:650}
+html[data-pack-skin] body #gc49Panel #gcCallActions button:hover{background:#505358!important}
+html[data-pack-skin] body #gc49Panel #gcCallActions #gc49Leave{min-width:76px;border-color:#ea4335!important;border-radius:16px!important;background:#ea4335!important;color:#fff!important}
+html[data-pack-skin] body #gc49Panel #gcCallLayout{display:grid!important;min-width:0;min-height:0;height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:14px;overflow:hidden;padding-top:14px}
+html[data-pack-skin] body #gc49Panel #gcCallStage{display:grid!important;min-width:0;min-height:0;height:100%;grid-template-rows:auto auto minmax(0,1fr) auto;gap:10px;overflow:auto;padding:0 0 8px}
+html[data-pack-skin] body #gc49Panel .gcHyperMetrics{display:flex!important;align-items:center;justify-content:center;gap:10px;margin:0!important;color:#bdc1c6!important}
+html[data-pack-skin] body #gc49Panel .gcHyperMetrics strong{color:#fff!important;font-size:13px}
+html[data-pack-skin] body #gc49Panel #gc49Status{margin:0;color:#bdc1c6!important;font-size:12px;text-align:center}
+html[data-pack-skin] body #gc49Panel #sameRoomGroupView{display:flex!important;align-items:center;justify-content:flex-end;width:min(1450px,100%);max-width:none;margin:0 auto!important}
+html[data-pack-skin] body #gc49Panel #gc49Peers{display:grid!important;width:min(1450px,100%);max-width:none!important;min-width:0;min-height:0;margin:0 auto!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))!important;grid-auto-rows:minmax(0,1fr);align-content:center;justify-items:stretch;gap:14px;overflow:auto;padding:0 0 12px}
+html[data-pack-skin] body #gc49Panel .gc49Card{position:relative!important;display:grid!important;min-width:0!important;min-height:180px!important;aspect-ratio:16/9;grid-template-rows:auto minmax(0,1fr) auto;justify-items:stretch!important;align-content:stretch!important;gap:0!important;overflow:hidden;padding:0!important;border:1px solid #45474a!important;border-radius:18px!important;background:#303134!important;box-shadow:0 8px 24px #0003}
+html[data-pack-skin] body #gc49Panel .gc49Card>strong{position:absolute;left:13px;bottom:11px;z-index:3;max-width:calc(100% - 26px);overflow:hidden;padding:6px 9px;border-radius:8px;background:#202124bd;color:#fff!important;font-size:12px;font-weight:680;text-align:left!important;text-overflow:ellipsis;white-space:nowrap}
+html[data-pack-skin] body #gc49Panel .gc49Card.sameRoomHasVideo video{position:absolute!important;inset:0!important;z-index:1;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;border:0!important;border-radius:inherit!important;background:#111!important;object-fit:cover!important;aspect-ratio:auto!important}
+html[data-pack-skin] body #gc49Panel .gc49Card.sameRoomHasVideo .sameRoomCallAvatar{display:none!important}
+html[data-pack-skin] body #gc49Panel .gc49Card .sameRoomCallAvatar{position:absolute;top:50%;left:50%;width:clamp(70px,10vw,116px);height:clamp(70px,10vw,116px);transform:translate(-50%,-50%);border:3px solid #5f6368!important;background:#5f6368!important;color:#fff!important;font-size:clamp(20px,3vw,34px)}
+html[data-pack-skin] body #gc49Panel .gc49Card>small{position:absolute;right:12px;bottom:12px;z-index:3;max-width:55%;padding:5px 8px;border-radius:8px;background:#202124bd;color:#e8eaed!important;font-size:10px}
+html[data-pack-skin] body #gc49Panel .gc49Card .sameRoomSpeaker{display:block;left:12px;right:auto;top:12px;bottom:auto;color:#a8dab5!important;background:#202124bd}
+html[data-pack-skin] body #gc49Panel .gc49Card.sameRoomSpeaking{border:2px solid #8ab4f8!important;box-shadow:0 0 0 2px #8ab4f82a}
+html[data-pack-skin] body #gc49Panel #gcChatDrawer{min-width:280px;max-width:min(360px,34vw);overflow:auto;border:1px solid #3c4043;border-radius:16px;background:#292a2d;color:#f1f3f4}
+html[data-pack-skin] body #gc49Panel #gcChatDrawer header{position:sticky;top:0;z-index:2;padding:12px;background:#292a2d}
+html[data-pack-skin] body #gc49Panel #gcChatDrawer :is(h3,p,small,strong){color:#e8eaed}
+@media(max-width:720px){
+ html[data-pack-skin] body #gc49Panel:not([hidden]){padding:12px 10px calc(82px + env(safe-area-inset-bottom))!important}
+ html[data-pack-skin] body #gc49Panel #gcCallHead{min-height:50px;flex-wrap:wrap;gap:8px;padding-bottom:9px!important}
+ html[data-pack-skin] body #gc49Panel #gcCallHead h2{font-size:16px}
+ html[data-pack-skin] body #gc49Panel #gcCallActions{bottom:max(7px,env(safe-area-inset-bottom));gap:5px;padding:7px!important;border-radius:18px}
+ html[data-pack-skin] body #gc49Panel #gcCallActions button{min-width:44px;min-height:44px;padding:7px 9px!important;font-size:10px!important}
+ html[data-pack-skin] body #gc49Panel #gcCallActions #gc49Leave{min-width:62px}
+ html[data-pack-skin] body #gc49Panel #gcCallLayout{grid-template-columns:minmax(0,1fr);padding-top:8px}
+ html[data-pack-skin] body #gc49Panel #gc49Peers{grid-template-columns:minmax(0,1fr)!important;align-content:start;gap:10px}
+ html[data-pack-skin] body #gc49Panel .gc49Card{min-height:0!important;width:min(100%,640px);margin:0 auto}
+ html[data-pack-skin] body #gc49Panel #gcChatDrawer{position:absolute;inset:62px 10px 82px;z-index:5;max-width:none}
+}
+@media(min-width:721px) and (max-width:1100px){html[data-pack-skin] body #gc49Panel #gc49Peers{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))!important}}
+
+html[data-pack-skin] body #gc49Panel #sameRoomGroupView[hidden]{display:none!important}

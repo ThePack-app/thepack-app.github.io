@@ -2422,3 +2422,23 @@ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="video"
     border-radius:13px!important;
   }
 }
+
+/* Keep the status overlay out of the grid so the Meet stage never jumps when sharing starts or stops. */
+html[data-pack-skin] body #callPanel[data-pack-call-mode="video"] #screenShareStatus{
+  position:absolute!important;left:26px!important;bottom:82px!important;z-index:8!important;
+  max-width:min(520px,calc(100% - 52px));margin:0!important;padding:9px 12px!important;
+  border:1px solid #465775!important;border-radius:12px!important;background:#142238ef!important;
+  color:#e7eef8!important;font-size:11px!important;line-height:1.45;box-shadow:0 8px 25px #0005;pointer-events:none;
+}
+html[data-pack-skin] body #callPanel[data-pack-call-mode="video"] #screenShareStatus[hidden]{display:none!important}
+html[data-pack-skin] body #callPanel[data-pack-call-mode="voice"] #callAudioQuick[aria-pressed="true"],
+html[data-pack-skin] body #callPanel[data-pack-call-mode="voice"] #hold[aria-pressed="true"]{
+  border-color:#80a8e9!important;background:#dceaff!important;color:#164f9c!important;
+}
+html[data-pack-skin] body #callPanel[data-pack-call-mode="voice"] #hold{border-radius:18px!important}
+@media(max-width:720px){
+ html[data-pack-skin] body #callPanel[data-pack-call-mode="video"] #screenShareStatus{left:12px!important;bottom:76px!important;max-width:calc(100% - 24px)}
+}
+@media(max-width:359px){
+ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #activeControls{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
