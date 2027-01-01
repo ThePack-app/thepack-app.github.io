@@ -431,35 +431,167 @@ html[data-harbor-site] #callNovaSettingsStatus{margin:9px 0;color:#176b58;font-s
 }
 
 
-/* NOVA shell correction: one navigation system, no leftover Harbor dock. */
-html[data-harbor-site] body #app.harbor > .sameRoomRail {
+/* NOVA Messenger shell — one left rail, one inbox, one conversation workspace. */
+html[data-harbor-site="app"] body #app > .sameRoomRail,
+html[data-harbor-site="app"] body #app .sameRoomRail {
   display: none !important;
 }
-html[data-harbor-site] body #app.harbor .harborInboxBrand {
+html[data-harbor-site="app"] body #app .harborInboxBrand {
   display: none !important;
 }
-html[data-harbor-site] body #app.harbor #auroraLegacyTools,
-html[data-harbor-site] body #app.harbor #genesisEntertainmentBtn {
+html[data-harbor-site="app"] body #app #auroraLegacyTools,
+html[data-harbor-site="app"] body #app #auroraHomeBtn,
+html[data-harbor-site="app"] body #app #genesisEntertainmentBtn,
+html[data-harbor-site="app"] body #app .packNostalgiaToggle {
   display: none !important;
+}
+html[data-harbor-site="app"] body #app #auroraChatsBtn {
+  background: #eaf2ff !important;
+  border-color: #d9e7ff !important;
+  color: #1769f5 !important;
+}
+html[data-harbor-site="app"] body #app #auroraThemeBtn {
+  margin-top: auto !important;
 }
 @media (min-width: 721px) {
-  html[data-harbor-site] body #app.harbor {
+  html[data-harbor-site="app"] body #app.harbor {
     --pack-rail: 76px;
-    --pack-contacts: clamp(280px, 23vw, 330px);
+    --pack-contacts: clamp(292px, 24vw, 344px);
     grid-template-columns: calc(var(--pack-rail) + var(--pack-contacts)) minmax(0, 1fr) !important;
+    grid-template-rows: minmax(0, 1fr) !important;
   }
-  html[data-harbor-site] body #app.harbor > aside {
+  html[data-harbor-site="app"] body #app.harbor > aside {
+    grid-column: 1;
+    grid-row: 1;
+    display: grid !important;
     grid-template-columns: var(--pack-rail) minmax(0, 1fr) !important;
+    min-width: 0;
+    min-height: 0;
   }
-  html[data-harbor-site] body #app.harbor > aside .desktopRail {
-    padding: 12px 6px !important;
+  html[data-harbor-site="app"] body #app.harbor > main {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    min-height: 0;
   }
-  html[data-harbor-site] body #app.harbor > aside .desktopContacts {
-    padding: 18px 14px 12px !important;
+  html[data-harbor-site="app"] body #app.harbor > aside .desktopRail {
+    padding: 14px 7px !important;
+  }
+  html[data-harbor-site="app"] body #app.harbor > aside .desktopContacts {
+    padding: 17px 14px 12px !important;
+    gap: 9px !important;
+  }
+  html[data-harbor-site="app"] body #app.harbor .desktopContacts .ngContactTitle {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 0 12px !important;
+    border-bottom: 1px solid var(--nova-line) !important;
+  }
+  html[data-harbor-site="app"] body #app.harbor .desktopContacts .ngContactTitle h1 {
+    margin: 0 !important;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
+    font-size: 23px !important;
+    font-weight: 780 !important;
+    line-height: 1.1 !important;
+    letter-spacing: -.045em !important;
+    color: var(--nova-text) !important;
+  }
+  html[data-harbor-site="app"] body #app.harbor .desktopContacts .ngConnection {
+    display: none !important;
+  }
+  html[data-harbor-site="app"] body #app.harbor .desktopContacts > .sectionTitle {
+    display: none !important;
   }
 }
+html[data-harbor-site="app"] body #app .harborInboxBrand,
+html[data-harbor-site="app"] body #app .packNostalgiaToggle {
+  display: none !important;
+}
+html[data-harbor-site="app"] body #welcome {
+  display: grid !important;
+  place-items: center !important;
+  align-content: center !important;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(22px, 5vw, 64px) !important;
+  overflow: auto;
+  background: var(--nova-bg) !important;
+}
+html[data-harbor-site="app"] body #welcome > #genesisWelcome,
+html[data-harbor-site="app"] body #welcome > #auroraHeader,
+html[data-harbor-site="app"] body #welcome > .logo,
+html[data-harbor-site="app"] body #welcome > .ngWelcomeSubtitle,
+html[data-harbor-site="app"] body #welcome > h1,
+html[data-harbor-site="app"] body #welcome > p,
+html[data-harbor-site="app"] body #welcome > .ngWelcomeStats,
+html[data-harbor-site="app"] body #welcome > #genesisResume,
+html[data-harbor-site="app"] body #welcome > .auroraDashTitle,
+html[data-harbor-site="app"] body #welcome > #auroraPinned,
+html[data-harbor-site="app"] body #welcome > #ngQuickLinks,
+html[data-harbor-site="app"] body #welcome > .desktopWelcomeActions,
+html[data-harbor-site="app"] body #welcome > .adminLink,
+html[data-harbor-site="app"] body #welcome > .desktopKeyHint {
+  display: none !important;
+}
+html[data-harbor-site="app"] body #welcome .novaHomeEmpty {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: min(560px, 100%);
+  box-sizing: border-box;
+  padding: clamp(30px, 5vw, 56px);
+  border: 1px solid var(--nova-line);
+  border-radius: 26px;
+  background: var(--nova-panel);
+  box-shadow: var(--nova-shadow-soft);
+  text-align: center;
+}
+html[data-harbor-site="app"] body #welcome .novaHomeEmptyMark {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 6px;
+  border: 1px solid #dce8fb;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #f1f6ff, #e8f0ff);
+}
+html[data-harbor-site="app"] body #welcome .novaHomeEmptyMark img {
+  display: block;
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+}
+html[data-harbor-site="app"] body #welcome .novaHomeEyebrow {
+  margin: 0;
+  color: #1769f5;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .16em;
+}
+html[data-harbor-site="app"] body #welcome .novaHomeEmpty h1 {
+  margin: 0;
+  color: var(--nova-text);
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 790;
+  line-height: 1.08;
+  letter-spacing: -.055em;
+}
+html[data-harbor-site="app"] body #welcome .novaHomeEmpty p:last-child {
+  max-width: 360px;
+  margin: 0;
+  color: var(--nova-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
 @media (max-width: 720px) {
-  html[data-harbor-site] body #app.harbor {
-    grid-template-columns: minmax(0, 1fr) !important;
+  html[data-harbor-site="app"] body #welcome {
+    padding: 18px !important;
+  }
+  html[data-harbor-site="app"] body #welcome .novaHomeEmpty {
+    padding: 32px 22px;
+    border-radius: 22px;
   }
 }

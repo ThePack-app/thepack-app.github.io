@@ -2,7 +2,7 @@
 (function(){
 'use strict';const $=id=>document.getElementById(id),root=document.documentElement,app=$('app');let uid=null,prefs=null,questAllowed=false,questAccessAt=0,questAccessEpoch=0;
 const catalog=[
-['chats','💬','Messages','Communication','act','chats'],['connect','☎','Start a call','Communication','act','calls'],['communities','👥','Communities','Communication','act','groups'],['calls','☎','Calls','Communication','button','hubHistory'],['groups','👥','Groups','Communication','url','groups.html'],['friends','＋','Friends','Communication','button','friend50Open'],['alerts','🔔','Notifications','Communication','button','hubNotifications'],['saved','☆','Saved messages','Communication','button','savedLibrary'],
+['chats','💬','Messages','Communication','act','chats'],['connect','☎','Start a call','Communication','act','calls'],['communities','👥','Communities','Communication','act','groups'],['entertainment','✦','Entertainment hub','System','act','entertainment'],['calls','☎','Calls','Communication','button','hubHistory'],['groups','👥','Groups','Communication','url','groups.html'],['friends','＋','Friends','Communication','button','friend50Open'],['alerts','🔔','Notifications','Communication','button','hubNotifications'],['saved','☆','Saved messages','Communication','button','savedLibrary'],
 ['den','🐺','Dashboard','Personal','url','den.html'],['feed','🌙','Community Feed','Personal','url','den.html#post'],['studio','✦','Creative Studio','Personal','url','studio.html'],['repair-quests','🛠','Repair Quests','Personal','dock','repair-quests.html'],['location','📍','Location','Personal','button','locOpen'],['bond','💚','Private Space','Personal','bond','bond.html'],
 ['arena','◉','Games','Entertainment','url','arena.html'],['world','🏡','3D World','Entertainment','url','world.html'],['fun','🎮','Arcade','Entertainment','url','fun.html'],
 ['profile','📷','Profile picture','Account','button','editPhoto'],['name','✎','Edit display name','Account','button','editName'],['password','🔑','Change password','Account','button','changePassword'],['liveevents','✦','Live Events','Account','button','packLiveEvents'],['signout','↪','Sign out','Account','button','logout'],['devices','🎧','Test camera and microphone','System','button','ngPreflightOpen'],['preferences','⚙','Notification & availability preferences','System','button','hubSettingsBtn'],['voice','🎙','Voice command','System','button','vaCommand'],['theme','◐','Appearance','System','act','theme'],['settings','⚙','Settings','System','button','ngSettingsOpen'],['privacy','🔒','Privacy & sessions','System','button','ngPrivacyOpen'],['host','▣','Console call host','System','button','packHostOpen'],['notify','🔔','Notification center','System','url','notifications.html'],['reach','✉','Contact & Support','System','url','reach.html'],['survey','☷','2.0 survey','System','url','survey.html'],['console','🎮','Console','System','url','console.html'],['dev','▥','Developer Center','System','admin','dev.html'],['admin','🛡','Administration','System','admin','admin.html']];
@@ -86,8 +86,7 @@ function launcher(group='',mode='apps',trigger=null){
  if(opening){close();if($('hubSettings')?.open)$('hubSettings').close();dockReturn=trigger||document.activeElement;allRoomPins=false;$('auroraShowHidden').checked=false;}
  $('auroraAppSearch').value='';$('auroraAppGroup').value=typeof group==='string'?group:'';
  renderLauncher();dockView(mode);
- if(opening){if(roomMedia.matches&&typeof panel.show==='function')panel.show();else panel.showModal();app.classList.add('sameRoomDockOpen');}
- $('sameRoomDockApps').setAttribute('aria-expanded','true');
+ if(opening){if(roomMedia.matches&&typeof panel.show==='function')panel.show();else panel.showModal();}
  $('auroraLauncherClose').focus();
 }
 function openDeviceAccounts(){close();if(window.PackDeviceAccounts?.open)window.PackDeviceAccounts.open();else openProfile()}
@@ -173,66 +172,49 @@ function setupQuestChatRow(){
 }
 let refreshQuestChatRow;
 function sameRoomSetup(){
- const panel=$('auroraLauncher'),header=$('chat').querySelector('header'),rail=node('nav');
- rail.className='sameRoomRail';rail.setAttribute('aria-label','Pack tools');
- function action(id,label,text,open){const b=button(text,()=>open(b));b.id=id;b.setAttribute('aria-label',label);b.title=label;return b}
- const apps=action('sameRoomDockApps','Open apps and tools','Apps',b=>{if(panel.open&&dockMode==='apps')panel.close();else launcher('','apps',b)});
- apps.setAttribute('aria-controls','auroraLauncher');apps.setAttribute('aria-expanded','false');
- const chat=action('sameRoomDockChat','Open conversation tools','Chat',b=>launcher('','chat',b));
- const settings=action('sameRoomDockSettings','Open settings','Settings',b=>launcher('','settings',b));
- const me=action('sameRoomAccount','Open account tools','Profile',()=>openDeviceAccounts());me.dataset.packAccountSwitcher='true';
- const accountAvatar=node('span','P');accountAvatar.id='harborAccountAvatar';accountAvatar.className='avatar';accountAvatar.setAttribute('aria-hidden','true');
- me.prepend(accountAvatar);
- for(const [target,id] of [[apps,'den'],[chat,'chats'],[settings,'settings']])target.prepend(horizonIcon(catalog.find(c=>c[0]===id)));
- const quests=action('sameRoomQuestButton','Open Repair Quests','Quests',b=>{if(!questAllowed)return;if(panel.open&&dockMode==='quests')panel.close();else launcher('','quests',b)});
- quests.hidden=true;quests.setAttribute('aria-controls','auroraLauncher');quests.setAttribute('aria-expanded','false');
- quests.prepend(horizonIcon(catalog.find(c=>c[0]==='repair-quests')));
- rail.append(me,apps,chat,quests,settings);app.append(panel,rail);refreshQuestChatRow=setupQuestChatRow();
- // Keep the existing private entrance and permissions, but give the button a
- // non-floating slot. On phones the same control lives inside Tools → Apps.
+ const panel=$('auroraLauncher');
+ refreshQuestChatRow=setupQuestChatRow();
+ // Keep the private-room entrance inside Apps; never create a second navigation rail.
  const lion=$('lionEntrance'),lionRoom=$('lionRoom');
  if(lion&&lionRoom){
-  const lionWide=matchMedia('(min-width:721px)'),lionSlot=node('div');
+  const lionSlot=node('div');
   lionSlot.className='harborLionTool';
   $('sameRoomAppTools').prepend(lionSlot);
-  function parkLion(){
-   const wide=lionWide.matches;
-   lionSlot.append(lion);
-   lion.classList.remove('harborLionInRail');
-   lion.classList.add('harborLionInTools');
-  }
-  if(lionWide.addEventListener)lionWide.addEventListener('change',parkLion);else lionWide.addListener(parkLion);
+  lionSlot.append(lion);
+  lion.classList.remove('harborLionInRail');
+  lion.classList.add('harborLionInTools');
   new MutationObserver(()=>{
-   if(lionRoom.hidden||!panel.open||lionWide.matches)return;
-   panel.close();requestAnimationFrame(()=>{if(!lionRoom.hidden)$('lionInput')?.focus()});
+   if(lionRoom.hidden||!panel.open)return;
+   panel.close();
+   requestAnimationFrame(()=>{if(!lionRoom.hidden)$('lionInput')?.focus()});
   }).observe(lionRoom,{attributes:true,attributeFilter:['hidden']});
-  parkLion();
  }
- const inboxHeading=app.querySelector('.ngContactTitle'),brand=node('div');brand.className='harborInboxBrand';
- const mark=node('img');mark.src='same-room-mark-32.png';mark.width=32;mark.height=32;mark.alt='';mark.decoding='async';
- const lockup=node('div');lockup.append(node('strong','The Pack'),node('small','NOVA'));
- brand.append(mark,lockup);inboxHeading.before(brand);
- const mobile=action('sameRoomMobileApps','Open apps and tools','Tools',b=>launcher('','apps',b));
- const peer=$('ngContactOpen');peer.classList.add('sameRoomLegacyPeerButton');header.insertBefore(mobile,peer);
- const inbox=$('ngMobileTools');if(inbox){inbox.textContent='Tools';inbox.setAttribute('aria-label','Open apps and tools')}
  const details=$('genesisChatTools'),options=document.querySelector('.packComposeOptions'),host=$('sameRoomChatTools');
  const empty=node('p','Open a conversation to see its tools.');empty.id='sameRoomChatEmpty';
- const profileAction=action('sameRoomChatProfile','Open conversation settings','Contact and conversation settings',()=>{close();peer.click()});
- host.append(empty,profileAction,details,options);details.open=true;
- // The optional welcome guide stays available without displacing the inbox.
+ const profileAction=button('Contact and conversation settings',()=>{$('ngContactOpen')?.click()});
+ profileAction.id='sameRoomChatProfile';
+ host.append(empty,profileAction,details,options);
+ details.open=true;
  $('sameRoomSettings').prepend($('genesisIntroBanner'));
- new MutationObserver(()=>{if(app.hidden&&panel.open)panel.close();if(panel.open&&dockMode==='chat')renderThisChat();paintHarborAccount()}).observe(app,{attributes:true,attributeFilter:['class','hidden']});
+ new MutationObserver(()=>{
+  if(app.hidden&&panel.open)panel.close();
+  if(panel.open&&dockMode==='chat')renderThisChat();
+ }).observe(app,{attributes:true,attributeFilter:['class','hidden']});
  const closeBtn=$('auroraLauncherClose');closeBtn.onclick=()=>panel.close();
- $('sameRoomAppsTab').onclick=()=>dockView('apps');$('sameRoomChatTab').onclick=()=>dockView('chat');$('sameRoomSettingsTab').onclick=()=>dockView('settings');
+ $('sameRoomAppsTab').onclick=()=>dockView('apps');
+ $('sameRoomChatTab').onclick=()=>dockView('chat');
+ $('sameRoomSettingsTab').onclick=()=>dockView('settings');
  panel.addEventListener('close',()=>{
-  app.classList.remove('sameRoomDockOpen');apps.setAttribute('aria-expanded','false');quests.setAttribute('aria-expanded','false');
   const target=dockReturn;dockReturn=null;
   if(!document.querySelector('dialog[open]')&&target?.isConnected&&target.getClientRects().length&&(panel.contains(document.activeElement)||document.activeElement===document.body))target.focus();
  });
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.open&&panel.contains(document.activeElement)){e.preventDefault();panel.close();}});
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&panel.open&&panel.contains(document.activeElement)){e.preventDefault();panel.close();}
+ });
  const onResize=()=>{if(panel.open)panel.close()};
  if(roomMedia.addEventListener)roomMedia.addEventListener('change',onResize);else roomMedia.addListener(onResize);
- harborComposerIcons();app.classList.add('sameRoom','harbor');
+ harborComposerIcons();
+ app.classList.add('sameRoom','harbor');
 }
 function theme(){if(current()!==uid)tick();if(!uid)return;close();horizonPerfPaint();paintGenesisSettings();$('auroraTone').value=prefs.tone;$('auroraAccent').value=prefs.accent;$('auroraRadius').value=prefs.radius;$('auroraScale').value=prefs.scale;$('auroraTheme').showModal()}
 function update(){const tone=$('auroraTone').value;if(tone!==prefs.tone){chooseGenesisTheme(tone==='light'?'porcelain':'genesis');return}prefs=normalize({...prefs,tone,accent:$('auroraAccent').value,radius:$('auroraRadius').value,scale:$('auroraScale').value});save()}
