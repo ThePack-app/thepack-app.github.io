@@ -1,0 +1,431 @@
+/* Pack Nova — cohesive Messenger-inspired visual polish.
+   Presentation-only overrides: no feature, data, or navigation behavior changes. */
+:root{
+  --nova-ink:#172338;--nova-muted:#718096;--nova-line:#e7edf5;
+  --nova-blue:#1769f5;--nova-blue-soft:#edf4ff;--nova-canvas:#f5f7fb;
+  --nova-card:#fff;--nova-radius:18px;
+}
+html[data-harbor-site] body{background:var(--nova-canvas);color:var(--nova-ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.01em}
+html[data-harbor-site] body #app{background:var(--nova-canvas)}
+html[data-harbor-site] body #app>aside{background:#fff!important;border-right:1px solid var(--nova-line)!important}
+html[data-harbor-site] body #app>aside .desktopRail{background:#f8faff!important;border-right:1px solid var(--nova-line)!important}
+html[data-harbor-site] body #app>aside .desktopContacts{background:#fff!important}
+html[data-harbor-site] body .desktopRail .brand{padding:10px 8px 18px}
+html[data-harbor-site] body .desktopRail .brand .logo{border-radius:13px;overflow:hidden;box-shadow:0 5px 15px #1769f51c}
+html[data-harbor-site] body .desktopRail .brand strong{font-size:17px;letter-spacing:-.04em}
+html[data-harbor-site] body .desktopRail .brand small{color:#8290a5;font-weight:800;letter-spacing:.16em}
+html[data-harbor-site] body #auroraRail>button{display:flex;align-items:center;gap:10px;min-height:43px;margin:2px 0;padding:10px 12px;border:1px solid transparent;border-radius:12px;color:#65748b!important;font-weight:650;transition:background .18s,border-color .18s,color .18s,transform .18s}
+html[data-harbor-site] body #auroraRail>button:hover{background:#edf4ff!important;color:var(--nova-blue)!important}
+html[data-harbor-site] body #auroraRail>button.active,html[data-harbor-site] body #auroraRail>button[aria-current=page]{background:#eaf2ff!important;border-color:#dbe8ff!important;color:var(--nova-blue)!important}
+html[data-harbor-site] body .desktopContacts .ngContactTitle{padding:5px 3px 13px;border-bottom:1px solid var(--nova-line)}
+html[data-harbor-site] body .desktopContacts .ngContactTitle h1{font-size:23px;font-weight:780;letter-spacing:-.055em;color:var(--nova-ink)}
+html[data-harbor-site] body .desktopContacts .sectionTitle{margin:10px 2px 2px;color:#8390a4;font-size:10px;letter-spacing:.13em;font-weight:800}
+html[data-harbor-site] body .genesisInboxSearch{min-height:43px;border:1px solid #e9eef5!important;border-radius:13px!important;background:#f5f7fb!important}
+html[data-harbor-site] body .genesisInboxSearch input{background:transparent!important;color:var(--nova-ink)!important}
+html[data-harbor-site] body #contacts .contact{min-height:65px;padding:9px 10px!important;margin:3px 0!important;border:1px solid transparent!important;border-radius:14px!important}
+html[data-harbor-site] body #contacts .contact.selected{background:#edf4ff!important;border-color:#dce9ff!important}
+html[data-harbor-site] body #contacts .contact .avatar{width:43px;height:43px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3px #e9eef6}
+html[data-harbor-site] body #contacts .contactText{font-weight:700;color:#243249}
+html[data-harbor-site] body #contacts .contact small{color:#8793a6}
+html[data-harbor-site] body #welcome{background:radial-gradient(ellipse at 50% 12%,#eaf2ff 0,transparent 42%),#f7f9fc!important;padding:clamp(18px,4vw,48px)}
+html[data-harbor-site] body #genesisWelcome{width:min(920px,100%);padding:clamp(20px,4vw,36px)!important;border:1px solid #e6edf7!important;border-radius:24px!important;background:#fff!important;box-shadow:0 12px 40px #233b6010}
+html[data-harbor-site] body #genesisWelcome .genesisMark{border-radius:17px;box-shadow:0 8px 22px #1769f51c}
+html[data-harbor-site] body #genesisWelcome h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.055em;font-weight:800}
+html[data-harbor-site] body #genesisWelcome p{color:#738198}
+html[data-harbor-site] body #genesisWelcome .genesisActions button{min-height:42px;padding:10px 15px;border-radius:12px;font-weight:700}
+html[data-harbor-site] body #genesisFindFriends{background:var(--nova-blue)!important;color:#fff!important}
+html[data-harbor-site] body #welcome .ngWelcomeStats>button,html[data-harbor-site] body #welcome .ngWelcomeStats>div{border:1px solid var(--nova-line)!important;border-radius:15px!important;background:#fff!important}
+html[data-harbor-site] body #chat,html[data-harbor-site] body #groupChat{background:#fff}
+html[data-harbor-site] body #chat>header,html[data-harbor-site] body #groupChat>header{min-height:68px;border-bottom:1px solid var(--nova-line)!important;background:#fff!important;padding-inline:clamp(12px,2vw,26px)}
+html[data-harbor-site] body #chat>header #peerAvatar{width:42px;height:42px;border-radius:50%}
+html[data-harbor-site] body #chat>header .grow strong{font-size:15px;font-weight:760;color:var(--nova-ink)}
+html[data-harbor-site] body #chat>header .grow small{color:#8290a4}
+html[data-harbor-site] body #messages,html[data-harbor-site] body #groupMessages{background:#f7f9fc!important;padding-block:20px!important}
+html[data-harbor-site] body #messages .bubble,html[data-harbor-site] body #groupMessages .bubble{padding:11px 15px!important;border-radius:19px 19px 19px 6px!important;background:#e9eef5!important;color:#25344b!important;box-shadow:none!important}
+html[data-harbor-site] body #messages .mine .bubble,html[data-harbor-site] body #groupMessages .mine .bubble{border-radius:19px 19px 6px 19px!important;background:linear-gradient(135deg,#2878fa,#1261e8)!important;color:#fff!important;box-shadow:0 4px 12px #1769f51c!important}
+html[data-harbor-site] body #messageForm,html[data-harbor-site] body #groupSend{background:#fff!important;border-top:1px solid var(--nova-line)!important;padding:12px clamp(10px,2vw,24px)!important}
+html[data-harbor-site] body #messageForm textarea,html[data-harbor-site] body #groupText{min-height:46px;border:1px solid transparent!important;border-radius:16px!important;background:#f1f4f8!important;padding:12px 15px!important}
+html[data-harbor-site] body #messageForm textarea:focus,html[data-harbor-site] body #groupText:focus{border-color:#a9c8ff!important;background:#fff!important;box-shadow:0 0 0 3px #1769f514!important}
+html[data-harbor-site] body #messageForm button[type=submit],html[data-harbor-site] body #groupSend button[type=submit]{min-width:46px;min-height:44px;border-radius:14px!important;background:var(--nova-blue)!important;color:#fff!important}
+html[data-harbor-site] body #chat>header :is(#voice,#video,#ngContactOpen,#locChatOpen){min-height:42px;border-radius:12px!important;background:#edf4ff!important;color:var(--nova-blue)!important;border:1px solid #deebff!important}
+html[data-harbor-site] body .packAccountMenu{border-top:1px solid var(--nova-line)!important}
+html[data-harbor-site] body .packAccountMenu>summary{font-weight:700;color:#53637b}
+html[data-harbor-site] body .packMobileNav{grid-template-columns:repeat(5,minmax(0,1fr))!important;background:#fff!important;border-top:1px solid var(--nova-line)!important;box-shadow:0 -8px 24px #233b600c!important;padding:6px max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))!important}
+html[data-harbor-site] body .packMobileNav :is(button,a){min-height:48px;border-radius:12px!important;color:#78869b!important;font-size:11px;font-weight:650}
+html[data-harbor-site] body .packMobileNav :is(button,a)[aria-current=page],html[data-harbor-site] body .packMobileNav :is(button,a)[aria-pressed=true]{background:#edf4ff!important;color:var(--nova-blue)!important}
+html[data-harbor-site] body :is(dialog,.hubDialog,#auroraLauncher,#packWorkspace){border:1px solid var(--nova-line)!important;border-radius:22px!important;box-shadow:0 24px 80px #152b4b30!important}
+html[data-harbor-site] body :is(button,a,input,select,textarea):focus-visible{outline:3px solid #1769f54a!important;outline-offset:2px}
+html[data-harbor-site] body :is(button,a){transition:background-color .18s,border-color .18s,color .18s,box-shadow .18s,transform .18s}
+@media(min-width:721px){
+ html[data-harbor-site] body #app>aside{grid-template-columns:164px minmax(0,1fr)!important}
+ html[data-harbor-site] body .desktopRail{padding:16px 10px!important}
+ html[data-harbor-site] body .desktopContacts{padding:18px 13px!important}
+ html[data-harbor-site] body #welcome{justify-content:center}
+}
+@media(max-width:720px){
+ html[data-harbor-site] body #app>aside{background:#fff!important;padding:10px 12px 8px!important}
+ html[data-harbor-site] body #app>aside .brand{padding:4px 2px 10px!important}
+ html[data-harbor-site] body #app>aside .brand .logo{border-radius:13px}
+ html[data-harbor-site] body .desktopContacts .ngContactTitle h1{font-size:25px}
+ html[data-harbor-site] body #contacts .contact{min-height:67px}
+ html[data-harbor-site] body #welcome{padding:14px}
+ html[data-harbor-site] body #genesisWelcome{border-radius:19px!important}
+ html[data-harbor-site] body #chat>header{min-height:58px;padding:7px 8px!important}
+ html[data-harbor-site] body #messages{padding:13px 11px!important}
+}
+@media(prefers-reduced-motion:reduce){html[data-harbor-site] body *{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* Nova home dashboard: clearer hierarchy, useful shortcuts, less duplicated welcome copy. */
+html[data-harbor-site] body #welcome{
+ display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+ gap:16px;overflow:auto;scrollbar-width:thin;
+}
+html[data-harbor-site] body #welcome>#genesisWelcome{
+ display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:4px 16px;
+ width:min(980px,100%);margin:0 auto;padding:22px 26px!important;
+}
+html[data-harbor-site] body #genesisWelcome .genesisMark{grid-row:1/3;width:58px;height:58px}
+html[data-harbor-site] body #genesisWelcome .genesisWelcomeCopy{align-self:end}
+html[data-harbor-site] body #genesisWelcome .genesisWelcomeCopy h2{margin:0 0 4px}
+html[data-harbor-site] body #genesisWelcome .genesisActions{grid-column:2;align-self:start;display:flex;flex-wrap:wrap;margin-top:8px}
+html[data-harbor-site] body #welcome>#auroraHeader{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ width:min(980px,100%);margin:4px auto 0;padding:0 2px;
+}
+html[data-harbor-site] body #welcome>#auroraHeader h1{font-size:clamp(22px,3vw,29px);font-weight:800;letter-spacing:-.05em;margin:0;color:#172338}
+html[data-harbor-site] body #welcome>#auroraHeader button{min-height:40px;border:1px solid #e3eaf4;border-radius:12px;background:#fff;color:#52627a;padding:8px 12px;font-weight:650}
+html[data-harbor-site] body #welcome>.logo,
+html[data-harbor-site] body #welcome>.ngWelcomeSubtitle,
+html[data-harbor-site] body #welcome>h1,
+html[data-harbor-site] body #welcome>p{display:none!important}
+html[data-harbor-site] body #welcome>.ngWelcomeStats,
+html[data-harbor-site] body #welcome>#genesisResume,
+html[data-harbor-site] body #welcome>.auroraDashTitle,
+html[data-harbor-site] body #welcome>#auroraPinned,
+html[data-harbor-site] body #welcome>.ngQuickLinks,
+html[data-harbor-site] body #welcome>.desktopWelcomeActions,
+html[data-harbor-site] body #welcome>a.adminLink{
+ width:min(980px,100%);margin-inline:auto;
+}
+html[data-harbor-site] body #welcome>.ngWelcomeStats{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;
+}
+html[data-harbor-site] body #welcome>.ngWelcomeStats>button{
+ min-height:76px;padding:13px 15px!important;border:1px solid #e7edf5!important;
+ border-radius:16px!important;background:#fff!important;text-align:left;
+ box-shadow:0 3px 12px #1b35500a;
+}
+html[data-harbor-site] body #welcome>.ngWelcomeStats>button strong{font-size:23px;font-weight:800;letter-spacing:-.04em;color:#172338}
+html[data-harbor-site] body #welcome>.ngWelcomeStats>button small{font-size:12px;font-weight:650;color:#8290a4}
+html[data-harbor-site] body #welcome>.auroraDashTitle{display:flex;align-items:center;justify-content:space-between;margin-top:5px}
+html[data-harbor-site] body #welcome>.auroraDashTitle h2,
+html[data-harbor-site] body #genesisResume h2{font-size:19px;font-weight:800;letter-spacing:-.035em;margin:0;color:#172338}
+html[data-harbor-site] body #welcome>.auroraDashTitle button{min-height:36px;border:1px solid #e4ebf4;border-radius:10px;background:#fff;color:#1769f5;padding:7px 11px;font-weight:700}
+html[data-harbor-site] body #welcome #auroraPinned{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+html[data-harbor-site] body #welcome #auroraPinned>*{min-height:82px;border:1px solid #e6edf6!important;border-radius:16px!important;background:#fff!important;box-shadow:0 3px 12px #1b355009}
+html[data-harbor-site] body #welcome #genesisResume{padding:16px;border:1px solid #e7edf5;border-radius:18px;background:#fff}
+html[data-harbor-site] body #welcome #genesisResumeList{margin-top:10px}
+html[data-harbor-site] body #welcome>.desktopWelcomeActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:2px}
+html[data-harbor-site] body #welcome>.desktopWelcomeActions>*{min-height:86px;padding:15px!important;border:1px solid #e7edf5!important;border-radius:16px!important;background:#fff!important}
+html[data-harbor-site] body #welcome>.adminLink{text-align:center;color:#7d8ba0;font-size:12px}
+@media(max-width:720px){
+ html[data-harbor-site] body #welcome{gap:12px;padding:12px 12px calc(16px + env(safe-area-inset-bottom))!important}
+ html[data-harbor-site] body #welcome>#genesisWelcome{grid-template-columns:44px minmax(0,1fr);gap:5px 11px;padding:15px!important;border-radius:18px!important}
+ html[data-harbor-site] body #genesisWelcome .genesisMark{width:42px;height:42px;border-radius:12px}
+ html[data-harbor-site] body #genesisWelcome .genesisWelcomeCopy h2{font-size:20px}
+ html[data-harbor-site] body #genesisWelcome .genesisWelcomeCopy p{font-size:12px;line-height:1.35}
+ html[data-harbor-site] body #genesisWelcome .genesisActions{grid-column:1/-1;gap:6px;margin-top:9px}
+ html[data-harbor-site] body #genesisWelcome .genesisActions button{flex:1 1 auto;min-height:39px;padding:8px 10px;font-size:12px}
+ html[data-harbor-site] body #welcome>#auroraHeader{margin-top:2px}
+ html[data-harbor-site] body #welcome>#auroraHeader h1{font-size:21px}
+ html[data-harbor-site] body #welcome>#auroraHeader button{min-height:37px;font-size:12px}
+ html[data-harbor-site] body #welcome>.ngWelcomeStats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ html[data-harbor-site] body #welcome>.ngWelcomeStats>button{min-height:62px;padding:10px 12px!important}
+ html[data-harbor-site] body #welcome>.ngWelcomeStats>button strong{font-size:20px}
+ html[data-harbor-site] body #welcome #auroraPinned{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ html[data-harbor-site] body #welcome>.desktopWelcomeActions{grid-template-columns:1fr}
+}
+@media(max-width:380px){
+ html[data-harbor-site] body #genesisWelcome .genesisActions button{font-size:11px;padding-inline:7px}
+ html[data-harbor-site] body #welcome>.ngWelcomeStats>button{min-height:57px}
+}
+
+/* Nova shared surfaces: friend requests, location sharing, profile and groups. */
+html[data-harbor-site] body #friend50Panel:not([hidden]){
+ background:#f4f7fc!important;color:#172338!important;padding:clamp(12px,3vw,28px)!important;
+}
+html[data-harbor-site] body #friend50Panel>div{
+ max-width:620px!important;padding:clamp(18px,3vw,28px)!important;
+ border:1px solid #e5ecf5!important;border-radius:22px!important;
+ background:#fff!important;color:#172338!important;
+ box-shadow:0 24px 70px #1d35551f!important;
+}
+html[data-harbor-site] body #friend50Panel h1{font-size:clamp(24px,4vw,32px);letter-spacing:-.055em;font-weight:800;margin:10px 0}
+html[data-harbor-site] body #friend50Panel p{color:#718096;line-height:1.55}
+html[data-harbor-site] body #friend50Form{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px;margin:20px 0 12px}
+html[data-harbor-site] body #friend50Form label{display:grid;gap:7px;color:#52627a;font-size:13px;font-weight:700}
+html[data-harbor-site] body #friend50Panel input{min-height:46px;border:1px solid #e1e8f1;border-radius:12px;background:#f7f9fc;padding:10px 13px;color:#172338}
+html[data-harbor-site] body #friend50Panel button{min-height:42px;border:1px solid #e2eaf4;border-radius:12px;background:#f6f8fb;color:#40516a;font-weight:700;padding:9px 13px}
+html[data-harbor-site] body #friend50Form button{background:#1769f5;color:#fff;border-color:#1769f5}
+html[data-harbor-site] body #friend50Refresh{margin:5px 0 12px}
+html[data-harbor-site] body #friend50List section{margin:9px 0;padding:14px;border:1px solid #e6edf6;border-radius:15px;background:#f9fbfe;color:#25344b}
+html[data-harbor-site] body #friend50Status{font-size:13px;color:#64748b}
+html[data-harbor-site] body #locDialog{
+ width:min(760px,calc(100vw - 24px));max-width:760px;max-height:min(90dvh,900px);
+ padding:clamp(16px,3vw,26px)!important;border:1px solid #e5ecf5!important;
+ border-radius:23px!important;background:#f7f9fc!important;color:#172338!important;
+ box-shadow:0 24px 80px #152b4b38!important;
+}
+html[data-harbor-site] body #locDialog::backdrop{background:#15233880;backdrop-filter:blur(5px)}
+html[data-harbor-site] body #locDialog .locDialogTop{align-items:center;border-bottom:1px solid #e7edf5;padding-bottom:15px}
+html[data-harbor-site] body #locDialog .locEyebrow{font-size:10px;letter-spacing:.16em;font-weight:800;color:#1769f5}
+html[data-harbor-site] body #locDialog h2{font-size:25px;letter-spacing:-.05em;font-weight:800;color:#172338}
+html[data-harbor-site] body #locDialog .locIntro{color:#718096;line-height:1.55}
+html[data-harbor-site] body #locDialog :is(.locSharePanel,.locControlPanel,.locMapPanel,.locSection){
+ border:1px solid #e5ecf5!important;border-radius:17px!important;background:#fff!important;color:#25344b!important;
+ box-shadow:0 4px 16px #1b355009;
+}
+html[data-harbor-site] body #locDialog .locPanelHeading{display:flex;gap:12px;align-items:center}
+html[data-harbor-site] body #locDialog .locPanelIcon{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:#edf4ff;color:#1769f5;font-size:22px}
+html[data-harbor-site] body #locDialog :is(h3,strong){color:#243249}
+html[data-harbor-site] body #locDialog p,html[data-harbor-site] body #locDialog small{color:#7b899d}
+html[data-harbor-site] body #locDialog label{color:#53637a;font-weight:650}
+html[data-harbor-site] body #locDialog :is(input:not([type=checkbox]),select){min-height:43px;border:1px solid #e1e8f1;border-radius:11px;background:#f7f9fc;color:#243249;padding:9px 11px}
+html[data-harbor-site] body #locDialog button{min-height:41px;border-radius:11px;border:1px solid #e2eaf4;background:#f6f8fb;color:#465771;font-weight:700;padding:9px 12px}
+html[data-harbor-site] body #locDialog button.primary{background:#1769f5;color:#fff;border-color:#1769f5}
+html[data-harbor-site] body #locDialog button.danger{background:#fff1f1;color:#b42332;border-color:#f5d5d8}
+html[data-harbor-site] body #locDialog .locCard{border:1px solid #e7edf5;border-radius:15px;background:#fbfcfe;padding:13px}
+html[data-harbor-site] body #locDialog .locAvatar{background:#eaf2ff;color:#1769f5;border-radius:50%;font-weight:800}
+html[data-harbor-site] body #locDialog .locModePill.isLive{background:#e8f8ef;color:#17834c}
+html[data-harbor-site] body #locDialog .locStatus{border-radius:12px;background:#edf4ff;color:#365d9c;padding:10px 12px}
+html[data-harbor-site] body #genesisProfile{
+ width:min(560px,calc(100vw - 24px));max-width:560px;max-height:90dvh;
+ padding:20px!important;border:1px solid #e5ecf5!important;border-radius:22px!important;
+ background:#fff!important;color:#172338!important;box-shadow:0 24px 80px #152b4b38!important;
+}
+html[data-harbor-site] body #genesisProfile .genesisProfileBanner{border-radius:16px;min-height:100px}
+html[data-harbor-site] body #genesisProfile .genesisProfileIdentity .avatar{width:68px;height:68px;border:4px solid #fff;box-shadow:0 3px 14px #1b35501c}
+html[data-harbor-site] body #genesisProfile .genesisGuideCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html[data-harbor-site] body #genesisProfile .genesisGuideCards button{min-height:45px;border:1px solid #e5ecf5;border-radius:12px;background:#f8faff;color:#40516a;font-weight:650}
+html[data-harbor-site] body #genesisProfile :is(input,textarea,select){width:100%;min-height:42px;border:1px solid #e1e8f1;border-radius:11px;background:#f8fafd;color:#243249;padding:10px}
+html[data-harbor-group] body{background:#f5f7fb!important;color:#172338!important}
+html[data-harbor-group] body #groupApp{background:#f5f7fb!important;color:#172338!important}
+html[data-harbor-group] body #groupApp aside{background:#fff!important;border-right:1px solid #e7edf5!important;padding:16px!important}
+html[data-harbor-group] body #groupApp aside h1,html[data-harbor-group] body #groupApp aside h2{color:#172338!important;letter-spacing:-.04em}
+html[data-harbor-group] body #groupApp .groupItem{min-height:64px;border:1px solid transparent;border-radius:14px!important;padding:9px!important;color:#243249!important}
+html[data-harbor-group] body #groupApp .groupItem.active{background:#edf4ff!important;border-color:#dce9ff!important}
+html[data-harbor-group] body #groupApp .groupAvatar{border:0!important;border-radius:14px!important;background:#edf2f8!important}
+html[data-harbor-group] body #groupApp main{background:#fff!important}
+html[data-harbor-group] body #groupChat header{min-height:66px;padding:12px 18px!important;border-bottom:1px solid #e7edf5!important;background:#fff!important}
+html[data-harbor-group] body #groupChat header strong{color:#172338!important}
+html[data-harbor-group] body #groupMessages{background:#f7f9fc!important;padding:20px!important}
+html[data-harbor-group] body #groupMessages .bubble{border:0!important;border-radius:18px 18px 18px 6px!important;background:#e9eef5!important;color:#25344b!important;padding:11px 15px!important}
+html[data-harbor-group] body #groupMessages .mine .bubble{border-radius:18px 18px 6px 18px!important;background:#1769f5!important;color:#fff!important}
+html[data-harbor-group] body #groupSend{background:#fff!important;border-top:1px solid #e7edf5!important;padding:12px 16px!important}
+html[data-harbor-group] body #groupSend textarea{border:1px solid #e7edf5!important;border-radius:15px!important;background:#f5f7fb!important;padding:12px!important}
+html[data-harbor-group] body #groupSend button.primary{background:#1769f5!important;color:#fff!important;border-radius:12px!important}
+html[data-harbor-group] body #groupWelcome{background:radial-gradient(ellipse at 50% 15%,#eaf2ff,transparent 50%),#f7f9fc!important;color:#172338!important}
+html[data-harbor-group] body #groupWelcome h1,html[data-harbor-group] body #groupWelcome h2{color:#172338!important}
+@media(max-width:680px){
+ html[data-harbor-site] body #friend50Form{grid-template-columns:1fr}
+ html[data-harbor-site] body #friend50Form button{width:100%}
+ html[data-harbor-site] body #genesisProfile .genesisGuideCards{grid-template-columns:1fr}
+ html[data-harbor-group] body #groupApp aside{padding:12px!important}
+ html[data-harbor-group] body #groupChat header{padding:8px!important}
+ html[data-harbor-group] body #groupMessages{padding:12px!important}
+}
+
+
+/* Nova 2.0 Core Experience: accessible mobile contact entry and chat ergonomics. */
+#friend50Open{display:flex!important;align-items:center;justify-content:center;gap:.55rem;min-height:44px;width:100%;padding:10px 12px;border:1px solid #c8dcf5;border-radius:13px;background:linear-gradient(110deg,#edf6ff,#f7fbff);color:#1455a0;font-weight:750;line-height:1.25}
+#friend50Open:focus-visible,#friend50Panel button:focus-visible,#friend50Panel input:focus-visible{outline:3px solid #2388f5;outline-offset:2px}
+#friend50Panel{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:clamp(10px,3vw,28px);background:rgba(8,22,42,.62);backdrop-filter:blur(7px)}
+#friend50Panel[hidden]{display:none!important}
+#friend50Panel>div{width:min(100%,560px);max-height:min(88dvh,760px);overflow:auto;padding:clamp(16px,3vw,26px);border:1px solid #d7e5f5;border-radius:22px;background:#fff;color:#172b45;box-shadow:0 24px 80px rgba(5,25,55,.28)}
+#friend50Panel h1{font-size:clamp(1.25rem,3vw,1.65rem);font-weight:800;letter-spacing:-.035em;margin:12px 0 6px}
+#friend50Panel p{color:#62758e;line-height:1.5}
+#friend50Panel form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;margin:18px 0 12px}
+#friend50Panel form label{display:grid;gap:7px;font-size:.84rem;font-weight:700;color:#314b6b}
+#friend50Panel input{width:100%;min-height:44px;padding:10px 12px;border:1px solid #cbd9e9;border-radius:12px;background:#f8fbff;color:#17304e}
+#friend50Panel button{min-height:42px;padding:9px 13px;border:1px solid #d1dfef;border-radius:12px;background:#f5f9ff;color:#174b85;font-weight:700}
+#friend50Panel form button{background:#1674df;border-color:#1674df;color:#fff}
+#friend50Panel #friend50Status{min-height:1.4em;font-size:.85rem}
+#friend50Panel #friend50List{display:grid;gap:9px;margin-top:12px}
+#friend50Panel #friend50List>section,#friend50Panel #friend50List>div{padding:13px;border:1px solid #e0eaf5;border-radius:14px;background:#f8fbff}
+#friend50Panel #friend50List button{margin:8px 7px 0 0}
+#messages{overscroll-behavior:contain;overflow-anchor:none}
+#messageForm{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+@media(max-width:620px){
+ #friend50Panel{padding:8px;align-items:end}
+ #friend50Panel>div{max-height:88dvh;border-radius:20px 20px 12px 12px;padding:16px}
+ #friend50Panel form{grid-template-columns:1fr}
+ #friend50Panel form button{width:100%}
+ #friend50Open{font-size:.88rem}
+}
+
+/* Nova call recovery stages: compact, accessible status cues. */
+html[data-harbor-site] body #callRecovery[data-stage]:not([data-stage="idle"]){display:block;max-width:100%;margin:8px 0;padding:9px 12px;border:1px solid #dce8f8;border-radius:12px;background:#f5f8ff;color:#38516f;font-size:12px;line-height:1.45;font-weight:650}
+html[data-harbor-site] body #callRecovery[data-stage="diagnosing"]{border-left:3px solid #7b91b2}
+html[data-harbor-site] body #callRecovery[data-stage="optimizing"]{border-left:3px solid #8b78df}
+html[data-harbor-site] body #callRecovery[data-stage="reconnecting"]{border-left:3px solid #e1a13b;background:#fffaf0}
+html[data-harbor-site] body #callRecovery[data-stage="waiting"]{border-left:3px solid #d18a42;background:#fff8ef}
+html[data-harbor-site] body #callRecovery[data-stage="restored"]{border-left:3px solid #26a879;background:#effaf5;color:#24664f}
+
+html[data-harbor-site] body .nova-history{margin:10px 0;padding:10px 12px;border:1px solid #e1e8f0;border-radius:12px;background:#f8fafc;color:#34465d;font-size:12px}
+html[data-harbor-site] body .nova-history summary{cursor:pointer;font-weight:750}
+html[data-harbor-site] body .nova-history ol{padding-left:20px;max-height:190px;overflow:auto}
+html[data-harbor-site] body .nova-history li{margin:7px 0;line-height:1.4}
+html[data-harbor-site] body .nova-history time{font-weight:700}
+html[data-harbor-site] body .nova-history button{font-size:12px;padding:6px 9px}
+
+html[data-harbor-site] body #callNovaInsight{margin:9px 0;padding:9px 11px;border-radius:10px;background:#eef5f8;color:#294c5d;line-height:1.45;font-size:12px}
+
+/* Nova live connection intelligence panel */
+html[data-harbor-site] .nova-dashboard{margin:12px 0;padding:14px;border:1px solid #e1eaf5;border-radius:16px;background:linear-gradient(145deg,#fff,#f4f8ff);color:#172338}
+html[data-harbor-site] .nova-dashboard-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+html[data-harbor-site] .nova-dashboard-head>div{display:grid;gap:3px}
+html[data-harbor-site] .nova-dashboard-head small,.nova-dashboard-grid small{font-size:9px;font-weight:800;letter-spacing:.12em;color:#8090a6}
+html[data-harbor-site] .nova-dashboard-head strong{font-size:15px;font-weight:800}
+html[data-harbor-site] .nova-live-dot{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:750;color:#16845b}
+html[data-harbor-site] .nova-live-dot:before{content:"";width:7px;height:7px;border-radius:50%;background:#21b77a;box-shadow:0 0 0 3px #21b77a20}
+html[data-harbor-site] .nova-dashboard-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+html[data-harbor-site] .nova-dashboard-grid>div{min-width:0;padding:9px 8px;border:1px solid #e9eff7;border-radius:11px;background:#fff}
+html[data-harbor-site] .nova-dashboard-grid strong{display:block;margin-top:4px;font-size:12px;overflow-wrap:anywhere;text-transform:capitalize}
+html[data-harbor-site] .nova-dashboard-decision{margin:10px 0 0;padding:9px 10px;border-radius:10px;background:#edf4ff;color:#31527e;font-size:12px;line-height:1.45}
+html[data-harbor-site] .nova-dashboard[data-health=network] .nova-dashboard-decision{background:#fff6e8;color:#80551b}
+html[data-harbor-site] .nova-dashboard[data-health=device] .nova-dashboard-decision{background:#fff1f0;color:#8b3934}
+@media(max-width:420px){html[data-harbor-site] .nova-dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Nova diagnostics center */
+html[data-harbor-site] .nova-diagnostics{margin:10px 0 14px;padding:12px 14px;border:1px solid #e3eaf3;border-radius:14px;background:#fff;color:#25344b}
+html[data-harbor-site] .nova-diagnostics>summary{cursor:pointer;font-size:12px;font-weight:800;color:#31527e}
+html[data-harbor-site] .nova-diagnostics>p{font-size:12px;line-height:1.5;color:#52647d}
+html[data-harbor-site] .nova-diagnostics h4{margin:12px 0 5px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8290a4}
+html[data-harbor-site] .nova-diagnostics ol{margin:0;padding-left:20px}
+html[data-harbor-site] .nova-diagnostics li{padding:4px 0;font-size:11px;line-height:1.45;color:#52647d}
+html[data-harbor-site] .nova-diagnostics small{display:block;margin-top:10px;color:#8290a4;line-height:1.45}
+
+/* Nova health score */
+html[data-harbor-site] .nova-health-score{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 11px;padding:12px 14px;border:1px solid #dce8f1;border-radius:13px;background:linear-gradient(115deg,#edf8f7,#f1f5ff)}
+html[data-harbor-site] .nova-health-score small{display:block;color:#64748b;font-size:9px;font-weight:800;letter-spacing:.1em}
+html[data-harbor-site] .nova-health-score strong{display:block;margin-top:3px;color:#183b54;font-size:25px;line-height:1.1;font-variant-numeric:tabular-nums}
+html[data-harbor-site] .nova-health-score span{padding:6px 9px;border-radius:999px;background:#fff;color:#315b70;font-size:11px;font-weight:800}
+
+/* Nova health score: transparent point-by-point explanation */
+html[data-harbor-site] .nova-health-breakdown{margin:-3px 0 12px;padding:10px 12px;border:1px solid #e5edf5;border-radius:12px;background:#fff}
+html[data-harbor-site] .nova-health-breakdown>small{display:block;margin-bottom:7px;color:#8290a4;font-size:9px;font-weight:800;letter-spacing:.1em}
+html[data-harbor-site] .nova-health-breakdown ol{display:grid;gap:5px;margin:0;padding:0;list-style:none}
+html[data-harbor-site] .nova-health-breakdown li{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#52647d;font-size:11px;line-height:1.4}
+html[data-harbor-site] .nova-health-breakdown li strong{flex:none;color:#315b70;font-variant-numeric:tabular-nums}
+html[data-harbor-site] .nova-health-breakdown li strong:not(:empty){font-weight:800}
+html[data-harbor-site] .nova-health-breakdown .nova-health-total{margin-top:5px;padding-top:7px;border-top:1px solid #e8eef5;color:#243b53;font-weight:800}
+html[data-harbor-site] .nova-health-breakdown .nova-health-total strong{color:#1769a0}
+html[data-harbor-site] .nova-health-breakdown>p{margin:8px 0 0;color:#8290a4;font-size:10px;line-height:1.45}
+
+/* Nova actionable connection recommendations */
+html[data-harbor-site] .nova-recommendation{margin:10px 0 0;padding:12px 13px;border:1px solid #e0eaf2;border-radius:13px;background:#f8fbff;color:#263b54}
+html[data-harbor-site] .nova-recommendation>div{display:grid;gap:4px}
+html[data-harbor-site] .nova-recommendation small{color:#8290a4;font-size:9px;font-weight:850;letter-spacing:.12em}
+html[data-harbor-site] .nova-recommendation strong{font-size:13px;line-height:1.35;color:#214563}
+html[data-harbor-site] .nova-recommendation p{margin:7px 0;color:#5d6f84;font-size:11px;line-height:1.45}
+html[data-harbor-site] .nova-recommendation ol{display:grid;gap:4px;margin:0;padding-left:19px;color:#52647d;font-size:11px;line-height:1.45}
+html[data-harbor-site] .nova-recommendation[data-kind=network],html[data-harbor-site] .nova-recommendation[data-kind=offline]{border-color:#f0dfc4;background:#fffaf2}
+html[data-harbor-site] .nova-recommendation[data-kind=device]{border-color:#f0d8d6;background:#fff8f7}
+html[data-harbor-site] .nova-recommendation[data-kind=healthy],html[data-harbor-site] .nova-recommendation[data-kind=improving]{border-color:#d8ece3;background:#f5fbf8}
+
+/* Nova live action timeline */
+html[data-harbor-site] .nova-timeline{margin:10px 0;padding:11px 12px;border:1px solid #e2eaf2;border-radius:13px;background:#fff}
+html[data-harbor-site] .nova-timeline>summary{cursor:pointer;color:#31527e;font-size:11px;font-weight:850;line-height:1.45}
+html[data-harbor-site] .nova-timeline ol{display:grid;gap:9px;margin:10px 0 0;padding:0;list-style:none}
+html[data-harbor-site] .nova-timeline li{padding:0 0 9px;border-bottom:1px solid #edf1f5}
+html[data-harbor-site] .nova-timeline li:last-child{padding-bottom:0;border:0}
+html[data-harbor-site] .nova-timeline li>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+html[data-harbor-site] .nova-timeline li>div span{padding:3px 7px;border-radius:999px;background:#edf5fa;color:#315b70;font-size:9px;font-weight:850}
+html[data-harbor-site] .nova-timeline time{color:#8290a4;font-size:9px}
+html[data-harbor-site] .nova-timeline li>p{margin:5px 0 0;color:#52647d;font-size:11px;line-height:1.45;overflow-wrap:anywhere}
+html[data-harbor-site] .nova-timeline li>small{display:block;margin-top:4px;color:#176b58;font-size:10px;line-height:1.4}
+html[data-harbor-site] .nova-timeline>small{display:block;margin-top:9px;color:#8290a4;font-size:10px;line-height:1.45}
+
+/* Nova settings center */
+html[data-harbor-site] .nova-settings{margin:10px 0;padding:11px 12px;border:1px solid #e2eaf2;border-radius:13px;background:#fff}
+html[data-harbor-site] .nova-settings>summary{cursor:pointer;color:#31527e;font-size:11px;font-weight:850}
+html[data-harbor-site] .nova-setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #edf1f5}
+html[data-harbor-site] .nova-setting-row>span{display:grid;gap:4px;min-width:0}
+html[data-harbor-site] .nova-setting-row strong{color:#263b54;font-size:12px}
+html[data-harbor-site] .nova-setting-row small,html[data-harbor-site] .nova-settings>small{color:#718198;font-size:10px;line-height:1.45}
+html[data-harbor-site] .nova-setting-row input[type=checkbox]{width:19px;height:19px;flex:0 0 auto;accent-color:#168b83}
+html[data-harbor-site] .nova-setting-row select{max-width:54%;min-width:145px;padding:8px;border:1px solid #dce5ee;border-radius:9px;background:#f9fbfd;color:#31527e;font-size:10px}
+html[data-harbor-site] #callNovaSettingsStatus{margin:9px 0;color:#176b58;font-size:10px;font-weight:750}
+
+
+/* Nova pre-call readiness */
+.nova-preflight{display:grid;gap:12px;margin:14px 0;padding:14px;border:1px solid var(--border,#dbe3e8);border-radius:14px;background:var(--surface,#fff)}
+.nova-preflight>div:first-child p,.nova-preflight #callNovaPreflightResults p{margin:5px 0 0;color:var(--muted,#64748b);font-size:.88rem;line-height:1.45}
+.nova-preflight button{justify-self:start;border:0;border-radius:10px;padding:9px 14px;background:var(--accent,#168b91);color:white;font:inherit;font-weight:650;cursor:pointer}
+.nova-preflight button:disabled{opacity:.6;cursor:wait}
+.nova-preflight ul{display:grid;gap:7px;margin:0;padding:0;list-style:none}
+.nova-preflight li{font-size:.88rem;line-height:1.4;padding:8px 10px;border-radius:9px;background:var(--surface-2,#f3f6f8)}
+.nova-preflight li[data-state="good"]{border-inline-start:3px solid #299b70}
+.nova-preflight li[data-state="warning"]{border-inline-start:3px solid #d49a37}
+.nova-preflight li[data-state="info"]{border-inline-start:3px solid #8293a5}
+
+
+/* Compact single-row call dock: keep essential controls visible on phones. */
+@media(max-width:720px){
+ body #callPanel.callMini{
+  width:min(310px,calc(100vw - 20px));
+  right:6px;
+  bottom:max(58px,env(safe-area-inset-bottom));
+  padding:0;
+ }
+ body #callPanel.callMini .callWindow{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  box-sizing:border-box!important;
+  min-height:54px!important;
+  height:54px!important;
+  max-height:54px!important;
+  overflow:hidden;
+  padding:6px 8px;
+  border-radius:14px;
+  text-align:left;
+ }
+ body #callPanel.callMini .callTop{flex:0 0 auto;gap:0}
+ body #callPanel.callMini .callTop>small,
+ body #callPanel.callMini .callMetrics,
+ body #callPanel.callMini #callStats,
+ body #callPanel.callMini #callRecovery,
+ body #callPanel.callMini .stage,
+ body #callPanel.callMini #packCallTools,
+ body #callPanel.callMini #screenShareStatus{display:none!important}
+ body #callPanel.callMini .callIdentity{flex:1 1 auto;min-width:0;text-align:left}
+ body #callPanel.callMini .callIdentity h2{font-size:13px;line-height:1.2;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body #callPanel.callMini #callStatus{display:none}
+ body #callPanel.callMini .controls{flex:0 0 auto;display:flex;flex-wrap:nowrap;gap:4px;margin:0}
+ body #callPanel.callMini .controls button{font-size:10px;line-height:1;padding:7px 6px;min-height:32px;white-space:nowrap}
+}
+
+/* Keep the two essential call actions reachable in the compact mobile dock. */
+@media(max-width:720px){
+ body #callPanel.callMini .callWindow .callTop,
+ body #callPanel.callMini .callWindow .callViewActions,
+ body #callPanel.callMini .callWindow #callMinimize,
+ body #callPanel.callMini .callWindow #activeControls,
+ body #callPanel.callMini .callWindow #hangup{
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+ }
+ body #callPanel.callMini .callWindow .callTop{
+  flex:0 0 auto!important;
+  min-width:0;
+ }
+ body #callPanel.callMini .callWindow .callViewActions{gap:4px!important}
+ body #callPanel.callMini .callWindow #callMinimize,
+ body #callPanel.callMini .callWindow #hangup{
+  position:relative!important;
+  pointer-events:auto!important;
+  white-space:nowrap!important;
+ }
+}

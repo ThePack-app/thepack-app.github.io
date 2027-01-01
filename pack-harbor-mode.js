@@ -1,4 +1,4 @@
-/* Harbor appearance. Approximate civil twilight is computed on this device. */
+/* Nova appearance. Approximate civil twilight is computed on this device. */
 (function (root) {
   'use strict';
   var key='pack-harbor-appearance-v1', modes=['auto','light','dark'];
@@ -49,7 +49,7 @@
     if(locate)locate.disabled=busy;
     if(clear)clear.hidden=!v.position;
     if(text){
-      var method=v.mode==='auto'?(v.position?'Auto follows local civil dawn and dusk.':'Auto uses 6 a.m. and 6 p.m. on this device unless you enable local dawn and dusk.'):'Harbor '+(v.mode==='light'?'Light':'Dark')+' stays on.';
+      var method=v.mode==='auto'?(v.position?'Auto follows local civil dawn and dusk.':'Auto uses 6 a.m. and 6 p.m. on this device unless you enable local dawn and dusk.'):'Nova '+(v.mode==='light'?'Light':'Dark')+' stays on.';
       var full=message||method;if(text.textContent!==full)text.textContent=full;
     }
   }
@@ -72,10 +72,10 @@
   function mount(){
     var dialog=doc.getElementById('auroraTheme');
     if(!dialog||doc.getElementById('harborAppearanceControls'))return;
-    var section=node('fieldset'), legend=node('legend','Harbor appearance'), label=node('label','Color mode'), buttons=node('div');
+    var section=node('fieldset'), legend=node('legend','Nova appearance'), label=node('label','Color mode'), buttons=node('div');
     section.id='harborAppearanceControls';
     mode=node('select');mode.id='harborThemeMode';label.htmlFor=mode.id;
-    [['auto','Auto (morning / dusk)'],['light','Harbor Light'],['dark','Harbor Dark']].forEach(function(entry){var o=node('option',entry[1]);o.value=entry[0];mode.appendChild(o);});
+    [['auto','Auto (morning / dusk)'],['light','Nova Light'],['dark','Nova Dark']].forEach(function(entry){var o=node('option',entry[1]);o.value=entry[0];mode.appendChild(o);});
     mode.onchange=function(){request++;busy=false;message='';save({mode:mode.value,position:read().position});};
     text=node('p');text.setAttribute('role','status');text.id='harborThemeStatus';mode.setAttribute('aria-describedby',text.id);
     locate=node('button','Use local dawn and dusk');locate.type='button';locate.onclick=useLocation;

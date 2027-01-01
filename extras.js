@@ -7,7 +7,68 @@ function extraSummary(m){return m.removed?'Message removed':m.attachment_name?(m
 function extraComposer(){show('replyBar',!!extraReply);$('replyText').textContent=extraReply?'Replying to '+(extraReply.sender===user?.id?'yourself':nameFor(extraReply.sender))+': '+extraSummary(extraReply).slice(0,110):'';show('attachmentBar',!!extraFile);$('attachmentText').textContent=extraFile?extraFile.name+' · '+Math.max(1,Math.round(extraFile.size/1024))+' KB':'';$('message').required=!extraFile;photoPreview($('attachmentPreview'),extraFile);}
 function extraReset(){extraReply=null;extraFile=null;$('filePicker').value='';extraComposer()}
 function extraChoose(f){if(!f)return;const type=f.type.split(';')[0];if(!extraTypes.includes(type))throw Error('Choose a supported photo, video, audio, PDF or text file.');if(f.size>10485760)throw Error('Maximum attachment size is 10 MB.');extraFile=f;extraComposer()}
-async function extraSend(){if(!peer||!user)return;const dest=peer.id,me=user.id,session=ngRecentGeneration,draft=$('message').value.trim(),body=draft.replace(/^\/\//,'/'),file=extraFile,reply=extraReply,silent=$('ngSilent').checked,ttl=$('packTTL').value;if(!body&&!file)return;const btn=$('messageForm').querySelector('button[type=submit]'),status=$('genesisSendStatus');if(btn.disabled)return;if(navigator.onLine===false){ngSaveDraft();throw Error('You are offline. Your text remains in the composer; reconnect to send.')}btn.disabled=true;btn.setAttribute('aria-busy','true');const paint=t=>{if(user?.id===me&&ngRecentGeneration===session&&peer?.id===dest&&status){status.textContent=t;status.hidden=!t}};ngSaveDraft();paint(file?'Uploading attachment…':'Sending…');try{let fields={recipient:dest,body:body||'Attachment',silent};if(ttl)fields.ttl_seconds=Number(ttl);if(reply)fields.reply_to=reply.id;if(file){const path=me+'/'+dest+'/'+crypto.randomUUID();const type=file.type.split(';')[0];check(await db.storage.from('ch-media').upload(path,file,{contentType:type,upsert:false}));fields={...fields,attachment_path:path,attachment_name:file.name.slice(0,180),attachment_type:type};paint('Sending attachment…')}if(user?.id!==me||ngOwner!==me||session!==ngRecentGeneration)throw Error('Session changed');const m=check(await db.from('ch_messages').insert(fields).select().single());if(user?.id!==me||ngOwner!==me||session!==ngRecentGeneration)return;ngSent(dest,draft);if(peer?.id===dest){if($('message').value.trim()===draft)$('message').value='';if(extraFile===file){extraFile=null;$('filePicker').value=''}if(extraReply===reply)extraReply=null;extraComposer();if($('ngSilent').checked===silent)$('ngSilent').checked=false;ngSaveDraft();$('messageForm').dataset.typing=String(!!$('message').value.trim())}onMessage(m);paint(messageHistory.before?'Sent.':'')}catch(e){paint('Send not confirmed. Check the conversation before retrying.');if(user?.id===me&&ngRecentGeneration===session&&peer?.id===dest)ngSaveDraft();throw e}finally{btn.disabled=false;btn.removeAttribute('aria-busy')}}
+async function extraSend(){
+ if(!peer||!user)return;
+ const dest=peer.id,me=user.id,session=ngRecentGeneration,draft=$('message').value.trim(),body=draft.replace(/^\/\//,'/'),file=extraFile,reply=extraReply,silent=$('ngSilent').checked,ttl=$('packTTL').value;
+ if(!body&&!file)return;
+ const btn=$('messageForm').querySelector('button[type=submit]'),status=$('genesisSendStatus');
+ if(btn.disabled)return;
+ if(navigator.onLine===false){ngSaveDraft();throw Error('You are offline. Your text remains in the composer; reconnect to send.')}
+ btn.disabled=true;btn.setAttribute('aria-busy','true');
+ const paint=t=>{if(user?.id===me&&ngRecentGeneration===session&&peer?.id===dest&&status){status.textContent=t;status.hidden=!t}};
+ const nova=typeof window!=='undefined'?window.PackNova:null;
+ const retry=nova?.retry||((task)=>task());
+ const transient=nova?.isTransient||(()=>false);
+ const failure=error=>{const out=new Error(error?.message||'Message service request failed');out.code=error?.code;out.status=error?.status;out.statusCode=error?.statusCode;return out};
+ ngSaveDraft();paint(file?'Preparing attachment…':'Sending…');
+ try{
+  let fields={recipient:dest,body:body||'Attachment',silent};
+  if(ttl)fields.ttl_seconds=Number(ttl);
+  if(reply)fields.reply_to=reply.id;
+  if(file){
+   const path=me+'/'+dest+'/'+crypto.randomUUID(),type=file.type.split(';')[0];
+   await retry(async()=>{
+    if(user?.id!==me||ngOwner!==me||session!==ngRecentGeneration)throw Error('Session changed');
+    const result=await db.storage.from('ch-media').upload(path,file,{contentType:type,upsert:false});
+    if(result.error){const status=Number(result.error.statusCode||result.error.status);if(status!==409&&!/already exists|resource exists/i.test(result.error.message||''))throw failure(result.error);return {recovered:true}}
+    return result.data;
+   },{retries:2,baseDelay:400,maxDelay:1600,onRetry:n=>paint('Connection is slow. Retrying attachment '+n+'/2…')});
+   fields={...fields,attachment_path:path,attachment_name:file.name.slice(0,180),attachment_type:type};
+   paint('Sending attachment…');
+  }
+  if(user?.id!==me||ngOwner!==me||session!==ngRecentGeneration)throw Error('Session changed');
+  const messageId=crypto.randomUUID();
+  const persist=async()=>{
+   if(user?.id!==me||ngOwner!==me||session!==ngRecentGeneration)throw Error('Session changed');
+   const result=await db.from('ch_messages').insert({...fields,id:messageId}).select().single();
+   if(!result.error)return result.data;
+   // A request may reach the database while its response is lost. Reuse the same
+   // UUID and check it before retrying so a slow connection cannot double-send.
+   if(transient(result.error)||result.error.code==='23505'){
+    const known=await db.from('ch_messages').select('*').eq('id',messageId).maybeSingle();
+    if(!known.error&&known.data)return known.data;
+   }
+   throw failure(result.error);
+  };
+  const m=await retry(persist,{retries:3,baseDelay:300,maxDelay:1800,onRetry:n=>paint('Connection slowed. Nova is retrying your message '+n+'/3…')});
+  if(user?.id!==me||ngOwner!==me||session!==ngRecentGeneration)return;
+  ngSent(dest,draft);
+  if(peer?.id===dest){
+   if($('message').value.trim()===draft)$('message').value='';
+   if(extraFile===file){extraFile=null;$('filePicker').value=''}
+   if(extraReply===reply)extraReply=null;
+   extraComposer();
+   if($('ngSilent').checked===silent)$('ngSilent').checked=false;
+   ngSaveDraft();
+   $('messageForm').dataset.typing=String(!!$('message').value.trim());
+  }
+  onMessage(m);paint(messageHistory.before?'Sent.':'');
+ }catch(e){
+  paint('Send not confirmed. Your draft is still here; check the conversation before retrying.');
+  if(user?.id===me&&ngRecentGeneration===session&&peer?.id===dest)ngSaveDraft();
+  throw e;
+ }finally{btn.disabled=false;btn.removeAttribute('aria-busy')}
+}
 async function extraLoad(force=false){if(!user||!peer||extraBusy||(!force&&Date.now()-extraAt<6000))return;extraBusy=true;extraAt=Date.now();const me=user.id,id=peer.id,history=messageHistory,page=history.before;try{const ids=[...messages.keys()];const [r,s]=await Promise.all([ids.length?db.from('ch_reactions').select('message_id,user_id,emoji').in('message_id',ids):Promise.resolve({data:[]}),db.from('ch_saved').select('message_id').eq('user_id',me).limit(1000)]);if(user?.id!==me||peer?.id!==id||history!==messageHistory||page!==history.before)return;const next=check(r),saved=new Set(check(s).map(x=>x.message_id));const changed=JSON.stringify(next)!==JSON.stringify(extraReactions)||JSON.stringify([...saved])!==JSON.stringify([...extraSaved]);extraReactions=next;extraSaved=saved;if(changed)renderMessages()}finally{extraBusy=false}}
 async function extraReact(m,emoji){const old=extraReactions.find(x=>x.message_id===m.id&&x.user_id===user.id);if(old?.emoji===emoji)check(await db.from('ch_reactions').delete().eq('message_id',m.id).eq('user_id',user.id));else if(old)check(await db.from('ch_reactions').update({emoji}).eq('message_id',m.id).eq('user_id',user.id));else check(await db.from('ch_reactions').insert({message_id:m.id,emoji}));extraReactions=extraReactions.filter(x=>!(x.message_id===m.id&&x.user_id===user.id));if(old?.emoji!==emoji)extraReactions.push({message_id:m.id,user_id:user.id,emoji});renderMessages();extraLoad(true).catch(()=>{})}
 async function extraSave(m){if(extraSaved.has(m.id)){check(await db.from('ch_saved').delete().eq('message_id',m.id).eq('user_id',user.id));extraSaved.delete(m.id);notice('Removed from saved messages')}else{check(await db.from('ch_saved').insert({message_id:m.id}));extraSaved.add(m.id);notice('Message saved')}renderMessages()}
@@ -95,11 +156,25 @@ function extraScreenStatus(text) {
   status.hidden = !text;
 }
 
+function extraScreenPresentation(enabled) {
+  const preview = $('screenPreview'), remote = $('remoteVideo');
+  if (!preview || !remote) return;
+  if (enabled) {
+    Object.assign(preview.style, {position:'absolute', inset:'0', width:'100%', height:'100%', objectFit:'contain'});
+    Object.assign(remote.style, {position:'absolute', top:'auto', right:'10px', bottom:'10px', left:'auto', width:'clamp(68px,24%,220px)', height:'clamp(55px,32%,150px)', maxWidth:'none', objectFit:'cover', zIndex:'3'});
+  } else {
+    for (const name of ['position','inset','top','right','bottom','left','width','height','max-width','object-fit','z-index']) {
+      preview.style.removeProperty(name); remote.style.removeProperty(name);
+    }
+  }
+}
+
 function extraScreenClearPreview(screen) {
   const preview = $('screenPreview');
   if (screen && preview.srcObject === screen) {
     preview.srcObject = null;
     preview.hidden = true;
+    extraScreenPresentation(false);
     $('callPanel').classList.remove('callSharing');
   }
 }
@@ -159,7 +234,10 @@ async function extraScreen() {
     preview.srcObject = screen;
     preview.hidden = false;
     $('callPanel').classList.add('callSharing');
+    extraScreenPresentation(true);
     preview.play().catch(() => {});
+    const remote = $('remoteVideo');
+    if (remote?.srcObject && remote.paused) remote.play().catch(() => {});
     composite = extraScreenComposite(preview, camera);
     try {
       await sender.replaceTrack(composite?.track || track);
@@ -208,7 +286,21 @@ async function extraScreenStop(c) {
     }
   }
 }
-function extraWire(){extraWireForward();photoPaste($('message'),extraChoose);button('attachBtn',()=>$('filePicker').click());$('filePicker').onchange=safe(()=>extraChoose($('filePicker').files[0]));button('clearAttachment',()=>{extraFile=null;$('filePicker').value='';extraComposer()});button('cancelReply',()=>{extraReply=null;extraComposer()});button('voiceNote',extraRecordVoice);button('savedLibrary',()=>extraLibrary('saved'));button('sharedLibrary',()=>extraLibrary('files'));for(const [id,d] of [['closeLibrary','libraryDialog'],['closeMedia','mediaDialog'],['closeReact','reactionDialog'],['cancelEditMessage','editMessageDialog']])button(id,()=>$(d).close());form('editMessageForm',async()=>{const id=$('editMessageDialog').dataset.id,body=$('editMessageValue').value.trim();if(!body)return;const r=check(await db.from('ch_messages').update({body}).eq('id',id).select().single());applyMessageUpdate(r);if($('editMessageDialog').open&&$('editMessageDialog').dataset.id===id)$('editMessageDialog').close()});button('screenShare',extraScreen)}
+function extraWire(){extraWireForward();photoPaste($('message'),extraChoose);button('attachBtn',()=>$('filePicker').click());$('filePicker').onchange=safe(()=>extraChoose($('filePicker').files[0]));button('clearAttachment',()=>{extraFile=null;$('filePicker').value='';extraComposer()});button('cancelReply',()=>{extraReply=null;extraComposer()});button('voiceNote',extraRecordVoice);button('savedLibrary',()=>extraLibrary('saved'));button('sharedLibrary',()=>extraLibrary('files'));for(const [id,d] of [['closeLibrary','libraryDialog'],['closeMedia','mediaDialog'],['closeReact','reactionDialog'],['cancelEditMessage','editMessageDialog']])button(id,()=>$(d).close());form('editMessageForm',async()=>{
+ const id=$('editMessageDialog').dataset.id,body=$('editMessageValue').value.trim();
+ const actor=user?.id,contact=peer?.id,generation=ngRecentGeneration;
+ if(!actor||!contact)throw Error('Open a conversation before editing a message.');
+ if(!body)throw Error('A message cannot be empty.');
+ if(body.length>4000)throw Error('Messages can contain up to 4,000 characters.');
+ const original=messages.get(id);
+ if(!original||original.sender!==actor||original.recipient!==contact||original.removed||(original.expires_at&&Date.parse(original.expires_at)<=Date.now()))throw Error('This message is no longer available to edit.');
+ const result=await db.from('ch_messages').update({body}).eq('id',id).eq('sender',actor).eq('recipient',contact).eq('removed',false).select().single();
+ const saved=check(result);
+ if(user?.id!==actor||peer?.id!==contact||ngRecentGeneration!==generation)return;
+ if(saved.sender!==actor||saved.recipient!==contact)throw Error('The message identity could not be verified.');
+ applyMessageUpdate(saved);
+ if($('editMessageDialog').open&&$('editMessageDialog').dataset.id===id)$('editMessageDialog').close();
+});button('screenShare',extraScreen)}
 
 let packForwardText='';
 function packForward(m){if(!contacts.length)throw Error('No contacts available');packForwardText=m.body;const s=$('forwardContact');s.replaceChildren(...contacts.map(c=>new Option(c.display_name,c.id)));$('forwardPreview').textContent=m.body;$('forwardDialog').showModal()}

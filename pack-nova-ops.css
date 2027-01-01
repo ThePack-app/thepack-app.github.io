@@ -1,0 +1,116 @@
+/* Nova unified admin + developer workspace. All rules stay inside the developer section. */
+#developerCenter{margin:34px 0 12px;padding:clamp(16px,2.6vw,30px);border:1px solid #e3e8f1;border-radius:24px;background:#f5f7fb;color:#182438;box-shadow:0 12px 34px rgba(28,48,82,.07);scroll-margin-top:18px}
+#developerCenter *{box-sizing:border-box}#developerCenter [hidden]{display:none!important}
+#developerCenter .novaDevHeading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin:0 0 22px}
+#developerCenter .novaDevHeading h2{margin:4px 0;font-size:clamp(25px,3vw,36px);letter-spacing:-.04em}
+#developerCenter .novaDevHeading p{margin:4px 0;color:#718096}
+#developerCenter .novaDevEyebrow{font-size:11px;font-weight:850;letter-spacing:.13em;color:#0866ff!important}
+#developerCenter .novaDevPill,#developerCenter .pill{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid #dfe7f2;border-radius:99px;background:#fff;color:#53647b;font-size:13px;font-weight:750}
+#developerCenter .panel,#developerCenter .metric{min-width:0;padding:19px;border:1px solid #e3e8f1;border-radius:18px;background:#fff;color:#182438;box-shadow:0 4px 14px rgba(28,48,82,.035)}
+#developerCenter .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px;margin:16px 0}
+#developerCenter .metric small{display:block;color:#718096}
+#developerCenter .metric strong{display:block;margin:8px 0;font-size:clamp(24px,3vw,32px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#developerCenter .layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+#developerCenter .sectionTitle,#developerCenter .ops-health-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#developerCenter h2,#developerCenter h3{color:#182438}
+#developerCenter p,#developerCenter .muted,#developerCenter small{color:#718096}
+#developerCenter a{color:#0866ff;text-underline-offset:3px}
+#developerCenter button,#developerCenter select,#developerCenter input:not([type=checkbox]),#developerCenter textarea{font:inherit;color:#24354c;background:#f6f8fb;border:1px solid #dfe6ef;border-radius:11px;padding:9px 12px;min-height:40px}
+#developerCenter button{cursor:pointer;font-weight:700;transition:transform .16s ease,background .16s ease,border-color .16s ease}
+#developerCenter button:hover{background:#eaf2ff;border-color:#bcd3fa}#developerCenter button:active{transform:translateY(1px) scale(.985)}#developerCenter button:disabled{opacity:.55;cursor:not-allowed}
+#developerCenter :is(button,a,input,select):focus-visible{outline:3px solid rgba(8,102,255,.22);outline-offset:2px}
+#developerCenter .ops-sections{position:sticky;top:8px;z-index:4;display:flex;gap:7px;flex-wrap:wrap;padding:9px;margin:0 0 20px;border:1px solid #e3e8f1;border-radius:15px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px)}
+#developerCenter .ops-sections a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:750}#developerCenter .ops-sections a:hover{background:#eaf2ff}
+#developerCenter .ops-area{margin:16px 0}#developerCenter .detail{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #e8edf4}#developerCenter .detail strong{text-align:right;overflow-wrap:anywhere}
+#developerCenter .good{color:#13835b!important}#developerCenter .warn{color:#a86a12!important}#developerCenter .bad{color:#c33b4c!important}
+#developerCenter .alert{margin:8px 0;padding:12px 14px;border:1px solid #f0d49a;border-radius:12px;background:#fff8e9;color:#805313}
+#developerCenter .meter{width:100%;height:10px;accent-color:#0866ff}#developerCenter .chart{min-height:110px;overflow:hidden}
+#developerCenter .links,#developerCenter .ops-tools{display:flex;flex-wrap:wrap;gap:10px}#developerCenter .ops-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#developerCenter .ops-primary{background:#0866ff;color:white;border-color:#0866ff}#developerCenter .ops-primary:hover{background:#0058e8;color:white}
+#developerCenter .ops-section-heading{margin-bottom:12px}#developerCenter .inspectorHead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#developerCenter dialog{max-width:min(680px,calc(100vw - 24px));max-height:88dvh;overflow:auto;border:1px solid #dfe6ef;border-radius:20px;background:#fff;color:#182438;padding:20px;box-shadow:0 24px 80px rgba(15,35,65,.22)}
+#developerCenter dialog::backdrop{background:rgba(18,32,52,.42);backdrop-filter:blur(3px)}
+#developerCenter .inspectorFields{display:flex;align-items:end;gap:10px;flex-wrap:wrap}#developerCenter .inspectorFields label{flex:1;min-width:180px}
+#developerCenter .inspectorFields input,#developerCenter .inspectorFields select{display:block;width:100%;margin-top:5px}
+#developerCenter .ops-health-heading{margin-bottom:14px}#developerCenter .legend{display:flex;gap:12px;flex-wrap:wrap}#developerCenter footer{padding:18px 0;color:#718096}
+@media(max-width:760px){#developerCenter .layout{grid-template-columns:1fr}#developerCenter .novaDevHeading{display:block}#developerCenter .novaDevPill{margin-top:10px}#developerCenter .ops-sections{position:static}#developerCenter{padding:14px;border-radius:18px}}
+
+/* Evolution Center — concise owner-only live health surface. */
+#novaEvolution{margin:0 0 20px;padding:clamp(16px,2.4vw,24px);border-color:#dce6f2;background:linear-gradient(135deg,#fff 0%,#f5f8ff 100%)}
+#novaEvolution .nova-evolution-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+#novaEvolution .nova-evolution-head h2{margin:3px 0;font-size:clamp(23px,3vw,31px);letter-spacing:-.045em}
+#novaEvolution .nova-evolution-head p{margin:5px 0;color:#718096}
+#novaEvolution .nova-evolution-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#novaEvolution .nova-state{display:inline-flex;padding:7px 11px;border-radius:99px;background:#f1f4f8;border:1px solid #dfe6ef;font-size:12px;font-weight:800;text-transform:capitalize}
+#novaEvolution .nova-state.good{color:#13835b;background:#eaf8f1;border-color:#ccebdd}
+#novaEvolution .nova-state.warn{color:#94600c;background:#fff7e7;border-color:#f0dfb7}
+#novaEvolution .nova-state.bad{color:#b52d42;background:#fff0f2;border-color:#f1cbd2}
+#novaEvolution .nova-evolution-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+#novaEvolution .nova-evolution-metrics>div{padding:13px;border:1px solid #e4eaf2;border-radius:14px;background:#fff;min-width:0}
+#novaEvolution small{display:block;color:#718096}
+#novaEvolution .nova-evolution-metrics strong{display:block;margin-top:7px;font-size:17px;overflow-wrap:anywhere;text-transform:capitalize}
+#novaEvolution .nova-evolution-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#novaEvolution .nova-evolution-columns>section{min-width:0;padding:14px;border:1px solid #e4eaf2;border-radius:14px;background:#fff}
+#novaEvolution h3{margin:0 0 10px;font-size:15px}
+#novaEvolution .nova-issue-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #edf0f5;font-size:13px}
+#novaEvolution .nova-issue-row strong{overflow-wrap:anywhere}
+#novaEvolution ol{margin:0;padding-left:20px;display:grid;gap:9px}
+#novaEvolution ol li{padding-left:2px;font-size:13px}
+#novaEvolution ol li span{display:block;color:#718096;margin-top:2px;overflow-wrap:anywhere}
+#novaEvolution .nova-evolution-note{margin:14px 0 0;padding-top:12px;border-top:1px solid #e4eaf2;font-size:12px;line-height:1.55;color:#718096}
+@media(max-width:620px){#novaEvolution .nova-evolution-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#novaEvolution .nova-evolution-columns{grid-template-columns:1fr}}
+
+/* Nova 2.0: safe recommendations and local self-check actions. */
+#novaEvolution #novaEvolutionAdvice{display:grid;gap:7px}
+#novaEvolution #novaEvolutionAdvice .nova-issue-row{display:grid;grid-template-columns:minmax(115px,.7fr) minmax(0,1.3fr);align-items:start;gap:10px;padding:10px 0}
+#novaEvolution #novaEvolutionAdvice .nova-issue-row span{color:#64748b;line-height:1.45}
+#novaEvolution #novaSelfCheck,#novaEvolution #novaCopyHealth{min-height:38px;padding:8px 12px;border:1px solid #d7e3f2;border-radius:11px;background:#f4f8ff;color:#164b88;font-weight:750}
+#novaEvolution #novaSelfCheck:hover,#novaEvolution #novaCopyHealth:hover{background:#e8f1ff;border-color:#a9c8f3}
+#novaEvolution #novaSelfCheckStatus{margin:10px 0 0;font-size:12px}
+@media(max-width:620px){#novaEvolution #novaEvolutionAdvice .nova-issue-row{grid-template-columns:1fr;gap:3px}}
+
+
+/* Compact owner workspace controls on short landscape screens without shrinking
+   the 44px navigation targets or hiding the actual health indicators. */
+@media (max-height: 600px) and (max-width: 1100px) {
+  #developerCenter .novaDevHeading { gap: 8px; margin-bottom: 9px; }
+  #developerCenter .novaDevHeading h2 { font-size: 24px; }
+  #developerCenter .novaDevHeading p:not(.novaDevEyebrow) { display: none; }
+  #developerCenter .novaDevHeading .novaDevPill { margin-top: 0; padding: 5px 8px; font-size: 11px; }
+  #developerCenter .ops-sections { gap: 4px; padding: 5px; margin-bottom: 7px; }
+  #developerCenter .ops-sections a { min-height: 44px; padding: 5px 8px; font-size: 11px; }
+  #developerCenter #health { margin-top: 7px; }
+  #developerCenter .ops-health-heading { gap: 7px; margin-bottom: 8px; }
+  #developerCenter .ops-health-heading .eyebrow { display: none; }
+  #developerCenter .ops-health-heading h2 { margin: 0; font-size: 20px; }
+  #developerCenter .ops-health-heading #updated { margin: 2px 0; font-size: 11px; line-height: 1.2; }
+  #developerCenter .ops-actions { gap: 6px; }
+  #developerCenter .ops-actions button { min-height: 40px; padding: 6px 9px; }
+  #developerCenter .ops-actions label { font-size: 11px; }
+}
+
+
+/* Short landscape screens: keep owner health status and section navigation in view. */
+@media (min-width:761px) and (max-height:480px){
+ #developerCenter .novaDevHeading{align-items:center;gap:10px;margin-bottom:12px}
+ #developerCenter .novaDevHeading h2{font-size:24px}
+ #developerCenter .novaDevHeading p{font-size:12px;line-height:1.25;margin:3px 0}
+ #developerCenter .novaDevHeading p:not(.novaDevEyebrow){display:none}
+ #developerCenter .novaDevPill{flex:0 0 auto;padding:6px 9px;font-size:11px}
+ #developerCenter .ops-sections{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin}
+ #developerCenter .ops-sections a{flex:0 0 auto;min-height:44px;padding:6px 9px;font-size:12px}
+ #developerCenter .ops-health-heading{flex-wrap:nowrap;align-items:center;gap:8px;margin-bottom:10px}
+ #developerCenter .ops-health-heading h2{font-size:21px}
+ #developerCenter .ops-health-heading .eyebrow{font-size:10px;margin:0 0 2px}
+ #developerCenter .ops-health-heading #updated{font-size:10px;margin:2px 0}
+ #developerCenter .ops-actions{flex-wrap:nowrap;gap:6px}
+ #developerCenter .ops-actions label{white-space:nowrap;font-size:11px}
+ #developerCenter .ops-actions button{min-height:36px;padding:7px 9px;font-size:12px}
+}
+
+
+/* Preserve touch-target size when short-screen browser scaling is applied. */
+#developerCenter .ops-sections a {
+  min-height: 48px !important;
+  flex: 0 0 auto;
+}

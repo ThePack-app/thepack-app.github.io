@@ -1,0 +1,121 @@
+/* Pack device polish: shared visual language, device-specific ergonomics. */
+.packVectorIcon,.packToolIcon,.consoleIcon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;vertical-align:middle}
+.packVectorIcon svg,.packToolIcon svg,.consoleIcon svg{display:block;width:100%;height:100%;overflow:visible}
+html[data-harbor-site] .packVectorIcon{width:21px;height:21px;color:currentColor}
+html[data-harbor-site] #auroraRail>button .packVectorIcon{margin:0 0 2px}
+html[data-harbor-site] .packMobileNav .packVectorIcon{width:20px;height:20px}
+html[data-harbor-site] #ngToolsDialog .packToolIcon{width:38px;height:38px;padding:9px;border-radius:12px;background:#eaf2ff;color:#0866ff}
+html[data-harbor-site] #ngToolsDialog .ngQuickLinks a>span:first-child.packToolIcon,
+html[data-harbor-site] #ngToolsDialog .ngQuickLinks button>span:first-child.packToolIcon{font-size:0}
+html[data-pack-console] .consoleIcon{width:30px;height:30px;background:none!important;background-image:none!important}
+html[data-pack-console] .consoleIcon svg{width:28px;height:28px}
+html[data-pack-console] .navTiles .consoleIcon{display:block;margin:0 0 8px}
+html[data-pack-console] #app[data-console-page]:not([data-console-page="home"]) .navTiles .consoleIcon{display:inline-flex;margin:0 8px 0 0;vertical-align:middle}
+html[data-pack-console] .navActions .consoleIcon,html[data-pack-console] #mirrorOpen .consoleIcon{display:inline-flex;margin-right:8px}
+html[data-pack-console] .navTiles button{display:inline-flex;align-items:flex-start;justify-content:flex-start;flex-direction:column;gap:5px}
+html[data-pack-console] #app[data-console-page]:not([data-console-page="home"]) .navTiles button{flex-direction:row;align-items:center}
+html[data-pack-console] .navActions button{min-height:50px;padding:10px 14px}
+html[data-pack-console] .navTiles button.auroraSelected{background:#183d60!important;border-color:#73baff!important;box-shadow:inset 0 0 0 1px #73baff}
+html[data-pack-console] body{background:#0c1728;color:#f4f7fc}
+html[data-pack-console] .commandHeader{background:#12243b;border-color:#29486b}
+html[data-pack-console] .navTiles button,html[data-pack-console] .navActions button{background:#172d49;border-color:#385b7f;color:#f4f7fc}
+html[data-pack-console] .navTiles button:hover,html[data-pack-console] .navActions button:hover{background:#21456a}
+html[data-pack-console] .primaryButton{background:#5ba9ff;border-color:#5ba9ff;color:#071a31}
+html[data-pack-console] button:focus,html[data-pack-console] a:focus,html[data-pack-console] input:focus,html[data-pack-console] textarea:focus,html[data-pack-console] select:focus{outline:4px solid #ffd36b!important;outline-offset:3px;box-shadow:0 0 0 2px #0c1728}
+html[data-pack-console] button,html[data-pack-console] a.button{border-radius:12px}
+@media(min-width:1100px){
+ html[data-pack-console] main,html[data-pack-console] .commandInner{max-width:1480px}
+ html[data-pack-console] body{font-size:20px}
+ html[data-pack-console] .navTiles button{min-height:112px;padding:15px;font-size:20px}
+ html[data-pack-console] .navTiles .consoleIcon,html[data-pack-console] .consoleIcon svg{width:36px;height:36px}
+ html[data-pack-console] .navActions button{font-size:18px;min-height:54px}
+ html[data-pack-console] #view .messages{height:min(54vh,610px)}
+ html[data-pack-console] .split .left{width:32%}
+}
+@media(max-width:1000px){
+ html[data-pack-console] main{width:95%;padding-top:18px}
+ html[data-pack-console] .navTiles button{width:31.5%;min-height:92px}
+}
+@media(max-width:700px){
+ html[data-pack-console] .navTiles button{width:48%;min-height:84px}
+ html[data-pack-console] .navActions button{min-height:48px}
+}
+@media(min-width:721px) and (max-width:1100px){
+ html[data-harbor-site][data-pack-device="tablet"]{--pack-rail:58px;--pack-contacts:clamp(220px,27vw,275px)}
+ html[data-harbor-site][data-pack-device="tablet"] body #app>aside .desktopRail{padding:12px 5px;gap:6px}
+ html[data-harbor-site][data-pack-device="tablet"] body #auroraRail>button{min-height:58px;font-size:9px;gap:4px}
+ html[data-harbor-site][data-pack-device="tablet"] body #auroraRail>button .packVectorIcon{width:20px;height:20px}
+ html[data-harbor-site][data-pack-device="tablet"] body #app>aside .desktopContacts{padding:14px 10px;gap:8px}
+ html[data-harbor-site][data-pack-device="tablet"] body .desktopContacts .ngContactTitle h1{font-size:20px}
+ html[data-harbor-site][data-pack-device="tablet"] body #app>main{min-width:0}
+ html[data-harbor-site][data-pack-device="tablet"] body #app #chat>header{padding:9px 12px;gap:6px}
+ html[data-harbor-site][data-pack-device="tablet"] body #app #chat #messageForm{padding:8px 12px max(10px,env(safe-area-inset-bottom))}
+}
+html[data-harbor-site][data-pack-device="chromebook"] body #app{min-width:0}
+html[data-harbor-site][data-pack-device="chromebook"] body #app>aside .desktopRail{padding-top:18px;padding-bottom:18px}
+html[data-harbor-site][data-pack-device="chromebook"] body #app>aside .desktopContacts{padding:20px 16px}
+html[data-harbor-site][data-pack-device="chromebook"] body #app>main{min-width:0}
+html[data-harbor-site][data-pack-device="chromebook"] body #messages{overscroll-behavior:contain}
+html[data-harbor-site][data-pack-device="chromebook"] body #chat #messageForm textarea{min-height:44px}
+@media(max-width:720px){
+ html[data-harbor-site] body #app .packMobileNav{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch;gap:2px;padding:5px 4px max(5px,env(safe-area-inset-bottom));}
+ html[data-harbor-site] body #app .packMobileNav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:54px;padding:4px 1px;font-size:10px;line-height:1.1;white-space:nowrap;border-radius:11px}
+ html[data-harbor-site] body #app .packMobileNav button .packVectorIcon{width:19px;height:19px}
+ html[data-harbor-site] body #app .packMobileNav button[aria-current=page],html[data-harbor-site] body #app .packMobileNav button[aria-pressed=true]{background:#eaf2ff;color:#0866ff}
+ html[data-harbor-site] body #app #welcome{padding:18px 13px 26px!important}
+ html[data-harbor-site] body #app #welcome #genesisWelcome{padding:21px;border-radius:21px}
+ html[data-harbor-site] body #app #chat>header{min-height:56px}
+ html[data-harbor-site] body #app #messages{overscroll-behavior:contain}
+}
+@media(max-width:370px){
+ html[data-harbor-site] body #app .packMobileNav button{font-size:9px;letter-spacing:-.02em}
+ html[data-harbor-site] body #app .packMobileNav button .packVectorIcon{width:18px;height:18px}
+ html[data-harbor-site] body #app #welcome .ngWelcomeStats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(orientation:landscape) and (max-height:560px) and (max-width:900px){
+ html[data-harbor-site] body #app .packMobileNav{grid-template-columns:repeat(6,minmax(0,1fr));padding:2px 4px}
+ html[data-harbor-site] body #app .packMobileNav button{min-height:42px;flex-direction:row;font-size:10px}
+ html[data-harbor-site] body #app .packMobileNav button .packVectorIcon{width:17px;height:17px}
+ html[data-harbor-site] body #app #welcome{padding-top:10px!important}
+ html[data-harbor-site] body #app #welcome #genesisWelcome{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-pack-device] *,html[data-pack-device] *:before,html[data-pack-device] *:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+/* Flip handset: compact, legible controls with no decorative payload. */
+html[data-flip] body{font:14px/1.4 Arial,sans-serif;background:#0b1b2a;color:#f4f8fc}
+html[data-flip] .commandHeader{background:#11263a;border-bottom:1px solid #294a67}
+html[data-flip] .commandBrand strong{font-size:18px;letter-spacing:-.02em}
+html[data-flip] .commandBrand small{color:#b6cde2}
+html[data-flip] .loginCard{border:1px solid #34516d;background:#13283d;border-radius:12px}
+html[data-flip] .navTiles button{background:#172f49;border:1px solid #345878;border-radius:8px;min-height:36px}
+html[data-flip] .navTiles button.auroraSelected{background:#214d70;border-color:#8acbff}
+html[data-flip] .navActions button{background:#172f49;border-color:#345878}
+html[data-flip] .primaryButton{background:#6bb8ff;border-color:#6bb8ff;color:#09213a}
+html[data-flip] button:focus,html[data-flip] a:focus,html[data-flip] input:focus,html[data-flip] textarea:focus,html[data-flip] select:focus{outline:3px solid #ffd36b!important;outline-offset:1px}
+html[data-flip] .messages{border-color:#34516d;background:#091725}
+html[data-flip] .bubble{border-color:#34516d;background:#172f49}
+html[data-flip] .bubble.mine{background:#17496a;border-color:#4e8bb6}
+html[data-flip] .consoleIcon,html[data-flip] .packVectorIcon{display:none!important}
+@media(max-width:360px){
+ html[data-flip] main,html[data-flip] .commandInner{max-width:100%;width:100%;padding-left:7px;padding-right:7px}
+ html[data-flip] .navTiles button,html[data-flip] #app[data-console-page] .navTiles button,html[data-flip] .navActions button{width:48%;min-height:38px;margin:2px 1%;font-size:12px}
+ html[data-flip] .navTiles button{text-align:left;padding:5px 7px}
+ html[data-flip] .dashTiles button{width:48%;min-height:54px}
+ html[data-flip] .dashTiles strong{font-size:20px}
+ html[data-flip] .messages{height:44vh;min-height:105px}
+}
+@media(max-height:420px){
+ html[data-flip] .messages{height:34vh;min-height:80px}
+ html[data-flip] .commandInner{padding-top:3px;padding-bottom:3px}
+ html[data-flip] main{padding-top:3px}
+}
+
+/* Compact Chromebook windows share the tablet's narrower three-pane proportions. */
+@media(min-width:721px) and (max-width:1100px){
+ html[data-harbor-site][data-pack-device="chromebook"]{--pack-rail:58px;--pack-contacts:clamp(220px,27vw,275px)}
+ html[data-harbor-site][data-pack-device="chromebook"] body #app>aside .desktopRail{padding:12px 5px;gap:6px}
+ html[data-harbor-site][data-pack-device="chromebook"] body #auroraRail>button{min-height:58px;font-size:9px;gap:4px}
+ html[data-harbor-site][data-pack-device="chromebook"] body #app>aside .desktopContacts{padding:14px 10px;gap:8px}
+ html[data-harbor-site][data-pack-device="chromebook"] body #app #chat>header{padding:9px 12px;gap:6px}
+}

@@ -11,7 +11,75 @@
 
 /* Photo sharing and profile portraits */.avatar,.packLargeAvatar{position:relative;isolation:isolate}.packAvatarImage{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;z-index:0}.presenceDot{z-index:2}.packLargeAvatar{width:88px;height:88px;font-size:32px}.packSmallAvatar{width:26px;height:26px;font-size:11px}.packUserLine{display:flex;gap:10px;align-items:center}.packPhotoEditor{display:grid;gap:12px;padding:12px 0}.packPhotoPreview{max-width:100px;max-height:85px;object-fit:contain;border-radius:8px}.packInlinePhoto{padding:0;display:block;max-width:min(320px,65vw);border-radius:12px;overflow:hidden;margin:8px 0;background:#151617}.packInlinePhoto img{display:block;width:auto;max-width:100%;max-height:320px;object-fit:contain}.packFullPhoto{display:block;max-width:100%;max-height:65vh;object-fit:contain;margin:0 auto 10px}.packPhotoEditor input{max-width:100%}#photoDialog{max-height:85dvh;overflow:auto}
 
-/* Opt-in location sharing */.locBanner{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--border);background:#292b2d;font-size:12px}.locBanner button{padding:5px 9px}.locCard{display:grid;gap:6px;padding:12px;margin:8px 0;border:1px solid var(--border);border-radius:12px;overflow-wrap:anywhere}.locCard button{width:fit-content}.locActions{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.locActions button{font-size:12px;padding:8px}#locDialog{max-height:88dvh;overflow:auto}#locStatus{min-height:20px;overflow-wrap:anywhere}#locDialog .settingsRows select{width:100%}#locOpen{font-size:13px}#locChatOpen{font-size:12px;white-space:nowrap}@media(max-width:680px){#locChatOpen{padding:6px;font-size:11px}.locBanner{padding:5px 8px}}
+/* Pack Nova location sharing */
+.locDialog{width:min(620px,calc(100vw - 24px));max-width:620px;max-height:min(92dvh,900px);padding:0;overflow:auto;background:#fff;color:#17202b;border:1px solid #e5e9ef;border-radius:24px;box-shadow:0 24px 80px #0b1d352e}
+.locDialog::backdrop{background:#10182880;backdrop-filter:blur(3px)}
+.locDialogTop{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;background:#fff;border-bottom:1px solid #edf0f4}
+.locDialogTop h2{margin:3px 0 0;font-size:22px;letter-spacing:-.03em;color:#17202b}
+.locDialogTop button{width:38px;height:38px;border:0;border-radius:50%;background:#f1f4f8;color:#334155;font-size:18px}
+.locEyebrow{font-size:10px;font-weight:800;letter-spacing:.14em;color:#64748b}
+.locIntro{margin:0;padding:14px 22px 18px;color:#607086;font-size:13px;line-height:1.55}
+.locSharePanel,.locControlPanel,.locMapPanel{margin:0 18px 14px;padding:17px;border:1px solid #e6ebf1;border-radius:18px;background:#fff}
+.locPanelHeading{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.locPanelIcon{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:13px;background:#eaf2ff;color:#0866ff;font-size:25px;font-weight:700}
+.locPanelHeading h3,.locControlCopy h3{margin:0;color:#17202b;font-size:16px}
+.locPanelHeading p,.locControlCopy p{margin:4px 0 0;color:#718096;font-size:12px;line-height:1.45}
+.locShareForm{display:grid;gap:12px}
+.locShareForm label{display:grid;gap:6px;margin:0;color:#354256;font-size:12px;font-weight:700}
+.locShareForm select,.locMapControls select{box-sizing:border-box;width:100%;min-width:0;min-height:43px;padding:9px 11px;border:1px solid #dce3ec;border-radius:11px;background:#fff;color:#1c2736;font:inherit;font-size:14px}
+.locFormGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.locShareForm .locNoticeRow,.locControlPanel .switchRow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;border:1px solid #edf0f4;border-radius:12px;background:#f8fafc}
+.locNoticeRow span,.locControlPanel .switchRow span{display:grid;gap:3px}
+.locNoticeRow strong,.locControlPanel .switchRow strong{font-size:12px;color:#263448}
+.locNoticeRow small,.locControlPanel .switchRow small{font-size:11px;font-weight:400;color:#718096}
+.locNoticeRow input,.locControlPanel .switchRow input{flex:none;width:18px;height:18px;accent-color:#0866ff}
+.locShareButton{width:100%;min-height:46px;border-radius:13px;font-size:14px;font-weight:750;background:#0866ff;color:white}
+.locStatus{min-height:18px;margin:12px 0 0;color:#64748b;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.locControlCopy{margin-bottom:12px}
+.locActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.locActions button,.locCardActions button,.locMapControls button{min-height:38px;padding:8px 12px;border:1px solid #dce3ec;border-radius:10px;background:#fff;color:#344256;font-size:12px;font-weight:700}
+.locActions button:disabled{opacity:.42;cursor:not-allowed}
+.locActions .danger{border-color:#f2d0d0;background:#fff7f7;color:#b42318}
+.locMapPanel{display:grid;gap:12px}
+.locMapPanel .locPanelHeading{margin:0}
+.locMapControls{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px}
+.locMapControls button.primary,.locCardActions button.primary{background:#0866ff;border-color:#0866ff;color:#fff}
+.locMapBox{min-width:0;overflow:hidden;border-radius:14px;background:#f0f4f8}
+.locMapBox:empty{display:none}
+.locMapBox iframe{display:block;width:100%;height:270px;border:0}
+.locMapBox>small{display:block;padding:9px 11px;background:#f7f9fc;color:#64748b;font-size:10px}
+.locMapPlaceholder{display:grid;justify-items:center;gap:6px;padding:25px 12px;text-align:center;color:#64748b}
+.locMapPlaceholder span{display:grid;place-items:center;width:43px;height:43px;border-radius:50%;background:#e4edff;color:#0866ff;font-size:27px}
+.locMapPlaceholder strong{color:#344256;font-size:13px}
+.locMapPlaceholder small{font-size:11px}
+.locShareList{display:grid;gap:13px;padding:0 18px 14px}
+.locSection{display:grid;gap:9px}
+.locSectionTop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.locSectionCopy h3{margin:0;font-size:14px;color:#263448}
+.locSectionCopy p{margin:3px 0 0;color:#8491a3;font-size:11px}
+.locCount{display:grid;place-items:center;min-width:25px;height:25px;padding:0 7px;border-radius:20px;background:#eef3f8;color:#526276;font-size:11px;font-weight:800}
+.locEmpty{padding:15px;border:1px dashed #dce3ec;border-radius:13px;color:#8592a3;font-size:12px;text-align:center;background:#fbfcfe}
+.locCard{display:grid;gap:10px;padding:13px;border:1px solid #e5eaf0;border-radius:15px;background:#fff;overflow-wrap:anywhere}
+.locCardHeading{display:flex;align-items:center;gap:10px}
+.locAvatar{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:#e9f1ff;color:#0866ff;font-size:15px;font-weight:800}
+.locIdentity{display:grid;gap:2px;min-width:0;flex:1}
+.locIdentity strong{font-size:13px;color:#1c2939}
+.locIdentity small{color:#8290a3;font-size:10px}
+.locModePill{padding:5px 8px;border-radius:20px;background:#eef3f8;color:#526276;font-size:9px;font-weight:850;letter-spacing:.08em}
+.locModePill.isLive{background:#e7f8ef;color:#14804a}
+.locMeta{display:flex;flex-wrap:wrap;gap:7px}
+.locMeta span{padding:5px 8px;border-radius:8px;background:#f3f6f9;color:#5d6c80;font-size:10px;font-weight:650}
+.locFreshness{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px;color:#344256}
+.locFreshness strong{font-size:11px}
+.locFreshness small,.locAccuracy{color:#8591a2;font-size:10px}
+.locAccuracy{margin:0}
+.locCardActions{display:flex;flex-wrap:wrap;gap:7px;padding-top:2px}
+.locExternalLink{display:inline-flex;align-items:center;min-height:36px;padding:7px 11px;border:1px solid #dce3ec;border-radius:10px;color:#344256;font-size:12px;font-weight:700;text-decoration:none}
+.locBanner{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--border);background:#edf4ff;color:#31435a;font-size:12px}
+.locBanner button{padding:5px 9px}
+#locOpen{font-size:13px}
+#locChatOpen{font-size:12px;white-space:nowrap}
+@media(max-width:520px){.locDialog{width:calc(100vw - 12px);max-height:94dvh;border-radius:18px}.locDialogTop{padding:14px 15px}.locIntro{padding:12px 15px 15px}.locSharePanel,.locControlPanel,.locMapPanel{margin:0 10px 11px;padding:13px;border-radius:15px}.locShareList{padding:0 10px 12px}.locFormGrid{grid-template-columns:1fr}.locMapControls{grid-template-columns:1fr 1fr}.locMapControls select{grid-column:1/-1}.locMapControls button{font-size:11px;padding:8px 7px}.locMapBox iframe{height:230px}.locPrivacyNote{padding:0 14px 16px}.locFreshness{align-items:flex-start;flex-direction:column}}
 
 /* Mobile-first Pack layout, safe areas and compact controls */.packMobileNav{display:none}.packAccountMenu>summary,.packComposeOptions>summary{cursor:pointer;padding:8px 12px;color:inherit;font-size:13px}.packAccountMenu footer{margin-top:5px}.packComposeOptions .chatTools{padding:4px 12px}.locMapPanel{border:1px solid var(--border);padding:12px;border-radius:14px;margin:12px 0;display:grid;gap:8px}.locMapPanel h3,.locMapPanel p{margin:0}.locMapPanel iframe{border:0;width:100%;height:280px;border-radius:10px}.locMapPanel a{color:inherit}.packMobileNav a,.packMobileNav button{text-decoration:none;color:inherit}.packMobileNav span{display:block;font-size:20px;line-height:1.3}@media(max-width:720px){body{overscroll-behavior-y:contain}#app{height:100dvh;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;overflow:hidden}#app>aside{overflow:auto;min-height:0;padding:max(12px,env(safe-area-inset-top)) 12px 8px;gap:8px;border:0}#app>aside .brand{padding:4px 2px}#app>aside .logo{width:42px;height:42px}#app>aside #contacts{flex:1 0 auto;overflow:visible}#app>aside .hubNav{display:flex;gap:6px}#app>aside .hubNav button{flex:1;min-height:44px}#app>aside>.adminLink,#app>aside>#locOpen{display:none}#app>aside>button{min-height:42px}#app>main{min-height:0;overflow:hidden}#app.chatOpen>main{display:block}#app:not(.chatOpen)>main{display:none}#app.chatOpen>aside{display:none}#app.chatOpen .packMobileNav{display:grid}#app.chatOpen{grid-template-rows:minmax(0,1fr) auto}.packMobileNav{grid-row:2;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;background:#1b1d1f;border-top:1px solid var(--border);padding:6px max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));z-index:2}.packMobileNav button,.packMobileNav a{display:block;text-align:center;padding:4px 1px;font-size:11px;border:0;background:transparent;min-height:44px;border-radius:8px}.packMobileNav a:active,.packMobileNav button:active{background:#414346}#chat{min-height:0;height:100%}#chat header{padding:max(8px,env(safe-area-inset-top)) 8px 8px;gap:5px;flex-wrap:nowrap}#chat header .grow{min-width:0;overflow:hidden}#chat header strong,#chat header small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}#chat header button{padding:7px;font-size:0;min-width:36px;min-height:40px}#chat header #back{display:block;font-size:20px}#chat header #favoritePeer{font-size:20px}#chat header #voice:before{content:'☎';font-size:20px}#chat header #video:before{content:'▣';font-size:20px}#chat header #locChatOpen:before{content:'📍';font-size:18px}#peerAvatar{width:33px;height:33px}#messages{min-height:0;padding:12px 10px}.bubbleRow{max-width:88%}.bubble{padding:10px 12px}.chatTools{padding:6px 8px}.chatTools input{min-width:0;flex:1}.packComposeOptions summary{padding:4px 12px;font-size:11px}#messageForm{padding:8px 8px max(8px,env(safe-area-inset-bottom));display:grid;grid-template-columns:auto auto auto minmax(0,1fr) auto;align-items:end;gap:4px}#messageForm textarea{font-size:16px;min-width:0;max-height:100px;resize:none;padding:10px 8px}#messageForm button{min-height:42px;padding:7px;font-size:13px}#messageForm button[type=submit]{font-size:0}#messageForm button[type=submit]:before{content:'➤';font-size:21px}#typingLine{min-height:12px;font-size:11px}.messageActions button{min-height:28px;padding:5px 7px}dialog{max-width:calc(100vw - 20px)!important;max-height:calc(100dvh - 24px)!important;overflow:auto;padding:16px!important}dialog input:not([type=checkbox]),dialog select,dialog textarea,.panel input{font-size:16px}.center{padding:16px}.panel{padding:24px 20px}.callWindow{padding:14px}.callWindow .controls{flex-wrap:wrap}.packAccountMenu{margin-top:4px}.packAccountMenu footer button{min-height:40px}}
 #gifDialog{width:min(540px,94vw)}#gifSearch{display:flex;gap:8px;flex-wrap:wrap}#gifQuery{min-width:0;flex:1}#gifResults{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-height:45dvh;overflow:auto}#gifResults button{padding:3px;min-width:0;overflow:hidden}#gifResults img{width:100%;height:100px;object-fit:cover;border-radius:7px}.gifChosen{outline:3px solid #bfc1c3}.gifMessage img{display:block;max-width:100%;max-height:250px;border-radius:8px}.gifCredit{display:block;font-size:11px;color:inherit;margin-top:5px}.gifMessage button{font-size:12px}.gifMessage{overflow-wrap:anywhere}#notificationActionDialog .controls{flex-wrap:wrap}@media(max-width:720px){#messageForm{grid-template-columns:repeat(4,auto) minmax(0,1fr) auto}#messageForm #gifOpen{padding:5px;font-size:11px}#groupSend{display:flex;gap:4px;flex-wrap:wrap}#groupText{flex:1;min-width:90px}#groupSend button{padding:6px}#gifResults{grid-template-columns:repeat(2,minmax(0,1fr))}#gifSearch button{font-size:13px}#gifCaption{width:100%;font-size:16px}}

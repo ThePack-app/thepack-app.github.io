@@ -1,0 +1,479 @@
+/* THE PACK — MASTER COLOR SHEET
+   Edit the --pack-color-* values here. Legacy Nova, Aurora, Surface, Harbor,
+   and location tokens below are aliases, not separate palettes.
+   Popup text colors are chosen for readable contrast on their matching surfaces. */
+html[data-harbor-site][data-pack-skin] {
+  /* Core palette */
+  --pack-color-canvas: #f5f7fb;
+  --pack-color-surface: #ffffff;
+  --pack-color-surface-raised: #f1f4f9;
+  --pack-color-surface-hover: #eaf2ff;
+  --pack-color-border: #d9e2ef;
+  --pack-color-text: #172438;
+  --pack-color-muted: #53647a;
+
+  /* Interactive and semantic colors */
+  --pack-color-primary: #0866ff;
+  --pack-color-primary-hover: #0758db;
+  --pack-color-primary-soft: #eaf2ff;
+  --pack-color-secondary: #6653d7;
+  --pack-color-on-primary: #ffffff;
+  --pack-color-focus: #0758db;
+  --pack-color-success: #087443;
+  --pack-color-success-soft: #e8f7ee;
+  --pack-color-danger: #b42336;
+  --pack-color-danger-soft: #fff0f1;
+  --pack-color-warning: #784500;
+  --pack-color-warning-soft: #fff5dc;
+
+  /* Shared effects */
+  --pack-color-backdrop: rgba(17, 24, 39, .64);
+  --pack-color-shadow: 0 18px 46px rgba(28, 48, 82, .14);
+  --pack-color-shadow-soft: 0 5px 18px rgba(28, 48, 82, .07);
+  --pack-color-radius: 17px;
+  --pack-color-radius-large: 23px;
+  --pack-color-motion: 170ms cubic-bezier(.2,.7,.2,1);
+
+  /* Existing design-system names all point back to the master palette. */
+  --nova-bg: var(--pack-color-canvas);
+  --nova-panel: var(--pack-color-surface);
+  --nova-panel-raised: var(--pack-color-surface-raised);
+  --nova-panel-hover: var(--pack-color-surface-hover);
+  --nova-line: var(--pack-color-border);
+  --nova-text: var(--pack-color-text);
+  --nova-muted: var(--pack-color-muted);
+  --nova-teal: var(--pack-color-primary);
+  --nova-blue: var(--pack-color-primary-hover);
+  --nova-violet: var(--pack-color-secondary);
+  --nova-danger: var(--pack-color-danger);
+  --nova-gradient: linear-gradient(112deg, var(--pack-color-primary-hover) 0%, var(--pack-color-primary) 58%, var(--pack-color-secondary) 100%);
+  --nova-gradient-soft: linear-gradient(112deg, color-mix(in srgb, var(--pack-color-primary) 10%, transparent), color-mix(in srgb, var(--pack-color-secondary) 8%, transparent));
+  --nova-shadow: var(--pack-color-shadow);
+  --nova-shadow-soft: var(--pack-color-shadow-soft);
+  --nova-radius: var(--pack-color-radius);
+  --nova-radius-lg: var(--pack-color-radius-large);
+  --nova-speed: var(--pack-color-motion);
+
+  --ps-bg: var(--pack-color-canvas);
+  --ps-panel: var(--pack-color-surface);
+  --ps-raised: var(--pack-color-surface-raised);
+  --ps-hover: var(--pack-color-surface-hover);
+  --ps-line: var(--pack-color-border);
+  --ps-text: var(--pack-color-text);
+  --ps-muted: var(--pack-color-muted);
+  --ps-green: var(--pack-color-primary);
+  --ps-on: var(--pack-color-on-primary);
+  --ps-danger: var(--pack-color-danger);
+  --ps-danger-bg: var(--pack-color-danger-soft);
+  --ps-good-bg: var(--pack-color-success-soft);
+  --ps-brand-soft: var(--pack-color-primary-soft);
+  --ps-radius: var(--pack-color-radius);
+
+  --au-bg: var(--pack-color-canvas);
+  --au-panel: var(--pack-color-surface);
+  --au-raised: var(--pack-color-surface-raised);
+  --au-text: var(--pack-color-text);
+  --au-muted: var(--pack-color-muted);
+  --au-line: var(--pack-color-border);
+  --au-accent: var(--pack-color-primary);
+  --au-accent-text: var(--pack-color-on-primary);
+  --accent: var(--pack-color-primary);
+  --border: var(--pack-color-border);
+
+  --ng-bg: var(--pack-color-canvas);
+  --ng-panel: var(--pack-color-surface);
+  --ng-raised: var(--pack-color-surface-raised);
+  --ng-line: var(--pack-color-border);
+  --ng-muted: var(--pack-color-muted);
+  --ng-accent: var(--pack-color-primary);
+
+  --harbor-paper: var(--pack-color-canvas);
+  --harbor-inbox: var(--pack-color-surface-raised);
+  --harbor-white: var(--pack-color-surface);
+  --harbor-ink: var(--pack-color-text);
+  --harbor-quiet: var(--pack-color-muted);
+  --harbor-rule: var(--pack-color-border);
+  --harbor-mint: var(--pack-color-primary-soft);
+  --harbor-focus: var(--pack-color-focus);
+  --harbor-rust: var(--pack-color-primary-hover);
+  --harbor-link: var(--pack-color-primary-hover);
+  --harbor-soft-pressed: var(--pack-color-primary-soft);
+  --harbor-nav: var(--pack-color-surface);
+  --harbor-hover: var(--pack-color-surface-hover);
+
+  --hws-paper: var(--pack-color-canvas);
+  --hws-ink: var(--pack-color-text);
+  --hws-quiet: var(--pack-color-muted);
+  --hws-panel: var(--pack-color-surface);
+  --hws-soft: var(--pack-color-surface-raised);
+  --hws-line: var(--pack-color-border);
+  --hws-accent: var(--pack-color-primary);
+  --hws-selected: var(--pack-color-primary-soft);
+  --hws-inset: var(--pack-color-surface-raised);
+
+  --loc-blue: var(--pack-color-primary);
+  --loc-ink: var(--pack-color-text);
+  --loc-muted: var(--pack-color-muted);
+  --loc-line: var(--pack-color-border);
+  color-scheme: light;
+}
+
+/* Keep the chosen Pack theme stable when legacy tone attributes are present. */
+html[data-harbor-site][data-pack-skin][data-pack-tone],
+html[data-harbor-site][data-pack-skin][data-aurora-tone] {
+  color-scheme: light;
+}
+
+/* Every dialog, drawer, and role-based dialog uses the same readable surface. */
+html[data-harbor-site] body :is(
+  dialog, [role="dialog"], .hubDialog, .callWindow, #auroraLauncher,
+  #auroraTheme, #ngToolsDialog, #packDeviceAccounts, #locDialog,
+  #friend50Panel, #survey20Panel, #gc49Panel, .modal, .popup
+) {
+  color-scheme: light !important;
+  background: var(--pack-color-surface) !important;
+  color: var(--pack-color-text) !important;
+  border-color: var(--pack-color-border) !important;
+  box-shadow: var(--pack-color-shadow);
+}
+
+html[data-harbor-site] body :is(dialog, [role="dialog"], .hubDialog, #auroraLauncher, #auroraTheme)::backdrop {
+  background: var(--pack-color-backdrop) !important;
+  backdrop-filter: blur(7px);
+}
+
+html[data-harbor-site] body :is(
+  dialog, [role="dialog"], .hubDialog, .callWindow, #auroraLauncher,
+  #auroraTheme, #ngToolsDialog, #packDeviceAccounts, #locDialog,
+  #friend50Panel, #survey20Panel, #gc49Panel, .modal, .popup
+) :is(h1, h2, h3, h4, legend, label, summary, strong, b) {
+  color: var(--pack-color-text) !important;
+}
+
+html[data-harbor-site] body :is(
+  dialog, [role="dialog"], .hubDialog, .callWindow, #auroraLauncher,
+  #auroraTheme, #ngToolsDialog, #packDeviceAccounts, #locDialog,
+  #friend50Panel, #survey20Panel, #gc49Panel, .modal, .popup
+) :is(p, small, .muted, .note, .hint, .description, .locEyebrow, .locStatus) {
+  color: var(--pack-color-muted) !important;
+}
+
+/* Cards and nested sections cannot retain an unrelated dark or tinted palette. */
+html[data-harbor-site] body :is(
+  dialog, [role="dialog"], .hubDialog, #auroraLauncher, #auroraTheme,
+  #ngToolsDialog, #packDeviceAccounts, #locDialog, #friend50Panel,
+  #survey20Panel, #gc49Panel, .modal, .popup
+) :is(.panel, .card, .locSharePanel, .locControlPanel, .locMapPanel,
+     .locSection, .locCard, .hubEntry, .auroraPinRow, .settingsRows,
+     .auroraDashTitle) {
+  background: var(--pack-color-surface) !important;
+  color: var(--pack-color-text) !important;
+  border-color: var(--pack-color-border) !important;
+}
+
+html[data-harbor-site] body :is(
+  dialog, [role="dialog"], .hubDialog, #auroraLauncher, #auroraTheme,
+  #ngToolsDialog, #packDeviceAccounts, #locDialog, .modal, .popup
+) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+     textarea, select) {
+  color-scheme: light !important;
+  background: var(--pack-color-surface-raised) !important;
+  color: var(--pack-color-text) !important;
+  border: 1px solid var(--pack-color-border) !important;
+}
+
+html[data-harbor-site] body :is(
+  dialog, [role="dialog"], .hubDialog, #auroraLauncher, #auroraTheme,
+  #ngToolsDialog, #packDeviceAccounts, #locDialog, .modal, .popup
+) :is(input, textarea)::placeholder {
+  color: var(--pack-color-muted) !important;
+  opacity: 1;
+}
+
+html[data-harbor-site] body :is(
+  dialog, [role="dialog"], .hubDialog, #auroraLauncher, #auroraTheme,
+  #ngToolsDialog, #packDeviceAccounts, #locDialog, .modal, .popup
+) button:not(.primary):not(.danger):not(.good):not([data-color]) {
+  background: var(--pack-color-surface-raised) !important;
+  color: var(--pack-color-text) !important;
+  border-color: var(--pack-color-border) !important;
+}
+
+html[data-harbor-site] body :is(
+  dialog, [role="dialog"], .hubDialog, #auroraLauncher, #auroraTheme,
+  #ngToolsDialog, #packDeviceAccounts, #locDialog, .modal, .popup
+) :is(button.primary, button[type="submit"], .primary, .locShareButton) {
+  background: var(--pack-color-primary) !important;
+  color: var(--pack-color-on-primary) !important;
+  border-color: var(--pack-color-primary) !important;
+}
+
+html[data-harbor-site] body :is(
+  dialog, [role="dialog"], .hubDialog, #auroraLauncher, #auroraTheme,
+  #ngToolsDialog, #packDeviceAccounts, #locDialog, .modal, .popup
+) button.danger {
+  background: var(--pack-color-danger-soft) !important;
+  color: var(--pack-color-danger) !important;
+  border-color: var(--pack-color-danger) !important;
+}
+
+html[data-harbor-site] body :is(
+  dialog, [role="dialog"], .hubDialog, #auroraLauncher, #auroraTheme,
+  #ngToolsDialog, #packDeviceAccounts, #locDialog, .modal, .popup
+) button.good {
+  background: var(--pack-color-success-soft) !important;
+  color: var(--pack-color-success) !important;
+  border-color: var(--pack-color-success) !important;
+}
+
+html[data-harbor-site] body :is(
+  dialog, [role="dialog"], .hubDialog, #auroraLauncher, #auroraTheme,
+  #ngToolsDialog, #packDeviceAccounts, #locDialog, .modal, .popup
+) :is(button, a, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--pack-color-focus) !important;
+  outline-offset: 3px;
+}
+
+/* Location sharing was a separate hard-coded palette; bind its complete surface
+   to the same master values so the text, map cards, and controls stay coordinated. */
+html[data-harbor-site] body #locDialog.locDialog {
+  --loc-blue: var(--pack-color-primary);
+  --loc-ink: var(--pack-color-text);
+  --loc-muted: var(--pack-color-muted);
+  --loc-line: var(--pack-color-border);
+  background: var(--pack-color-surface) !important;
+  color: var(--pack-color-text) !important;
+  border-color: var(--pack-color-border) !important;
+}
+html[data-harbor-site] body #locDialog :is(.locDialogTop, .locSharePanel, .locControlPanel, .locMapPanel, .locSection, .locCard) {
+  background: var(--pack-color-surface) !important;
+  color: var(--pack-color-text) !important;
+  border-color: var(--pack-color-border) !important;
+}
+html[data-harbor-site] body #locDialog :is(.locNoticeRow, .switchRow, .locEmpty, .locMapBox, .locMapBox > small, .locCount, .locModePill, .locMeta span) {
+  background: var(--pack-color-surface-raised) !important;
+  color: var(--pack-color-muted) !important;
+  border-color: var(--pack-color-border) !important;
+}
+html[data-harbor-site] body #locDialog :is(.locIdentity strong, .locPanelHeading h3, .locControlCopy h3, .locSectionCopy h3) {
+  color: var(--pack-color-text) !important;
+}
+html[data-harbor-site] body #locDialog .locModePill.isLive {
+  background: var(--pack-color-success-soft) !important;
+  color: var(--pack-color-success) !important;
+}
+
+/* Harbor's older decorative colors become aliases too, including its rail. */
+html[data-harbor-site] body #app.harbor .sameRoomRail {
+  background: var(--pack-color-surface) !important;
+  border-color: var(--pack-color-border) !important;
+}
+html[data-harbor-site] body #app.harbor .sameRoomRail button {
+  color: var(--pack-color-text) !important;
+}
+html[data-harbor-site] body #app.harbor .sameRoomRail button:is(:hover, [aria-expanded="true"], [aria-current="page"]) {
+  background: var(--pack-color-primary-soft) !important;
+  color: var(--pack-color-primary-hover) !important;
+}
+html[data-harbor-site] body #app.harbor .harborInboxBrand :is(strong, small) {
+  color: var(--pack-color-text) !important;
+}
+
+/* Toasts and inline notices share the same contrast-safe semantic tokens. */
+html[data-harbor-site] body #notice,
+html[data-harbor-site] body #packPushBanner {
+  background: var(--pack-color-surface) !important;
+  color: var(--pack-color-text) !important;
+  border: 1px solid var(--pack-color-border) !important;
+  box-shadow: var(--pack-color-shadow) !important;
+}
+html[data-harbor-site] body :is(#notice, #packPushBanner) :is(p, small, strong, span) {
+  color: inherit !important;
+}
+html[data-harbor-site] body :is(.error, [role="alert"], #authError, #adminError, #loginError) {
+  color: var(--pack-color-danger) !important;
+}
+html[data-harbor-site] body :is(.success, .goodText, .isLive) {
+  color: var(--pack-color-success) !important;
+}
+
+
+/* Shared Nova inbox and conversation surfaces use the same master palette. */
+html[data-harbor-site] body {
+  background: var(--pack-color-canvas) !important;
+  color: var(--pack-color-text) !important;
+}
+html[data-harbor-site] body #app,
+html[data-harbor-site] body #app > aside,
+html[data-harbor-site] body #app > main {
+  background: var(--pack-color-canvas) !important;
+  color: var(--pack-color-text) !important;
+}
+html[data-harbor-site] body #app > aside {
+  border-color: var(--pack-color-border) !important;
+}
+html[data-harbor-site] body #app > aside .desktopRail {
+  background: var(--pack-color-surface-raised) !important;
+  color: var(--pack-color-text) !important;
+  border-color: var(--pack-color-border) !important;
+}
+html[data-harbor-site] body #app > aside .desktopContacts {
+  background: var(--pack-color-surface) !important;
+  color: var(--pack-color-text) !important;
+}
+html[data-harbor-site] body #app :is(#welcome, #messages:not([data-wallpaper]), #messages[data-wallpaper="default"], #groupMessages:not([data-wallpaper]), #groupMessages[data-wallpaper="default"]) {
+  background: var(--pack-color-canvas) !important;
+  color: var(--pack-color-text) !important;
+}
+html[data-harbor-site] body #app :is(#chat > header, #chat > .chatTools, #messageForm, .packMobileNav, .ngContactTitle) {
+  background: var(--pack-color-surface) !important;
+  color: var(--pack-color-text) !important;
+  border-color: var(--pack-color-border) !important;
+}
+html[data-harbor-site] body #app :is(#chat > header, #messageForm) :is(h1, h2, h3, strong, label, button) {
+  color: inherit;
+}
+html[data-harbor-site] body #app #messages:not([data-wallpaper]) .bubble,
+html[data-harbor-site] body #app #messages[data-wallpaper="default"] .bubble,
+html[data-harbor-site] body #app #groupMessages:not([data-wallpaper]) .bubble,
+html[data-harbor-site] body #app #groupMessages[data-wallpaper="default"] .bubble {
+  background: var(--pack-color-surface) !important;
+  color: var(--pack-color-text) !important;
+  border: 1px solid var(--pack-color-border) !important;
+}
+html[data-harbor-site] body #app #messages:not([data-wallpaper]) .mine .bubble,
+html[data-harbor-site] body #app #messages[data-wallpaper="default"] .mine .bubble,
+html[data-harbor-site] body #app #groupMessages:not([data-wallpaper]) .mine .bubble,
+html[data-harbor-site] body #app #groupMessages[data-wallpaper="default"] .mine .bubble {
+  background: var(--pack-color-primary) !important;
+  color: var(--pack-color-on-primary) !important;
+  border-color: var(--pack-color-primary) !important;
+}
+html[data-harbor-site] body #app :is(button, .adminLink) {
+  background-color: var(--pack-color-surface-raised);
+  color: var(--pack-color-text);
+  border-color: var(--pack-color-border);
+}
+html[data-harbor-site] body #app :is(button, .adminLink):hover {
+  background: var(--pack-color-surface-hover) !important;
+  color: var(--pack-color-text) !important;
+  border-color: var(--pack-color-primary) !important;
+}
+html[data-harbor-site] body #app :is(button.primary, button[type="submit"], .primary, #messageForm button[type="submit"]) {
+  background: var(--pack-color-primary) !important;
+  color: var(--pack-color-on-primary) !important;
+  border-color: var(--pack-color-primary) !important;
+}
+html[data-harbor-site] body #app :is(button.danger, .danger, #hangup, #decline) {
+  background: var(--pack-color-danger-soft) !important;
+  color: var(--pack-color-danger) !important;
+  border-color: var(--pack-color-danger) !important;
+}
+html[data-harbor-site] body #app :is(button.good, .good, #accept) {
+  background: var(--pack-color-success-soft) !important;
+  color: var(--pack-color-success) !important;
+  border-color: var(--pack-color-success) !important;
+}
+html[data-harbor-site] body #app :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), textarea, select) {
+  background: var(--pack-color-surface) !important;
+  color: var(--pack-color-text) !important;
+  border-color: var(--pack-color-border) !important;
+}
+html[data-harbor-site] body #app :is(input, textarea)::placeholder {
+  color: var(--pack-color-muted) !important;
+  opacity: 1;
+}
+html[data-harbor-site] body #app :is(#auroraRail > button, .packMobileNav button, .packMobileNav a) {
+  color: var(--pack-color-text) !important;
+}
+html[data-harbor-site] body #app :is(#auroraRail > button[aria-current="page"], #auroraRail > button[aria-pressed="true"], .packMobileNav [aria-current="page"], .packMobileNav [aria-pressed="true"]) {
+  background: var(--pack-color-primary-soft) !important;
+  color: var(--pack-color-primary-hover) !important;
+  border-color: var(--pack-color-primary-soft) !important;
+}
+html[data-harbor-site] body #app :is(.sectionTitle, .ngConnection, .stamp, .ngWelcomeSubtitle, .desktopSectionLabel, .desktopRelease) {
+  color: var(--pack-color-muted) !important;
+}
+html[data-harbor-site] body #app :is(.genesisContact:hover, .genesisContact[aria-current="true"], .ngTabs button[aria-pressed="true"]) {
+  background: var(--pack-color-primary-soft) !important;
+  color: var(--pack-color-text) !important;
+  border-color: var(--pack-color-border) !important;
+}
+html[data-harbor-site] body #app .genesisContact[aria-current="true"]::before {
+  background: var(--pack-color-primary) !important;
+}
+
+
+/* Contact initials use a calm brand tint with high-contrast foreground.
+   The legacy Surface badge rule paired bright blue with a green-tint surface,
+   which fell just below WCAG AA for normal-sized initials. */
+html[data-harbor-site][data-pack-skin] body #app #contacts .genesisContact .avatar {
+  background: var(--pack-color-primary-soft) !important;
+  color: var(--pack-color-text) !important;
+  border-color: var(--pack-color-border) !important;
+}
+
+
+/* Sign-in and first-run profile screens use the same single Pack palette.
+   These selectors outrank the retired Harbor tone rules above them. */
+html[data-harbor-site=app][data-pack-skin][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(#auth,#profileSetup) {
+  background: var(--pack-color-canvas) !important;
+  color: var(--pack-color-text) !important;
+}
+html[data-harbor-site=app][data-pack-skin][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(#loginForm,#profileForm).panel {
+  background: var(--pack-color-surface) !important;
+  color: var(--pack-color-text) !important;
+  border: 1px solid var(--pack-color-border) !important;
+  box-shadow: var(--pack-color-shadow) !important;
+}
+html[data-harbor-site=app][data-pack-skin][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(#loginForm,#profileForm) :is(h1,h2,h3,label,strong,b) {
+  color: var(--pack-color-text) !important;
+}
+html[data-harbor-site=app][data-pack-skin][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(#loginForm,#profileForm) :is(p,small,.ngLoginFooter) {
+  color: var(--pack-color-muted) !important;
+}
+html[data-harbor-site=app][data-pack-skin][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(#loginForm,#profileForm) :is([role=alert],[aria-invalid=true]) {
+  color: var(--pack-color-danger) !important;
+}
+html[data-harbor-site=app][data-pack-skin][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(#loginForm,#profileForm) :is(input:not([type=checkbox]):not([type=radio]),select,button:not(.primary)) {
+  background: var(--pack-color-surface-raised) !important;
+  color: var(--pack-color-text) !important;
+  border-color: var(--pack-color-border) !important;
+}
+html[data-harbor-site=app][data-pack-skin][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(#loginForm,#profileForm) a {
+  color: var(--pack-color-primary-hover) !important;
+}
+html[data-harbor-site=app][data-pack-skin][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(#loginForm,#profileForm) .primary,
+html[data-harbor-site=app][data-pack-skin][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(#loginForm,#profileForm) button.primary {
+  background: var(--pack-color-primary) !important;
+  color: var(--pack-color-on-primary) !important;
+  border-color: var(--pack-color-primary) !important;
+}
+html[data-harbor-site=app][data-pack-skin][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(#loginForm,#profileForm) button.primary:hover {
+  background: var(--pack-color-primary-hover) !important;
+  color: var(--pack-color-on-primary) !important;
+  border-color: var(--pack-color-primary-hover) !important;
+  filter: none !important;
+}
+html[data-harbor-site=app][data-pack-skin][data-harbor-tone]:is([data-genesis-theme=genesis],:not([data-genesis-theme])) body :is(#loginForm,#profileForm) :is(input,select,a,button):focus-visible {
+  outline: 3px solid var(--pack-color-focus) !important;
+  outline-offset: 3px;
+}
+
+
+/* Last-mile auth CTA guard: the legacy page-level Aurora button rules do not
+   get to reintroduce a low-contrast hover color on the single-theme screen. */
+html[data-pack-skin] body #auth #loginForm button.primary,
+html[data-pack-skin] body #profileSetup #profileForm button.primary {
+  background: #0866ff !important;
+  color: #ffffff !important;
+  border-color: #0866ff !important;
+}
+html[data-pack-skin] body #auth #loginForm button.primary:hover,
+html[data-pack-skin] body #profileSetup #profileForm button.primary:hover {
+  background: #0758db !important;
+  color: #ffffff !important;
+  border-color: #0758db !important;
+  filter: none !important;
+  opacity: 1 !important;
+}

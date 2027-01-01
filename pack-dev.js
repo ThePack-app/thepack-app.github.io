@@ -188,6 +188,43 @@ $('inspectorAccounts').onchange=e=>{if(e.target.value)void inspectLookup(e.targe
  else{++inspectorRequest;clear('inspectorInfo');$('inspectorReload').disabled=true;}};
 $('inspectorReload').onclick=()=>{if($('inspectorAccounts').value)void inspectLookup($('inspectorAccounts').value);};
 
+
+/* Nova Evolution Center: reads local, bounded diagnostics only. */
+function renderNovaEvolution(){
+ const api=window.PackNova;
+ const state=$('novaEvolutionState'),metrics=$('novaEvolutionMetrics'),issues=$('novaEvolutionIssues'),events=$('novaEvolutionEvents'),advice=$('novaEvolutionAdvice');
+ if(!api||typeof api.healthSnapshot!=='function'){
+  state.textContent='Engine unavailable';state.className='nova-state warn';
+  metrics.replaceChildren();const p=node('p','Nova engine is not loaded on this page.','muted');metrics.append(p);if(advice)advice.replaceChildren(node('p','Reload the page and check that the Nova engine script loaded.','muted'));return;
+ }
+ const snap=api.healthSnapshot(),conn=snap.connection||{},stateLabel=snap.state||'unknown';
+ if(advice){advice.replaceChildren();(snap.recommendations||[]).forEach(item=>{const row=node('div',undefined,'nova-issue-row');row.append(node('strong',item.title),node('span',item.action));advice.append(row)});}
+ state.textContent=stateLabel.charAt(0).toUpperCase()+stateLabel.slice(1);
+ state.className='nova-state '+(stateLabel==='healthy'?'good':stateLabel==='offline'?'bad':'warn');
+ metrics.replaceChildren();
+ const cards=[
+  ['System state',stateLabel],
+  ['Realtime',snap.realtime||'unknown'],
+  ['Connection',conn.online===false?'Offline':(conn.tier||'unknown')+' · '+(conn.effectiveType||'network unknown')],
+  ['Tracked issues',fmt((snap.issueCounts||[]).reduce((n,x)=>n+Number(x.count||0),0))]
+ ];
+ cards.forEach(([label,value])=>{const card=node('div');card.append(node('small',label),node('strong',value));metrics.append(card)});
+ issues.replaceChildren();
+ const counts=(snap.issueCounts||[]).slice(0,8);
+ if(!counts.length)issues.append(node('p','No recurring issue categories recorded in this tab.','muted'));
+ counts.forEach(item=>{const row=node('div',undefined,'nova-issue-row');row.append(node('strong',item.id),node('span',fmt(item.count)));issues.append(row)});
+ events.replaceChildren();
+ const recent=(snap.recentEvents||[]).slice().reverse().slice(0,12);
+ if(!recent.length)events.append(node('li','No health events recorded yet.','muted'));
+ recent.forEach(event=>{const li=node('li');const when=Number(event.at)?new Date(event.at).toLocaleTimeString():'Time unavailable';li.append(node('strong',event.type||'event'),node('span',(event.detail||'')+' · '+when));events.append(li)});
+}
+$('novaEvolutionRefresh').onclick=renderNovaEvolution;
+$('novaSelfCheck').onclick=()=>{const result=window.PackNova?.runSelfCheck?.();if(!result)return;$('novaSelfCheckStatus').textContent='Checked '+new Date(result.at).toLocaleTimeString()+' · '+result.state+' · '+result.checks.filter(x=>x.ok).length+'/'+result.checks.length+' checks passed.';renderNovaEvolution();};
+$('novaCopyHealth').onclick=()=>{const snap=window.PackNova?.healthSnapshot?.();if(!snap)return;const report={createdAt:new Date().toISOString(),state:snap.state,realtime:snap.realtime,connection:snap.connection,issueCounts:snap.issueCounts,recommendations:snap.recommendations,recentEvents:snap.recentEvents};const text=JSON.stringify(report,null,2);if(navigator.clipboard?.writeText){navigator.clipboard.writeText(text).then(()=>$('novaSelfCheckStatus').textContent='Health summary copied.').catch(()=>$('novaSelfCheckStatus').textContent='Clipboard unavailable in this browser.');}else $('novaSelfCheckStatus').textContent='Clipboard unavailable in this browser.';};
+renderNovaEvolution();
+const novaEvolutionTimer=setInterval(()=>{if(authorized&&!document.hidden)renderNovaEvolution()},3000);
+window.addEventListener('pagehide',()=>clearInterval(novaEvolutionTimer));
+
 packSpookyWirePreview($('packSpookyLab'));
 $('refresh').onclick=refresh;$('retry').onclick=refresh;$('export').onclick=exportData;$('checkDeploy').onclick=checkDeploy;
 timer=setInterval(()=>{if(authorized&&$('auto').checked&&!document.hidden)refresh()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&authorized&&$('auto').checked)refresh()});window.addEventListener('pagehide',()=>{clearInterval(timer);closeInspector();});refresh();
