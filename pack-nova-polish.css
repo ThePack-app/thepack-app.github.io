@@ -599,3 +599,1407 @@ html[data-harbor-site="app"] body #welcome .novaHomeEmpty p:last-child {
     border-radius: 22px;
   }
 }
+
+
+
+
+/* =========================================================
+   NOVA EXPERIENCE — conversation-first Messenger workspace
+   ========================================================= */
+:root{
+  --nova-rail:78px;
+  --nova-inbox:clamp(304px,25vw,354px);
+  --nova-text:#17243a;
+  --nova-muted:#78869b;
+  --nova-border:#e7edf5;
+  --nova-surface:#ffffff;
+  --nova-canvas:#f4f7fb;
+}
+html[data-harbor-site="app"] body{
+  background:var(--nova-canvas)!important;
+  color:var(--nova-text);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+html[data-harbor-site="app"] body #app.harbor{
+  display:grid!important;
+  width:100%!important;
+  height:100dvh!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  grid-template-columns:calc(var(--nova-rail) + var(--nova-inbox)) minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,1fr)!important;
+  gap:0!important;
+  background:var(--nova-canvas)!important;
+}
+html[data-harbor-site="app"] body #app.harbor>aside{
+  grid-column:1!important;
+  grid-row:1!important;
+  display:grid!important;
+  grid-template-columns:var(--nova-rail) minmax(0,var(--nova-inbox))!important;
+  min-width:0!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  border:0!important;
+  border-right:1px solid var(--nova-border)!important;
+  background:#fff!important;
+}
+html[data-harbor-site="app"] body #app.harbor>aside>.desktopRail{
+  display:block!important;
+  grid-column:1!important;
+  min-width:0!important;
+  min-height:0!important;
+  padding:15px 7px 12px!important;
+  overflow-y:auto!important;
+  background:#f8faff!important;
+  border:0!important;
+  border-right:1px solid var(--nova-border)!important;
+}
+html[data-harbor-site="app"] body #app.harbor>aside>.desktopContacts{
+  display:flex!important;
+  grid-column:2!important;
+  flex-direction:column!important;
+  min-width:0!important;
+  min-height:0!important;
+  padding:18px 14px 12px!important;
+  gap:9px!important;
+  overflow:hidden!important;
+  background:#fff!important;
+}
+html[data-harbor-site="app"] body #app.harbor>main{
+  display:block!important;
+  grid-column:2!important;
+  grid-row:1!important;
+  min-width:0!important;
+  min-height:0!important;
+  width:100%!important;
+  height:100%!important;
+  overflow:hidden!important;
+  background:var(--nova-canvas)!important;
+}
+html[data-harbor-site="app"] body #app.harbor>.sameRoomRail,
+html[data-harbor-site="app"] body #app.harbor .sameRoomRail,
+html[data-harbor-site="app"] body #app.harbor .harborInboxBrand,
+html[data-harbor-site="app"] body #app.harbor #auroraLegacyTools,
+html[data-harbor-site="app"] body #app.harbor #auroraHomeBtn,
+html[data-harbor-site="app"] body #app.harbor #genesisEntertainmentBtn,
+html[data-harbor-site="app"] body #app.harbor .packNostalgiaToggle{
+  display:none!important;
+}
+html[data-harbor-site="app"] body #app.harbor #auroraRail{
+  display:flex!important;
+  min-height:100%;
+  flex-direction:column;
+  align-items:stretch;
+  gap:5px;
+}
+html[data-harbor-site="app"] body #app.harbor #auroraRail>.brand{
+  display:flex!important;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:72px;
+  margin:0 0 9px!important;
+  padding:3px 0 13px!important;
+  border-bottom:1px solid var(--nova-border);
+}
+html[data-harbor-site="app"] body #app.harbor #auroraRail>.brand .logo{
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  border:1px solid #dce7f5;
+  border-radius:14px;
+  background:#fff;
+  box-shadow:0 4px 16px #1b36500d;
+}
+html[data-harbor-site="app"] body #app.harbor #auroraRail>.brand .logo img{
+  width:34px;
+  height:34px;
+  object-fit:contain;
+}
+html[data-harbor-site="app"] body #app.harbor #auroraRail>.brand>div:last-child{
+  display:grid;
+  justify-items:center;
+  gap:1px;
+  line-height:1.05;
+}
+html[data-harbor-site="app"] body #app.harbor #auroraRail>.brand strong{
+  font-size:10px;
+  font-weight:800;
+  color:#25364e;
+  letter-spacing:-.03em;
+}
+html[data-harbor-site="app"] body #app.harbor #auroraRail>.brand small{
+  font-size:8px;
+  font-weight:850;
+  letter-spacing:.13em;
+  color:#1769f5;
+}
+html[data-harbor-site="app"] body #app.harbor #auroraRail>button{
+  display:flex!important;
+  flex:0 0 auto;
+  width:100%;
+  min-width:0;
+  min-height:62px;
+  margin:0!important;
+  padding:8px 2px!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:5px!important;
+  border:1px solid transparent!important;
+  border-radius:14px!important;
+  background:transparent!important;
+  color:#66758b!important;
+  box-shadow:none!important;
+  font:inherit!important;
+  font-size:10px!important;
+  font-weight:680!important;
+  line-height:1.15!important;
+  white-space:normal!important;
+  transition:background .16s ease,color .16s ease,border-color .16s ease,transform .16s ease;
+}
+html[data-harbor-site="app"] body #app.harbor #auroraRail>button:hover{
+  background:#edf4ff!important;
+  border-color:#dce9fc!important;
+  color:#1769f5!important;
+  transform:translateY(-1px);
+}
+html[data-harbor-site="app"] body #app.harbor #auroraRail>button:focus-visible{
+  outline:2px solid #1769f5!important;
+  outline-offset:2px;
+}
+html[data-harbor-site="app"] body #app.harbor #auroraRail>button .horizonNavIcon{
+  display:grid;
+  place-items:center;
+  width:27px;
+  height:27px;
+  color:currentColor;
+}
+html[data-harbor-site="app"] body #app.harbor #auroraRail>button .horizonNavIcon svg{
+  display:block;
+  width:23px;
+  height:23px;
+}
+html[data-harbor-site="app"] body #app.harbor #auroraRail>button .novaNavLabel{
+  display:block;
+  max-width:100%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+html[data-harbor-site="app"] body #app.harbor #auroraRail>#auroraThemeBtn{
+  margin-top:auto!important;
+}
+html[data-harbor-site="app"] body #app.harbor .desktopContacts .ngContactTitle{
+  display:flex!important;
+  min-height:43px;
+  align-items:center;
+  gap:8px;
+  margin:0!important;
+  padding:0 1px 12px!important;
+  border-bottom:1px solid var(--nova-border)!important;
+}
+html[data-harbor-site="app"] body #app.harbor .desktopContacts .ngContactTitle h1{
+  margin:0!important;
+  color:#18263d!important;
+  font-size:25px!important;
+  font-weight:820!important;
+  line-height:1!important;
+  letter-spacing:-.055em!important;
+}
+html[data-harbor-site="app"] body #app.harbor .desktopContacts .ngConnection{
+  display:none!important;
+}
+html[data-harbor-site="app"] body #app.harbor .desktopContacts .ngContactTitle button{
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  min-width:34px;
+  padding:0!important;
+  border:1px solid var(--nova-border)!important;
+  border-radius:11px!important;
+  background:#f7f9fc!important;
+  color:#64748b!important;
+  font-size:19px!important;
+}
+html[data-harbor-site="app"] body #app.harbor .desktopContacts .sectionTitle{
+  display:none!important;
+}
+html[data-harbor-site="app"] body #app.harbor .genesisChatActions{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 42px 42px;
+  gap:7px;
+  margin:0!important;
+}
+html[data-harbor-site="app"] body #app.harbor .genesisInboxSearch{
+  min-width:0;
+  min-height:42px;
+  border:1px solid #e7edf5!important;
+  border-radius:13px!important;
+  background:#f5f7fb!important;
+}
+html[data-harbor-site="app"] body #app.harbor .genesisInboxSearch input{
+  min-width:0;
+  background:transparent!important;
+  color:#18263d!important;
+  font-size:13px!important;
+}
+html[data-harbor-site="app"] body #app.harbor .genesisChatActions>button{
+  display:grid;
+  place-items:center;
+  width:42px;
+  min-width:42px;
+  min-height:42px;
+  padding:0!important;
+  border:1px solid #e6edf6!important;
+  border-radius:13px!important;
+  background:#fff!important;
+  color:#1769f5!important;
+  font-size:21px!important;
+}
+html[data-harbor-site="app"] body #app.harbor #ngTabs{
+  display:flex!important;
+  flex:0 0 auto;
+  gap:5px;
+  overflow-x:auto;
+  padding:1px 0 3px;
+  border:0!important;
+  background:transparent!important;
+}
+html[data-harbor-site="app"] body #app.harbor #ngTabs button{
+  min-height:31px;
+  padding:6px 10px!important;
+  border:1px solid transparent!important;
+  border-radius:999px!important;
+  background:#f2f5f9!important;
+  color:#69788e!important;
+  font-size:11px!important;
+  font-weight:700!important;
+}
+html[data-harbor-site="app"] body #app.harbor #ngTabs button[aria-pressed="true"],
+html[data-harbor-site="app"] body #app.harbor #ngTabs button.active{
+  background:#e9f2ff!important;
+  border-color:#d8e8ff!important;
+  color:#1769f5!important;
+}
+html[data-harbor-site="app"] body #app.harbor .genesisFolderRow{
+  display:none!important;
+}
+html[data-harbor-site="app"] body #app.harbor #ngActiveStrip{
+  display:flex!important;
+  flex:0 0 auto;
+  max-height:48px;
+  overflow:hidden;
+  padding:0 0 4px;
+}
+html[data-harbor-site="app"] body #app.harbor #contacts{
+  display:block!important;
+  flex:1 1 auto;
+  min-height:0;
+  height:auto!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+  padding:3px 0 14px!important;
+}
+html[data-harbor-site="app"] body #app.harbor #contacts .contact{
+  display:flex!important;
+  min-height:69px!important;
+  align-items:center!important;
+  gap:11px!important;
+  margin:3px 0!important;
+  padding:9px 10px!important;
+  border:1px solid transparent!important;
+  border-radius:15px!important;
+  background:transparent!important;
+  transition:background .16s ease,border-color .16s ease;
+}
+html[data-harbor-site="app"] body #app.harbor #contacts .contact:hover{
+  background:#f5f8fc!important;
+  border-color:#e9eff7!important;
+}
+html[data-harbor-site="app"] body #app.harbor #contacts .contact.selected{
+  background:#edf4ff!important;
+  border-color:#dceaff!important;
+}
+html[data-harbor-site="app"] body #app.harbor #contacts .contact .avatar{
+  width:45px!important;
+  height:45px!important;
+  flex:0 0 45px;
+  border:1px solid #e6edf6;
+  border-radius:50%!important;
+  box-shadow:none!important;
+}
+html[data-harbor-site="app"] body #app.harbor #contacts .contactText{
+  min-width:0;
+  color:#26354b!important;
+}
+html[data-harbor-site="app"] body #app.harbor #contacts .contactText strong,
+html[data-harbor-site="app"] body #app.harbor #contacts .contactText b{
+  font-size:13px;
+  font-weight:750;
+  letter-spacing:-.01em;
+}
+html[data-harbor-site="app"] body #app.harbor #contacts .contact small{
+  display:block;
+  overflow:hidden;
+  color:#8491a5!important;
+  font-size:11px!important;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+html[data-harbor-site="app"] body #app.harbor .packAccountMenu{
+  flex:0 0 auto;
+  margin-top:8px!important;
+  border-top:1px solid var(--nova-border);
+}
+html[data-harbor-site="app"] body #app.harbor .packAccountMenu>summary{
+  display:flex;
+  min-height:42px;
+  align-items:center;
+  padding:8px 4px!important;
+  color:#586a82!important;
+  font-size:12px!important;
+  font-weight:680;
+}
+html[data-harbor-site="app"] body #app.harbor #welcome{
+  display:flex!important;
+  width:100%;
+  height:100%;
+  min-height:0;
+  align-items:center;
+  justify-content:center;
+  overflow:auto;
+  padding:clamp(22px,4vw,54px)!important;
+  background:
+    radial-gradient(ellipse at 50% 37%,#eaf2ff 0,transparent 39%),
+    linear-gradient(135deg,#f8faff,#f1f5fb)!important;
+}
+html[data-harbor-site="app"] body #app.harbor #welcome .novaHomeEmpty{
+  display:grid!important;
+  width:min(470px,100%);
+  justify-items:center;
+  gap:14px;
+  margin:auto;
+  padding:20px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  text-align:center;
+}
+html[data-harbor-site="app"] body #app.harbor #welcome .novaHomeEmptyMark{
+  display:grid;
+  place-items:center;
+  width:76px;
+  height:76px;
+  margin-bottom:6px;
+  border:1px solid #deebfb;
+  border-radius:24px;
+  background:linear-gradient(145deg,#fff,#eaf2ff);
+  box-shadow:0 12px 28px #284c7912;
+}
+html[data-harbor-site="app"] body #app.harbor #welcome .novaHomeEmptyMark img{
+  display:block;
+  width:52px;
+  height:52px;
+  object-fit:contain;
+}
+html[data-harbor-site="app"] body #app.harbor #welcome .novaHomeEyebrow{
+  margin:0;
+  color:#1769f5!important;
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:.17em;
+}
+html[data-harbor-site="app"] body #app.harbor #welcome .novaHomeEmpty h1{
+  max-width:420px;
+  margin:0;
+  color:#18263d!important;
+  font-size:clamp(27px,3vw,38px);
+  font-weight:820;
+  line-height:1.08;
+  letter-spacing:-.06em;
+}
+html[data-harbor-site="app"] body #app.harbor #welcome .novaHomeEmpty p:not(.novaHomeEyebrow){
+  max-width:340px;
+  margin:0;
+  color:#78869b!important;
+  font-size:14px;
+  line-height:1.6;
+}
+html[data-harbor-site="app"] body #app.harbor #welcome #novaStartConversation{
+  display:inline-flex;
+  min-height:43px;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  margin-top:5px;
+  padding:0 19px!important;
+  border:0!important;
+  border-radius:13px!important;
+  background:#1769f5!important;
+  color:#fff!important;
+  box-shadow:0 7px 16px #1769f52b;
+  font-size:13px!important;
+  font-weight:750;
+}
+html[data-harbor-site="app"] body #app.harbor #welcome #novaStartConversation span{
+  font-size:20px;
+  line-height:1;
+}
+html[data-harbor-site="app"] body #app.harbor #welcome #genesisWelcome,
+html[data-harbor-site="app"] body #app.harbor #welcome #auroraHeader,
+html[data-harbor-site="app"] body #app.harbor #welcome>.logo,
+html[data-harbor-site="app"] body #app.harbor #welcome>.ngWelcomeSubtitle,
+html[data-harbor-site="app"] body #app.harbor #welcome>.ngWelcomeStats,
+html[data-harbor-site="app"] body #app.harbor #welcome>#genesisResume,
+html[data-harbor-site="app"] body #app.harbor #welcome>.auroraDashTitle,
+html[data-harbor-site="app"] body #app.harbor #welcome>#auroraPinned,
+html[data-harbor-site="app"] body #app.harbor #welcome>#ngQuickLinks,
+html[data-harbor-site="app"] body #app.harbor #welcome>.desktopWelcomeActions,
+html[data-harbor-site="app"] body #app.harbor #welcome>.adminLink,
+html[data-harbor-site="app"] body #app.harbor #welcome>.desktopKeyHint{
+  display:none!important;
+}
+html[data-harbor-site="app"] body #app.harbor>#main,
+html[data-harbor-site="app"] body #app.harbor>main>#chat{
+  min-width:0;
+  min-height:0;
+}
+html[data-harbor-site="app"] body #app.harbor>main>#chat{
+  display:grid!important;
+  width:100%;
+  height:100%;
+  min-height:0;
+  grid-template-rows:auto auto minmax(0,1fr) auto;
+  overflow:hidden;
+  background:#fff!important;
+}
+html[data-harbor-site="app"] body #app.harbor>main>#chat>header{
+  display:flex!important;
+  min-height:72px;
+  align-items:center;
+  gap:13px;
+  padding:12px 22px!important;
+  border:0!important;
+  border-bottom:1px solid var(--nova-border)!important;
+  background:#fff!important;
+  box-shadow:none!important;
+}
+html[data-harbor-site="app"] body #app.harbor>main>#chat>header #peerAvatar{
+  width:44px!important;
+  height:44px!important;
+  flex:0 0 44px;
+  border:1px solid #e7edf5;
+  border-radius:50%!important;
+}
+html[data-harbor-site="app"] body #app.harbor>main>#chat>header .grow{
+  display:grid;
+  min-width:0;
+  gap:4px;
+}
+html[data-harbor-site="app"] body #app.harbor>main>#chat>header .grow strong{
+  color:#1c2a40;
+  font-size:15px;
+  font-weight:790;
+}
+html[data-harbor-site="app"] body #app.harbor>main>#chat>header .grow small{
+  color:#8391a5;
+  font-size:11px;
+}
+html[data-harbor-site="app"] body #app.harbor>main>#chat>header button{
+  min-width:40px;
+  min-height:40px;
+  padding:8px 11px!important;
+  border:1px solid #e8eef6!important;
+  border-radius:12px!important;
+  background:#f7f9fc!important;
+  color:#53647c!important;
+  font-size:12px!important;
+  font-weight:680;
+}
+html[data-harbor-site="app"] body #app.harbor>main>#chat>header #voice,
+html[data-harbor-site="app"] body #app.harbor>main>#chat>header #video{
+  display:inline-flex!important;
+  min-width:92px;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border-color:#dce9fd!important;
+  background:#edf4ff!important;
+  color:#1769f5!important;
+}
+html[data-harbor-site="app"] body #app.harbor>main>#chat>header #voice:hover,
+html[data-harbor-site="app"] body #app.harbor>main>#chat>header #video:hover{
+  background:#e1edff!important;
+}
+html[data-harbor-site="app"] body #app.harbor #messages{
+  min-height:0!important;
+  overflow-y:auto!important;
+  padding:24px clamp(18px,4vw,64px)!important;
+  background:#f7f9fc!important;
+}
+html[data-harbor-site="app"] body #app.harbor #messageForm{
+  display:flex!important;
+  align-items:flex-end;
+  gap:8px;
+  margin:0!important;
+  padding:13px 18px max(13px,env(safe-area-inset-bottom))!important;
+  border:0!important;
+  border-top:1px solid var(--nova-border)!important;
+  border-radius:0!important;
+  background:#fff!important;
+  box-shadow:none!important;
+}
+html[data-harbor-site="app"] body #app.harbor #messageForm textarea{
+  min-height:44px;
+  max-height:140px;
+  padding:12px 14px!important;
+  border:1px solid #e7edf5!important;
+  border-radius:18px!important;
+  background:#f5f7fb!important;
+  color:#17243a!important;
+  font-size:14px!important;
+  resize:none;
+}
+html[data-harbor-site="app"] body #app.harbor #messageForm button{
+  min-width:42px;
+  min-height:42px;
+  border-radius:13px!important;
+}
+html[data-harbor-site="app"] body #app.harbor #messageForm button[type=submit]{
+  min-width:48px;
+  background:#1769f5!important;
+  color:#fff!important;
+}
+html[data-harbor-site="app"] body #app.harbor #chat .genesisJumpRow,
+html[data-harbor-site="app"] body #app.harbor #chat #typingLine,
+html[data-harbor-site="app"] body #app.harbor #chat #ngDraftNotice{
+  background:#fff;
+}
+@media(min-width:721px) and (max-width:1080px){
+  :root{--nova-inbox:clamp(280px,30vw,324px)}
+  html[data-harbor-site="app"] body #app.harbor>main>#chat>header{padding-inline:14px!important}
+  html[data-harbor-site="app"] body #app.harbor #messageForm{padding-inline:12px!important}
+  html[data-harbor-site="app"] body #app.harbor>aside>.desktopContacts{padding-inline:10px!important}
+}
+@media(max-width:720px){
+  html[data-harbor-site="app"] body #app.harbor{
+    display:grid!important;
+    width:100%!important;
+    height:100dvh!important;
+    min-height:0!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:minmax(0,1fr) auto!important;
+    overflow:hidden!important;
+  }
+  html[data-harbor-site="app"] body #app.harbor>aside{
+    display:block!important;
+    grid-column:1!important;
+    grid-row:1!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    border:0!important;
+    overflow:hidden!important;
+  }
+  html[data-harbor-site="app"] body #app.harbor>aside>.desktopRail{
+    display:none!important;
+  }
+  html[data-harbor-site="app"] body #app.harbor>aside>.desktopContacts{
+    display:flex!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    padding:14px 13px 10px!important;
+    overflow:hidden!important;
+  }
+  html[data-harbor-site="app"] body #app.harbor>main{
+    display:none!important;
+  }
+  html[data-harbor-site="app"] body #app.harbor.chatOpen>aside{
+    display:none!important;
+  }
+  html[data-harbor-site="app"] body #app.harbor.chatOpen>main{
+    display:block!important;
+    grid-column:1!important;
+    grid-row:1!important;
+    width:100%!important;
+    height:100%!important;
+  }
+  html[data-harbor-site="app"] body #app.harbor>main>#chat{
+    height:100%!important;
+    grid-template-rows:auto auto minmax(0,1fr) auto;
+  }
+  html[data-harbor-site="app"] body #app.harbor>main>#chat>header{
+    min-height:61px;
+    gap:7px;
+    padding:9px 9px!important;
+  }
+  html[data-harbor-site="app"] body #app.harbor>main>#chat>header .grow{
+    flex:1 1 auto;
+  }
+  html[data-harbor-site="app"] body #app.harbor>main>#chat>header #voice,
+  html[data-harbor-site="app"] body #app.harbor>main>#chat>header #video{
+    min-width:39px;
+    width:40px;
+    min-height:40px;
+    padding:0!important;
+  }
+  html[data-harbor-site="app"] body #app.harbor>main>#chat>header #voice .genesisCallLabel,
+  html[data-harbor-site="app"] body #app.harbor>main>#chat>header #video .genesisCallLabel{
+    display:none!important;
+  }
+  html[data-harbor-site="app"] body #app.harbor #messageForm{
+    gap:5px;
+    padding:8px 8px max(9px,env(safe-area-inset-bottom))!important;
+  }
+  html[data-harbor-site="app"] body #app.harbor #messageForm textarea{
+    min-width:0;
+    min-height:41px;
+    font-size:13px!important;
+  }
+  html[data-harbor-site="app"] body .packMobileNav{
+    position:relative!important;
+    display:flex!important;
+    grid-column:1!important;
+    grid-row:2!important;
+    width:100%!important;
+    min-height:60px!important;
+    height:calc(60px + env(safe-area-inset-bottom))!important;
+    align-items:center;
+    justify-content:space-around;
+    gap:0;
+    margin:0!important;
+    padding:5px 7px max(5px,env(safe-area-inset-bottom))!important;
+    border:0!important;
+    border-top:1px solid #e8edf4!important;
+    background:#fff!important;
+    box-shadow:0 -6px 24px #182c4508;
+    z-index:20;
+  }
+  html[data-harbor-site="app"] body .packMobileNav button{
+    display:flex!important;
+    flex:1 1 0;
+    min-width:0;
+    min-height:48px;
+    padding:5px 1px!important;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:3px;
+    border:0!important;
+    border-radius:12px!important;
+    background:transparent!important;
+    color:#718097!important;
+    font-size:10px!important;
+    font-weight:650;
+    line-height:1.1;
+  }
+  html[data-harbor-site="app"] body .packMobileNav button .horizonNavIcon{
+    display:grid;
+    place-items:center;
+    width:23px;
+    height:23px;
+  }
+  html[data-harbor-site="app"] body .packMobileNav button .horizonNavIcon svg{
+    width:21px;
+    height:21px;
+  }
+  html[data-harbor-site="app"] body .packMobileNav button .novaNavLabel{
+    display:block;
+    font-size:10px;
+  }
+  html[data-harbor-site="app"] body .packMobileNav #auroraMobileFriends{
+    display:none!important;
+  }
+}
+/* Keep the call dock compact when a conversation is minimized. */
+html[data-harbor-site="app"] body #callPanel.callMini{
+  width:360px!important;
+  max-width:calc(100vw - 20px)!important;
+}
+html[data-harbor-site="app"] body #callPanel.callMini .callWindow{
+  width:100%!important;
+  max-height:420px!important;
+  overflow:auto!important;
+  border-radius:20px!important;
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-harbor-site="app"] body #app *,
+  html[data-harbor-site="app"] body .packMobileNav *{
+    scroll-behavior:auto!important;
+    transition:none!important;
+    animation:none!important;
+  }
+}
+
+/* =========================================================
+   NOVA CALLS — Meet-style video stage + phone-style voice UI
+   ========================================================= */
+#callPanel[hidden]{display:none!important}
+#callPanel.overlay{
+  position:fixed!important;
+  inset:0!important;
+  z-index:10050!important;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:clamp(8px,2vw,24px)!important;
+  background:#111a2bdc!important;
+  -webkit-backdrop-filter:blur(13px);
+  backdrop-filter:blur(13px);
+}
+#callPanel .callWindow{
+  position:relative;
+  display:flex!important;
+  width:min(500px,94vw)!important;
+  max-width:100%!important;
+  max-height:min(94dvh,900px)!important;
+  min-height:min(580px,90dvh);
+  flex-direction:column;
+  gap:10px;
+  box-sizing:border-box;
+  padding:20px!important;
+  overflow:auto!important;
+  border:1px solid #dfe7f2!important;
+  border-radius:30px!important;
+  background:linear-gradient(180deg,#ffffff,#f5f8fd)!important;
+  color:#1a2940!important;
+  box-shadow:0 28px 90px #08162b70!important;
+  overscroll-behavior:contain;
+}
+#callPanel .callTop{
+  display:flex;
+  flex:0 0 auto;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  min-height:36px;
+}
+#callPanel #callType{
+  color:#70819b;
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+#callPanel .callViewActions{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+#callPanel .callViewActions button{
+  min-height:34px;
+  padding:6px 10px!important;
+  border:1px solid #e5ebf4!important;
+  border-radius:10px!important;
+  background:#fff!important;
+  color:#697b94!important;
+  font-size:11px!important;
+  font-weight:700;
+}
+#callPanel .callIdentity{
+  display:flex;
+  flex:0 0 auto;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  text-align:center;
+}
+#callPanel .callIdentity h2{
+  margin:0;
+  color:#17243a!important;
+  font-size:clamp(25px,4vw,32px);
+  font-weight:820;
+  letter-spacing:-.055em;
+}
+#callPanel .callIdentity p{
+  margin:0;
+  color:#76869c!important;
+  font-size:13px;
+}
+#callPanel .callMetrics{
+  display:flex!important;
+  flex:0 0 auto;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  margin:0;
+}
+#callPanel .callMetrics span{
+  display:inline-flex;
+  min-height:27px;
+  align-items:center;
+  padding:5px 10px;
+  border:1px solid #e6edf6;
+  border-radius:999px;
+  background:#fff;
+  color:#65768f;
+  font-size:11px;
+  font-weight:720;
+  font-variant-numeric:tabular-nums;
+}
+#callPanel #callElapsed{color:#1b2c45}
+#callPanel .stage{
+  position:relative;
+  display:grid;
+  flex:1 1 auto;
+  min-height:210px;
+  width:100%;
+  place-items:center;
+  overflow:hidden;
+  border:1px solid #e7edf6;
+  border-radius:24px;
+  background:radial-gradient(circle at 50% 30%,#e7effc,#dce6f4 70%,#d6e2f1);
+}
+#callPanel #callAvatar{
+  display:grid!important;
+  width:132px;
+  height:132px;
+  place-items:center;
+  overflow:hidden;
+  border:5px solid #ffffffdb;
+  border-radius:50%!important;
+  background:#dceaff;
+  color:#1769f5;
+  box-shadow:0 14px 42px #233e681e;
+  font-size:43px;
+}
+#callPanel #callAvatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+}
+#callPanel .stage video{
+  position:absolute;
+  display:block;
+  background:#080d16;
+  object-fit:cover;
+}
+#callPanel .stage video[hidden]{display:none!important}
+#callPanel #remoteVideo,
+#callPanel #screenPreview{
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  background:#080d16;
+}
+#callPanel #localVideo{
+  right:18px;
+  bottom:18px;
+  z-index:4;
+  width:clamp(112px,20%,220px);
+  height:clamp(84px,22%,155px);
+  border:2px solid #fff;
+  border-radius:18px;
+  object-fit:cover;
+  box-shadow:0 10px 35px #0007;
+}
+#callPanel .pack-spooky-overlay,
+#callPanel #callEffectOverlay{
+  position:absolute;
+  inset:0;
+  z-index:5;
+  pointer-events:none;
+}
+#callPanel #incomingControls,
+#callPanel #activeControls{
+  display:flex;
+  flex:0 0 auto;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  padding:7px 4px 2px;
+}
+#callPanel .controls button{
+  display:flex;
+  min-width:66px;
+  min-height:58px;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:4px;
+  padding:8px 12px!important;
+  border:1px solid #e1e8f2!important;
+  border-radius:17px!important;
+  background:#f1f5fa!important;
+  color:#263750!important;
+  font-size:12px!important;
+  font-weight:730;
+  line-height:1.1;
+  box-shadow:none!important;
+}
+#callPanel .controls button>span:first-child{
+  font-size:18px;
+  line-height:1;
+}
+#callPanel .controls button>span:last-child{
+  font-size:10px;
+}
+#callPanel #accept{
+  border-color:#137a4c!important;
+  background:#16864f!important;
+  color:#fff!important;
+}
+#callPanel #decline,
+#callPanel #hangup{
+  border-color:#d32f43!important;
+  background:#df344a!important;
+  color:#fff!important;
+}
+#callPanel #hangup{
+  min-width:78px;
+  min-height:58px;
+  border-radius:18px!important;
+}
+#callPanel #hangup>span:first-child{transform:rotate(135deg)}
+#callPanel #activeControls button[aria-pressed=true]{
+  border-color:#b8c9e4!important;
+  background:#e3ecf8!important;
+  color:#1d5bb6!important;
+}
+#callPanel #callKeypadPanel{
+  flex:0 0 auto;
+  width:min(280px,100%);
+  align-self:center;
+  padding:12px 14px;
+  border:1px solid #e5ebf4;
+  border-radius:20px;
+  background:#fff;
+  box-shadow:0 8px 24px #1d34520b;
+}
+#callPanel #callKeypadPanel[hidden]{display:none!important}
+#callPanel .callKeypadGrid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:7px;
+}
+#callPanel .callKeypadGrid button{
+  display:flex;
+  min-height:48px;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  border:1px solid #e7edf5;
+  border-radius:14px;
+  background:#f7f9fc;
+  color:#1d2b42;
+  font-size:18px;
+  font-weight:760;
+}
+#callPanel .callKeypadGrid button small{
+  color:#8391a4;
+  font-size:8px;
+  letter-spacing:.12em;
+}
+#callPanel #callKeypadStatus{
+  margin:9px 0 0;
+  color:#7b8aa0;
+  font-size:10px;
+  text-align:center;
+}
+#callPanel #packCallTools{
+  flex:0 0 auto;
+  max-height:min(42dvh,360px);
+  overflow:auto;
+  border-top:1px solid #e6edf5;
+  padding-top:10px;
+}
+#callPanel .packCallToolActions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
+#callPanel .packCallToolActions button{
+  min-height:36px;
+  padding:7px 11px!important;
+  border:1px solid #e5ebf4!important;
+  border-radius:11px!important;
+  background:#f6f8fc!important;
+  color:#52647e!important;
+  font-size:11px!important;
+}
+#callPanel .callDevices{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  padding:12px;
+  border:1px solid #e5ebf4;
+  border-radius:16px;
+  background:#fff;
+}
+#callPanel .callDevices[hidden]{display:none!important}
+#callPanel .callDevices label,
+#callPanel .callDevices small{
+  min-width:0;
+}
+#callPanel .callDevices select,
+#callPanel .callDevices input{
+  max-width:100%;
+}
+#callPanel .callNovaDashboard,
+#callPanel .nova-diagnostics,
+#callPanel .nova-history,
+#callPanel .nova-timeline{
+  color:#51627a;
+}
+#callPanel .callNovaDashboard{margin-top:12px}
+#callPanel .nova-dashboard{padding:13px;border:1px solid #e5ebf4;border-radius:15px;background:#f8faff}
+#callPanel .nova-dashboard strong{color:#1c2c44}
+#callPanel .callRecovery,
+#callPanel #callStats{
+  color:#7e8ca0!important;
+  font-size:10px!important;
+}
+#callPanel[data-pack-call-mode="voice"] .callWindow{
+  width:min(460px,94vw)!important;
+  min-height:min(650px,90dvh);
+  max-height:min(94dvh,860px)!important;
+  justify-content:flex-start;
+  padding:22px!important;
+  border-radius:32px!important;
+  background:linear-gradient(180deg,#fbfdff,#f2f6fc)!important;
+}
+#callPanel[data-pack-call-mode="voice"] .callTop{margin-bottom:3px}
+#callPanel[data-pack-call-mode="voice"] .callIdentity{padding:2px 0}
+#callPanel[data-pack-call-mode="voice"] .stage{
+  flex:1 1 auto;
+  min-height:200px;
+  border:0;
+  background:transparent;
+}
+#callPanel[data-pack-call-mode="voice"] #callAvatar{
+  width:154px;
+  height:154px;
+  border:6px solid #fff;
+  box-shadow:0 15px 42px #27466b20;
+}
+#callPanel[data-pack-call-mode="voice"][data-call-direction="incoming"] #callAvatar{
+  animation:novaPhoneRing 2.4s ease-out infinite;
+}
+@keyframes novaPhoneRing{
+  0%{box-shadow:0 0 0 0 #1769f538,0 15px 42px #27466b20}
+  70%{box-shadow:0 0 0 23px #1769f500,0 15px 42px #27466b20}
+  100%{box-shadow:0 0 0 0 #1769f500,0 15px 42px #27466b20}
+}
+#callPanel[data-pack-call-mode="voice"] #incomingControls{
+  padding:18px 3px 8px;
+  gap:32px;
+}
+#callPanel[data-pack-call-mode="voice"] #incomingControls button{
+  min-width:112px;
+  min-height:64px;
+  border-radius:20px!important;
+}
+#callPanel[data-pack-call-mode="voice"] #activeControls{
+  gap:7px;
+  padding:15px 0 8px;
+}
+#callPanel[data-pack-call-mode="voice"] #activeControls button{
+  min-width:61px;
+  min-height:63px;
+  padding:8px 7px!important;
+  border-radius:18px!important;
+}
+#callPanel[data-pack-call-mode="voice"] #camera,
+#callPanel[data-pack-call-mode="voice"] #screenShare{
+  display:none!important;
+}
+#callPanel[data-pack-call-mode="voice"] #callKeypadPanel{
+  width:min(280px,100%);
+}
+#callPanel[data-pack-call-mode="voice"] #callAudioQuick{
+  display:flex!important;
+}
+#callPanel[data-pack-call-mode="video"] .callWindow{
+  display:grid!important;
+  width:min(1440px,97vw)!important;
+  height:min(94dvh,960px)!important;
+  min-height:min(560px,90dvh);
+  max-height:96dvh!important;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:auto auto minmax(220px,1fr) auto auto;
+  align-content:stretch;
+  align-items:stretch;
+  gap:10px 16px;
+  padding:18px!important;
+  border:1px solid #26364d!important;
+  border-radius:22px!important;
+  background:#111a29!important;
+  color:#f4f7fb!important;
+}
+#callPanel[data-pack-call-mode="video"] .callTop{
+  grid-column:1/-1;
+  grid-row:1;
+}
+#callPanel[data-pack-call-mode="video"] .callIdentity{
+  grid-column:1;
+  grid-row:2;
+  min-width:0;
+  align-items:flex-start;
+  justify-content:center;
+  text-align:left;
+}
+#callPanel[data-pack-call-mode="video"] .callIdentity h2{color:#f7f9fc!important;font-size:18px}
+#callPanel[data-pack-call-mode="video"] .callIdentity p{color:#9eabc0!important;font-size:11px}
+#callPanel[data-pack-call-mode="video"] .callMetrics{
+  grid-column:2;
+  grid-row:2;
+  justify-content:flex-end;
+}
+#callPanel[data-pack-call-mode="video"] .callMetrics span{
+  border-color:#31415a;
+  background:#1b293d;
+  color:#b9c7da;
+}
+#callPanel[data-pack-call-mode="video"] #callElapsed{color:#fff}
+#callPanel[data-pack-call-mode="video"] .stage{
+  grid-column:1/-1;
+  grid-row:3;
+  width:100%;
+  height:100%;
+  min-height:220px;
+  border:1px solid #334157;
+  border-radius:18px;
+  background:#080e18;
+  aspect-ratio:auto;
+}
+#callPanel[data-pack-call-mode="video"] #callAvatar{
+  border-color:#29384f;
+  background:#1b2b42;
+  color:#dce9ff;
+}
+#callPanel[data-pack-call-mode="video"] #remoteVideo,
+#callPanel[data-pack-call-mode="video"] #screenPreview{
+  object-fit:contain;
+}
+#callPanel[data-pack-call-mode="video"] #localVideo{
+  right:20px;
+  bottom:20px;
+  width:clamp(130px,18%,240px);
+  height:clamp(95px,23%,170px);
+  border:2px solid #f7f9fc;
+  border-radius:16px;
+}
+#callPanel[data-pack-call-mode="video"] #incomingControls,
+#callPanel[data-pack-call-mode="video"] #activeControls{
+  grid-column:1/-1;
+  grid-row:4;
+  justify-content:center;
+  padding:7px 4px 5px;
+}
+#callPanel[data-pack-call-mode="video"] #activeControls button{
+  min-width:62px;
+  min-height:58px;
+  border-color:#34445d!important;
+  background:#25344b!important;
+  color:#f0f5fb!important;
+}
+#callPanel[data-pack-call-mode="video"] #activeControls #hangup{
+  border-color:#d62f49!important;
+  background:#d9344c!important;
+}
+#callPanel[data-pack-call-mode="video"] #activeControls button[aria-pressed=true]{
+  background:#344b6a!important;
+}
+#callPanel[data-pack-call-mode="video"] #callKeypadPanel,
+#callPanel[data-pack-call-mode="video"] #callAudioQuick{
+  display:none!important;
+}
+#callPanel[data-pack-call-mode="video"] #packCallTools{
+  grid-column:1/-1;
+  grid-row:5;
+  width:100%;
+  max-height:26dvh;
+  border-color:#2a3a52;
+  color:#cbd6e5;
+}
+#callPanel[data-pack-call-mode="video"] #packCallTools details,
+#callPanel[data-pack-call-mode="video"] #packCallTools summary{
+  color:#dbe5f2;
+}
+#callPanel[data-pack-call-mode="video"] #packCallTools .callDevices{
+  border-color:#34445d;
+  background:#18253a;
+}
+#callPanel[data-pack-call-mode="video"] #packCallTools .callDevices label,
+#callPanel[data-pack-call-mode="video"] #packCallTools .callDevices small{
+  color:#cbd6e5;
+}
+@media(max-width:720px){
+  #callPanel.overlay{padding:0!important}
+  #callPanel .callWindow{
+    width:100vw!important;
+    max-width:100vw!important;
+    min-height:100dvh!important;
+    max-height:100dvh!important;
+    height:100dvh!important;
+    padding:max(14px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom))!important;
+    border:0!important;
+    border-radius:0!important;
+  }
+  #callPanel[data-pack-call-mode="voice"] .callWindow{
+    width:100vw!important;
+    min-height:100dvh!important;
+    height:100dvh!important;
+    justify-content:space-between;
+    padding:max(20px,env(safe-area-inset-top)) 20px max(18px,env(safe-area-inset-bottom))!important;
+  }
+  #callPanel[data-pack-call-mode="voice"] .stage{
+    flex:1 1 0;
+    min-height:180px;
+  }
+  #callPanel[data-pack-call-mode="voice"] #callAvatar{
+    width:clamp(125px,38vw,170px);
+    height:clamp(125px,38vw,170px);
+  }
+  #callPanel[data-pack-call-mode="voice"] #activeControls{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:9px;
+    padding-bottom:max(8px,env(safe-area-inset-bottom));
+  }
+  #callPanel[data-pack-call-mode="voice"] #activeControls button{
+    width:100%;
+    min-width:0;
+    min-height:64px;
+  }
+  #callPanel[data-pack-call-mode="voice"] #incomingControls{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+    padding-bottom:max(12px,env(safe-area-inset-bottom));
+  }
+  #callPanel[data-pack-call-mode="video"] .callWindow{
+    display:grid!important;
+    width:100vw!important;
+    height:100dvh!important;
+    min-height:100dvh!important;
+    max-height:100dvh!important;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto minmax(0,1fr) auto auto;
+    gap:7px;
+    padding:max(13px,env(safe-area-inset-top)) 9px max(8px,env(safe-area-inset-bottom))!important;
+    border:0!important;
+    border-radius:0!important;
+    background:#09111e!important;
+  }
+  #callPanel[data-pack-call-mode="video"] .callTop{
+    grid-column:1;
+    grid-row:1;
+    padding:0 4px;
+  }
+  #callPanel[data-pack-call-mode="video"] .callIdentity{
+    grid-column:1;
+    grid-row:2;
+    padding:2px 5px 4px;
+  }
+  #callPanel[data-pack-call-mode="video"] .callMetrics{
+    grid-column:1;
+    grid-row:2;
+    position:absolute;
+    top:calc(env(safe-area-inset-top) + 52px);
+    right:12px;
+    gap:4px;
+  }
+  #callPanel[data-pack-call-mode="video"] .callMetrics span{
+    min-height:23px;
+    padding:4px 7px;
+    font-size:9px;
+  }
+  #callPanel[data-pack-call-mode="video"] .stage{
+    grid-column:1;
+    grid-row:3;
+    min-height:0;
+    border-radius:16px;
+  }
+  #callPanel[data-pack-call-mode="video"] #localVideo{
+    right:12px;
+    bottom:12px;
+    width:clamp(96px,29vw,142px);
+    height:clamp(124px,28vh,190px);
+    border-radius:13px;
+  }
+  #callPanel[data-pack-call-mode="video"] #activeControls,
+  #callPanel[data-pack-call-mode="video"] #incomingControls{
+    grid-column:1;
+    grid-row:4;
+    gap:5px;
+    padding:4px 1px 7px;
+  }
+  #callPanel[data-pack-call-mode="video"] .controls button{
+    min-width:50px;
+    min-height:55px;
+    padding:6px 7px!important;
+    border-radius:15px!important;
+    font-size:10px!important;
+  }
+  #callPanel[data-pack-call-mode="video"] .controls button>span:first-child{font-size:16px}
+  #callPanel[data-pack-call-mode="video"] #packCallTools{
+    grid-column:1;
+    grid-row:5;
+    max-height:21dvh;
+    margin-bottom:0;
+  }
+}
+@media(max-width:390px){
+  html[data-harbor-site="app"] body #app.harbor>aside>.desktopContacts{padding-inline:10px!important}
+  html[data-harbor-site="app"] body #app.harbor .desktopContacts .ngContactTitle h1{font-size:23px!important}
+  #callPanel[data-pack-call-mode="video"] .controls button{min-width:44px;padding-inline:4px!important}
+  #callPanel[data-pack-call-mode="voice"] #activeControls{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+
+/* Meet-style screen presentation: shared display fills the stage; participant video floats above it. */
+#callPanel[data-pack-call-mode="video"] #packVoiceConnectionDetails{
+  grid-column:1/-1;
+  grid-row:5;
+}
+#callPanel[data-pack-call-mode="video"] #packCallTools{
+  grid-column:1/-1;
+  grid-row:6;
+}
+#callPanel[data-pack-call-mode="video"].callSharing #screenShareStatus{
+  position:absolute!important;
+  left:26px!important;
+  bottom:82px!important;
+  z-index:8;
+  max-width:min(520px,calc(100% - 52px));
+  padding:9px 12px;
+  border:1px solid #465775;
+  border-radius:12px;
+  background:#142238eF;
+  color:#e7eef8!important;
+  font-size:11px;
+  box-shadow:0 8px 25px #0005;
+  pointer-events:none;
+}
+#callPanel[data-pack-call-mode="video"].callSharing #screenPreview{
+  z-index:1;
+}
+#callPanel[data-pack-call-mode="video"].callSharing #remoteVideo{
+  z-index:4!important;
+  border:2px solid #f7f9fc;
+  border-radius:14px;
+  box-shadow:0 12px 30px #0008;
+}
+#callPanel[data-pack-call-mode="voice"] #callAudioQuick{
+  border-color:#d8e5f7!important;
+  background:#eaf2ff!important;
+  color:#1758b5!important;
+}
+@media(max-width:720px){
+  #callPanel[data-pack-call-mode="video"] #packVoiceConnectionDetails{grid-row:5}
+  #callPanel[data-pack-call-mode="video"] #packCallTools{grid-row:6}
+  #callPanel[data-pack-call-mode="video"].callSharing #screenShareStatus{
+    left:12px!important;
+    bottom:76px!important;
+    max-width:calc(100% - 24px);
+  }
+}
