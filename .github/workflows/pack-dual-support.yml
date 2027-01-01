@@ -1,3 +1,4 @@
+# Nova production sync trigger: source release 07507202f75d42e3adbfb7764d7de17f9888fe41
 name: Sync and publish The Pack
 
 on:
