@@ -2480,3 +2480,12 @@ html[data-pack-skin] body #callPanel[data-pack-call-mode="voice"] #hold{border-r
   padding:4px 8px!important;
  }
 }
+
+/* Keep the connection-details disclosure comfortably tappable on mobile phones. */
+@media(max-width:720px){
+ html[data-pack-skin] body #callPanel[data-pack-call-mode="voice"] #packVoiceConnectionDetails>summary{
+  min-height:44px!important;
+  display:flex!important;
+  align-items:center;
+ }
+}
