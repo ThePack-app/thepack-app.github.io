@@ -2489,3 +2489,20 @@ html[data-pack-skin] body #callPanel[data-pack-call-mode="voice"] #hold{border-r
   align-items:center;
  }
 }
+
+
+/* Keep the phone connection-details disclosure at a full touch-target height. */
+@media(max-width:720px){
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #packVoiceConnectionDetails{
+    display:block!important;
+    min-height:48px!important;
+    height:auto!important;
+    box-sizing:border-box!important;
+  }
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #packVoiceConnectionDetails>summary{
+    display:flex!important;
+    min-height:46px!important;
+    align-items:center!important;
+    box-sizing:border-box!important;
+  }
+}
