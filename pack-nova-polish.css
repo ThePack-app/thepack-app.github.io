@@ -2003,3 +2003,111 @@ html[data-harbor-site="app"] body #callPanel.callMini .callWindow{
     max-width:calc(100% - 24px);
   }
 }
+
+
+/* Minimized call dock: compact floating return card, independent of the full call layouts. */
+#callPanel.callMini.overlay{
+  position:fixed!important;
+  inset:auto 12px calc(130px + env(safe-area-inset-bottom)) auto!important;
+  display:block!important;
+  width:min(320px,calc(100vw - 24px))!important;
+  height:58px!important;
+  min-height:0!important;
+  padding:0!important;
+  overflow:visible!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  pointer-events:none;
+}
+#callPanel.callMini .callWindow{
+  display:grid!important;
+  width:100%!important;
+  height:58px!important;
+  min-height:0!important;
+  max-height:58px!important;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:58px;
+  align-items:center;
+  gap:8px;
+  margin:0!important;
+  padding:6px 9px!important;
+  overflow:hidden!important;
+  border:1px solid #dfe7f2!important;
+  border-radius:16px!important;
+  background:#fff!important;
+  color:#1a2940!important;
+  box-shadow:0 14px 46px #14243d40!important;
+  pointer-events:auto;
+}
+#callPanel.callMini .callTop{display:contents!important}
+#callPanel.callMini #callType,
+#callPanel.callMini .callMetrics,
+#callPanel.callMini #callStats,
+#callPanel.callMini #callRecovery,
+#callPanel.callMini .stage,
+#callPanel.callMini #incomingControls,
+#callPanel.callMini #activeControls,
+#callPanel.callMini #screenShareStatus,
+#callPanel.callMini #packCallTools,
+#callPanel.callMini #packVoiceConnectionDetails,
+#callPanel.callMini #callKeypadPanel,
+#callPanel.callMini #callNovaDiagnostics,
+#callPanel.callMini #callNovaHistory{
+  display:none!important;
+}
+#callPanel.callMini .callIdentity{
+  grid-column:1;
+  grid-row:1;
+  min-width:0;
+  align-items:flex-start!important;
+  justify-content:center;
+  gap:2px;
+  overflow:hidden;
+  text-align:left!important;
+}
+#callPanel.callMini .callIdentity h2{
+  max-width:100%;
+  overflow:hidden;
+  color:#1a2940!important;
+  font-size:13px!important;
+  font-weight:800;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+#callPanel.callMini .callIdentity p{
+  max-width:100%;
+  overflow:hidden;
+  color:#77879c!important;
+  font-size:10px!important;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+#callPanel.callMini .callViewActions{
+  grid-column:2;
+  grid-row:1;
+  display:flex!important;
+  align-items:center;
+}
+#callPanel.callMini #callMinimize{
+  display:grid!important;
+  min-width:66px;
+  min-height:39px;
+  place-items:center;
+  padding:7px 10px!important;
+  border:1px solid #dbe7f6!important;
+  border-radius:12px!important;
+  background:#edf4ff!important;
+  color:#1769f5!important;
+  font-size:11px!important;
+  font-weight:800;
+}
+@media(max-width:720px){
+  #callPanel.callMini.overlay{
+    inset:auto 10px calc(130px + env(safe-area-inset-bottom)) auto!important;
+    width:min(310px,calc(100vw - 20px))!important;
+  }
+}
