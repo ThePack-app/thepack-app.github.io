@@ -42,7 +42,7 @@ function dockView(mode){
  $('sameRoomToolsTitle').textContent=mode==='quests'?'Repair Quests':'Tools';
  const frame=$('packQuestFrame');
  if(mode==='quests'){if(!frame.hasAttribute('src'))frame.src='repair-quests.html?dock=1';else frame.contentWindow?.postMessage('pack-repair-refresh',location.origin);}
- $('sameRoomQuestButton').setAttribute('aria-expanded',String(mode==='quests'));
+ const questButton=$('sameRoomQuestButton');if(questButton)questButton.setAttribute('aria-expanded',String(mode==='quests'));
 }
 function renderThisChat(){
  const ready=app.classList.contains('chatOpen');
