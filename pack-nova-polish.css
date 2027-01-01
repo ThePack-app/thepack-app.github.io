@@ -2771,3 +2771,269 @@ html[data-pack-skin] body #callPanel[data-pack-call-mode="voice"] #hold{border-r
   padding:2px 8px!important;
  }
 }
+
+
+/* NOVA EXPERIENCE — Messenger-first app shell and dedicated call screens. */
+:root{--nova-bg:#f5f7fb;--nova-panel:#fff;--nova-border:#e5eaf2;--nova-ink:#172338;--nova-muted:#718096;--nova-blue:#1877f2;--nova-blue-soft:#edf4ff;--nova-rail:76px;--nova-inbox:clamp(310px,25vw,360px)}
+html[data-harbor-site="app"] body{background:var(--nova-bg)!important;color:var(--nova-ink)!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+html[data-harbor-site="app"] body #app{display:grid!important;grid-template-columns:var(--nova-rail) var(--nova-inbox) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;width:100%;height:100dvh;min-height:0;overflow:hidden;background:var(--nova-bg)!important}
+html[data-harbor-site="app"] body #app>aside{grid-column:1/3!important;grid-row:1!important;display:grid!important;grid-template-columns:var(--nova-rail) minmax(0,1fr)!important;min-width:0;min-height:0;padding:0!important;gap:0!important;overflow:hidden!important;border:0!important;border-right:1px solid var(--nova-border)!important;background:#fff!important}
+html[data-harbor-site="app"] body #app>aside .desktopRail{grid-column:1!important;display:flex!important;flex-direction:column!important;align-items:stretch;gap:10px!important;min-width:0;min-height:0;padding:16px 8px 12px!important;overflow:hidden!important;background:#fff!important;border:0!important;border-right:1px solid var(--nova-border)!important}
+html[data-harbor-site="app"] body #app>aside .desktopRail #auroraLegacyTools{display:none!important}
+html[data-harbor-site="app"] body #auroraRail{display:flex!important;flex:1 1 auto;flex-direction:column!important;align-items:center;gap:8px!important;min-height:0}
+html[data-harbor-site="app"] body #auroraRail .brand{display:flex!important;flex-direction:column!important;justify-content:center;align-items:center;gap:5px!important;margin:0 0 12px!important;padding:2px 0 14px!important;width:100%;border-bottom:1px solid var(--nova-border)}
+html[data-harbor-site="app"] body #auroraRail .brand>div:last-child{display:grid;justify-items:center;gap:1px}
+html[data-harbor-site="app"] body #auroraRail .brand strong{font-size:10px!important;font-weight:800!important;letter-spacing:-.02em!important;color:#26364d!important}
+html[data-harbor-site="app"] body #auroraRail .brand small{font-size:8px!important;letter-spacing:.12em!important;color:var(--nova-blue)!important}
+html[data-harbor-site="app"] body #auroraRail .brand .logo{width:42px!important;height:42px!important;border-radius:14px!important;box-shadow:0 6px 18px #1877f21c!important}
+html[data-harbor-site="app"] body #auroraRail>button{display:flex!important;flex:0 0 auto;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:58px!important;min-width:0!important;min-height:60px!important;margin:0!important;padding:7px 3px!important;border:1px solid transparent!important;border-radius:15px!important;background:transparent!important;color:#68778c!important;font-size:10px!important;font-weight:670!important;line-height:1.15!important;text-align:center!important;white-space:normal!important;box-shadow:none!important}
+html[data-harbor-site="app"] body #auroraRail>button .horizonNavIcon{display:grid;place-items:center;width:26px;height:26px;color:inherit}
+html[data-harbor-site="app"] body #auroraRail>button .horizonNavIcon svg{width:22px;height:22px}
+html[data-harbor-site="app"] body #auroraRail>button:hover{background:#f2f6fc!important;color:#344860!important}
+html[data-harbor-site="app"] body #auroraRail>button[aria-current=page],html[data-harbor-site="app"] body #auroraRail>button.active{background:var(--nova-blue-soft)!important;color:var(--nova-blue)!important;border-color:#d9e8ff!important}
+html[data-harbor-site="app"] body #auroraRail>#auroraHomeBtn,html[data-harbor-site="app"] body #auroraRail>#genesisEntertainmentBtn{display:none!important}
+html[data-harbor-site="app"] body #auroraRail>#auroraThemeBtn{margin-top:auto!important}
+html[data-harbor-site="app"] body #app>aside .desktopContacts{grid-column:2!important;display:flex!important;flex-direction:column!important;gap:10px!important;min-width:0;min-height:0;padding:22px 16px 10px!important;overflow:hidden!important;background:#fff!important}
+html[data-harbor-site="app"] body .desktopContacts .ngContactTitle{display:flex!important;flex:0 0 auto;align-items:center;gap:9px!important;min-height:42px;margin:0!important;padding:0 2px 13px!important;border:0!important;border-bottom:1px solid var(--nova-border)!important}
+html[data-harbor-site="app"] body .desktopContacts .ngContactTitle h1{flex:1 1 auto;margin:0!important;color:var(--nova-ink)!important;font-size:26px!important;font-weight:800!important;letter-spacing:-.055em!important}
+html[data-harbor-site="app"] body .desktopContacts .ngConnection{display:inline-flex!important;align-items:center;gap:5px;padding:5px 8px;border:1px solid #e3f3eb;border-radius:20px;background:#f2fbf6;color:#17865c!important;font-size:10px;font-weight:750}
+html[data-harbor-site="app"] body .desktopContacts .ngMobileTools,html[data-harbor-site="app"] body .desktopContacts .sectionTitle{display:none!important}
+html[data-harbor-site="app"] body .desktopContacts .genesisChatActions{display:grid!important;grid-template-columns:minmax(0,1fr) 44px 40px;gap:7px!important;align-items:center;margin:0!important}
+html[data-harbor-site="app"] body .desktopContacts .genesisInboxSearch{width:100%;min-width:0;min-height:44px!important;border:1px solid #e8edf4!important;border-radius:14px!important;background:#f5f7fa!important}
+html[data-harbor-site="app"] body .desktopContacts .genesisInboxSearch input{width:100%;min-width:0;color:var(--nova-ink)!important;background:transparent!important;font-size:13px!important}
+html[data-harbor-site="app"] body .desktopContacts .genesisChatActions>button{display:grid;place-items:center;width:100%;min-width:0;min-height:42px;padding:0!important;border:1px solid var(--nova-border)!important;border-radius:13px!important;background:#fff!important;color:#4f6078!important;font-size:21px!important}
+html[data-harbor-site="app"] body .desktopContacts #genesisNewChat{border-color:var(--nova-blue)!important;background:var(--nova-blue)!important;color:#fff!important}
+html[data-harbor-site="app"] body .desktopContacts #ngAnnouncement:not([hidden]){flex:0 0 auto;max-height:88px;overflow:auto;padding:10px 12px;border:1px solid #dce8fb;border-radius:13px;background:#f4f8ff;color:#344a68;font-size:12px}
+html[data-harbor-site="app"] body .desktopContacts .ngTabs{display:flex!important;flex:0 0 auto;gap:5px!important;overflow-x:auto;padding:2px 0 5px;border:0!important;background:transparent!important;scrollbar-width:none}
+html[data-harbor-site="app"] body .desktopContacts .ngTabs::-webkit-scrollbar{display:none}
+html[data-harbor-site="app"] body .desktopContacts .ngTabs button{flex:0 0 auto;min-height:34px!important;padding:7px 11px!important;border:1px solid transparent!important;border-radius:10px!important;background:transparent!important;color:#7b8799!important;font-size:11px!important;font-weight:700!important}
+html[data-harbor-site="app"] body .desktopContacts .ngTabs button[aria-pressed=true],html[data-harbor-site="app"] body .desktopContacts .ngTabs button.active{border-color:#dfebfb!important;background:#edf4ff!important;color:var(--nova-blue)!important}
+html[data-harbor-site="app"] body .desktopContacts .genesisFolderRow{display:flex!important;flex:0 0 auto;align-items:center;gap:8px;margin:0!important;padding:0 2px 4px;color:#8591a3!important;font-size:11px!important}
+html[data-harbor-site="app"] body .desktopContacts .genesisFolderRow select{flex:1;min-width:0;min-height:36px;padding:5px 10px;border:1px solid #e9edf3!important;border-radius:10px!important;background:#fff!important;color:#53627a!important;font-size:12px}
+html[data-harbor-site="app"] body .desktopContacts .ngActiveStrip{display:flex;flex:0 0 auto;gap:8px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+html[data-harbor-site="app"] body .desktopContacts #contacts{display:block;flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;padding:3px 0 10px;scrollbar-width:thin;scrollbar-color:#d6deea transparent}
+html[data-harbor-site="app"] body .desktopContacts #contacts .contact{display:flex;align-items:center;gap:11px;min-height:70px!important;margin:3px 0!important;padding:10px 11px!important;border:1px solid transparent!important;border-radius:15px!important;background:transparent!important;color:#243249!important;text-align:left}
+html[data-harbor-site="app"] body .desktopContacts #contacts .contact:hover{background:#f5f8fc!important;border-color:#edf1f6!important}
+html[data-harbor-site="app"] body .desktopContacts #contacts .contact.selected{background:#edf4ff!important;border-color:#dbe9ff!important}
+html[data-harbor-site="app"] body .desktopContacts #contacts .avatar{width:46px!important;height:46px!important;border-radius:50%!important;flex:0 0 46px;box-shadow:0 0 0 2px #fff,0 0 0 3px #e9eef6}
+html[data-harbor-site="app"] body .desktopContacts #contacts .contactText{min-width:0;display:grid;gap:3px;color:#25344b!important;font-size:13px!important;font-weight:760!important}
+html[data-harbor-site="app"] body .desktopContacts #contacts .contactText small{overflow:hidden;max-width:100%;text-overflow:ellipsis;white-space:nowrap;color:#8290a4!important;font-size:11px!important;font-weight:450!important}
+html[data-harbor-site="app"] body .desktopContacts .packAccountMenu{flex:0 0 auto;max-height:50dvh;margin:0!important;border-top:1px solid var(--nova-border)!important;overflow:auto}
+html[data-harbor-site="app"] body .desktopContacts .packAccountMenu>summary{min-height:42px;padding:12px 5px 7px!important;color:#607089!important;font-size:12px;font-weight:700!important}
+html[data-harbor-site="app"] body #app>main{grid-column:3!important;grid-row:1!important;display:flex;flex-direction:column;min-width:0!important;min-height:0!important;overflow:hidden!important;background:#f5f7fb!important}
+html[data-harbor-site="app"] body #welcome[hidden],html[data-harbor-site="app"] body #chat[hidden]{display:none!important}
+html[data-harbor-site="app"] body #welcome:not([hidden]){display:grid!important;flex:1 1 auto;align-content:center;justify-items:center;min-width:0;min-height:0;padding:clamp(24px,5vw,68px)!important;overflow:auto;background:radial-gradient(ellipse at 70% 28%,#e9f1ff 0,transparent 34%),radial-gradient(ellipse at 28% 82%,#e8f7f2 0,transparent 32%),#f5f7fb!important;text-align:left!important}
+html[data-harbor-site="app"] body #welcome .novaHomeEmpty{display:grid!important;grid-template-columns:minmax(0,1fr) 210px;grid-template-rows:auto auto auto auto auto;grid-template-areas:"eyebrow art" "title art" "copy art" "action art" "foot art";align-items:center;gap:12px 46px;width:min(840px,100%);min-height:280px;padding:12px!important;margin:auto;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;text-align:left}
+html[data-harbor-site="app"] body #welcome .novaHomeEmptyMark{grid-area:art;position:relative;display:grid;place-items:center;width:190px;height:190px;margin:0;border:1px solid #dce8fa;border-radius:48px;background:linear-gradient(145deg,#fff,#eaf2ff);box-shadow:0 22px 60px #1c4d8d17,inset 0 1px #fff}
+html[data-harbor-site="app"] body #welcome .novaHomeEmptyMark:before,html[data-harbor-site="app"] body #welcome .novaHomeEmptyMark:after{content:"";position:absolute;z-index:0;border-radius:22px;box-shadow:0 12px 28px #153f751b}
+html[data-harbor-site="app"] body #welcome .novaHomeEmptyMark:before{width:74px;height:54px;left:-22px;top:24px;background:linear-gradient(145deg,#2e86ff,#1769f5);border:5px solid #f5f8ff}
+html[data-harbor-site="app"] body #welcome .novaHomeEmptyMark:after{width:62px;height:46px;right:-22px;bottom:22px;background:linear-gradient(145deg,#4fc5a2,#2ea77f);border:5px solid #f5f8ff}
+html[data-harbor-site="app"] body #welcome .novaHomeEmptyMark img{position:relative;z-index:1;display:block;width:108px;height:108px;padding:11px;object-fit:contain;border-radius:31px;background:#fff;box-shadow:0 10px 26px #153f751c}
+html[data-harbor-site="app"] body #welcome .novaHomeEyebrow{grid-area:eyebrow;margin:0;color:var(--nova-blue)!important;font-size:11px;font-weight:850;letter-spacing:.17em}
+html[data-harbor-site="app"] body #welcome .novaHomeEmpty h1{grid-area:title;max-width:540px;margin:0!important;color:#19283e!important;font-size:clamp(32px,4.1vw,49px)!important;font-weight:820!important;line-height:1.04!important;letter-spacing:-.065em!important}
+html[data-harbor-site="app"] body #welcome .novaHomeEmpty>p:not(.novaHomeEyebrow):not(.novaHomeFootnote){grid-area:copy;max-width:460px;margin:0!important;color:#74839a!important;font-size:15px!important;line-height:1.7!important}
+html[data-harbor-site="app"] body #welcome .novaHomeEmpty>button{grid-area:action;justify-self:start;min-height:48px;margin-top:7px;padding:12px 18px!important;border:1px solid var(--nova-blue)!important;border-radius:14px!important;background:var(--nova-blue)!important;color:#fff!important;font-size:14px!important;font-weight:760!important;box-shadow:0 9px 22px #1877f22b!important}
+html[data-harbor-site="app"] body #welcome .novaHomeEmpty>button span{margin-left:12px;font-size:18px}
+html[data-harbor-site="app"] body #welcome .novaHomeFootnote{grid-area:foot;margin:0!important;color:#9aa5b5!important;font-size:11px!important;letter-spacing:.015em}
+html[data-harbor-site="app"] body #welcome>#genesisWelcome,html[data-harbor-site="app"] body #welcome>#auroraHeader,html[data-harbor-site="app"] body #welcome>.logo,html[data-harbor-site="app"] body #welcome>.ngWelcomeSubtitle,html[data-harbor-site="app"] body #welcome>h1,html[data-harbor-site="app"] body #welcome>p,html[data-harbor-site="app"] body #welcome>.ngWelcomeStats,html[data-harbor-site="app"] body #welcome>#genesisResume,html[data-harbor-site="app"] body #welcome>.auroraDashTitle,html[data-harbor-site="app"] body #welcome>#auroraPinned,html[data-harbor-site="app"] body #welcome>#ngQuickLinks,html[data-harbor-site="app"] body #welcome>.desktopWelcomeActions,html[data-harbor-site="app"] body #welcome>a.adminLink,html[data-harbor-site="app"] body #welcome>.desktopKeyHint{display:none!important}
+html[data-harbor-site="app"] body #chat{flex:1 1 auto;min-width:0!important;min-height:0!important;overflow:hidden!important;background:#fff!important}
+html[data-harbor-site="app"] body #chat>header{flex:0 0 auto;min-height:72px!important;padding:12px clamp(14px,2vw,26px)!important;gap:10px!important;border:0!important;border-bottom:1px solid var(--nova-border)!important;background:#fff!important}
+html[data-harbor-site="app"] body #chat>header #peerAvatar{width:44px!important;height:44px!important;border-radius:50%!important}
+html[data-harbor-site="app"] body #chat>header .grow strong{color:#1e2a3c!important;font-size:15px!important;font-weight:780!important}
+html[data-harbor-site="app"] body #chat>header .grow small{color:#8390a3!important;font-size:11px!important}
+html[data-harbor-site="app"] body #messages{flex:1 1 auto;min-height:0!important;padding:24px clamp(18px,4vw,56px)!important;background:#f6f8fb!important}
+html[data-harbor-site="app"] body #messages .bubble{max-width:min(72vw,700px);padding:12px 16px!important;border-radius:21px 21px 21px 7px!important;background:#e9eef5!important;color:#24344b!important;box-shadow:none!important;font-size:14px!important;line-height:1.55!important}
+html[data-harbor-site="app"] body #messages .mine .bubble{border-radius:21px 21px 7px 21px!important;background:linear-gradient(145deg,#2484ff,#1769e9)!important;color:#fff!important;box-shadow:0 5px 15px #1769f51b!important}
+html[data-harbor-site="app"] body #messageForm{flex:0 0 auto;display:flex!important;align-items:center;gap:8px!important;padding:12px clamp(12px,2.2vw,28px)!important;border:0!important;border-top:1px solid var(--nova-border)!important;background:#fff!important}
+html[data-harbor-site="app"] body #messageForm textarea{flex:1 1 auto;min-width:0;min-height:46px;max-height:140px;padding:12px 16px!important;border:1px solid transparent!important;border-radius:17px!important;background:#f1f4f8!important;color:#1e2a3c!important;font-size:14px!important}
+html[data-harbor-site="app"] body #messageForm textarea:focus{border-color:#b7d0fa!important;background:#fff!important;box-shadow:0 0 0 3px #1877f214!important}
+html[data-harbor-site="app"] body #messageForm button[type=submit]{min-width:48px;min-height:46px;border:0!important;border-radius:15px!important;background:var(--nova-blue)!important;color:#fff!important}
+@media(min-width:721px) and (max-width:1080px){:root{--nova-rail:70px;--nova-inbox:300px}}
+@media(min-width:721px) and (max-width:850px){:root{--nova-rail:64px;--nova-inbox:260px}html[data-harbor-site="app"] body #auroraRail>button{width:52px!important;min-height:56px!important;font-size:9px!important}html[data-harbor-site="app"] body #app>aside .desktopContacts{padding-inline:11px!important}}
+@media(max-width:720px){
+  html[data-harbor-site="app"] body #app{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) 62px!important;height:100dvh}
+  html[data-harbor-site="app"] body #app>aside{grid-column:1!important;grid-row:1!important;display:flex!important;min-width:0;min-height:0;padding:0!important;border:0!important;overflow:hidden!important}
+  html[data-harbor-site="app"] body #app>aside .desktopRail{display:none!important}
+  html[data-harbor-site="app"] body #app>aside .desktopContacts{display:flex!important;width:100%;min-width:0;min-height:0;padding:14px 12px 6px!important;overflow:hidden!important}
+  html[data-harbor-site="app"] body #app>main{grid-column:1!important;grid-row:1!important;min-height:0!important}
+  html[data-harbor-site="app"] body #app:not(.chatOpen)>main{display:none!important}
+  html[data-harbor-site="app"] body #app:not(.chatOpen)>aside{display:flex!important}
+  html[data-harbor-site="app"] body #app.chatOpen>aside{display:none!important}
+  html[data-harbor-site="app"] body #app.chatOpen>main{display:flex!important}
+  html[data-harbor-site="app"] body #app>.packMobileNav{grid-column:1!important;grid-row:2!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;align-items:center;padding:5px max(8px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))!important;border-top:1px solid var(--nova-border)!important;background:#fff!important;box-shadow:0 -5px 22px #26364a0a!important;z-index:8}
+  html[data-harbor-site="app"] body #app>.packMobileNav button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0!important;min-height:48px!important;padding:4px 2px!important;border:0!important;border-radius:11px!important;background:transparent!important;color:#748197!important;font-size:10px!important;font-weight:700!important}
+  html[data-harbor-site="app"] body #app>.packMobileNav button[aria-current=page],html[data-harbor-site="app"] body #app>.packMobileNav button[aria-pressed=true]{background:#edf4ff!important;color:var(--nova-blue)!important}
+  html[data-harbor-site="app"] body #app>.packMobileNav #auroraMobileFriends{display:none!important}
+  html[data-harbor-site="app"] body #welcome:not([hidden]){padding:22px 18px!important;overflow:auto}
+  html[data-harbor-site="app"] body #welcome .novaHomeEmpty{grid-template-columns:1fr;grid-template-rows:auto auto auto auto auto;grid-template-areas:"art" "eyebrow" "title" "copy" "action" "foot";justify-items:center;gap:12px;min-height:0;padding:10px 0!important;text-align:center}
+  html[data-harbor-site="app"] body #welcome .novaHomeEmptyMark{width:132px;height:132px;border-radius:34px;margin:0 auto 8px}
+  html[data-harbor-site="app"] body #welcome .novaHomeEmptyMark img{width:80px;height:80px}
+  html[data-harbor-site="app"] body #welcome .novaHomeEmptyMark:before{width:53px;height:38px;left:-13px;top:18px}
+  html[data-harbor-site="app"] body #welcome .novaHomeEmptyMark:after{width:48px;height:34px;right:-13px;bottom:15px}
+  html[data-harbor-site="app"] body #welcome .novaHomeEmpty h1{font-size:clamp(28px,8vw,38px)!important}
+  html[data-harbor-site="app"] body #welcome .novaHomeEmpty>p:not(.novaHomeEyebrow):not(.novaHomeFootnote){font-size:14px!important}
+  html[data-harbor-site="app"] body #welcome .novaHomeFootnote{font-size:10px!important}
+  html[data-harbor-site="app"] body #chat>header{min-height:58px!important;padding:7px 8px!important;gap:5px!important}
+  html[data-harbor-site="app"] body #chat>header button{min-width:38px;min-height:42px;padding:6px!important}
+  html[data-harbor-site="app"] body #chat>header .grow{min-width:0}
+  html[data-harbor-site="app"] body #messages{padding:14px 11px!important}
+  html[data-harbor-site="app"] body #messageForm{display:grid!important;grid-template-columns:auto auto auto minmax(0,1fr) auto;gap:4px!important;padding:7px 8px max(7px,env(safe-area-inset-bottom))!important}
+  html[data-harbor-site="app"] body #messageForm textarea{font-size:16px!important}
+  html[data-harbor-site="app"] body #messageForm button{min-width:38px;min-height:42px;padding:6px!important}
+  html[data-harbor-site="app"] body #messageForm button[type=submit]{font-size:0}
+  html[data-harbor-site="app"] body #messageForm button[type=submit] span:last-child{font-size:20px}
+}
+
+/* Phone-style voice call */
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"]:not(.callMini){position:fixed!important;inset:0!important;display:grid!important;place-items:center!important;padding:16px!important;background:rgba(13,19,31,.74)!important;backdrop-filter:blur(13px);z-index:3000!important;overflow:auto}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"]:not(.callMini) .callWindow{
+  display:grid!important;grid-template-rows:auto auto auto minmax(120px,1fr) auto auto;align-content:stretch;gap:12px;
+  width:min(440px,100%)!important;max-width:440px!important;height:min(760px,calc(100dvh - 32px))!important;max-height:calc(100dvh - 32px)!important;
+  margin:auto;padding:28px 30px 24px!important;overflow:auto!important;border:1px solid #34445d!important;border-radius:34px!important;
+  background:radial-gradient(circle at 50% 22%,#263c60 0,transparent 43%),linear-gradient(160deg,#17253b,#101827 75%)!important;
+  color:#f6f8fc!important;box-shadow:0 28px 100px #060b15a6!important;text-align:center;
+}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"] .callTop{display:flex;align-items:center;justify-content:space-between;min-width:0;gap:8px}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"] #callType{color:#9db0ca!important;font-size:10px!important;font-weight:850;letter-spacing:.16em}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"] .callViewActions button{min-height:38px!important;padding:7px 11px!important;border:1px solid #3a4b64!important;border-radius:12px!important;background:#22324a!important;color:#eef4ff!important;font-size:11px!important}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"] .callIdentity{display:grid;justify-items:center;align-content:center;gap:4px;margin:18px 0 0}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"] .callIdentity h2{margin:0!important;color:#fff!important;font-size:30px!important;font-weight:800!important;letter-spacing:-.045em!important}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"] #callStatus{margin:2px 0!important;color:#b8c8dc!important;font-size:13px!important}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"] .callMetrics{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;margin:0}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"] .callMetrics span{padding:7px 11px;border:1px solid #354660;border-radius:20px;background:#1d2d45;color:#c9d8ec!important;font-size:11px;font-variant-numeric:tabular-nums}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"] .stage{display:grid;place-items:center;width:100%;min-height:130px;height:100%!important;margin:8px 0 0;border:0!important;border-radius:24px!important;background:transparent!important}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"] #callAvatar{width:126px!important;height:126px!important;border:4px solid #455e7f!important;border-radius:50%!important;background:linear-gradient(145deg,#41618e,#243c5d)!important;box-shadow:0 0 0 13px #29405c55,0 18px 45px #050b16aa!important;color:#fff!important;font-size:44px!important}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"] #callAvatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"] #remoteVideo.audioOnly{display:none!important}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"] #activeControls:not([hidden]){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;justify-items:stretch;gap:12px!important;width:100%;margin:10px 0 0!important}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"] #activeControls button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;min-width:0!important;min-height:68px!important;padding:9px 5px!important;border:1px solid #40516b!important;border-radius:19px!important;background:#263750!important;color:#edf4ff!important;font-size:11px!important;font-weight:700!important}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"] #activeControls button span:first-child{font-size:22px;line-height:1}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"] #activeControls #hangup{grid-column:2!important;min-height:68px!important;border:0!important;border-radius:22px!important;background:#e44755!important;color:#fff!important;box-shadow:0 9px 25px #e4475540!important}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"] #incomingControls{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0 0}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"] #incomingControls button{min-height:64px;border:0!important;border-radius:20px!important;font-weight:800!important;font-size:14px!important}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"] #incomingControls #accept{background:#159b64!important;color:#fff!important}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"] #incomingControls #decline{background:#df4352!important;color:#fff!important}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"] #callKeypadPanel:not([hidden]){display:block!important;max-width:330px;width:100%;margin:12px auto;padding:14px;border:1px solid #40516b;border-radius:22px;background:#17263b}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"] #callKeypadPanel .callKeypadGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"] #callKeypadPanel button{min-height:52px;border:1px solid #3b506e;border-radius:15px;background:#263b58;color:#fff}
+@media(max-width:600px){
+  html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"]:not(.callMini){padding:0!important;background:#111827!important;backdrop-filter:none}
+  html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"]:not(.callMini) .callWindow{width:100vw!important;max-width:none!important;height:100dvh!important;max-height:none!important;border:0!important;border-radius:0!important;padding:max(26px,env(safe-area-inset-top)) 20px max(22px,env(safe-area-inset-bottom))!important}
+}
+
+/* Google Meet-style video meeting room */
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"]:not(.callMini){position:fixed!important;inset:0!important;display:grid!important;place-items:stretch!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;padding:10px!important;overflow:hidden!important;background:#0d1422!important;z-index:3000!important}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"]:not(.callMini) .callWindow{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;gap:10px;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-width:0;min-height:0;margin:0;padding:12px 16px 14px!important;overflow:hidden!important;border:1px solid #26364d!important;border-radius:22px!important;background:#101a2b!important;color:#f5f8fc!important;box-shadow:0 25px 90px #0207108c!important}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] .callTop{display:flex;align-items:center;justify-content:space-between;min-width:0;gap:12px}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] #callType{color:#aebdd1!important;font-size:10px!important;font-weight:850;letter-spacing:.16em}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] .callViewActions{display:flex;align-items:center;gap:7px}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] .callViewActions button{min-height:38px!important;padding:7px 11px!important;border:1px solid #35455c!important;border-radius:12px!important;background:#1c2a40!important;color:#eef4ff!important;font-size:11px!important}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] .callIdentity{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;margin:0;padding:2px}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] .callIdentity h2{margin:0!important;color:#fff!important;font-size:16px!important;font-weight:780!important;letter-spacing:-.025em!important}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] #callStatus{margin:3px 0 0!important;color:#9eacc0!important;font-size:11px!important}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] .callMetrics{display:flex;align-items:center;justify-content:flex-end;gap:7px;margin:0 0 0 auto}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] .callMetrics span{padding:5px 9px;border:1px solid #30415a;border-radius:18px;background:#19273b;color:#c4d0e0!important;font-size:10px}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] .stage{position:relative;display:grid;place-items:center;width:100%;height:100%!important;min-width:0;min-height:0;margin:0;padding:0;overflow:hidden;border:1px solid #243650!important;border-radius:19px!important;background:#080e19!important}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] #remoteVideo:not(.audioOnly):not([hidden]){position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;border:0!important;border-radius:0!important;background:#080e19!important}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] #screenPreview:not([hidden]){position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;background:#060a12!important}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] #localVideo:not([hidden]){position:absolute!important;z-index:5;right:20px!important;bottom:20px!important;width:clamp(132px,19vw,260px)!important;height:auto!important;max-width:28%!important;aspect-ratio:16/9;object-fit:cover!important;border:2px solid #dce7f7!important;border-radius:17px!important;background:#17243a!important;box-shadow:0 12px 35px #0008!important}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] #callAvatar{position:relative!important;z-index:1;width:clamp(94px,13vw,138px)!important;height:clamp(94px,13vw,138px)!important;border:4px solid #314967!important;border-radius:50%!important;background:linear-gradient(145deg,#3d5b82,#1e3555)!important;box-shadow:0 0 0 16px #243a5b55,0 15px 45px #0008!important;color:#fff!important;font-size:38px!important}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] #callAvatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] #activeControls:not([hidden]){display:flex!important;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px!important;width:fit-content;max-width:100%;margin:0 auto!important;padding:9px 12px;border:1px solid #273a54;border-radius:24px;background:#1a2639;box-shadow:0 12px 35px #0005}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] #activeControls button{display:flex!important;flex-direction:column!important;align-items:center;justify-content:center;gap:5px!important;flex:0 0 72px;min-width:0!important;min-height:58px!important;padding:7px 5px!important;border:1px solid transparent!important;border-radius:17px!important;background:transparent!important;color:#e0e8f3!important;font-size:10px!important;font-weight:700}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] #activeControls button span:first-child{font-size:21px;line-height:1}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] #activeControls button:hover{background:#2a3a52!important;border-color:#405573!important}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] #activeControls #hangup{flex:0 0 76px;min-height:58px!important;border:0!important;border-radius:18px!important;background:#e44855!important;color:#fff!important;box-shadow:0 8px 22px #e4485540}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] #activeControls #hangup:hover{background:#f35b65!important}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] #incomingControls{display:flex!important;justify-content:center;gap:18px;margin:0 auto;padding:8px}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] #incomingControls button{min-width:150px;min-height:54px;border-radius:18px!important;font-weight:780;font-size:14px}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] #incomingControls #accept{background:#13a06a!important;color:#fff!important;border:0!important}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] #incomingControls #decline{background:#e44855!important;color:#fff!important;border:0!important}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] #packCallTools{max-height:min(50dvh,420px);border:1px solid #344a67;border-radius:17px;background:#17243a;color:#f0f5fb}
+@media(max-width:720px){
+  html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"]:not(.callMini){padding:0!important}
+  html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"]:not(.callMini) .callWindow{padding:max(12px,env(safe-area-inset-top)) 9px max(10px,env(safe-area-inset-bottom))!important;border:0!important;border-radius:0!important}
+  html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] .callIdentity{flex-wrap:wrap;gap:5px 8px}
+  html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] .callMetrics{justify-content:flex-start;margin-left:0}
+  html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] #localVideo:not([hidden]){right:10px!important;bottom:10px!important;width:clamp(96px,29vw,150px)!important;max-width:34%!important;border-radius:13px!important}
+  html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] #activeControls:not([hidden]){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,440px);gap:3px!important;padding:5px;border-radius:19px}
+  html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] #activeControls button{flex:none;width:100%;min-height:54px!important;border-radius:13px!important;font-size:9px!important}
+  html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] #activeControls #hangup{width:100%;min-height:54px!important}
+}
+@media(max-width:380px){
+  html[data-harbor-site="app"] body #welcome .novaHomeEmpty{gap:9px}
+  html[data-harbor-site="app"] body #welcome .novaHomeEmptyMark{width:112px;height:112px}
+  html[data-harbor-site="app"] body #welcome .novaHomeEmptyMark img{width:70px;height:70px}
+  html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] .callMetrics span{font-size:9px;padding:4px 7px}
+}
+
+
+/* NOVA ICON SYSTEM — one restrained outline style across navigation, chat and calls. */
+html[data-harbor-site="app"] body .packVectorIcon,
+html[data-harbor-site="app"] body .packToolIcon,
+html[data-harbor-site="app"] body .horizonNavIcon,
+html[data-harbor-site="app"] body .auroraIcon{
+  flex:0 0 auto;
+  line-height:0;
+}
+html[data-harbor-site="app"] body .packVectorIcon svg,
+html[data-harbor-site="app"] body .packToolIcon svg,
+html[data-harbor-site="app"] body .horizonNavIcon svg,
+html[data-harbor-site="app"] body .auroraIcon svg{
+  display:block;
+  max-width:100%;
+  max-height:100%;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8!important;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  vector-effect:non-scaling-stroke;
+}
+html[data-harbor-site="app"] body #auroraRail>button>.packVectorIcon{
+  display:inline-flex;
+  width:22px;
+  height:22px;
+  margin:0 auto 2px!important;
+}
+html[data-harbor-site="app"] body .packMobileNav .packVectorIcon{
+  display:inline-flex;
+  width:20px;
+  height:20px;
+  margin:0 auto;
+}
+html[data-harbor-site="app"] body #chat>header .packVectorIcon{
+  display:inline-flex;
+  width:18px;
+  height:18px;
+  align-items:center;
+  justify-content:center;
+}
+html[data-harbor-site="app"] body #activeControls .packVectorIcon{
+  display:inline-flex;
+  width:22px;
+  height:22px;
+  align-items:center;
+  justify-content:center;
+}
+html[data-harbor-site="app"] body #messageForm .packVectorIcon{
+  display:inline-flex;
+  width:19px;
+  height:19px;
+  align-items:center;
+  justify-content:center;
+}
+html[data-harbor-site="app"] body .packVectorIcon svg,
+html[data-harbor-site="app"] body .packToolIcon svg{
+  width:100%;
+  height:100%;
+}
+html[data-harbor-site="app"] body :is(#auroraRail,.packMobileNav,#chat>header,#activeControls,#messageForm) .packVectorIcon{
+  color:currentColor;
+  vertical-align:middle;
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-harbor-site="app"] body .packVectorIcon,
+  html[data-harbor-site="app"] body .packToolIcon,
+  html[data-harbor-site="app"] body .horizonNavIcon{transition:none!important}
+}

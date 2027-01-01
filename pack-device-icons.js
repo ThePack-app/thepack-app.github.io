@@ -39,11 +39,26 @@ close:'<path d="m5 5 14 14M19 5 5 19"/>',
 attach:'<path d="m8 12 7-7a4 4 0 0 1 6 6l-9 9a6 6 0 0 1-8-8l9-9"/>',
 send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
 emoji:'<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 3 4 3 4-3 4-3M9 9h.01M15 9h.01"/>',
-wand:'<path d="m4 20 12-12m-3-3 5 5m1-9 .7 2.3L22 4l-2.3.7L19 7l-.7-2.3L16 4l2.3-.7L19 1Z"/>'
+wand:'<path d="m4 20 12-12m-3-3 5 5m1-9 .7 2.3L22 4l-2.3.7L19 7l-.7-2.3L16 4l2.3-.7L19 1Z"/>',
+arrowLeft:'<path d="M19 12H5m7 7-7-7 7-7"/>',
+arrowDown:'<path d="M12 4v16m-7-7 7 7 7-7"/>',
+phoneOff:'<path d="M5 5c-.9 1.1-1.4 2.3-1.2 3.5.7 5.4 7.3 12 12.7 12.7 1.2.2 2.4-.3 3.5-1.2M8 4l2.4 4.2-1.8 1.8m6.9 4.9 2.2-1.8L22 15.5"/><path d="m3 3 18 18"/>',
+speaker:'<path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M17 9a5 5 0 0 1 0 6m2.5-9a9 9 0 0 1 0 12"/>',
+microphone:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v3m-4 0h8"/>',
+pause:'<path d="M8 5v14M16 5v14"/>',
+screenShare:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4m-3-9 3-3 3 3m-3-3v6"/>',
+keypad:'<circle cx="7" cy="6" r="1"/><circle cx="12" cy="6" r="1"/><circle cx="17" cy="6" r="1"/><circle cx="7" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="17" cy="12" r="1"/><circle cx="7" cy="18" r="1"/><circle cx="12" cy="18" r="1"/><circle cx="17" cy="18" r="1"/>',
+more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+star:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/>',
+maximize:'<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/>',
+minimize:'<path d="M4 12h16"/>',
+eye:'<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/>',
+activity:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+survey:'<path d="M6 3h12v18H6z"/><path d="M9 8h6m-6 4h6m-6 4h4"/>'
 };
 function svg(name){return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(paths[name]||paths.apps)+'</g></svg>'}
 function put(el,name){if(!el||!name)return;el.innerHTML=svg(name);el.setAttribute('aria-hidden','true')}
-function buttonIcon(el,name,strip){if(!el||el.getAttribute('data-pack-icon-ready'))return;if(strip){var n=el.firstChild;if(n&&n.nodeType===3)n.nodeValue=n.nodeValue.replace(/^\s*[^A-Za-z0-9]+/,'')}var s=document.createElement('span');s.className='packVectorIcon';put(s,name);el.insertBefore(s,el.firstChild);el.setAttribute('data-pack-icon-ready','1')}
+function buttonIcon(el,name,strip){if(!el||el.getAttribute('data-pack-icon-ready'))return;for(var i=0;i<el.children.length;i++){if(el.children[i].getAttribute('aria-hidden')==='true'){el.removeChild(el.children[i]);break}}if(strip){var n=el.firstChild;if(n&&n.nodeType===3)n.nodeValue=n.nodeValue.replace(/^\s*[^A-Za-z0-9]+/,'')}var s=document.createElement('span');s.className='packVectorIcon';put(s,name);el.insertBefore(s,el.firstChild);el.setAttribute('data-pack-icon-ready','1')}
 function init(){
 var consoleIcons=document.querySelectorAll('.consoleIcon[data-icon]');for(var i=0;i<consoleIcons.length;i++)put(consoleIcons[i],consoleIcons[i].getAttribute('data-icon'));
 var rail={'auroraHomeBtn':'home','auroraChatsBtn':'messages','genesisCallsBtn':'calls','genesisGroupsBtn':'groups','genesisEntertainmentBtn':'entertainment','auroraAppsBtn':'apps','auroraThemeBtn':'profile','packInstallLauncher':'install'};
@@ -51,11 +66,10 @@ for(var id in rail)buttonIcon(document.getElementById(id),rail[id],true);
 var mobile={'auroraMobileHome':'home','auroraMobileChats':'messages','auroraMobileCalls':'calls','auroraMobileApps':'apps','auroraMobileMe':'profile','auroraMobileFriends':'friends'};
 for(var mid in mobile){var b=document.getElementById(mid);if(b){var sp=b.querySelector('span');if(sp){sp.className='packVectorIcon';put(sp,mobile[mid])}}}
 var tools=document.querySelectorAll('#ngToolsDialog [data-tool-name]');for(var t=0;t<tools.length;t++){var item=tools[t],sp=item.querySelector('span');if(sp){var key=item.getAttribute('data-tool-name');var map={'notifications':'alerts','group chats':'groups','location sharing':'location','call history':'calls','test camera & mic':'camera','creative studio':'studio','dashboard':'dashboard','community feed':'feed','private space':'lock','games':'games','console':'console','3d world':'world','arcade':'arcade','saved messages':'saved','voice command':'voice'};sp.className='packToolIcon';put(sp,map[key]||'apps')}}
-var callVoice=document.querySelector('#voice [aria-hidden]');if(callVoice)put(callVoice,'calls');
-var callVideo=document.querySelector('#video [aria-hidden]');if(callVideo)put(callVideo,'video');
-var send=document.querySelector('#messageForm button[type=submit] [aria-hidden]');if(send)put(send,'send');
-var ids={'hubNotifications':'alerts','hubHistory':'calls','hubSettingsBtn':'settings','friend50Open':'friends','savedLibrary':'saved','vaCommand':'voice','locOpen':'location','auroraMobileAlerts':'alerts','ngSearchOpen':'search','ngMobileTools':'apps','attachBtn':'attach','voiceNote':'voice','eclipseStickerOpen':'entertainment','eclipseDrawOpen':'wand','gifOpen':'apps','emojiBtn':'emoji','genesisComposerMore':'plus'};
+buttonIcon(document.querySelector('#messageForm button[type=submit]'),'send',false);
+var ids={'hubNotifications':'alerts','hubHistory':'calls','hubSettingsBtn':'settings','friend50Open':'friends','savedLibrary':'saved','vaCommand':'voice','locOpen':'location','auroraMobileAlerts':'alerts','ngSearchOpen':'search','ngMobileTools':'apps','attachBtn':'attach','voiceNote':'voice','eclipseStickerOpen':'entertainment','eclipseDrawOpen':'wand','gifOpen':'apps','emojiBtn':'emoji','genesisComposerMore':'plus','back':'arrowLeft','ngContactOpen':'more','voice':'calls','video':'video','mute':'microphone','callKeypadToggle':'keypad','callAudioQuick':'speaker','hold':'pause','camera':'camera','screenShare':'screenShare','packCallToolsToggle':'more','hangup':'phoneOff','accept':'calls','decline':'phoneOff','callFullscreen':'maximize','callMinimize':'minimize','callMore':'settings','callWatch':'video','packCallPopup':'host','callEffectsOpen':'wand','favoritePeer':'star','genesisJumpLatest':'arrowDown'};
 for(var bid in ids)buttonIcon(document.getElementById(bid),ids[bid],true);
+var customIcons=document.querySelectorAll('[data-pack-icon]');for(var ci=0;ci<customIcons.length;ci++)buttonIcon(customIcons[ci],customIcons[ci].getAttribute('data-pack-icon'),false);
 var flip=document.documentElement.hasAttribute('data-flip');if(flip)root.setAttribute('data-pack-device','flip');
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();

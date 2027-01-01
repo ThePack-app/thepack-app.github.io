@@ -658,7 +658,7 @@ function packQueueCallLayout(){
   packCallLayoutFrame=0;
   const panel=$('callPanel'),chat=$('chat'),slot=$('packCallSlot'),app=$('app');
   if(!panel||!slot||!chat||!app)return;
-  const fits=call&&peer?.id===call.other&&!chat.hidden&&!app.hidden&&app.classList.contains('chatOpen')&&!app.classList.contains('packInlineGroupOpen')&&matchMedia('(min-height:480px)').matches;
+  const fits=false; // Nova voice and video calls use a dedicated phone/meeting surface, never a cramped in-chat dock.
   const wasDocked=panel.classList.contains('packCallInChat');
   if(wasDocked&&!fits&&call&&!panel.hidden){packCallMinimize(true);}
   const docked=!!(fits&&!panel.hidden&&!panel.classList.contains('callMini')&&!panel.classList.contains('callFullscreen')&&$('incomingControls').hidden);
