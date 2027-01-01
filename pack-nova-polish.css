@@ -2442,3 +2442,41 @@ html[data-pack-skin] body #callPanel[data-pack-call-mode="voice"] #hold{border-r
 @media(max-width:359px){
  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #activeControls{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
+
+/* Compact incoming phone layout: preserve the portrait and keep accept/decline above the fold. */
+@media(max-width:359px){
+ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) .callWindow{
+  gap:2px!important;
+  padding:max(8px,env(safe-area-inset-top)) 10px max(6px,env(safe-area-inset-bottom))!important;
+ }
+ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) .callTop{
+  min-height:22px!important;
+ }
+ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) .callIdentity h2{
+  font-size:21px!important;
+  margin:2px 0!important;
+ }
+ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) .callIdentity p{
+  font-size:11px!important;
+  margin:2px 0!important;
+ }
+ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) .callMetrics{
+  gap:5px!important;
+  margin:2px!important;
+ }
+ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) .callMetrics span{
+  min-height:20px!important;
+  padding:3px 6px!important;
+  font-size:10px!important;
+ }
+ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #incomingControls{
+  gap:8px!important;
+  margin-top:4px!important;
+  padding:0 0 max(2px,env(safe-area-inset-bottom))!important;
+ }
+ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #incomingControls button{
+  min-height:42px!important;
+  height:42px!important;
+  padding:4px 8px!important;
+ }
+}
