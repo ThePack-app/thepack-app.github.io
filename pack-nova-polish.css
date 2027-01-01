@@ -2388,3 +2388,37 @@ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="video"
     min-height:96px!important;
   }
 }
+
+
+/* Google Meet-style presentation: shared screen fills the stage; remote participant remains a corner tile. */
+#callPanel[data-pack-call-mode="video"].callSharing #screenPreview{
+  position:absolute!important;
+  inset:0!important;
+  z-index:1!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  border-radius:inherit;
+}
+#callPanel[data-pack-call-mode="video"].callSharing #remoteVideo:not(.audioOnly){
+  position:absolute!important;
+  inset:auto 18px 18px auto!important;
+  z-index:4!important;
+  width:clamp(130px,18%,240px)!important;
+  height:clamp(95px,23%,170px)!important;
+  min-width:0!important;
+  min-height:0!important;
+  border:2px solid #f7f9fc!important;
+  border-radius:16px!important;
+  background:#080d16!important;
+  object-fit:cover!important;
+  box-shadow:0 12px 30px #0008!important;
+}
+@media(max-width:720px){
+  #callPanel[data-pack-call-mode="video"].callSharing #remoteVideo:not(.audioOnly){
+    inset:auto 12px 12px auto!important;
+    width:clamp(96px,29vw,142px)!important;
+    height:clamp(124px,28vh,190px)!important;
+    border-radius:13px!important;
+  }
+}
