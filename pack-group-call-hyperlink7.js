@@ -20,7 +20,7 @@ function updateRoomFocus(reset=false){
  select.replaceChildren(new Option('Gallery',''),new Option('You','self'));
  for(const p of peers.values())select.append(new Option(p.label.textContent,p.id));
  select.value=[...select.options].some(o=>o.value===choice)?choice:'';
- bar.hidden=!room?.video;
+ const galleryVisible=!!room?.video;bar.hidden=!galleryVisible;bar.style.setProperty('display',galleryVisible?'flex':'none','important');
  stage.classList.toggle('sameRoomFocus',Boolean(select.value)&&!bar.hidden);
  let self=el('gc49Peers').querySelector('.sameRoomSelfTile');
  self.classList.toggle('sameRoomFocused',select.value==='self');
