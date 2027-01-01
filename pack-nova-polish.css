@@ -2132,3 +2132,15 @@ html[data-harbor-site="app"] body #app.harbor .desktopContacts #packInboxGroups[
 html[data-harbor-site="app"] body #app.harbor .desktopContacts #packInboxDirect[hidden]{
   display:none!important;
 }
+
+
+/* Preserve the app's major visibility states under the new grid/flex shell. */
+html[data-harbor-site="app"] body #app.harbor[hidden],
+html[data-harbor-site="app"] body #app.harbor>main>#welcome[hidden],
+html[data-harbor-site="app"] body #app.harbor>main>#chat[hidden],
+html[data-harbor-site="app"] body #app.harbor .desktopContacts #contacts[hidden],
+html[data-harbor-site="app"] body #app.harbor .desktopContacts #packInboxGroups[hidden],
+html[data-harbor-site="app"] body #app.harbor .desktopContacts #packInboxDirect[hidden],
+html[data-harbor-site="app"] body #app.harbor>main>#packInlineGroupPane[hidden]{
+  display:none!important;
+}
