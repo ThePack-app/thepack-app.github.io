@@ -30,7 +30,7 @@ function button(t,fn){const b=node('button',t);b.type='button';b.onclick=fn;retu
 let dockMode='apps', dockReturn=null, allRoomPins=false;
 const roomCategories=['Communication','Entertainment','Personal','System','Account'];
 const settingsIds=['theme','settings','preferences','privacy','profile','name','password','host','dev','admin','signout'];
-const roomMedia=matchMedia('(min-width:960px)');
+
 function labelTool(b,c){b.classList.add('sameRoomToolRow');b.dataset.packTool=c[0];return b}
 function dockView(mode){
  dockMode=mode;
@@ -86,7 +86,7 @@ function launcher(group='',mode='apps',trigger=null){
  if(opening){close();if($('hubSettings')?.open)$('hubSettings').close();dockReturn=trigger||document.activeElement;allRoomPins=false;$('auroraShowHidden').checked=false;}
  $('auroraAppSearch').value='';$('auroraAppGroup').value=typeof group==='string'?group:'';
  renderLauncher();dockView(mode);
- if(opening){if(roomMedia.matches&&typeof panel.show==='function')panel.show();else panel.showModal();}
+ if(opening)panel.showModal();
  $('auroraLauncherClose').focus();
 }
 function openDeviceAccounts(){close();if(window.PackDeviceAccounts?.open)window.PackDeviceAccounts.open();else openProfile()}
@@ -211,8 +211,6 @@ function sameRoomSetup(){
  document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&panel.open&&panel.contains(document.activeElement)){e.preventDefault();panel.close();}
  });
- const onResize=()=>{if(panel.open)panel.close()};
- if(roomMedia.addEventListener)roomMedia.addEventListener('change',onResize);else roomMedia.addListener(onResize);
  harborComposerIcons();
  app.classList.add('sameRoom','harbor');
 }
