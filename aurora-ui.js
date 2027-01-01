@@ -81,8 +81,8 @@ function renderLauncher(searchOnly=false){
  }
 }
 function launcher(group='',mode='apps',trigger=null){
- if(!uid)tick();
- if(!uid)return;
+ if(app.hidden)return;
+ if(!prefs)prefs=defaults();
  const panel=$('auroraLauncher'),opening=!panel.open;
  if(opening){close();if($('hubSettings')?.open)$('hubSettings').close();dockReturn=trigger||document.activeElement;allRoomPins=false;$('auroraShowHidden').checked=false;}
  $('auroraAppSearch').value='';$('auroraAppGroup').value=typeof group==='string'?group:'';
