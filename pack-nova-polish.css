@@ -429,3 +429,37 @@ html[data-harbor-site] #callNovaSettingsStatus{margin:9px 0;color:#176b58;font-s
   white-space:nowrap!important;
  }
 }
+
+
+/* NOVA shell correction: one navigation system, no leftover Harbor dock. */
+html[data-harbor-site] body #app.harbor > .sameRoomRail {
+  display: none !important;
+}
+html[data-harbor-site] body #app.harbor .harborInboxBrand {
+  display: none !important;
+}
+html[data-harbor-site] body #app.harbor #auroraLegacyTools,
+html[data-harbor-site] body #app.harbor #genesisEntertainmentBtn {
+  display: none !important;
+}
+@media (min-width: 721px) {
+  html[data-harbor-site] body #app.harbor {
+    --pack-rail: 76px;
+    --pack-contacts: clamp(280px, 23vw, 330px);
+    grid-template-columns: calc(var(--pack-rail) + var(--pack-contacts)) minmax(0, 1fr) !important;
+  }
+  html[data-harbor-site] body #app.harbor > aside {
+    grid-template-columns: var(--pack-rail) minmax(0, 1fr) !important;
+  }
+  html[data-harbor-site] body #app.harbor > aside .desktopRail {
+    padding: 12px 6px !important;
+  }
+  html[data-harbor-site] body #app.harbor > aside .desktopContacts {
+    padding: 18px 14px 12px !important;
+  }
+}
+@media (max-width: 720px) {
+  html[data-harbor-site] body #app.harbor {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}

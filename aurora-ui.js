@@ -2,11 +2,11 @@
 (function(){
 'use strict';const $=id=>document.getElementById(id),root=document.documentElement,app=$('app');let uid=null,prefs=null,questAllowed=false,questAccessAt=0,questAccessEpoch=0;
 const catalog=[
-['chats','💬','Messages','Communication','act','chats'],['connect','☎','Start a call','Communication','act','calls'],['communities','👥','Communities','Communication','act','groups'],['entertainment','✦','Entertainment hub','System','act','entertainment'],['calls','☎','Calls','Communication','button','hubHistory'],['groups','👥','Groups','Communication','url','groups.html'],['friends','＋','Friends','Communication','button','friend50Open'],['alerts','🔔','Notifications','Communication','button','hubNotifications'],['saved','☆','Saved messages','Communication','button','savedLibrary'],
+['chats','💬','Messages','Communication','act','chats'],['connect','☎','Start a call','Communication','act','calls'],['communities','👥','Communities','Communication','act','groups'],['calls','☎','Calls','Communication','button','hubHistory'],['groups','👥','Groups','Communication','url','groups.html'],['friends','＋','Friends','Communication','button','friend50Open'],['alerts','🔔','Notifications','Communication','button','hubNotifications'],['saved','☆','Saved messages','Communication','button','savedLibrary'],
 ['den','🐺','Dashboard','Personal','url','den.html'],['feed','🌙','Community Feed','Personal','url','den.html#post'],['studio','✦','Creative Studio','Personal','url','studio.html'],['repair-quests','🛠','Repair Quests','Personal','dock','repair-quests.html'],['location','📍','Location','Personal','button','locOpen'],['bond','💚','Private Space','Personal','bond','bond.html'],
 ['arena','◉','Games','Entertainment','url','arena.html'],['world','🏡','3D World','Entertainment','url','world.html'],['fun','🎮','Arcade','Entertainment','url','fun.html'],
 ['profile','📷','Profile picture','Account','button','editPhoto'],['name','✎','Edit display name','Account','button','editName'],['password','🔑','Change password','Account','button','changePassword'],['liveevents','✦','Live Events','Account','button','packLiveEvents'],['signout','↪','Sign out','Account','button','logout'],['devices','🎧','Test camera and microphone','System','button','ngPreflightOpen'],['preferences','⚙','Notification & availability preferences','System','button','hubSettingsBtn'],['voice','🎙','Voice command','System','button','vaCommand'],['theme','◐','Appearance','System','act','theme'],['settings','⚙','Settings','System','button','ngSettingsOpen'],['privacy','🔒','Privacy & sessions','System','button','ngPrivacyOpen'],['host','▣','Console call host','System','button','packHostOpen'],['notify','🔔','Notification center','System','url','notifications.html'],['reach','✉','Contact & Support','System','url','reach.html'],['survey','☷','2.0 survey','System','url','survey.html'],['console','🎮','Console','System','url','console.html'],['dev','▥','Developer Center','System','admin','dev.html'],['admin','🛡','Administration','System','admin','admin.html']];
-const navChoices=['chats','calls','groups','apps','profile','entertainment','dashboard','notifications'];const defaultNav=['chats','calls','groups','apps','profile'];
+const navChoices=['chats','calls','groups','apps','profile','dashboard','notifications'];const defaultNav=['chats','calls','groups','apps','profile'];
 const defaults=()=>({introSeen:false,experience:'personal',theme:'porcelain',messageStyle:'classic',nav:defaultNav.slice(),pins:['chats','calls','groups','friends','alerts'],hidden:[],tone:'light',accent:'#0866ff',radius:18,scale:100});
 function current(){return typeof user!=='undefined'&&user&&typeof profile!=='undefined'&&profile&&!app.hidden?user.id:null}
 function permitted(c){if(c[0]==='repair-quests')return false;if(c[0]==='liveevents')return !!$('packLiveEvents')&&!$('packLiveEvents').hidden;if(c[4]==='admin')return !!$('adminLink')&&!$('adminLink').hidden;if(c[4]==='bond')return !!document.querySelector('[data-bond-access]:not([hidden])');if(c[0]==='bunny')return !!document.querySelector('[data-bond-access]:not([hidden])');return true}
@@ -197,9 +197,9 @@ function sameRoomSetup(){
   $('sameRoomAppTools').prepend(lionSlot);
   function parkLion(){
    const wide=lionWide.matches;
-   (wide?rail:lionSlot).append(lion);
-   lion.classList.toggle('harborLionInRail',wide);
-   lion.classList.toggle('harborLionInTools',!wide);
+   lionSlot.append(lion);
+   lion.classList.remove('harborLionInRail');
+   lion.classList.add('harborLionInTools');
   }
   if(lionWide.addEventListener)lionWide.addEventListener('change',parkLion);else lionWide.addListener(parkLion);
   new MutationObserver(()=>{
@@ -210,7 +210,7 @@ function sameRoomSetup(){
  }
  const inboxHeading=app.querySelector('.ngContactTitle'),brand=node('div');brand.className='harborInboxBrand';
  const mark=node('img');mark.src='same-room-mark-32.png';mark.width=32;mark.height=32;mark.alt='';mark.decoding='async';
- const lockup=node('div');lockup.append(node('strong','The Pack'),node('small','HARBOR'));
+ const lockup=node('div');lockup.append(node('strong','The Pack'),node('small','NOVA'));
  brand.append(mark,lockup);inboxHeading.before(brand);
  const mobile=action('sameRoomMobileApps','Open apps and tools','Tools',b=>launcher('','apps',b));
  const peer=$('ngContactOpen');peer.classList.add('sameRoomLegacyPeerButton');header.insertBefore(mobile,peer);
