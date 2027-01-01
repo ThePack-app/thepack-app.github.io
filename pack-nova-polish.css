@@ -2325,3 +2325,52 @@ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="video"
     gap:6px!important;
   }
 }
+
+
+/* Extra-narrow phone calls: keep the five phone actions in one reachable toolbar. */
+@media(max-width:359px){
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #activeControls{
+    display:grid!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    gap:4px!important;
+    padding:5px 0!important;
+    margin:4px 0 0!important;
+  }
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #activeControls button{
+    display:flex!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:50px!important;
+    padding:4px 2px!important;
+    gap:3px!important;
+    border-radius:12px!important;
+  }
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #activeControls button>span:first-child{
+    font-size:15px!important;
+  }
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #activeControls button>span:last-child{
+    font-size:7px!important;
+    letter-spacing:-.035em;
+    white-space:nowrap;
+  }
+  html[data-pack-skin][data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #packVoiceConnectionDetails{
+    position:absolute!important;
+    right:14px!important;
+    bottom:78px!important;
+    z-index:12!important;
+    width:max-content;
+    max-width:calc(100% - 28px);
+    margin:0!important;
+    padding:0 8px;
+    border:1px solid #dce6f2;
+    border-radius:12px;
+    background:#fff;
+    box-shadow:0 5px 18px #1b365018;
+  }
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #packVoiceConnectionDetails>summary{
+    min-height:44px!important;
+    padding:0 6px!important;
+    font-size:10px!important;
+    white-space:nowrap;
+  }
+}
