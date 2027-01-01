@@ -2353,7 +2353,7 @@ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="video"
     letter-spacing:-.035em;
     white-space:nowrap;
   }
-  html[data-pack-skin][data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #packVoiceConnectionDetails{
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #packVoiceConnectionDetails{
     position:absolute!important;
     right:14px!important;
     bottom:78px!important;
