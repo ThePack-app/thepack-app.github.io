@@ -2402,7 +2402,7 @@ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="video"
 }
 #callPanel[data-pack-call-mode="video"].callSharing #remoteVideo:not(.audioOnly){
   position:absolute!important;
-  inset:auto 18px 18px auto!important;
+  inset:auto 10px 10px auto!important;
   z-index:4!important;
   width:clamp(130px,18%,240px)!important;
   height:clamp(95px,23%,170px)!important;
@@ -2416,7 +2416,7 @@ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="video"
 }
 @media(max-width:720px){
   #callPanel[data-pack-call-mode="video"].callSharing #remoteVideo:not(.audioOnly){
-    inset:auto 12px 12px auto!important;
+    inset:auto 10px 10px auto!important;
     width:clamp(96px,29vw,142px)!important;
     height:clamp(124px,28vh,190px)!important;
     border-radius:13px!important;
