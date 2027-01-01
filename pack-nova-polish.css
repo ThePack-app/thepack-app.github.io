@@ -2144,3 +2144,141 @@ html[data-harbor-site="app"] body #app.harbor .desktopContacts #packInboxDirect[
 html[data-harbor-site="app"] body #app.harbor>main>#packInlineGroupPane[hidden]{
   display:none!important;
 }
+
+
+/* Full-size Nova call modes deliberately outrank the legacy compact-call stylesheet.
+   Minimized and in-chat calls remain compact. */
+html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) .callWindow{
+  display:flex!important;
+  width:min(460px,94vw)!important;
+  min-height:min(650px,90dvh)!important;
+  max-height:min(94dvh,860px)!important;
+  height:auto!important;
+  flex-direction:column!important;
+  justify-content:flex-start!important;
+  gap:10px!important;
+  padding:22px!important;
+}
+html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) .stage{
+  display:grid!important;
+  flex:1 1 auto!important;
+  height:auto!important;
+  min-height:200px!important;
+  max-height:none!important;
+  border-radius:24px!important;
+}
+html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #callAvatar{
+  width:154px!important;
+  height:154px!important;
+  min-width:154px!important;
+  min-height:154px!important;
+}
+html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #incomingControls,
+html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #activeControls{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:center!important;
+  gap:9px!important;
+  margin:10px 0 0!important;
+}
+html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #activeControls button{
+  flex:0 1 auto!important;
+  min-height:58px!important;
+  min-width:61px!important;
+}
+html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="video"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) .callWindow{
+  display:grid!important;
+  width:min(1440px,97vw)!important;
+  height:min(94dvh,960px)!important;
+  min-height:min(560px,90dvh)!important;
+  max-height:96dvh!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  grid-template-rows:auto auto minmax(220px,1fr) auto auto!important;
+  align-content:stretch!important;
+  gap:10px 16px!important;
+  padding:18px!important;
+  overflow:auto!important;
+}
+html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="video"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) .stage{
+  display:grid!important;
+  grid-column:1/-1!important;
+  grid-row:3!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:220px!important;
+  max-height:none!important;
+  flex:none!important;
+}
+html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="video"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #activeControls,
+html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="video"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #incomingControls{
+  display:flex!important;
+  grid-column:1/-1!important;
+  grid-row:4!important;
+  flex-wrap:wrap!important;
+  justify-content:center!important;
+  gap:9px!important;
+}
+html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="video"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #activeControls button{
+  flex:0 1 auto!important;
+  min-height:58px!important;
+}
+@media(max-width:720px){
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) .callWindow{
+    width:100vw!important;
+    height:100dvh!important;
+    min-height:100dvh!important;
+    max-height:100dvh!important;
+    justify-content:space-between!important;
+    padding:max(20px,env(safe-area-inset-top)) 20px max(18px,env(safe-area-inset-bottom))!important;
+  }
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) .stage{
+    flex:1 1 0!important;
+    min-height:180px!important;
+  }
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #callAvatar{
+    width:clamp(125px,38vw,170px)!important;
+    height:clamp(125px,38vw,170px)!important;
+    min-width:0!important;
+    min-height:0!important;
+  }
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #activeControls{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:9px!important;
+  }
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="video"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) .callWindow{
+    display:grid!important;
+    width:100vw!important;
+    height:100dvh!important;
+    min-height:100dvh!important;
+    max-height:100dvh!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto auto minmax(0,1fr) auto auto!important;
+    gap:7px!important;
+    padding:max(13px,env(safe-area-inset-top)) 9px max(8px,env(safe-area-inset-bottom))!important;
+  }
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="video"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) .stage{
+    grid-column:1!important;
+    grid-row:3!important;
+    min-height:0!important;
+    height:100%!important;
+  }
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="video"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #activeControls,
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="video"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #incomingControls{
+    grid-column:1!important;
+    grid-row:4!important;
+    gap:5px!important;
+  }
+}
+@media(max-height:450px){
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) .stage{
+    min-height:150px!important;
+    height:auto!important;
+  }
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #callAvatar{
+    width:118px!important;
+    height:118px!important;
+    min-width:118px!important;
+    min-height:118px!important;
+  }
+}
