@@ -714,6 +714,32 @@ function packDirectCallPresentation(video){
   local.dataset.packLocalPresentationBound='true';
  }
  panel.dataset.packCallMode=video?'video':'voice';delete panel.dataset.packRemoteVideo;
+ const stage=panel.querySelector('.stage'),windowEl=panel.querySelector('.callWindow'),callButtons=panel.querySelectorAll('.controls button');
+ if(stage&&windowEl){
+  const compactViewport=(window.innerWidth<=900&&window.innerHeight<=600)||window.innerHeight<=450;
+  if(compactViewport){
+   const stageSize=video?130:110;
+   windowEl.style.setProperty('padding','2px 8px','important');
+   windowEl.style.setProperty('gap','2px','important');
+   stage.style.setProperty('flex','0 0 '+stageSize+'px','important');
+   stage.style.setProperty('height',stageSize+'px','important');
+   stage.style.setProperty('min-height',(video?120:100)+'px','important');
+   stage.style.setProperty('max-height',stageSize+'px','important');
+   callButtons.forEach(button=>{
+    button.style.setProperty('height','40px','important');
+    button.style.setProperty('min-height','40px','important');
+    button.style.setProperty('padding','4px 7px','important');
+    button.style.setProperty('line-height','1.1','important');
+   });
+  }else{
+   windowEl.style.removeProperty('padding');
+   windowEl.style.removeProperty('gap');
+   ['flex','height','min-height','max-height'].forEach(name=>stage.style.removeProperty(name));
+   callButtons.forEach(button=>{
+    ['height','min-height','padding','line-height'].forEach(name=>button.style.removeProperty(name));
+   });
+  }
+ }
  details.open=false;details.hidden=false;
  if(stats.parentNode!==details)details.append(stats,status);
  status.setAttribute('aria-live','off');

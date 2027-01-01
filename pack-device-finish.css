@@ -1,0 +1,487 @@
+/* The Pack Nova — final responsive device layer.
+   Presentation only: preserves message, account, and calling behavior. */
+html[data-pack-skin] {
+  min-width: 230px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+html[data-pack-skin] body {
+  min-width: 230px;
+  margin: 0;
+  overflow-x: hidden;
+}
+html[data-pack-skin] :is(button, input, select, textarea) {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html[data-pack-skin] :is(img, svg, video, canvas, iframe) {
+  max-width: 100%;
+}
+html[data-pack-skin] :is(button, a) {
+  -webkit-tap-highlight-color: transparent;
+}
+html[data-pack-skin] :is(button, input, select, textarea, a):focus-visible {
+  outline-offset: 3px;
+}
+
+/* Shared Nova app frame */
+html[data-harbor-site="app"] body {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+html[data-harbor-site="app"] body #app {
+  min-width: 0;
+  min-height: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+html[data-harbor-site="app"] body #app > aside,
+html[data-harbor-site="app"] body #app > main {
+  min-width: 0;
+  min-height: 0;
+}
+html[data-harbor-site="app"] body #app > aside {
+  overflow: hidden;
+}
+html[data-harbor-site="app"] body #app > main {
+  overflow: hidden;
+}
+html[data-harbor-site="app"] body #app :is(#chat, #welcome) {
+  min-width: 0;
+  min-height: 0;
+}
+html[data-harbor-site="app"] body #app #chat {
+  height: 100%;
+  overflow: hidden;
+}
+html[data-harbor-site="app"] body #app :is(#messages, #groupMessages) {
+  min-width: 0;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+html[data-harbor-site="app"] body #app #messageForm {
+  min-width: 0;
+  align-items: end;
+}
+html[data-harbor-site="app"] body #app #messageForm textarea {
+  min-width: 0;
+  max-width: 100%;
+  font-size: 16px;
+}
+html[data-harbor-site="app"] body #app .logo img,
+html[data-harbor-site="app"] body #app .genesisMark img,
+html[data-harbor-site="app"] body #app .novaHomeEmptyMark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Tablets and compact Chromebook windows */
+@media (min-width: 721px) and (max-width: 1050px) {
+  :root {
+    --pack-rail: 68px;
+    --pack-contacts: clamp(228px, 28vw, 276px);
+  }
+  html[data-harbor-site="app"] body #app:not(.harbor) {
+    grid-template-columns: calc(var(--pack-rail) + var(--pack-contacts)) minmax(0, 1fr) !important;
+  }
+  html[data-harbor-site="app"] body #app:not(.harbor) > aside {
+    grid-template-columns: var(--pack-rail) minmax(0, 1fr) !important;
+  }
+  html[data-harbor-site="app"] body #app > aside .desktopContacts {
+    min-width: 0;
+    padding-inline: 10px !important;
+  }
+  html[data-harbor-site="app"] body #app > main {
+    min-width: 0;
+  }
+  html[data-harbor-site="app"] body #chat > header .grow {
+    min-width: 0;
+  }
+}
+
+/* Phones: inbox and conversation each get the full screen */
+@media (max-width: 720px) {
+  html[data-harbor-site="app"] body #app {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  html[data-harbor-site="app"] body #app > aside {
+    display: flex !important;
+    flex-direction: column;
+    min-height: 0;
+    padding: 0 !important;
+  }
+  html[data-harbor-site="app"] body #app > aside .desktopRail {
+    display: none !important;
+  }
+  html[data-harbor-site="app"] body #app > aside .desktopContacts {
+    display: flex !important;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    padding: 12px 12px max(8px, env(safe-area-inset-bottom)) !important;
+  }
+  html[data-harbor-site="app"] body #app > aside .desktopContacts #contacts {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  html[data-harbor-site="app"] body #app > main {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+  }
+  html[data-harbor-site="app"] body #app #chat > header {
+    min-width: 0;
+  }
+  html[data-harbor-site="app"] body #app #chat > header .grow {
+    flex: 1 1 130px;
+    min-width: 0;
+  }
+  html[data-harbor-site="app"] body #app #messages {
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  html[data-harbor-site="app"] body #app #messageForm textarea {
+    flex: 1 1 130px;
+    min-width: 0;
+    max-height: 128px;
+  }
+  html[data-harbor-site="app"] body #app .packMobileNav {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 3px;
+    padding: 6px 4px max(6px, env(safe-area-inset-bottom));
+  }
+  html[data-harbor-site="app"] body #app .packMobileNav :is(button, a) {
+    min-width: 0;
+    min-height: 48px;
+    padding: 5px 1px;
+    font-size: 10px;
+    line-height: 1.05;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  html[data-harbor-site="app"] body #app .packMobileNav .packVectorIcon {
+    flex: 0 0 auto;
+  }
+  html[data-harbor-site="app"] body #callPanel:not(.callMini) .callWindow {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 16px);
+    padding: 12px;
+    overflow: auto;
+  }
+  html[data-harbor-site="app"] body #callPanel:not(.callMini) .stage {
+    height: clamp(150px, 36dvh, 390px);
+    min-height: 0;
+  }
+  html[data-harbor-site="app"] body #callPanel:not(.callMini) .controls button {
+    flex: 1 1 86px;
+    min-width: 0;
+    min-height: 44px;
+  }
+}
+
+/* Extra-small phones */
+@media (max-width: 390px) {
+  html[data-harbor-site="app"] body #app .packMobileNav :is(button, a) {
+    gap: 2px;
+    padding-inline: 0;
+    font-size: 9px;
+    letter-spacing: -.02em;
+  }
+  html[data-harbor-site="app"] body #app .packMobileNav .packVectorIcon {
+    width: 18px;
+    height: 18px;
+  }
+  html[data-harbor-site="app"] body #app #messageForm {
+    gap: 4px;
+  }
+  html[data-harbor-site="app"] body #app #messageForm textarea {
+    flex-basis: 100px;
+  }
+}
+
+/* Landscape phones */
+@media (max-width: 900px) and (max-height: 560px) and (orientation: landscape) {
+  html[data-harbor-site="app"] body #app .packMobileNav {
+    padding-block: 2px;
+  }
+  html[data-harbor-site="app"] body #app .packMobileNav :is(button, a) {
+    min-height: 40px;
+    flex-direction: row;
+    font-size: 9px;
+  }
+  html[data-harbor-site="app"] body #app #chat > header {
+    min-height: 44px;
+    padding-block: 4px;
+  }
+  html[data-harbor-site="app"] body #callPanel:not(.callMini) .stage {
+    height: 32dvh;
+  }
+}
+
+/* Flip phones / low-bandwidth edition */
+html[data-flip] .commandInner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+html[data-flip] .commandInner > img {
+  display: block;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  object-fit: contain;
+  border-radius: 9px;
+}
+html[data-flip] .commandBrand {
+  min-width: 0;
+}
+html[data-flip] .navTiles {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+html[data-flip] .navTiles button,
+html[data-flip] #app[data-console-page] .navTiles button,
+html[data-flip] .navActions button {
+  width: 100% !important;
+  min-width: 0;
+  min-height: 38px;
+  margin: 0 !important;
+  padding: 5px 3px;
+  overflow-wrap: anywhere;
+}
+html[data-flip] .navActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  margin: 6px 0;
+  font-size: 12px;
+}
+html[data-flip] .navActions button {
+  text-align: center;
+}
+html[data-flip] #view {
+  min-width: 0;
+  overflow-x: hidden;
+}
+html[data-flip] #view .messages,
+html[data-flip] .messages {
+  width: 100%;
+  min-height: 110px;
+  max-height: 52dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+html[data-flip] .bubble,
+html[data-flip] .contactCard {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+html[data-flip] .pinpad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+html[data-flip] .pinpad button {
+  width: 100%;
+  min-height: 38px;
+  margin: 0;
+}
+html[data-flip] :is(input, select, textarea) {
+  max-width: 100%;
+  min-width: 0;
+}
+@media (max-width: 260px) {
+  html[data-flip] .navTiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html[data-flip] .navActions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* TV / console browser edition */
+html[data-pack-console] .commandInner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+html[data-pack-console] .commandInner img {
+  display: block;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 14px;
+}
+html[data-pack-console] main {
+  width: min(1180px, calc(100% - 28px));
+  min-width: 0;
+}
+html[data-pack-console] .navTiles {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+html[data-pack-console] .navTiles button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  min-height: 68px;
+  margin: 0;
+  padding: 10px 6px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+html[data-pack-console] .navActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+html[data-pack-console] .navActions button {
+  flex: 1 1 130px;
+  min-width: 0;
+  margin: 0;
+}
+html[data-pack-console] #view {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+html[data-pack-console] #view .split {
+  display: grid;
+  grid-template-columns: minmax(210px, .38fr) minmax(0, 1fr);
+  gap: 14px;
+}
+html[data-pack-console] #view .split > * {
+  min-width: 0;
+}
+html[data-pack-console] #view .messages {
+  max-width: 100%;
+  min-height: 180px;
+  max-height: 60dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+html[data-pack-console] .dashTiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+html[data-pack-console] .dashTiles button {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1000px) {
+  html[data-pack-console] .navTiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  html[data-pack-console] .dashTiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  html[data-pack-console] main,
+  html[data-pack-console] .commandInner {
+    width: calc(100% - 20px);
+  }
+  html[data-pack-console] .navTiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  html[data-pack-console] .navTiles button {
+    min-height: 58px;
+  }
+  html[data-pack-console] .navActions button {
+    flex-basis: calc(50% - 4px);
+    min-height: 44px;
+  }
+  html[data-pack-console] #view .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[data-pack-console] #view .messages {
+    max-height: 48dvh;
+  }
+}
+@media (max-width: 410px) {
+  html[data-pack-console] .navTiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html[data-pack-console] .navActions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html[data-pack-console] .dashTiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html[data-pack-console] .commandBrand strong {
+    font-size: 17px;
+  }
+}
+
+
+/* Short landscape voice calls: keep the end-call and connection controls in view. */
+@media (max-width: 900px) and (max-height: 560px) and (orientation: landscape) {
+  html[data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini) .callWindow {
+    gap: 2px !important;
+    padding: 4px 10px !important;
+  }
+  html[data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini) .stage {
+    height: 110px !important;
+    min-height: 100px !important;
+    max-height: 112px !important;
+    flex: 0 0 110px !important;
+  }
+  html[data-pack-skin] body #callPanel[data-pack-call-mode="voice"] #hangup {
+    min-height: 44px !important;
+    padding-block: 4px !important;
+  }
+}
+
+
+/* Compact incoming voice layout on short screens, including landscape phones. */
+@media (max-height: 560px) {
+  html[data-pack-skin] body #callPanel[data-call-direction="incoming"][data-pack-call-mode="voice"] .callWindow {
+    gap: 2px !important;
+    padding: 4px 10px !important;
+  }
+  html[data-pack-skin] body #callPanel[data-call-direction="incoming"][data-pack-call-mode="voice"] .stage {
+    height: 110px !important;
+    min-height: 100px !important;
+    max-height: 112px !important;
+    flex: 0 0 110px !important;
+  }
+}
+
+
+/* Keep call controls reachable when the viewport is short. */
+@media (max-height: 450px) {
+  html[data-pack-skin] body #callPanel:not(.callMini) .controls button {
+    min-height: 40px !important;
+    padding: 4px 7px !important;
+    font-size: 11px;
+  }
+  html[data-pack-skin] body #callPanel:not(.callMini) #hangup {
+    min-height: 40px !important;
+  }
+}

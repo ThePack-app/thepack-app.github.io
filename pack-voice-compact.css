@@ -150,3 +150,31 @@ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode] #activ
  html[data-pack-skin][data-pack-skin] body #callPanel.packCallInChat:not(.callFullscreen):not(.callMini) .stage{height:80px}
  html[data-pack-skin][data-pack-skin] body #callPanel.packCallInChat:is(.callSharing,[data-pack-remote-video=playing]):not(.callFullscreen):not(.callMini) .stage{height:108px}
 }
+
+
+/* Compact call-stage sizing for narrow handsets and short landscape viewports. */
+@media (max-width: 359px), (max-height: 450px) {
+  html[data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.callFullscreen) .callWindow {
+    padding: 2px 8px !important;
+    gap: 2px !important;
+  }
+  html[data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.callFullscreen) .stage {
+    height: 110px !important;
+    min-height: 100px !important;
+    max-height: 112px !important;
+    flex: 0 0 110px !important;
+  }
+  html[data-pack-skin] body #callPanel[data-pack-call-mode="video"][data-call-direction="active"]:not(.callMini):not(.callFullscreen) .stage {
+    height: 130px !important;
+    min-height: 120px !important;
+    max-height: 130px !important;
+    flex: 0 0 130px !important;
+  }
+  html[data-pack-skin] body #callPanel:not(.callMini) .controls button {
+    min-height: 40px !important;
+    padding: 4px 7px !important;
+  }
+  html[data-pack-skin] body #callPanel:not(.callMini) #hangup {
+    min-height: 40px !important;
+  }
+}
