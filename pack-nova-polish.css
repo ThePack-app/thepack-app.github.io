@@ -2282,3 +2282,46 @@ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="video"
     min-height:118px!important;
   }
 }
+
+
+/* Phone-call portrait sizing: keep every primary call action above the fold. */
+@media(max-width:720px){
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) .callWindow{
+    gap:7px!important;
+    padding:max(14px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom))!important;
+  }
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) .callTop{
+    min-height:28px!important;
+  }
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) .callIdentity h2{
+    font-size:24px!important;
+  }
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) .callIdentity p{
+    font-size:12px!important;
+  }
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) .callMetrics span{
+    min-height:23px!important;
+    padding:4px 8px!important;
+  }
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) .stage{
+    min-height:140px!important;
+  }
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #activeControls button{
+    min-height:53px!important;
+    padding:6px 6px!important;
+  }
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #incomingControls button{
+    min-height:56px!important;
+  }
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #packVoiceConnectionDetails>summary{
+    min-height:40px!important;
+  }
+}
+@media(max-width:359px){
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) .stage{
+    min-height:126px!important;
+  }
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #activeControls{
+    gap:6px!important;
+  }
+}
