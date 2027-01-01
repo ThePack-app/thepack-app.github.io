@@ -2374,3 +2374,17 @@ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="video"
     white-space:nowrap;
   }
 }
+
+/* Compact 320px phone caller portrait */
+@media(max-width:359px){
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) .stage{
+    min-height:100px!important;
+    height:100px!important;
+  }
+  html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode="voice"]:not(.callMini):not(.packCallInChat):not(.callFullscreen) #callAvatar{
+    width:96px!important;
+    height:96px!important;
+    min-width:96px!important;
+    min-height:96px!important;
+  }
+}
