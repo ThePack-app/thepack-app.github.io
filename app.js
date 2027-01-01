@@ -734,7 +734,7 @@ async function packToggleSpeaker(){
   if(typeof pcDevices==='function')await pcDevices();
   $('callDevices').hidden=false;
   $('callDevices').scrollIntoView({behavior:'smooth',block:'nearest'});
-  notice('This browser leaves speaker and Bluetooth routing to your phone. Use your device audio-route control.');
+  notice("This browser uses your phone audio route. Manage speaker and Bluetooth from your phone audio controls.");
   return;
  }
  try{
