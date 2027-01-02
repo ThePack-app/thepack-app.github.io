@@ -1,32 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-  <title id="title">The Pack</title>
-  <desc id="desc">A centered pair of interlocking gradient speech bubbles, sized for adaptive app-icon masks.</desc>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0b1b2f"/><stop offset="1" stop-color="#102c3b"/>
-    </linearGradient>
-    <linearGradient id="rear" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#19e0b5"/><stop offset=".52" stop-color="#08a6d8"/><stop offset="1" stop-color="#3158e8"/>
-    </linearGradient>
-    <linearGradient id="front" x1=".1" y1="0" x2=".9" y2="1">
-      <stop offset="0" stop-color="#31e8ca"/><stop offset=".42" stop-color="#168cff"/><stop offset=".72" stop-color="#5b70f6"/><stop offset="1" stop-color="#f06cab"/>
-    </linearGradient>
-    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#ffffff" stop-opacity=".7"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="12"/><feOffset dy="10"/>
-      <feComponentTransfer><feFuncA type="linear" slope=".34"/></feComponentTransfer>
-      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-  </defs>
-  <rect width="512" height="512" fill="url(#bg)"/>
-  <g transform="translate(36 36) scale(.86)">
-    <path d="M88 185c0-61 49-110 110-110h119c61 0 110 49 110 110v43c0 61-49 110-110 110H224l-82 63v-63h-4c-28 0-50-22-50-50z" fill="url(#rear)" opacity=".98" filter="url(#shadow)"/>
-    <path d="M162 259c0-58 47-105 105-105h96c56 0 101 45 101 101v37c0 57-46 103-103 103h-57l-83 66v-66h-8c-28 0-51-23-51-51z" fill="url(#front)" filter="url(#shadow)"/>
-    <path d="M184 248c4-39 38-70 79-70h95c29 0 53 13 69 34" fill="none" stroke="url(#shine)" stroke-width="10" stroke-linecap="round" opacity=".7"/>
-    <path d="M226 268h146" fill="none" stroke="#f7ffff" stroke-width="15" stroke-linecap="round" opacity=".96"/>
-    <path d="M226 311h102" fill="none" stroke="#e7fbff" stroke-width="13" stroke-linecap="round" opacity=".72"/>
-    <circle cx="386" cy="311" r="7" fill="#fff" opacity=".92"/>
-  </g>
-</svg>
+<title id="title">The Pack Forest</title>
+<desc id="desc">A centered evergreen tree inside The Pack's forest chat emblem, designed for adaptive icon masks.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07170f"/><stop offset="1" stop-color="#1b4029"/></linearGradient>
+<radialGradient id="glow" cx=".48" cy=".32" r=".68"><stop offset="0" stop-color="#79a95b" stop-opacity=".34"/><stop offset="1" stop-color="#79a95b" stop-opacity="0"/></radialGradient>
+<linearGradient id="bubble" x1=".12" y1=".05" x2=".86" y2=".96"><stop offset="0" stop-color="#315f3c"/><stop offset=".52" stop-color="#204b31"/><stop offset="1" stop-color="#123421"/></linearGradient>
+<linearGradient id="tree" x1=".18" y1="0" x2=".82" y2="1"><stop offset="0" stop-color="#e0efb2"/><stop offset=".45" stop-color="#b5d88a"/><stop offset="1" stop-color="#78b27c"/></linearGradient>
+<filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="15"/><feOffset dy="12"/><feComponentTransfer><feFuncA type="linear" slope=".34"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/><rect width="512" height="512" fill="url(#glow)"/>
+<g transform="translate(29 25) scale(.88)">
+<path d="M106 188c0-69 51-119 122-119h63c72 0 115 47 115 116v88c0 69-47 118-116 118h-61l-85 59v-71c-24-21-38-53-38-89z" fill="url(#bubble)" stroke="#b7d79a" stroke-opacity=".26" stroke-width="3" filter="url(#shadow)"/>
+<path d="M256 131 207 202h30l-54 69h43l-61 73h72v36h38v-36h72l-61-73h43l-54-69h30z" fill="url(#tree)" stroke="#e7f2c9" stroke-opacity=".42" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M256 148v202" stroke="#f3f8d9" stroke-opacity=".64" stroke-width="5" stroke-linecap="round"/>
+<path d="M256 222l-28 22m28 12 29 21m-29 14-34 24m34-3 33 16" fill="none" stroke="#315c3c" stroke-opacity=".34" stroke-width="4" stroke-linecap="round"/>
+<path d="M237 374h38" stroke="#d9edb1" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+</g></svg>

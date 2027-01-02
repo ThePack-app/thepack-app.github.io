@@ -1,13 +1,14 @@
 // Genesis dev.21: preserve existing worker path, scope and subscription identity.
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
-const kinds=['message','group','group_call','call','missed','feed','survey','announcement'];
+// The backend intentionally sends test and maintenance alerts without chat routing.
+const kinds=['message','group','group_call','call','missed','feed','survey','announcement','maintenance','test'];
 const directKinds=['message','call','missed'];
 const validId=s=>typeof s==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s);
 const record=p=>p&&typeof p==='object'&&!Array.isArray(p)?p:{};
 const safeKind=k=>kinds.includes(k)?k:'';
 const allowedActions=k=>k==='group'?[{action:'reply',title:'Reply'}]:directKinds.includes(k)?[{action:'reply',title:'Reply'},{action:'voice',title:'Call'},{action:'video',title:'Video'}]:[];
-const iconPath='./same-room-mark-192.png?v=harbor1';
+const iconPath='./same-room-mark-192.png?v=forest2027';
 self.addEventListener('push',e=>{
  let p={};try{p=record(e.data?.json())}catch{}
  e.waitUntil((async()=>{
@@ -17,7 +18,7 @@ self.addEventListener('push',e=>{
   const title=typeof p.title==='string'?p.title.slice(0,100):'The Pack';
   const body=typeof p.body==='string'?p.body.slice(0,300):'You have a new notification.';
   let icon=iconPath;try{const u=new URL(p.icon);if(u.origin==='https://fcefqdjjhmkwmavtrbop.supabase.co'&&u.pathname.startsWith('/storage/v1/object/sign/pack-avatars/'))icon=u.href}catch{}
-  const opts={body,icon,badge:'./same-room-mark-badge.png?v=harbor1',tag:typeof p.tag==='string'?p.tag.slice(0,128):'connecthub',data:ring?{kind,source,group,belmont:p.belmont===true,expiresAt}:{kind,source}};
+  const opts={body,icon,badge:'./same-room-mark-badge.png?v=forest2027',tag:typeof p.tag==='string'?p.tag.slice(0,128):'connecthub',data:ring?{kind,source,group,belmont:p.belmont===true,expiresAt}:{kind,source}};
   const max=typeof Notification!=='undefined'?Number(Notification.maxActions)||0:0;
   const actions=source&&max>0?allowedActions(kind).slice(0,max):[];
   if(actions.length)opts.actions=actions;
@@ -57,7 +58,7 @@ self.addEventListener('notificationclick',e=>{
    return;
   }
   const u=new URL(kind==='survey'?'survey.html':kind==='feed'?'den.html#post':kind==='group'?'groups.html':'index.html',self.registration.scope);
-  const routable=!!(kind&&kind!=='announcement'&&source);
+  const routable=!!(kind&&kind!=='announcement'&&kind!=='maintenance'&&kind!=='test'&&source);
   const action=allowedActions(kind).some(a=>a.action===e.action)?e.action:'open';
   if(routable){u.searchParams.set('notification',kind);u.searchParams.set('source',source);u.searchParams.set('action',action)}
   const cs=(await self.clients.matchAll({type:'window',includeUncontrolled:true})).filter(c=>inScope(c.url));

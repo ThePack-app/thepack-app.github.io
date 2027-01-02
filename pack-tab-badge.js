@@ -4,7 +4,7 @@
   const icon = document.getElementById('packTabIcon');
   if (!icon) return;
   const clean = new URL(icon.getAttribute('href'), location.href).href;
-  const alertIcon = new URL('same-room-mark-alert.svg?v=nova2027', location.href).href;
+  const alertIcon = new URL('same-room-mark-alert.svg?v=forest2027', location.href).href;
   const worker = new URL('notify-sw.js', location.href).href;
   const supported = new Set(['message', 'group', 'call', 'missed']);
   const validId = value => typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
