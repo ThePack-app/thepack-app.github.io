@@ -11,3 +11,11 @@ test('invalidation forces an immediate refresh',async()=>{const f=fixture();f.ro
 test('main contact loading overlays only the permitted shared nickname field',()=>{const app=read('app.js'),mod=read('pack-profile-names.js'),html=read('index.html');assert.match(mod,/select\('user_id,nickname'\)/);assert.match(app,/visibleProfiles=profileData\.filter/);assert.match(app,/PackProfileNames\.load\(db,me,visibleProfiles\.map/);assert.ok(html.indexOf('pack-profile-names.js')<html.indexOf('app.js?v=forest-names-colors1'))});
 test('all six saved accent choices have Forest token mappings',()=>{const css=read('pack-forest-colors.css'),js=read('pack-nextgen.js');for(const n of ['silver','emerald','blue','rose','violet','amber'])assert.match(css,new RegExp('data-ng-accent="'+n+'"'));assert.match(js,/d\.ngAccent=ngPrefs\.accent/)});
 test('Aurora custom accent is retained by preference normalization',()=>{const js=read('aurora-ui.js');assert.match(js,/const accent=typeof x\.accent==='string'/);assert.match(js,/tone:'light',accent,radius:18/)});
+
+test('Forest atmosphere is behind app content and visible names have a readable text color',()=>{
+ const css=read('pack-forest-colors.css');
+ assert.match(css,/packForestAtmosphere\{[^}]*z-index:0!important/s);
+ assert.match(css,/#app\{[^}]*z-index:1!important/s);
+ assert.match(css,/genesisProfileName[^}]*color:#edf5e9!important/s);
+ assert.match(css,/peerName[^}]*color:#edf5e9!important/s);
+});

@@ -40,6 +40,12 @@ const server=http.createServer((req,res)=>{
   assert.ok(Math.abs(f.y-s.y)<=2&&f.x>=s.x&&f.x+f.width<=s.x+s.width+1,JSON.stringify({width,f,s}));
   assert.ok(f.y+f.height<=compose.y+1&&compose.y+compose.height<=height+1,JSON.stringify({width,f,compose}));
   assert.equal(await frame.getAttribute('aria-modal'),'false');
+  if(width<=600){
+   const stageHeight=await page.locator('#callPanel .stage').evaluate(e=>e.getBoundingClientRect().height);
+   assert.ok(stageHeight>=120&&stageHeight<=240,JSON.stringify({width,height,stageHeight}));
+   const hangupHeight=await page.locator('#hangup').evaluate(e=>e.getBoundingClientRect().height);
+   assert.ok(hangupHeight>=44,JSON.stringify({width,height,hangupHeight}));
+  }
   assert.equal(await page.locator('#localVideo').isVisible(),false,'never show an undecoded black self-view');
   assert.equal(await page.locator('#packBackgroundControls').isVisible(),false);
   function luma(rgb){return rgb.match(/[\d.]+/g).map(Number).slice(0,3).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+[.2126,.7152,.0722][i]*v,0);}

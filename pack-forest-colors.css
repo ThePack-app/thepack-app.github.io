@@ -76,3 +76,10 @@ html[data-harbor-site="app"][data-pack-skin] body :is(dialog,[role="dialog"],.hu
 html[data-harbor-site="app"][data-pack-skin] body #app :is(#genesisProfileName,#peerName,#me,#auroraName){
  -webkit-text-fill-color:currentColor;
 }
+
+
+/* The woodland atmosphere is a background layer, never a foreground veil. */
+html[data-harbor-site="app"][data-pack-skin] body .packForestAtmosphere{z-index:0!important;pointer-events:none!important}
+html[data-harbor-site="app"][data-pack-skin] body #app{position:relative!important;z-index:1!important;isolation:isolate}
+html[data-harbor-site="app"][data-pack-skin] body #app :is(#genesisProfileName,#peerName,#me,#auroraName),html[data-harbor-site="app"][data-pack-skin] body #callPanel :is(#callName,.callIdentity h2),html[data-harbor-site="app"][data-pack-skin] body #app #contacts .contactText :is(.genesisContactLabel,.genesisContactName){color:#edf5e9!important;-webkit-text-fill-color:#edf5e9!important;opacity:1!important}
+html[data-harbor-site="app"][data-pack-skin] body #app #contacts .contactText>small,html[data-harbor-site="app"][data-pack-skin] body #callPanel #callStatus,html[data-harbor-site="app"][data-pack-skin] body #app #peerPresence{color:#a7bba9!important;-webkit-text-fill-color:#a7bba9!important}
