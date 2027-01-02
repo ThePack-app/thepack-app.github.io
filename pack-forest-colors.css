@@ -83,3 +83,105 @@ html[data-harbor-site="app"][data-pack-skin] body .packForestAtmosphere{z-index:
 html[data-harbor-site="app"][data-pack-skin] body #app{position:relative!important;z-index:1!important;isolation:isolate}
 html[data-harbor-site="app"][data-pack-skin] body #app :is(#genesisProfileName,#peerName,#me,#auroraName),html[data-harbor-site="app"][data-pack-skin] body #callPanel :is(#callName,.callIdentity h2),html[data-harbor-site="app"][data-pack-skin] body #app #contacts .contactText :is(.genesisContactLabel,.genesisContactName){color:#edf5e9!important;-webkit-text-fill-color:#edf5e9!important;opacity:1!important}
 html[data-harbor-site="app"][data-pack-skin] body #app #contacts .contactText>small,html[data-harbor-site="app"][data-pack-skin] body #callPanel #callStatus,html[data-harbor-site="app"][data-pack-skin] body #app #peerPresence{color:#a7bba9!important;-webkit-text-fill-color:#a7bba9!important}
+
+
+/* Live bridge: the saved Appearance accent is a hex value, not a data-ng-accent
+   name. Read it directly so Forest controls follow the user's actual selection. */
+html[data-harbor-site="app"][data-pack-skin] {
+  --pack-color-primary: var(--au-accent, #78a967) !important;
+  --pack-color-primary-hover: color-mix(in srgb, var(--au-accent, #78a967) 78%, #07170f) !important;
+  --pack-color-primary-soft: color-mix(in srgb, var(--au-accent, #78a967) 20%, #10291d) !important;
+  --pack-color-secondary: color-mix(in srgb, var(--au-accent, #78a967) 66%, #c7a76a) !important;
+  --pack-color-on-primary: var(--au-accent-text, #07170f) !important;
+  --pack-color-focus: var(--au-accent, #78a967) !important;
+  --forest-leaf: var(--au-accent, #91bf7a) !important;
+  --forest-mint: color-mix(in srgb, var(--au-accent, #91bf7a) 48%, #ffffff) !important;
+  --nova-premium-blue: var(--au-accent, #91bf7a) !important;
+  --nova-premium-blue-2: color-mix(in srgb, var(--au-accent, #91bf7a) 62%, #ffffff) !important;
+  --nova-premium-blue-soft: var(--pack-color-primary-soft) !important;
+}
+
+/* Keep the selected accent visible across navigation, quick actions and focus. */
+html[data-harbor-site="app"][data-pack-skin] body #app #auroraRail > button:hover {
+  color: var(--forest-ink) !important;
+  border-color: color-mix(in srgb, var(--pack-color-primary) 38%, transparent) !important;
+  background: color-mix(in srgb, var(--pack-color-primary) 17%, #102b1e) !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #auroraRail > button[aria-current="page"],
+html[data-harbor-site="app"][data-pack-skin] body #app #auroraRail > button[aria-pressed="true"],
+html[data-harbor-site="app"][data-pack-skin] body #app #auroraRail > button.active {
+  border-color: color-mix(in srgb, var(--pack-color-primary) 43%, transparent) !important;
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--pack-color-primary) 24%, #102b1e),
+    color-mix(in srgb, var(--pack-color-primary) 12%, #081910)) !important;
+  box-shadow: inset 3px 0 var(--pack-color-primary),
+    0 7px 20px rgba(0,0,0,.14) !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app .desktopContacts .genesisChatActions > #genesisNewChat {
+  color: var(--pack-color-on-primary) !important;
+  background: linear-gradient(135deg, var(--pack-color-primary), var(--pack-color-primary-hover)) !important;
+  border-color: var(--pack-color-primary) !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app .desktopContacts .genesisInboxSearch:focus-within {
+  border-color: color-mix(in srgb, var(--pack-color-primary) 68%, #ffffff) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pack-color-primary) 18%, transparent) !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app .desktopContacts .ngTabs button[aria-pressed="true"],
+html[data-harbor-site="app"][data-pack-skin] body #app .desktopContacts .ngTabs button.active {
+  color: var(--pack-color-text) !important;
+  border-color: color-mix(in srgb, var(--pack-color-primary) 38%, transparent) !important;
+  background: color-mix(in srgb, var(--pack-color-primary) 18%, #10291d) !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app > .packMobileNav :is(button, a)[aria-current="page"],
+html[data-harbor-site="app"][data-pack-skin] body #app > .packMobileNav :is(button, a)[aria-pressed="true"] {
+  color: var(--forest-ink) !important;
+  border-color: color-mix(in srgb, var(--pack-color-primary) 38%, transparent) !important;
+  background: color-mix(in srgb, var(--pack-color-primary) 20%, #10291d) !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app > main #welcome .novaHomeEmpty > button,
+html[data-harbor-site="app"][data-pack-skin] body #app > main #welcome .genesisActions button {
+  color: var(--pack-color-on-primary) !important;
+  background: linear-gradient(135deg, var(--pack-color-primary), var(--pack-color-primary-hover)) !important;
+  border-color: var(--pack-color-primary) !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app :is(button, a, input, select, textarea, summary):focus-visible {
+  outline-color: color-mix(in srgb, var(--pack-color-primary) 72%, #ffffff) !important;
+}
+
+/* Translucent stone silhouettes: static, low-contrast and safely behind the app. */
+html[data-harbor-site="app"][data-pack-skin] body .packForestAtmosphere::before,
+html[data-harbor-site="app"][data-pack-skin] body .packForestAtmosphere::after {
+  z-index: 0;
+}
+html[data-harbor-site="app"][data-pack-skin] body .packForestAtmosphere .packForestStone {
+  position: absolute;
+  z-index: 1;
+  left: var(--forest-x);
+  top: var(--forest-y);
+  width: var(--forest-width);
+  height: var(--forest-height);
+  display: block;
+  border: 1px solid rgba(196, 220, 180, .12);
+  border-radius: 42% 58% 61% 39% / 49% 39% 61% 51%;
+  background:
+    linear-gradient(148deg, rgba(202, 225, 180, .13), rgba(103, 143, 102, .065) 48%, rgba(6, 20, 12, .16));
+  box-shadow:
+    inset 14px 12px 30px rgba(205, 228, 184, .07),
+    inset -12px -14px 26px rgba(0, 0, 0, .12),
+    0 18px 42px rgba(0, 0, 0, .10);
+  opacity: var(--forest-opacity, .24);
+  transform: rotate(var(--forest-angle, 0deg));
+  pointer-events: none;
+}
+html[data-harbor-site="app"][data-pack-skin] body .packForestAtmosphere .packForestMist {
+  z-index: 2;
+}
+html[data-harbor-site="app"][data-pack-skin] body .packForestAtmosphere :is(.packForestFirefly, .packForestLeaf) {
+  z-index: 3;
+}
+@media (max-width: 720px) {
+  html[data-harbor-site="app"][data-pack-skin] body .packForestAtmosphere .packForestStone {
+    opacity: .15;
+    filter: none;
+  }
+}
