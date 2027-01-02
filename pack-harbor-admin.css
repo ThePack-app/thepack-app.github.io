@@ -101,3 +101,18 @@ html[data-harbor-admin] #phonePreview{border-color:var(--ha-line)!important}
  html[data-harbor-admin] .visibilityRow{align-items:flex-start;flex-direction:column}
  html[data-harbor-admin] .packAdminEmergency>button{flex:1 0 100%;text-align:start}
 }
+
+/* Administration uses a command-center navigation bar, not a second scrollable menu. */
+html[data-harbor-admin] #adminContent{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important;margin-top:16px!important}
+html[data-harbor-admin] .packAdminSidebar{position:relative!important;top:auto!important;max-height:none!important;overflow:visible!important;min-width:0;padding:9px!important;border-radius:15px!important}
+html[data-harbor-admin] .packAdminSidebar nav{display:flex!important;flex-wrap:wrap!important;align-items:center;gap:7px!important}
+html[data-harbor-admin] .packAdminNavGroup{display:contents!important}
+html[data-harbor-admin] .packAdminNavGroup h2{display:none!important}
+html[data-harbor-admin] .packAdminSidebar nav a{display:inline-flex!important;align-items:center;justify-content:center;min-height:42px;padding:8px 13px!important;border:1px solid var(--ha-line);border-radius:10px!important;background:var(--ha-raised);color:var(--ha-text)!important;font-size:.83rem!important;font-weight:760!important;line-height:1.2!important;text-decoration:none!important;white-space:normal}
+html[data-harbor-admin] .packAdminSidebar nav a:hover{background:#244b32!important;border-color:#719760!important;color:#f0f7e9!important}
+html[data-harbor-admin] .packAdminSidebar nav a[href="dev.html"]{background:linear-gradient(135deg,#7fa765,#4c7442)!important;border-color:#8fb875!important;color:#08170e!important}
+html[data-harbor-admin] .adminShell .packAdminIntro h1,html[data-harbor-admin] .packAdminWork :is(h2,h3){font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:-.025em!important}
+html[data-harbor-admin] .packAdminWork :is(p,small,label,legend,a,li,strong,span){overflow-wrap:anywhere;word-break:normal;hyphens:manual;white-space:normal}
+html[data-harbor-admin] .packAdminWork :is(input,textarea,select){box-sizing:border-box;width:100%;min-width:0;max-width:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:normal;word-break:normal;overflow-wrap:anywhere}
+html[data-harbor-admin] .packAdminWork textarea{white-space:pre-wrap;line-height:1.5;resize:vertical}
+@media(max-width:540px){html[data-harbor-admin] .packAdminSidebar nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}html[data-harbor-admin] .packAdminSidebar nav a{min-width:0;min-height:44px;padding:8px!important;overflow-wrap:anywhere;text-align:center}}
