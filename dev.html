@@ -1,1 +1,94 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=admin.html#developerCenter"><title>Developer operations · The Pack</title><script>location.replace('admin.html#developerCenter');</script></head><body><p>Developer operations have moved into the <a href="admin.html#developerCenter">Pack Control Center</a>.</p></body></html>
+<!doctype html>
+<html lang="en" data-harbor-site="ops" data-aurora data-pack-skin data-harbor-admin data-harbor-tone="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081a12">
+<title>Nova Operations Center · The Pack</title>
+<link rel="icon" href="same-room-mark.svg?v=forest2027">
+<link rel="stylesheet" href="style.css?v=29">
+<link rel="stylesheet" href="pack-harbor-admin.css?v=control-center2027">
+<link rel="stylesheet" href="pack-forest-portal.css?v=forest2027">
+<link rel="stylesheet" href="pack-dev.css?v=devcenter2027">
+<link rel="stylesheet" href="pack-nova-ops.css?v=nova-center2027">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script defer src="config.js?v=dev151"></script>
+<script defer src="pack-nova-engine.js?v=health-center1"></script>
+<script defer src="pack-spooky.js?v=1"></script>
+<script defer src="pack-dev.js?v=nova-center2027"></script>
+</head>
+<body>
+<main class="novaCenterShell">
+<header class="novaCenterTop">
+<a class="novaCenterBrand" href="./" aria-label="Return to The Pack"><img src="same-room-mark.svg?v=forest2027" alt="" width="44" height="44"><span><strong>The Pack</strong><small>NOVA OPERATIONS</small></span></a>
+<nav class="novaCenterLinks" aria-label="Control center links"><a href="admin.html">Admin Control Center</a><a href="./">Back to messaging</a></nav>
+</header>
+<section class="novaCenterHero"><div><p>OWNER WORKSPACE · PRIVATE</p><h1>Nova Operations Center</h1><span>One control room for live health, diagnostics, recovery and deployment visibility.</span></div><span class="novaCenterMark" aria-hidden="true">N</span></section>
+<section id="developerCenter" class="novaDev" aria-labelledby="developerCenterTitle"><header class="novaDevHeading"><div><p class="novaDevEyebrow">OWNER WORKSPACE · PRIVATE</p><h2 id="developerCenterTitle">Nova Operations Center</h2><p>Live service health, delivery, deployment and diagnostics in one dedicated owner workspace.</p></div><span id="connectionStatus" class="novaDevPill" role="status">Checking access…</span></header>
+<section id="gate" class="panel"><h2>Verify owner access</h2><p id="gateText">Checking your authenticated owner session.</p><div class="links"><a href="./">Sign in to The Pack</a><button id="retry" type="button">Retry</button></div></section>
+<div id="workspace" hidden>
+<nav class="ops-sections" aria-label="Nova Center sections"><a href="#health">Overview</a><a href="#delivery">Delivery</a><a href="#deployments">Platform</a><a href="#diagnostics">Diagnostics</a><a href="#shortcuts">Owner tools</a></nav>
+<section id="health" class="ops-area" aria-labelledby="healthTitle">
+<div class="ops-health-heading"><div><p class="eyebrow">Live overview</p><h2 id="healthTitle">Service health</h2><p id="updated" role="status">Awaiting first snapshot</p></div><div class="ops-actions"><button id="refresh" class="ops-primary" type="button">Refresh now</button><label><input id="auto" type="checkbox" checked> Auto refresh (30s)</label></div></div>
+<section class="grid" id="overview" aria-label="Key indicators"></section>
+<div id="alerts" aria-live="polite"></div>
+</section>
+<section id="novaEvolution" class="nova-evolution panel" aria-labelledby="novaEvolutionTitle">
+  <header class="nova-evolution-head"><div><p class="eyebrow">NOVA · CONTINUOUS CARE</p><h2 id="novaEvolutionTitle">Evolution Center</h2><p>Local health signals, recurring issues and safe recovery visibility.</p></div><div class="nova-evolution-actions"><span id="novaEvolutionState" class="nova-state">Waiting for diagnostics</span><button id="novaEvolutionRefresh" type="button">Refresh</button></div></header>
+  <div class="nova-evolution-metrics" id="novaEvolutionMetrics" aria-live="polite"><div><small>System state</small><strong>Waiting</strong></div><div><small>Realtime</small><strong>—</strong></div><div><small>Connection</small><strong>—</strong></div><div><small>Tracked issues</small><strong>0</strong></div></div>
+  <div class="nova-evolution-columns"><section><h3>Safe next steps</h3><div id="novaEvolutionAdvice"><p class="muted">Waiting for diagnostics.</p></div><div class="links" style="margin-top:12px"><button id="novaSelfCheck" type="button">Run self-check</button><button id="novaCopyHealth" type="button">Copy health summary</button></div><p id="novaSelfCheckStatus" class="muted" role="status">Self-check runs locally in this browser.</p></section><section><h3>Recurring issue patterns</h3><div id="novaEvolutionIssues"><p class="muted">No local issue reports yet.</p></div></section><section><h3>Recent health events</h3><ol id="novaEvolutionEvents"><li class="muted">Waiting for Nova events.</li></ol></section></div>
+  <p class="nova-evolution-note">Privacy: this panel reads Nova's bounded in-memory diagnostics on this browser tab. It does not upload message text, attachments, call audio/video, or health history. Counts reset when this tab is closed or refreshed. Nova can safely monitor and recover known connections; code changes still require tests and an approved release.</p>
+</section>
+<dialog id="accountInspector" aria-labelledby="accountInspectorTitle">
+ <header class="inspectorHead"><div><p class="eyebrow">OWNER TOOLS / READ ONLY</p><h2 id="accountInspectorTitle">Account inspector</h2></div><form method="dialog"><button type="submit" aria-label="Close account inspector">Close</button></form></header>
+ <p class="muted">Account health, activity counts and push delivery. No chats, contacts, credentials, or notification endpoints.</p>
+ <form id="inspectorSearch" class="inspectorFields"><label for="inspectorQuery">Find an account<input id="inspectorQuery" type="search" maxlength="80" placeholder="Username or display name"></label><button type="submit">Search</button></form>
+ <div class="inspectorFields"><label for="inspectorAccounts">Account (up to 40 matches)<select id="inspectorAccounts" disabled><option value="">Choose an account</option></select></label><button id="inspectorReload" type="button" disabled>Refresh</button></div>
+ <p id="inspectorStatus" role="status"></p><div id="inspectorInfo"></div>
+</dialog>
+
+<div class="layout"><section class="panel"><div class="sectionTitle"><h2>Database pressure</h2><small>PostgreSQL indicators</small></div><div id="database"></div><p class="muted">Connections are not CPU usage. The active query count includes the monitoring request. Actual CPU, memory, API bandwidth and quotas are available in Supabase.</p><a href="https://supabase.com/dashboard/project/fcefqdjjhmkwmavtrbop" target="_blank" rel="noopener noreferrer">Open Supabase infrastructure metrics</a></section>
+<section class="panel"><div class="sectionTitle"><h2>Active members</h2><small>Visible presence · last 2 min</small></div><div id="members"></div><p class="muted">Presence is a heartbeat estimate, not an exact online session count. Invisible members are excluded. Up to 100 visible members shown.</p></section></div>
+<section class="panel"><div class="sectionTitle"><h2>Traffic · 24 hourly buckets</h2><small>Recorded direct/group messages and calls started</small></div><div class="legend"><span class="direct">Direct</span><span class="group">Group</span><span class="call">Calls</span></div><div id="trafficChart" class="chart" role="img" aria-label="Hourly message and call counts"></div><div id="trafficTotals" class="details"></div></section>
+<div class="layout" id="delivery"><section class="panel"><h2>Delivery diagnostics</h2><div id="notifications"></div><p class="muted">Jobs are not unique notifications or guaranteed deliveries. Failed jobs can include stale subscriptions or provider failures.</p><a href="admin.html#adminNotifications">Notification administration</a></section><section class="panel"><h2>Security posture</h2><div id="security"></div><p class="muted">These checks do not constitute a security audit or penetration test.</p><a href="admin.html#auroraAdminControl">Emergency maintenance controls</a></section></div>
+<div class="layout" id="deployments"><section class="panel"><h2>Storage and capacity</h2><div id="storage"></div><p class="muted">Reference quotas are not inferred. Consult your provider's usage dashboard for billing and limits.</p></section><section class="panel"><h2>Deployment &amp; dual support</h2><div id="deployment"><p>Checking both sites…</p></div><button id="checkDeploy" type="button">Check deployments</button><p class="muted">Public revision is compared with the GitHub master branch. The two dashboard files are compared separately. Network restrictions can prevent verification.</p><div class="links"><a href="https://github.com/Wyattggg2009/connecthub" target="_blank" rel="noopener noreferrer">Master repository</a><a href="https://github.com/ThePack-app/thepack-app.github.io/actions" target="_blank" rel="noopener noreferrer">Sync runs</a></div></section></div>
+<section class="panel"><h2>Session monitoring trend</h2><p class="muted">Local-only samples from this dashboard tab; no extra member tracking.</p><div id="trend" class="details"></div></section>
+<section class="ops-area" id="diagnostics" aria-labelledby="diagnosticsTitle"><div class="ops-section-heading"><p class="eyebrow">Troubleshooting</p><h2 id="diagnosticsTitle">Diagnostics</h2></div>
+<div class="panel ops-account" id="accountTools"><div><h3>Account inspector</h3><p class="muted">Find an account to review activity counts, health, and push delivery.</p></div><button id="openAccountInspector" class="ops-primary" type="button">Inspect an account</button></div>
+<section class="panel" id="networkDiagnostics" aria-labelledby="networkDiagnosticsTitle">
+<h2 id="networkDiagnosticsTitle">Network Diagnostics Lab</h2>
+<p class="muted">Read-only troubleshooting for The Pack on networks where its use is authorized. No port scans, alternate routes, or firewall changes. No camera or microphone recording.</p>
+<div class="links"><button id="networkRun" type="button">Run local diagnostics</button><button id="networkExport" type="button" disabled>Download network report</button></div>
+<p><label for="networkImport">Optional: import a HyperLink call report (.json)</label> <input id="networkImport" type="file" accept=".json,application/json"></p>
+<p id="networkStatus" role="status">Ready. Run after an attempted call, or import its report.</p>
+<div id="networkResults" aria-live="polite"></div>
+<p class="muted">ICE, STUN, TURN, latency and loss are based only on existing call observations. A missing candidate does not establish that a firewall blocked it. Ask network IT about intentional restrictions.</p>
+</section>
+<section id="packSpookyLab" class="panel pack-spooky-lab" aria-labelledby="packSpookyTitle">
+  <h2 id="packSpookyTitle">Spooky Effects Lab</h2>
+  <p class="muted">Preview silent jump scares and a moonlit overlay. Incoming one-to-one video calls play a jump scare while they ring.</p>
+  <div class="pack-spooky-previews">
+    <button type="button" data-spooky-preview="night-stalker"><strong>Night Stalker</strong><small>Jump scare · A wolf lunges out of the dark</small></button>
+    <button type="button" data-spooky-preview="signal-lost"><strong>Signal Lost</strong><small>Jump scare · A sudden haunted transmission</small></button>
+    <button type="button" data-spooky-preview="moonrise"><strong>Moonrise</strong><small>Ambient · Moonlight washes over the screen</small></button>
+  </div>
+  <dialog class="pack-spooky-dialog" aria-labelledby="packSpookyPreviewTitle">
+    <div class="pack-spooky-dialog-bar">
+      <h3 id="packSpookyPreviewTitle">Effect preview</h3>
+      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    </div>
+    <div class="pack-spooky-preview-stage">
+      <small>Preview stage</small>
+      <div class="pack-spooky-overlay" aria-hidden="true" hidden></div>
+    </div>
+    <button type="button" data-spooky-replay>Replay effect</button>
+  </dialog>
+</section>
+</section>
+<section class="panel" id="shortcuts"><h2>Operational shortcuts</h2><div class="links ops-tools"><button id="export" type="button">Export diagnostics</button><a href="test-lab.html">Dual-site Test Lab</a><a href="benchmark.html">Benchmark Center</a><a href="admin.html#adminOverview">Administration overview</a><a href="admin.html#adminLedger">Audit activity</a><a href="admin.html#adminAnnounce">Announcements</a><a href="survey-admin.html">Beta feedback survey</a><a href="https://supabase.com/dashboard/project/fcefqdjjhmkwmavtrbop/advisors/security" target="_blank" rel="noopener noreferrer">Security advisor</a><a href="https://supabase.com/dashboard/project/fcefqdjjhmkwmavtrbop/logs/explorer" target="_blank" rel="noopener noreferrer">Server logs</a></div></section>
+</div>
+</section>
+<footer class="novaCenterFooter">NOVA · THE PACK · OWNER OPERATIONS</footer>
+</main>
+</body>
+</html>
