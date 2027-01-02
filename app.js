@@ -707,10 +707,11 @@ function packCallApplyViewportLayout(){
  const video=panel.dataset.packCallMode==='video';
  const stage=panel.querySelector('.stage'),windowEl=panel.querySelector('.callWindow'),buttons=panel.querySelectorAll('.controls button');
  if(!stage||!windowEl)return;
- const compactViewport=window.innerWidth<=600||window.innerHeight<=450;
+ const shortLandscape=window.innerHeight<=450&&window.innerWidth>window.innerHeight;
+ const compactViewport=window.innerWidth<=600||shortLandscape;
  if(compactViewport){
   const visibleHeight=window.visualViewport?.height||window.innerHeight;
-  const stageSize=video?Math.max(132,Math.min(238,Math.round(visibleHeight*.28))):110;
+  const stageSize=shortLandscape?88:(video?Math.max(132,Math.min(238,Math.round(visibleHeight*.28))):110);
   windowEl.style.setProperty('padding','12px 10px','important');
   windowEl.style.setProperty('gap','8px','important');
   stage.style.setProperty('flex','0 0 '+stageSize+'px','important');
@@ -752,6 +753,17 @@ function packDirectCallPresentation(video){
  panel.dataset.packCallMode=video?'video':'voice';delete panel.dataset.packRemoteVideo;
  const stage=panel.querySelector('.stage'),windowEl=panel.querySelector('.callWindow'),callButtons=panel.querySelectorAll('.controls button');
  if(typeof packCallApplyViewportLayout==='function')packCallApplyViewportLayout();
+ else if(window.innerHeight<=450&&window.innerWidth>window.innerHeight){
+  windowEl.style.setProperty('padding','4px 10px','important');
+  windowEl.style.setProperty('gap','4px','important');
+  stage.style.setProperty('height','88px','important');
+  stage.style.setProperty('min-height','80px','important');
+  stage.style.setProperty('max-height','90px','important');
+  stage.style.setProperty('flex','0 0 88px','important');
+  const controls=panel.querySelector('#activeControls'),hangup=panel.querySelector('#hangup');
+  if(controls){controls.style.setProperty('display','grid','important');controls.style.setProperty('grid-template-columns','repeat(4,minmax(0,1fr))','important');}
+  if(hangup)hangup.style.setProperty('grid-column','auto','important');
+ }
  if(typeof packCallBindViewportLayout==='function')packCallBindViewportLayout();
  details.open=false;details.hidden=false;
  if(stats.parentNode!==details)details.append(stats,status);
