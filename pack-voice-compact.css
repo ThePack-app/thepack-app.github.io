@@ -232,3 +232,12 @@ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode] #activ
   height:108px!important;min-height:100px!important;max-height:112px!important;flex:0 0 108px!important;
  }
 }
+
+/* Allow the call window to shrink inside the safe-area viewport instead of stretching to full height. */
+@media(max-width:720px){
+ html[data-pack-skin] body #callPanel:not(.callMini):not(.packCallInChat):not(.callFullscreen)>.callWindow{
+  box-sizing:border-box!important;height:auto!important;min-height:0!important;
+  max-height:calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px)!important;
+  flex:0 1 auto!important;align-self:center!important;
+ }
+}
