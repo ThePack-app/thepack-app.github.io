@@ -358,3 +358,122 @@ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode] #activ
  }
  html[data-pack-skin] body #callPanel[data-pack-call-mode]:not(.callMini) #packVoiceConnectionDetails>summary{min-height:38px!important}
 }
+
+
+/* Short-landscape Meet layout: keep the action grid in the visible viewport.
+   A flex stack avoids implicit CSS-grid rows pushing End call below the screen
+   when the remote video starts or the screen-share status becomes visible. */
+@media (max-height: 450px) and (orientation: landscape) {
+  html[data-pack-skin] body #callPanel[data-pack-call-mode="video"]:not(.callMini):not(.callFullscreen) > .callWindow {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    box-sizing: border-box !important;
+    width: min(100%, 960px) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 8px) !important;
+    padding: 4px 8px !important;
+    gap: 4px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+  html[data-pack-skin] body #callPanel[data-pack-call-mode="video"]:not(.callMini):not(.callFullscreen) .callTop {
+    flex: 0 0 auto !important;
+    min-height: 24px !important;
+    margin: 0 !important;
+  }
+  html[data-pack-skin] body #callPanel[data-pack-call-mode="video"]:not(.callMini):not(.callFullscreen) .callIdentity {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    min-height: 30px !important;
+    margin: 0 !important;
+    gap: 5px !important;
+  }
+  html[data-pack-skin] body #callPanel[data-pack-call-mode="video"]:not(.callMini):not(.callFullscreen) .callIdentity :is(h2, p) {
+    margin: 0 !important;
+    line-height: 1.1 !important;
+  }
+  html[data-pack-skin] body #callPanel[data-pack-call-mode="video"]:not(.callMini):not(.callFullscreen) .callMetrics {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 16px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 10px !important;
+    line-height: 1.1 !important;
+  }
+  html[data-pack-skin] body #callPanel[data-pack-call-mode="video"]:not(.callMini):not(.callFullscreen) .stage {
+    flex: 0 0 116px !important;
+    height: 116px !important;
+    min-height: 116px !important;
+    max-height: 116px !important;
+    margin: 0 !important;
+  }
+  html[data-pack-skin] body #callPanel[data-pack-call-mode="video"]:not(.callMini):not(.callFullscreen) #activeControls:not([hidden]) {
+    display: grid !important;
+    position: static !important;
+    flex: 0 0 92px !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(2, minmax(44px, 44px)) !important;
+    grid-auto-flow: row !important;
+    align-content: start !important;
+    align-items: stretch !important;
+    height: 92px !important;
+    min-height: 92px !important;
+    max-height: 92px !important;
+    margin: 2px 0 0 !important;
+    padding: 0 !important;
+    gap: 4px !important;
+    overflow: visible !important;
+  }
+  html[data-pack-skin] body #callPanel[data-pack-call-mode="video"]:not(.callMini):not(.callFullscreen) #activeControls button {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    grid-area: auto !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
+    align-self: stretch !important;
+    justify-self: stretch !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    margin: 0 !important;
+    padding: 3px 4px !important;
+    font-size: 10px !important;
+    line-height: 1.05 !important;
+    white-space: normal !important;
+  }
+  html[data-pack-skin] body #callPanel[data-pack-call-mode="video"]:not(.callMini):not(.callFullscreen) #packVoiceConnectionDetails {
+    flex: 0 0 auto !important;
+    max-height: 42px !important;
+    margin: 0 !important;
+    overflow: auto !important;
+    overscroll-behavior: contain;
+  }
+  html[data-pack-skin] body #callPanel[data-pack-call-mode="video"]:not(.callMini):not(.callFullscreen) #packVoiceConnectionDetails > summary {
+    min-height: 38px !important;
+  }
+  html[data-pack-skin] body #callPanel[data-pack-call-mode="video"]:not(.callMini):not(.callFullscreen) #screenShareStatus:not([hidden]) {
+    flex: 0 0 auto !important;
+    max-height: 22px !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    font-size: 10px !important;
+    line-height: 1.1 !important;
+  }
+  html[data-pack-skin] body #callPanel[data-pack-call-mode="video"]:not(.callMini):not(.callFullscreen) #packCallTools:not([hidden]) {
+    flex: 0 0 auto !important;
+    max-height: 16svh !important;
+    overflow: auto !important;
+  }
+}
