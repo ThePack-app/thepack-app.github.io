@@ -274,3 +274,20 @@ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode] #activ
  html[data-pack-skin] body #callPanel .callViewActions button,
  html[data-pack-skin] body #callPanel #packVoiceConnectionDetails>summary{min-height:38px!important}
 }
+
+
+/* Keep elapsed/quality information visible; fit every action in two rows. */
+@media(max-height:450px) and (orientation:landscape){
+ html[data-pack-skin] body #callPanel:not(.callMini) .callMetrics{
+  display:flex!important;align-items:center;justify-content:center;gap:8px;
+  min-height:16px!important;margin:0!important;padding:0!important;
+  font-size:10px!important;line-height:1.1!important;flex:0 0 auto!important;
+ }
+ html[data-pack-skin] body #callPanel #activeControls:not([hidden]){
+  height:auto!important;min-height:0!important;flex:0 1 auto!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ }
+ html[data-pack-skin] body #callPanel #activeControls #hangup{
+  grid-column:auto!important;
+ }
+}
