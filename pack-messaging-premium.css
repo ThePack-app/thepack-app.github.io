@@ -1,0 +1,1208 @@
+/* THE PACK — NOVA PREMIUM MESSAGING FINISH
+   A single Messenger-inspired visual system across desktop, tablet and phone.
+   Styling only: existing contacts, messages, permissions, calls and storage stay untouched. */
+
+html[data-harbor-site="app"][data-pack-skin] {
+  --nova-premium-ink: #15243a;
+  --nova-premium-muted: #718097;
+  --nova-premium-line: #e5ebf4;
+  --nova-premium-canvas: #f3f6fb;
+  --nova-premium-surface: #ffffff;
+  --nova-premium-soft: #f2f5fa;
+  --nova-premium-blue: #176bfa;
+  --nova-premium-blue-2: #4b62eb;
+  --nova-premium-blue-soft: #edf4ff;
+  --nova-premium-shadow: 0 10px 28px rgba(24, 44, 75, .07);
+  --nova-premium-shadow-small: 0 4px 14px rgba(24, 44, 75, .055);
+}
+
+/* The desktop navigation rail becomes a confident brand anchor. */
+html[data-harbor-site="app"][data-pack-skin] body #app > aside .desktopRail {
+  background: linear-gradient(180deg, #12213a 0%, #101c31 58%, #0d192c 100%) !important;
+  border-right: 1px solid #263954 !important;
+  box-shadow: inset -1px 0 rgba(255,255,255,.025);
+}
+html[data-harbor-site="app"][data-pack-skin] body #auroraRail .brand {
+  border-bottom-color: rgba(205,222,247,.13) !important;
+  padding-bottom: 16px !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #auroraRail .brand .logo {
+  overflow: hidden;
+  border: 1px solid rgba(130,184,255,.35) !important;
+  background: #08172a !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.22), 0 0 22px rgba(42,135,255,.19) !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #auroraRail .brand strong {
+  color: #f5f8ff !important;
+  font-size: 10px !important;
+  letter-spacing: .015em !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #auroraRail .brand small {
+  color: #80bdff !important;
+  font-weight: 850;
+}
+html[data-harbor-site="app"][data-pack-skin] body #auroraRail > button {
+  min-height: 62px !important;
+  border: 1px solid transparent !important;
+  border-radius: 16px !important;
+  color: #a9b9cf !important;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+html[data-harbor-site="app"][data-pack-skin] body #auroraRail > button .packVectorIcon,
+html[data-harbor-site="app"][data-pack-skin] body #auroraRail > button .horizonNavIcon {
+  color: currentColor !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #auroraRail > button:hover {
+  border-color: rgba(177,205,243,.12) !important;
+  background: rgba(255,255,255,.075) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+html[data-harbor-site="app"][data-pack-skin] body #auroraRail > button[aria-current="page"],
+html[data-harbor-site="app"][data-pack-skin] body #auroraRail > button[aria-pressed="true"],
+html[data-harbor-site="app"][data-pack-skin] body #auroraRail > button.active {
+  border-color: rgba(119,177,255,.26) !important;
+  background: linear-gradient(140deg, rgba(43,119,255,.29), rgba(92,91,238,.24)) !important;
+  color: #ffffff !important;
+  box-shadow: inset 3px 0 #62b4ff, 0 7px 20px rgba(0,0,0,.11);
+}
+html[data-harbor-site="app"][data-pack-skin] body #auroraRail > button:focus-visible {
+  outline: 2px solid #85c4ff !important;
+  outline-offset: 2px;
+}
+
+/* A calm, organized inbox: clear title, purposeful controls, compact filters. */
+html[data-harbor-site="app"][data-pack-skin] body #app > aside .desktopContacts {
+  background: #ffffff !important;
+  border-right: 1px solid var(--nova-premium-line) !important;
+  padding: 19px 15px 10px !important;
+  gap: 10px !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body .desktopContacts .ngContactTitle {
+  min-height: 48px !important;
+  padding: 0 1px 12px !important;
+  border-bottom: 1px solid var(--nova-premium-line) !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body .desktopContacts .ngContactTitle h1 {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  color: var(--nova-premium-ink) !important;
+  font-size: 25px !important;
+  font-weight: 820 !important;
+  line-height: 1 !important;
+  letter-spacing: -.055em !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body .desktopContacts .ngContactTitle h1::before {
+  content: "YOUR SPACE";
+  display: block;
+  margin-bottom: 4px;
+  color: #6e85a7;
+  font-size: 8px;
+  font-weight: 850;
+  letter-spacing: .17em;
+  line-height: 1.1;
+}
+html[data-harbor-site="app"][data-pack-skin] body .desktopContacts .ngConnection {
+  display: none !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body .desktopContacts .ngContactTitle button {
+  display: inline-grid;
+  flex: 0 0 36px;
+  place-items: center;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0 !important;
+  border: 1px solid #e6ebf3 !important;
+  border-radius: 12px !important;
+  background: #f7f9fc !important;
+  color: #71819a !important;
+  box-shadow: none !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body .desktopContacts .ngContactTitle button:hover {
+  border-color: #c9dcfb !important;
+  background: #edf4ff !important;
+  color: var(--nova-premium-blue) !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body .desktopContacts .genesisChatActions {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) 42px 38px;
+  gap: 7px !important;
+  align-items: center;
+  margin: 0 !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body .desktopContacts .genesisInboxSearch {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  min-height: 44px !important;
+  padding: 0 12px !important;
+  border: 1px solid #e7edf5 !important;
+  border-radius: 14px !important;
+  background: #f5f7fb !important;
+  box-shadow: inset 0 1px 1px rgba(22,43,75,.025);
+  transition: border-color 150ms ease, background 150ms ease, box-shadow 150ms ease;
+}
+html[data-harbor-site="app"][data-pack-skin] body .desktopContacts .genesisInboxSearch:focus-within {
+  border-color: #a9c9f8 !important;
+  background: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(23,107,250,.09);
+}
+html[data-harbor-site="app"][data-pack-skin] body .desktopContacts .genesisInboxSearch > span {
+  position: relative;
+  display: block;
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  font-size: 0;
+}
+html[data-harbor-site="app"][data-pack-skin] body .desktopContacts .genesisInboxSearch > span::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border: 1.7px solid #8a9ab0;
+  border-radius: 50%;
+}
+html[data-harbor-site="app"][data-pack-skin] body .desktopContacts .genesisInboxSearch > span::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  width: 5px;
+  height: 1.7px;
+  border-radius: 2px;
+  background: #8a9ab0;
+  transform: rotate(45deg);
+  transform-origin: left center;
+}
+html[data-harbor-site="app"][data-pack-skin] body .desktopContacts .genesisInboxSearch input {
+  min-width: 0;
+  min-height: 40px;
+  padding: 7px 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--nova-premium-ink) !important;
+  box-shadow: none !important;
+  font-size: 13px !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body .desktopContacts .genesisInboxSearch input::placeholder {
+  color: #8a98ad;
+}
+html[data-harbor-site="app"][data-pack-skin] body .desktopContacts .genesisChatActions > button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 !important;
+  border: 1px solid #e4eaf3 !important;
+  border-radius: 13px !important;
+  background: #ffffff !important;
+  color: #61738e !important;
+  box-shadow: 0 2px 5px rgba(22,43,75,.025);
+  font-size: 19px !important;
+  transition: transform 150ms ease, background 150ms ease, border-color 150ms ease;
+}
+html[data-harbor-site="app"][data-pack-skin] body .desktopContacts .genesisChatActions > button:hover {
+  transform: translateY(-1px);
+  border-color: #c5d9fa !important;
+  background: #f1f6ff !important;
+  color: var(--nova-premium-blue) !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body .desktopContacts .genesisChatActions > #genesisNewChat {
+  border-color: transparent !important;
+  background: linear-gradient(135deg, #227bff, #315de8) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 15px rgba(27,104,238,.22);
+}
+html[data-harbor-site="app"][data-pack-skin] body .desktopContacts .genesisChatActions > #genesisNewChat:hover {
+  background: linear-gradient(135deg, #398bff, #4b6df1) !important;
+  color: #ffffff !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body .desktopContacts .ngTabs:empty,
+html[data-harbor-site="app"][data-pack-skin] body .desktopContacts .ngActiveStrip:empty {
+  display: none !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body .desktopContacts .ngTabs {
+  gap: 5px !important;
+  padding: 1px 0 3px !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body .desktopContacts .ngTabs button {
+  min-height: 32px !important;
+  padding: 6px 11px !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: #8390a4 !important;
+  font-size: 11px !important;
+  font-weight: 720 !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body .desktopContacts .ngTabs button[aria-pressed="true"],
+html[data-harbor-site="app"][data-pack-skin] body .desktopContacts .ngTabs button.active {
+  border-color: #dbe8fc !important;
+  background: #edf4ff !important;
+  color: #1c68e9 !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body .desktopContacts .genesisFolderRow:has(select option:only-child) {
+  display: none !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body .desktopContacts .genesisFolderRow {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  margin: 0 !important;
+  padding: 0 1px;
+  color: #8a98ad !important;
+  font-size: 10px !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body .desktopContacts .genesisFolderRow select {
+  min-width: 0;
+  min-height: 33px;
+  padding: 5px 10px !important;
+  border: 1px solid #e8edf4 !important;
+  border-radius: 11px !important;
+  background: #fbfcfe !important;
+  color: #53647e !important;
+  font-size: 11px !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body .desktopContacts #ngActiveStrip:not(:empty) {
+  display: flex !important;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  gap: 9px;
+  max-width: 100%;
+  max-height: 66px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 3px 1px 7px;
+  scrollbar-width: none;
+}
+html[data-harbor-site="app"][data-pack-skin] body .desktopContacts #ngActiveStrip:not(:empty) button {
+  display: flex;
+  flex: 0 0 48px;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 1px !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  background: transparent !important;
+  color: #77879f !important;
+  font-size: 9px !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body .desktopContacts #ngActiveStrip .avatar {
+  width: 38px;
+  height: 38px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px #dfe7f2, 0 3px 7px rgba(22,43,75,.07);
+}
+
+/* Contact rows: profile first, latest activity second, unread state always clear. */
+html[data-harbor-site="app"][data-pack-skin] body #app #contacts {
+  padding: 5px 0 12px !important;
+  scrollbar-color: #d9e2ed transparent;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #contacts .contact {
+  grid-template-columns: 48px minmax(0,1fr) auto !important;
+  gap: 10px !important;
+  min-height: 70px !important;
+  margin: 2px 0 !important;
+  padding: 9px 9px !important;
+  border: 1px solid transparent !important;
+  border-radius: 15px !important;
+  transition: background 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #contacts .contact:hover {
+  transform: translateY(-1px);
+  border-color: #e7edf5 !important;
+  background: #f7f9fc !important;
+  box-shadow: 0 5px 13px rgba(24,44,75,.035);
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #contacts .contact.selected,
+html[data-harbor-site="app"][data-pack-skin] body #app #contacts .contact[aria-current="true"] {
+  border-color: #dbe8fc !important;
+  background: linear-gradient(105deg, #edf4ff, #f7faff) !important;
+  box-shadow: inset 3px 0 #2878f5, 0 3px 10px rgba(22,96,220,.045);
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #contacts .contact .avatar {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px;
+  flex: 0 0 48px !important;
+  border: 1px solid #e5ebf4 !important;
+  background-color: #e7f0ff !important;
+  background-image: linear-gradient(145deg, #f2f7ff, #e6efff) !important;
+  color: #2868d7 !important;
+  box-shadow: 0 0 0 3px #ffffff, 0 0 0 4px #e8eef7 !important;
+  font-size: 14px;
+  font-weight: 780;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #contacts .contact .presenceDot {
+  right: -1px;
+  bottom: -1px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px #dce5f0;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #contacts .contactText {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  gap: 3px;
+  overflow: hidden;
+  color: var(--nova-premium-ink) !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #contacts .contactText .genesisContactName {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 6px;
+  margin: 0;
+  line-height: 1.2;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #contacts .genesisContactLabel {
+  overflow: hidden;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 760;
+  letter-spacing: -.018em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #contacts .genesisContactTag {
+  padding: 2px 6px;
+  border: 1px solid #e4ebf5;
+  border-radius: 999px;
+  background: #f7f9fc;
+  color: #70819a;
+  font-size: 9px;
+  font-weight: 720;
+  line-height: 1.2;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #contacts .contactText > small {
+  max-width: 100%;
+  overflow: hidden;
+  margin: 0;
+  color: #8391a6 !important;
+  font-size: 11px !important;
+  font-weight: 450;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #contacts .contactText > small.ngContactDraft {
+  color: #1e68e5 !important;
+  font-weight: 730;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #contacts .contact .genesisContactMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  color: #8593a8;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #contacts .genesisContactMeta .ngContactTime {
+  color: #95a1b2 !important;
+  font-size: 9px !important;
+  white-space: nowrap;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #contacts .contact .unread {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  margin: 0 !important;
+  padding: 0 5px !important;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #247cff, #4566eb) !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 8px rgba(31,103,231,.2);
+  font-size: 10px;
+  font-weight: 850;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #contacts .contact.genesisUnread .genesisContactLabel {
+  color: #132a49;
+  font-weight: 840;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #contacts .genesisEmptyChats {
+  margin: 18px 4px 10px;
+  padding: 20px 16px;
+  border: 1px dashed #dce5f0;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #f8faff, #f3f7fc);
+  color: #77879e;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* Profile/account footer. */
+html[data-harbor-site="app"][data-pack-skin] body #app .packAccountMenu {
+  margin-top: auto !important;
+  border-top: 1px solid var(--nova-premium-line) !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app .packAccountMenu > summary {
+  min-height: 44px;
+  padding: 10px 6px !important;
+  border-radius: 12px;
+  color: #64758e !important;
+  font-size: 11px !important;
+  font-weight: 740 !important;
+  transition: background 150ms ease, color 150ms ease;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app .packAccountMenu > summary:hover {
+  background: #f3f6fb;
+  color: #1c63d4 !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app .packAccountMenu[open] {
+  max-height: min(52dvh, 430px);
+  overflow-y: auto;
+}
+
+/* Conversation header and call actions. */
+html[data-harbor-site="app"][data-pack-skin] body #app #chat {
+  background: var(--nova-premium-canvas) !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > header {
+  min-height: 70px !important;
+  padding: 10px clamp(16px,2.2vw,30px) !important;
+  gap: 10px !important;
+  border-bottom: 1px solid var(--nova-premium-line) !important;
+  background: rgba(255,255,255,.97) !important;
+  box-shadow: 0 3px 14px rgba(20,42,75,.035);
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > header #peerAvatar {
+  width: 46px !important;
+  height: 46px !important;
+  flex: 0 0 46px !important;
+  border: 1px solid #dfe8f4 !important;
+  background: linear-gradient(145deg, #eaf4ff, #dff3ed) !important;
+  box-shadow: 0 0 0 3px #f5f8fc;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > header .grow {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  gap: 3px;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > header .grow strong {
+  overflow: hidden;
+  color: var(--nova-premium-ink) !important;
+  font-size: 15px !important;
+  font-weight: 810 !important;
+  letter-spacing: -.025em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > header .grow small {
+  overflow: hidden;
+  color: #73839a !important;
+  font-size: 11px !important;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > header > button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 7px 10px !important;
+  border: 1px solid #e5ebf4 !important;
+  border-radius: 13px !important;
+  background: #f8fafe !important;
+  color: #526781 !important;
+  box-shadow: none !important;
+  font-size: 12px !important;
+  font-weight: 740 !important;
+  transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > header > button:hover {
+  transform: translateY(-1px);
+  border-color: #c9dcf7 !important;
+  background: #edf4ff !important;
+  color: #1b66e7 !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > header > #voice,
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > header > #video {
+  min-width: 94px;
+  border-color: #d9e7fc !important;
+  background: #f2f7ff !important;
+  color: #1765df !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > header > #video {
+  border-color: transparent !important;
+  background: linear-gradient(135deg, #257bff, #4a61ea) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 15px rgba(45,101,225,.18) !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > header > #video:hover {
+  background: linear-gradient(135deg, #398aff, #596ff0) !important;
+  color: #ffffff !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > header > #ngContactOpen {
+  width: 42px;
+  min-width: 42px;
+  padding-inline: 0 !important;
+  font-size: 17px !important;
+}
+
+/* Conversation utilities are light and quiet until opened. */
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > details#genesisChatTools {
+  flex: 0 0 auto;
+  border-bottom: 1px solid rgba(226,233,243,.9);
+  background: rgba(255,255,255,.72);
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > details#genesisChatTools > summary {
+  min-height: 31px;
+  padding: 8px clamp(16px,2.2vw,30px) !important;
+  color: #8492a6 !important;
+  font-size: 10px !important;
+  font-weight: 740 !important;
+  letter-spacing: .025em;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > details#genesisChatTools[open] {
+  border-bottom-color: #dfe7f1;
+  background: #ffffff;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat .chatTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  background: #ffffff;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat .chatTools button {
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 1px solid #e4eaf2;
+  border-radius: 11px !important;
+  background: #f8fafe;
+  color: #596d88;
+  font-size: 11px;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat .chatTools button:hover {
+  border-color: #cbdcf5;
+  background: #edf4ff;
+  color: #1c66e7;
+}
+
+/* A soft open conversation canvas with a consistent message rhythm. */
+html[data-harbor-site="app"][data-pack-skin] body #app #messages {
+  gap: 10px !important;
+  padding: 24px clamp(18px,4.2vw,64px) 22px !important;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(226,237,255,.36), transparent 48%),
+    linear-gradient(180deg, #f5f8fc 0%, #f2f5fa 100%) !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #messages .ngDate {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: min(100%, 420px);
+  margin: 12px 0 14px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #92a0b3;
+  font-size: 10px;
+  font-weight: 760;
+  letter-spacing: .035em;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #messages .ngDate::before,
+html[data-harbor-site="app"][data-pack-skin] body #app #messages .ngDate::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  margin: 0 11px;
+  background: #e2e9f2;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #messages .bubbleRow {
+  width: fit-content;
+  max-width: min(76%, 720px);
+  min-width: 0;
+  margin-block: 1px;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #messages .bubbleRow.genesisMessageRun {
+  margin-top: -5px;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #messages .bubble {
+  padding: 12px 16px !important;
+  border: 1px solid #e4eaf2 !important;
+  border-radius: 20px 20px 20px 7px !important;
+  background: #ffffff !important;
+  color: #26364c !important;
+  box-shadow: 0 3px 9px rgba(31,51,80,.045);
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #messages .mine .bubble {
+  border-color: transparent !important;
+  border-radius: 20px 20px 7px 20px !important;
+  background: linear-gradient(135deg, #247dff 0%, #315fe9 58%, #5360e8 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 7px 17px rgba(40,100,225,.17);
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #messages .stamp {
+  margin: 4px 6px 0;
+  color: #93a0b2 !important;
+  font-size: 10px !important;
+  line-height: 1.2;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #messages .mine .stamp {
+  text-align: right;
+  color: #8b9ab0 !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #typingLine {
+  min-height: 18px;
+  padding: 1px 22px 3px !important;
+  background: #ffffff;
+  color: #71839d !important;
+  font-size: 11px;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat .genesisJumpRow {
+  background: #ffffff;
+  text-align: center;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat .genesisJumpRow button {
+  min-height: 32px;
+  padding: 6px 12px !important;
+  border: 1px solid #dce8f8;
+  border-radius: 999px;
+  background: #f2f7ff;
+  color: #2768d9;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+/* Floating composer: generous space, tactile tools, clear send action. */
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > details.packComposeOptions {
+  align-self: flex-end;
+  margin: 7px 22px 0 0;
+  border: 0 !important;
+  background: transparent !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > details.packComposeOptions > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 27px;
+  padding: 5px 10px !important;
+  border: 1px solid #e5ebf3;
+  border-radius: 999px;
+  background: rgba(255,255,255,.85);
+  color: #8794a7 !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > details.packComposeOptions[open] {
+  background: #ffffff !important;
+  border-top: 1px solid #e7edf5 !important;
+  border-bottom: 1px solid #e7edf5;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > #messageForm {
+  width: min(1120px, calc(100% - 36px));
+  margin: 8px auto 14px !important;
+  padding: 8px 9px !important;
+  gap: 7px !important;
+  border: 1px solid #e3eaf3 !important;
+  border-radius: 23px !important;
+  background: #ffffff !important;
+  box-shadow: 0 8px 24px rgba(22,43,75,.075), 0 1px 3px rgba(22,43,75,.04);
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > #messageForm textarea {
+  min-height: 46px;
+  max-height: 136px;
+  padding: 12px 15px !important;
+  border: 1px solid transparent !important;
+  border-radius: 17px !important;
+  background: #f3f6fa !important;
+  color: #1b2a40 !important;
+  font-size: 14px !important;
+  line-height: 1.42;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > #messageForm textarea::placeholder {
+  color: #8c99ac;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > #messageForm textarea:focus {
+  border-color: #b8d0f7 !important;
+  background: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(27,105,240,.085) !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > #messageForm > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  min-height: 42px;
+  padding: 7px !important;
+  border: 1px solid #e5ebf3 !important;
+  border-radius: 14px !important;
+  background: #f8fafe !important;
+  color: #61748f !important;
+  font-size: 14px !important;
+  transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > #messageForm > button:hover {
+  transform: translateY(-1px);
+  border-color: #c9dcf7 !important;
+  background: #edf4ff !important;
+  color: #1d69e9 !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > #messageForm > button[type="submit"] {
+  min-width: 82px;
+  min-height: 44px;
+  padding: 9px 15px !important;
+  border-color: transparent !important;
+  border-radius: 15px !important;
+  background: linear-gradient(135deg, #217cff, #355fe8) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 15px rgba(36,104,232,.22);
+  font-size: 13px !important;
+  font-weight: 800 !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > #messageForm > button[type="submit"]:hover {
+  background: linear-gradient(135deg, #378cff, #4a70ef) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > #messageForm .genesisSendLabel {
+  display: inline;
+}
+
+/* The tablet chat header must stay on a single line. The welcome state stacks. */
+@media (min-width: 721px) and (max-width: 1100px) {
+  html[data-harbor-site="app"][data-pack-skin] body #app:not([hidden]) {
+    --nova-rail: 64px;
+    --nova-inbox: clamp(230px, 29vw, 290px);
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app > aside .desktopRail {
+    padding: 13px 6px 10px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #auroraRail > button {
+    width: 50px !important;
+    min-width: 50px !important;
+    min-height: 54px !important;
+    font-size: 0 !important;
+    gap: 0 !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #auroraRail > button .packVectorIcon,
+  html[data-harbor-site="app"][data-pack-skin] body #auroraRail > button .horizonNavIcon {
+    width: 24px;
+    height: 24px;
+    font-size: 20px;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #auroraRail > button .packVectorIcon svg,
+  html[data-harbor-site="app"][data-pack-skin] body #auroraRail > button .horizonNavIcon svg {
+    width: 23px;
+    height: 23px;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app > aside .desktopContacts {
+    padding: 15px 11px 9px !important;
+    gap: 9px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app > main #welcome:not([hidden]) {
+    display: grid !important;
+    place-items: center !important;
+    align-content: center !important;
+    padding: 20px !important;
+    overflow: hidden !important;
+    background:
+      radial-gradient(ellipse at 50% 15%, rgba(226,237,255,.82), transparent 56%),
+      linear-gradient(145deg, #f8faff, #f1f5fb) !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app > main #welcome .novaHomeEmpty {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    grid-template-rows: auto auto auto auto auto !important;
+    grid-template-areas: "art" "eyebrow" "title" "copy" "action" "foot" !important;
+    justify-items: center !important;
+    gap: 9px !important;
+    width: min(440px, 100%) !important;
+    min-height: 0 !important;
+    padding: 12px 4px !important;
+    text-align: center !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app > main #welcome .novaHomeEmptyMark {
+    width: 76px !important;
+    height: 76px !important;
+    margin: 0 auto 4px !important;
+    border-radius: 22px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app > main #welcome .novaHomeEmptyMark img {
+    width: 52px !important;
+    height: 52px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app > main #welcome .novaHomeEmptyMark::before {
+    width: 36px;
+    height: 28px;
+    left: -8px;
+    top: 8px;
+    border-width: 3px;
+    border-radius: 12px;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app > main #welcome .novaHomeEmptyMark::after {
+    width: 34px;
+    height: 25px;
+    right: -8px;
+    bottom: 8px;
+    border-width: 3px;
+    border-radius: 12px;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app > main #welcome .novaHomeEmpty h1 {
+    max-width: 410px;
+    font-size: clamp(25px, 3.6vw, 34px) !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app > main #welcome .novaHomeEmpty > p:not(.novaHomeEyebrow):not(.novaHomeFootnote) {
+    max-width: 360px;
+    font-size: 12px !important;
+    line-height: 1.55 !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app > main #welcome .novaHomeEmpty > button {
+    justify-self: center !important;
+    min-height: 42px;
+    margin-top: 3px;
+    padding: 10px 15px !important;
+    font-size: 12px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    min-width: 0;
+    gap: 6px !important;
+    padding-inline: 9px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header #peerAvatar {
+    width: 38px !important;
+    height: 38px !important;
+    flex: 0 0 38px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header .grow {
+    flex: 1 1 0 !important;
+    min-width: 48px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header > button {
+    flex: 0 0 38px !important;
+    width: 38px;
+    min-width: 38px !important;
+    min-height: 38px !important;
+    padding: 5px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header > #voice,
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header > #video {
+    flex-basis: 38px !important;
+    width: 38px;
+    min-width: 38px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header .genesisCallLabel {
+    display: none !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header > #ngContactOpen {
+    flex-basis: 36px !important;
+    width: 36px;
+    min-width: 36px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > #messageForm {
+    width: calc(100% - 22px);
+    margin-bottom: 10px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > #messageForm > button[type="submit"] {
+    min-width: 54px;
+    padding-inline: 10px !important;
+  }
+}
+
+/* Phone layout: full-height screens, anchored navigation and an uncluttered composer. */
+@media (max-width: 720px) {
+  html[data-harbor-site="app"][data-pack-skin] body #app > aside .desktopContacts {
+    padding: max(12px, env(safe-area-inset-top)) 12px 8px !important;
+    gap: 9px !important;
+    background: linear-gradient(180deg, #ffffff 0%, #fbfcff 100%) !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body .desktopContacts .ngContactTitle {
+    min-height: 46px !important;
+    padding-bottom: 9px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body .desktopContacts .ngContactTitle h1 {
+    font-size: 24px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body .desktopContacts .genesisChatActions {
+    grid-template-columns: minmax(0,1fr) 42px 38px;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body .desktopContacts #contacts .contact {
+    min-height: 68px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app > main #welcome:not([hidden]) {
+    padding: max(18px, env(safe-area-inset-top)) 14px 16px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app > main #welcome .novaHomeEmptyMark {
+    width: 112px !important;
+    height: 112px !important;
+    border-radius: 30px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app > main #welcome .novaHomeEmptyMark img {
+    width: 70px !important;
+    height: 70px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header {
+    min-height: 58px !important;
+    flex-wrap: nowrap !important;
+    gap: 4px !important;
+    padding: 6px 7px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header #peerAvatar {
+    width: 34px !important;
+    height: 34px !important;
+    flex: 0 0 34px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header .grow {
+    flex: 1 1 0 !important;
+    min-width: 38px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header > button {
+    flex: 0 0 36px !important;
+    width: 36px;
+    min-width: 36px !important;
+    min-height: 38px !important;
+    padding: 5px !important;
+    border-radius: 11px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header > #back {
+    flex-basis: 36px !important;
+    width: 36px;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header > #voice,
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header > #video {
+    flex-basis: 36px !important;
+    width: 36px;
+    min-width: 36px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header .genesisCallLabel {
+    display: none !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header > #ngContactOpen {
+    flex-basis: 34px !important;
+    width: 34px;
+    min-width: 34px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > #messages {
+    padding: 13px 11px max(12px, env(safe-area-inset-bottom)) !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > #messages .bubbleRow {
+    max-width: 88% !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > #messages .bubble {
+    padding: 10px 13px !important;
+    font-size: 13px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > details.packComposeOptions {
+    margin: 4px 11px 0 0;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > details.packComposeOptions > summary {
+    min-height: 25px;
+    padding: 4px 8px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > #messageForm {
+    width: calc(100% - 14px);
+    margin: 7px auto max(8px, env(safe-area-inset-bottom)) !important;
+    padding: 7px !important;
+    gap: 5px !important;
+    border-radius: 19px !important;
+    box-shadow: 0 6px 18px rgba(22,43,75,.07);
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > #messageForm > #genesisComposerMore {
+    flex: 0 0 39px !important;
+    width: 39px !important;
+    min-width: 39px !important;
+    min-height: 42px !important;
+    border-color: #d8e6fb !important;
+    background: #edf4ff !important;
+    color: #1f6ce7 !important;
+    font-size: 20px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > #messageForm > textarea {
+    flex: 1 1 120px !important;
+    min-width: 120px !important;
+    min-height: 48px !important;
+    max-height: 112px !important;
+    padding: 10px 12px !important;
+    border-radius: 15px !important;
+    font-size: 16px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > #messageForm > button[type="submit"] {
+    flex: 0 0 43px !important;
+    width: 43px;
+    min-width: 43px !important;
+    min-height: 43px !important;
+    padding: 5px !important;
+    border-radius: 14px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > #messageForm .genesisSendLabel {
+    display: none !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app .packMobileNav {
+    border-top: 1px solid #e5ebf4 !important;
+    background: rgba(255,255,255,.96) !important;
+    box-shadow: 0 -7px 22px rgba(25,45,75,.065) !important;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app > .packMobileNav button {
+    min-height: 48px !important;
+    border-radius: 13px !important;
+    color: #7a8aa0 !important;
+    font-size: 9px !important;
+    font-weight: 760 !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app > .packMobileNav button[aria-current="page"],
+  html[data-harbor-site="app"][data-pack-skin] body #app > .packMobileNav button[aria-pressed="true"] {
+    background: #edf4ff !important;
+    color: #1a68e7 !important;
+  }
+}
+
+/* Very narrow phones: keep the composer and header controls from compressing. */
+@media (max-width: 390px) {
+  html[data-harbor-site="app"][data-pack-skin] body #app > aside .desktopContacts {
+    padding-inline: 9px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header {
+    gap: 3px !important;
+    padding-inline: 5px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header > button,
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header > #ngContactOpen {
+    flex-basis: 34px !important;
+    width: 34px;
+    min-width: 34px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header > #back {
+    flex-basis: 35px !important;
+    width: 35px;
+    min-width: 35px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header #peerAvatar {
+    flex-basis: 30px !important;
+    width: 30px !important;
+    height: 30px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > #messageForm {
+    gap: 4px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > #messageForm > #genesisComposerMore {
+    flex-basis: 36px !important;
+    width: 36px !important;
+    min-width: 36px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > #messageForm > textarea {
+    min-width: 95px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > #messageForm > button[type="submit"] {
+    flex-basis: 40px !important;
+    width: 40px !important;
+    min-width: 40px !important;
+  }
+}
+
+/* Motion stays subtle and respects the device's reduced-motion setting. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-harbor-site="app"][data-pack-skin] body #app *,
+  html[data-harbor-site="app"][data-pack-skin] body #app *::before,
+  html[data-harbor-site="app"][data-pack-skin] body #app *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* Extra polish for narrow tablet panes: make the left rail legible and the
+   contact names wider, while keeping the composer on one clean row. */
+html[data-harbor-site="app"][data-pack-skin] body #app > aside .desktopRail #auroraRail > button:not([aria-current="page"]):not(.active):not([aria-pressed="true"]) {
+  color: #b9c9df !important;
+  text-shadow: 0 1px 1px rgba(0,0,0,.18);
+}
+html[data-harbor-site="app"][data-pack-skin] body #app > aside .desktopRail #auroraRail > button:not([aria-current="page"]):not(.active):not([aria-pressed="true"]) .packVectorIcon,
+html[data-harbor-site="app"][data-pack-skin] body #app > aside .desktopRail #auroraRail > button:not([aria-current="page"]):not(.active):not([aria-pressed="true"]) .horizonNavIcon {
+  color: #c2d1e5 !important;
+}
+@media (min-width: 721px) and (max-width: 900px) {
+  html[data-harbor-site="app"][data-pack-skin] body #app #contacts .contact {
+    grid-template-columns: 42px minmax(0,1fr) auto !important;
+    min-height: 66px !important;
+    gap: 8px !important;
+    padding: 7px 7px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #contacts .contact .avatar {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px;
+    flex-basis: 42px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #contacts .genesisContactLabel {
+    font-size: 12px;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #contacts .contactText > small {
+    font-size: 10px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #contacts .genesisContactMeta .ngContactTime {
+    display: none !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > #messageForm {
+    display: flex !important;
+    flex-flow: row wrap !important;
+    align-items: center !important;
+    gap: 5px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > #messageForm > #genesisComposerMore {
+    display: inline-flex !important;
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    min-height: 42px !important;
+    order: 1 !important;
+    background: #edf4ff !important;
+    color: #1f6ce7 !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > #messageForm > textarea {
+    flex: 1 1 150px !important;
+    min-width: 145px !important;
+    order: 2 !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > #messageForm > button[type="submit"] {
+    flex: 0 0 56px !important;
+    width: 56px !important;
+    min-width: 56px !important;
+    order: 3 !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > #messageForm > button[type="button"]:not(#genesisComposerMore):not([hidden]) {
+    display: none !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > #messageForm.genesis-tools-open > button[type="button"]:not(#genesisComposerMore):not([hidden]) {
+    display: inline-flex !important;
+    flex: 0 0 38px !important;
+    width: 38px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+    order: 4 !important;
+  }
+}
