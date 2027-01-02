@@ -477,3 +477,206 @@ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode] #activ
     overflow: auto !important;
   }
 }
+
+
+/* Forest call-state integrity: hidden is authoritative, not decorative.
+   Earlier voice/video presentation rules used display:*!important on both
+   control rows and accidentally resurrected Accept / Decline during calls. */
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode] #incomingControls[hidden],
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode] #activeControls[hidden],
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode] #callKeypadPanel[hidden],
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode] #packCallTools[hidden],
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode] #screenShareStatus[hidden],
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode] #camera[hidden],
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode] #screenShare[hidden] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode] #incomingControls:not([hidden]),
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode] #activeControls:not([hidden]) {
+  position: relative !important;
+  z-index: 8 !important;
+  pointer-events: auto !important;
+}
+html[data-harbor-site="app"] body #callPanel[data-pack-call-mode] #activeControls:not([hidden]) #hangup {
+  position: relative !important;
+  z-index: 9 !important;
+  pointer-events: auto !important;
+  touch-action: manipulation !important;
+  cursor: pointer !important;
+}
+
+/* Keep the conversation name immediately beside its avatar on wide screens. */
+@media (min-width: 431px) {
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header {
+    display: flex !important;
+    align-items: center !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header .grow {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    text-align: left !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header :is(#peerName, #peerPresence) {
+    align-self: flex-start !important;
+    margin-inline: 0 !important;
+    text-align: left !important;
+  }
+}
+
+/* Small phones: row one is Back + avatar + name; row two is call/settings. */
+@media (max-width: 430px) {
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    grid-template-rows: auto auto !important;
+    align-items: center !important;
+    gap: 5px !important;
+    min-height: 0 !important;
+    padding: 7px 8px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header > #back {
+    display: inline-flex !important;
+    grid-row: 1 !important;
+    grid-column: 1 !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    min-height: 40px !important;
+    justify-self: start !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header #peerAvatar {
+    display: grid !important;
+    grid-row: 1 !important;
+    grid-column: 2 !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    flex: 0 0 34px !important;
+    justify-self: center !important;
+    margin: 0 !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header .grow {
+    display: flex !important;
+    grid-row: 1 !important;
+    grid-column: 3 / 6 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    flex: none !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    text-align: left !important;
+    gap: 1px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header .grow :is(#peerName, #peerPresence) {
+    align-self: flex-start !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    text-align: left !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header > :is(#ngContactOpen, #packOppositeHeader, #packAiOpen, #voice, #video) {
+    grid-row: 2 !important;
+    grid-column: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    max-width: 100% !important;
+    padding: 4px !important;
+    justify-self: stretch !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header .genesisCallLabel {
+    display: none !important;
+  }
+}
+
+/* Phone portrait call windows use the full safe viewport without a tall
+   desktop minimum height pushing their controls out of reach. */
+@media (max-width: 600px) and (orientation: portrait) {
+  html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"]:not(.callMini) {
+    padding: 0 !important;
+  }
+  html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"]:not(.callMini) .callWindow {
+    box-sizing: border-box !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    max-height: 100dvh !important;
+    padding: max(18px, env(safe-area-inset-top)) 16px max(14px, env(safe-area-inset-bottom)) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    gap: 7px !important;
+  }
+  html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"] .stage {
+    min-height: 82px !important;
+    margin: 3px 0 0 !important;
+  }
+  html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"] #activeControls:not([hidden]) {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin: 5px 0 0 !important;
+  }
+  html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"] #activeControls button {
+    min-width: 0 !important;
+    min-height: 56px !important;
+    padding: 6px 4px !important;
+  }
+  html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"] #activeControls #hangup {
+    grid-column: 2 !important;
+    min-height: 58px !important;
+  }
+  html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"] #incomingControls:not([hidden]) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    margin: 8px 0 0 !important;
+  }
+  html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="voice"] #incomingControls button {
+    min-width: 0 !important;
+    min-height: 56px !important;
+  }
+  html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"]:not(.callMini) .callWindow {
+    box-sizing: border-box !important;
+    padding: max(9px, env(safe-area-inset-top)) 8px max(9px, env(safe-area-inset-bottom)) !important;
+    gap: 7px !important;
+  }
+  html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] .callIdentity {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] .stage {
+    min-height: 110px !important;
+    border-radius: 15px !important;
+  }
+  html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] #activeControls:not([hidden]) {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    gap: 5px !important;
+    padding: 5px !important;
+    border-radius: 17px !important;
+  }
+  html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] #activeControls button {
+    flex: 1 1 60px !important;
+    min-width: 0 !important;
+    min-height: 50px !important;
+    padding: 5px 3px !important;
+  }
+  html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] #activeControls #hangup {
+    flex: 1 1 60px !important;
+    min-height: 50px !important;
+  }
+  html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] #incomingControls:not([hidden]) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"] #incomingControls button {
+    min-width: 0 !important;
+  }
+}
