@@ -18,7 +18,10 @@ for p in root.glob("*.html"):
     page=Page(); page.feed(p.read_text(encoding="utf-8")); pages[p.name]=page
 errors=[]
 ui=(root/"aurora-ui.js").read_text(encoding="utf-8")
-catalog=re.findall(r"\['([a-z]+)','[^']*','[^']*','(?:Communication|Personal|Entertainment|Account|System)','([^']+)','([^']+)'\]",ui)
+catalog_block=re.search(r"const catalog=\[(.*?)\];",ui,re.S)
+assert catalog_block, "Launcher catalog was not found"
+assert ",," not in catalog_block.group(1), "Launcher catalog contains an empty slot"
+catalog=re.findall(r"\['([a-z][a-z-]*)','[^']*','[^']*','(?:Communication|Personal|Entertainment|Account|System)','([^']+)','([^']+)'\]",catalog_block.group(1))
 assert len(catalog)==35, f"Expected 35 active launcher entries, got {len(catalog)}"
 for id,kind,target in catalog:
     if f'"{id}":' not in ui: errors.append("Missing icon: "+id)
