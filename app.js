@@ -711,7 +711,7 @@ function packCallApplyViewportLayout(){
  const compactViewport=window.innerWidth<=600||shortLandscape;
  if(compactViewport){
   const visibleHeight=window.visualViewport?.height||window.innerHeight;
-  const stageSize=shortLandscape?104:(video?Math.max(132,Math.min(238,Math.round(visibleHeight*.28))):110);
+  const stageSize=shortLandscape?(video?132:104):(video?Math.max(132,Math.min(238,Math.round(visibleHeight*.28))):110);
   windowEl.style.setProperty('padding','12px 10px','important');
   windowEl.style.setProperty('gap','8px','important');
   stage.style.setProperty('flex','0 0 '+stageSize+'px','important');
@@ -756,10 +756,11 @@ function packDirectCallPresentation(video){
  else if(window.innerHeight<=450&&window.innerWidth>window.innerHeight){
   windowEl.style.setProperty('padding','4px 10px','important');
   windowEl.style.setProperty('gap','4px','important');
-  stage.style.setProperty('height','104px','important');
-  stage.style.setProperty('min-height','100px','important');
-  stage.style.setProperty('max-height','108px','important');
-  stage.style.setProperty('flex','0 0 104px','important');
+  const landscapeStage=video?132:104;
+  stage.style.setProperty('height',landscapeStage+'px','important');
+  stage.style.setProperty('min-height',(video?120:100)+'px','important');
+  stage.style.setProperty('max-height',(video?132:108)+'px','important');
+  stage.style.setProperty('flex','0 0 '+landscapeStage+'px','important');
   const controls=panel.querySelector('#activeControls'),hangup=panel.querySelector('#hangup');
   if(controls){controls.style.setProperty('display','grid','important');controls.style.setProperty('grid-template-columns','repeat(4,minmax(0,1fr))','important');}
   if(hangup)hangup.style.setProperty('grid-column','auto','important');
