@@ -19,6 +19,27 @@
   layer.className = 'packForestAtmosphere';
   layer.setAttribute('aria-hidden', 'true');
 
+  // Three quiet, glassy stone forms sit behind the interface as part of the
+  // woodland depth. They are static and inexpensive on phones and data saver.
+  if (site === 'app') {
+    var stones = [
+      [3, 66, 'clamp(118px, 20vw, 250px)', 'clamp(54px, 9vw, 108px)', '-17deg', '.30'],
+      [78, 61, 'clamp(126px, 22vw, 280px)', 'clamp(60px, 10vw, 126px)', '13deg', '.24'],
+      [43, 86, 'clamp(94px, 15vw, 190px)', 'clamp(46px, 7vw, 86px)', '-7deg', '.18']
+    ];
+    stones.forEach(function (item) {
+      var stone = document.createElement('i');
+      stone.className = 'packForestStone';
+      stone.style.setProperty('--forest-x', item[0] + '%');
+      stone.style.setProperty('--forest-y', item[1] + '%');
+      stone.style.setProperty('--forest-width', item[2]);
+      stone.style.setProperty('--forest-height', item[3]);
+      stone.style.setProperty('--forest-angle', item[4]);
+      stone.style.setProperty('--forest-opacity', item[5]);
+      layer.appendChild(stone);
+    });
+  }
+
   var mists = [
     ['is-high', ''],
     ['is-mid', ''],
