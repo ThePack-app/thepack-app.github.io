@@ -241,3 +241,36 @@ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode] #activ
   flex:0 1 auto!important;align-self:center!important;
  }
 }
+
+
+/* Short landscape call: keep End call and connection details inside the visible height. */
+@media(max-height:450px) and (orientation:landscape){
+ html[data-pack-skin] body #callPanel:not(.callMini):not(.callFullscreen)>.callWindow{
+  box-sizing:border-box!important;height:auto!important;min-height:0!important;
+  max-height:calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px)!important;
+  flex:0 1 auto!important;align-self:center!important;overflow-y:auto!important;
+  padding:4px 10px!important;gap:4px!important;
+ }
+ html[data-pack-skin] body #callPanel:not(.callMini) .callIdentity{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  flex-wrap:wrap;gap:6px!important;margin:0!important;
+ }
+ html[data-pack-skin] body #callPanel:not(.callMini) .callIdentity :is(h2,p){margin:0!important;line-height:1.1}
+ html[data-pack-skin] body #callPanel:not(.callMini) .callMetrics{display:none!important}
+ html[data-pack-skin] body #callPanel:not(.callMini) .stage{
+  height:88px!important;min-height:80px!important;max-height:90px!important;flex:0 0 88px!important;
+ }
+ html[data-pack-skin] body #callPanel #activeControls:not([hidden]){
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:4px!important;margin:4px 0 0!important;
+ }
+ html[data-pack-skin] body #callPanel #activeControls button{
+  min-width:0!important;min-height:44px!important;height:auto!important;
+  padding:4px 5px!important;font-size:11px!important;line-height:1.1!important;
+ }
+ html[data-pack-skin] body #callPanel #activeControls #hangup{
+  grid-column:1/-1!important;min-height:44px!important;
+ }
+ html[data-pack-skin] body #callPanel .callViewActions button,
+ html[data-pack-skin] body #callPanel #packVoiceConnectionDetails>summary{min-height:38px!important}
+}
