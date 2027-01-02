@@ -338,3 +338,23 @@ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode] #activ
   font-size:10px!important;line-height:1.1!important;
  }
 }
+
+
+/* Final landscape control normalization: treat every action, including End call, as a grid item. */
+@media(max-height:450px) and (orientation:landscape){
+ html[data-pack-skin] body #callPanel[data-pack-call-mode]:not(.callMini):not(.callFullscreen) #activeControls:not([hidden]){
+  display:grid!important;position:static!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-template-rows:repeat(2,minmax(44px,auto))!important;
+  grid-auto-flow:row!important;align-content:start!important;align-items:stretch!important;
+  height:auto!important;min-height:92px!important;flex:0 0 auto!important;
+  margin:4px 0 0!important;padding:0!important;gap:4px!important;
+ }
+ html[data-pack-skin] body #callPanel[data-pack-call-mode]:not(.callMini) #activeControls button{
+  position:static!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+  transform:none!important;grid-area:auto!important;grid-column:auto!important;grid-row:auto!important;
+  align-self:stretch!important;justify-self:stretch!important;width:auto!important;min-width:0!important;
+  height:auto!important;min-height:44px!important;margin:0!important;padding:4px!important;
+ }
+ html[data-pack-skin] body #callPanel[data-pack-call-mode]:not(.callMini) #packVoiceConnectionDetails>summary{min-height:38px!important}
+}

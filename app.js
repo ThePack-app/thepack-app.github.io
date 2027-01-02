@@ -719,11 +719,34 @@ function packCallApplyViewportLayout(){
   stage.style.setProperty('min-height',stageSize+'px','important');
   stage.style.setProperty('max-height',stageSize+'px','important');
   buttons.forEach(button=>{
+   button.style.setProperty('position','static','important');
+   button.style.setProperty('inset','auto','important');
+   ['top','right','bottom','left'].forEach(name=>button.style.setProperty(name,'auto','important'));
+   button.style.setProperty('transform','none','important');
+   button.style.setProperty('grid-area','auto','important');
+   button.style.setProperty('grid-column','auto','important');
+   button.style.setProperty('grid-row','auto','important');
+   button.style.setProperty('margin','0','important');
    button.style.setProperty('height','auto','important');
    button.style.setProperty('min-height','48px','important');
    button.style.setProperty('padding','7px 8px','important');
    button.style.setProperty('line-height','1.15','important');
   });
+  if(shortLandscape){
+   const controls=panel.querySelector('#activeControls');
+   if(controls){
+    controls.style.setProperty('display','grid','important');
+    controls.style.setProperty('grid-template-columns','repeat(4,minmax(0,1fr))','important');
+    controls.style.setProperty('grid-template-rows','repeat(2,minmax(44px,auto))','important');
+    controls.style.setProperty('grid-auto-flow','row','important');
+    controls.style.setProperty('height','auto','important');
+    controls.style.setProperty('min-height','92px','important');
+    controls.style.setProperty('flex','0 0 auto','important');
+    controls.style.setProperty('gap','4px','important');
+    controls.style.setProperty('margin','4px 0 0','important');
+    controls.style.setProperty('padding','0','important');
+   }
+  }
  }else{
   windowEl.style.removeProperty('padding');windowEl.style.removeProperty('gap');
   ['flex','height','min-height','max-height'].forEach(name=>stage.style.removeProperty(name));
@@ -761,9 +784,20 @@ function packDirectCallPresentation(video){
   stage.style.setProperty('min-height',(video?120:100)+'px','important');
   stage.style.setProperty('max-height',(video?132:108)+'px','important');
   stage.style.setProperty('flex','0 0 '+landscapeStage+'px','important');
-  const controls=panel.querySelector('#activeControls'),hangup=panel.querySelector('#hangup');
-  if(controls){controls.style.setProperty('display','grid','important');controls.style.setProperty('grid-template-columns','repeat(4,minmax(0,1fr))','important');}
-  if(hangup)hangup.style.setProperty('grid-column','auto','important');
+  const controls=panel.querySelector('#activeControls');
+  if(controls){
+   controls.style.setProperty('display','grid','important');
+   controls.style.setProperty('grid-template-columns','repeat(4,minmax(0,1fr))','important');
+   controls.style.setProperty('grid-template-rows','repeat(2,minmax(44px,auto))','important');
+   controls.style.setProperty('grid-auto-flow','row','important');
+   controls.style.setProperty('height','auto','important');controls.style.setProperty('min-height','92px','important');
+   controls.style.setProperty('flex','0 0 auto','important');controls.style.setProperty('gap','4px','important');
+   controls.style.setProperty('margin','4px 0 0','important');controls.style.setProperty('padding','0','important');
+   controls.querySelectorAll('button').forEach(button=>{
+    ['position','transform','grid-area','grid-column','grid-row','margin'].forEach(name=>button.style.setProperty(name,name==='margin'?'0':'auto','important'));
+    ['top','right','bottom','left'].forEach(name=>button.style.setProperty(name,'auto','important'));
+   });
+  }
  }
  if(typeof packCallBindViewportLayout==='function')packCallBindViewportLayout();
  details.open=false;details.hidden=false;
