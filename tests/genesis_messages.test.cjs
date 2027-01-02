@@ -27,6 +27,7 @@ function historyFixture() {
     messageHistory: {before: null, earlier: null, newer: [], loading: false},
     messages: new Map(), seenMessages: new Set(), unread: new Map(),
     visible: false, readCalls: 0, filters: [], order: [], limits: [],
+    packDMDeleteAccess: null, extraReply: null, async packOppositeCheckMiss() {},
     extraReactions: [], extraAt: 0,
     elements: {messages: {dataset: {}, querySelectorAll: () => []}, chatSearch: {value: ''}},
     renderMessages() {}, paintMessageHistory() {}, ngRecentMessage() {}, hubOnIncoming() {},
@@ -44,7 +45,7 @@ function historyFixture() {
   f.pending = d;
   f.db = {from: () => query};
   vm.createContext(f);
-  vm.runInContext(['compareMessageOrder', 'messagePageFilter', 'loadMessages', 'openMessagePage', 'onMessage'].map(name => fn('app.js', name)).join('\n'), f);
+  vm.runInContext(fn('extras.js', 'packDMDeleteIsLocallyGone')+'\n'+['compareMessageOrder', 'messagePageFilter', 'loadMessages', 'openMessagePage', 'onMessage'].map(name => fn('app.js', name)).join('\n'), f);
   return {f, d};
 }
 const message=(id,seconds=0)=>({id,sender:'a',recipient:'me',body:id,created_at:new Date(1700000000000+seconds*1000).toISOString()});
@@ -264,4 +265,29 @@ test('a stale or unavailable reply target is never opened', async () => {
     if (mode === 'changed conversation') await opening;
     else await assert.rejects(opening, /original message is no longer available/);
   }
+});
+
+
+test('owner repeat composer respects the single-message bound',()=>{
+  const f={};vm.createContext(f);vm.runInContext(fn('app.js','packOwnerFunText'),f);
+  assert.equal(f.packOwnerFunText('Yayu',3),'Yayu\nYayu\nYayu');
+  assert.equal(f.packOwnerFunText('Yayu',800).length,3999);
+  assert.equal(f.packOwnerFunText('x',2000).length,3999);
+  for(const count of [0,801,1000,1.5,Number.MAX_SAFE_INTEGER])assert.throws(()=>f.packOwnerFunText('Yayu',count));
+  assert.throws(()=>f.packOwnerFunText('x'.repeat(1000),5),/4,000/);
+});
+test('Yayu only matches fresh, exact partner messages',()=>{
+  const f={};vm.createContext(f);vm.runInContext(fn('app.js','packOwnerFunMatch'),f);
+  const now=1700000000000,m={id:'1',sender:'bella',recipient:'owner',body:' Nuhu. ',created_at:new Date(now).toISOString()};
+  const match=x=>f.packOwnerFunMatch(x,'owner','bella',now,now-1000);
+  for(const body of ['Nuhu','nuhu','NUHU!',' nuhu. '])assert.equal(match({...m,body}),true);
+  for(const x of [{body:'Yayu'},{body:'I said nuhu'},{sender:'other'},{recipient:'other'},{removed:true},{attachment_path:'file'},{expires_at:new Date(now+1000).toISOString()},{created_at:new Date(now-2000).toISOString()}])assert.equal(match({...m,...x}),false);
+});
+test('Yayu switch uses the server setting instead of a browser message sender',()=>{
+  const toggle=fn('app.js','packOwnerFunToggle');
+  assert.match(toggle,/pack_yayu_settings/);
+  assert.doesNotMatch(toggle,/ch_messages|hubVisible|messageHistory/);
+  const paint=fn('app.js','packOwnerFunPaint');
+  assert.doesNotMatch(paint,/enabled\s*=\s*false/);
+  assert.match(paint,/Always on/);
 });
