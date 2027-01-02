@@ -22,7 +22,9 @@ catalog_block=re.search(r"const catalog=\[(.*?)\];",ui,re.S)
 assert catalog_block, "Launcher catalog was not found"
 assert ",," not in catalog_block.group(1), "Launcher catalog contains an empty slot"
 catalog=re.findall(r"\['([a-z][a-z-]*)','[^']*','[^']*','(?:Communication|Personal|Entertainment|Account|System)','([^']+)','([^']+)'\]",catalog_block.group(1))
-assert len(catalog)==35, f"Expected 35 active launcher entries, got {len(catalog)}"
+assert len(catalog)==36, f"Expected 36 active launcher entries, got {len(catalog)}"
+assert any(id=="dev" and kind=="admin" and target=="dev.html" for id,kind,target in catalog), "Nova Dev Center launcher entry is missing"
+assert any(id=="admin" and kind=="admin" and target=="admin.html" for id,kind,target in catalog), "Admin Control Center launcher entry is missing"
 for id,kind,target in catalog:
     if not re.search(rf"""['"]{re.escape(id)}['"]:""",ui): errors.append("Missing icon: "+id)
     if kind=="button" and target not in pages["index.html"].ids: errors.append("Missing button: "+target)
