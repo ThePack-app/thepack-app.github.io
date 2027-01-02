@@ -124,7 +124,7 @@ const server=http.createServer((req,res)=>{
   await page.locator('#sameRoomAppsTab').click();
   assert.equal(await page.locator('#welcome .ngWelcomeStats').isVisible(),false);
   assert.equal(await page.locator('#auroraApps .sameRoomToolRow').count(),5);
-  assert.equal(await page.locator('#auroraApps .sameRoomCategories button').count(),5);
+  assert.equal(await page.locator('#auroraApps .sameRoomCategories button').count(),0);assert.deepEqual(await page.locator('#auroraAppGroup option').allTextContents(),['All tools','Communication','Explore','Account & system']);
   await page.locator('#auroraShowHidden').check();
   assert.equal(await page.locator('#auroraApps .horizonIcon svg').count(),35);
   assert.equal(await page.locator('#auroraApps button').filter({hasText:'Administration'}).count(),0);
