@@ -680,3 +680,37 @@ html[data-harbor-site="app"] body #callPanel[data-pack-call-mode] #activeControl
     min-width: 0 !important;
   }
 }
+
+
+/* Tight phone header: fixed avatar column, flexible name column, call actions below. */
+@media (max-width: 430px) {
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header {
+    grid-template-columns: 36px 34px minmax(0, 1fr) 40px 40px !important;
+    column-gap: 4px !important;
+    row-gap: 5px !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header #peerAvatar {
+    grid-row: 1 !important;
+    grid-column: 2 !important;
+    justify-self: start !important;
+    margin: 0 !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header .grow {
+    grid-row: 1 !important;
+    grid-column: 3 / 6 !important;
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header > #ngContactOpen {
+    grid-row: 2 !important;
+    grid-column: 3 !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header > #voice {
+    grid-row: 2 !important;
+    grid-column: 4 !important;
+  }
+  html[data-harbor-site="app"][data-pack-skin] body #app #chat > header > #video {
+    grid-row: 2 !important;
+    grid-column: 5 !important;
+  }
+}
