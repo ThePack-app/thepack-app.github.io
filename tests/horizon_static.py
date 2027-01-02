@@ -24,7 +24,7 @@ assert ",," not in catalog_block.group(1), "Launcher catalog contains an empty s
 catalog=re.findall(r"\['([a-z][a-z-]*)','[^']*','[^']*','(?:Communication|Personal|Entertainment|Account|System)','([^']+)','([^']+)'\]",catalog_block.group(1))
 assert len(catalog)==35, f"Expected 35 active launcher entries, got {len(catalog)}"
 for id,kind,target in catalog:
-    if f'"{id}":' not in ui: errors.append("Missing icon: "+id)
+    if not re.search(rf"""['"]{re.escape(id)}['"]:""",ui): errors.append("Missing icon: "+id)
     if kind=="button" and target not in pages["index.html"].ids: errors.append("Missing button: "+target)
     if kind in {"url","admin","bond"} and not (root/urlsplit(target).path).is_file(): errors.append("Missing page: "+target)
 for p in ["index.html","console.html"]:
