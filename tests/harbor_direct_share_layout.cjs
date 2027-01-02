@@ -1,12 +1,12 @@
 // Real call markup and presentation hook; no auth, call transport or media started.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {chromium}=require('playwright'),root=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
-const appSource=read('app.js'),code=appSource.match(/function packDirectCallPresentation\\(video\\)[\\s\\S]*?(?=\\nfunction callUI)/)[0];
-const safeAndButton=appSource.match(/function safe\\(fn\\)\\{[^\\n]+\\}\\nfunction button\\(id,fn\\)\\{[^\\n]+\\}/)[0];
-const endCallCode=appSource.match(/async function endCall\\(label='Call ended',kind='end'\\)\\{[^\\n]+\\}/)[0];
+const appSource=read('app.js'),code=appSource.match(/function packDirectCallPresentation\(video\)[\s\S]*?(?=\nfunction callUI)/)[0];
+const safeAndButton=appSource.match(/function safe\(fn\)\{[^\n]+\}\nfunction button\(id,fn\)\{[^\n]+\}/)[0];
+const endCallCode=appSource.match(/async function endCall\(label='Call ended',kind='end'\)\{[^\n]+\}/)[0];
 const index=read('index.html'), links=index.match(/<link[^>]+rel="stylesheet"[^>]*>/g).filter(s=>!s.includes('https:')).join(''), dialog=index.slice(index.indexOf('<div id="callPanel"'),index.indexOf('<div id="callPanel"')+17000).split('<div id="packBackgroundControls"')[0];
 const chatStart=index.indexOf('<section id="chat"'),headerStart=index.indexOf('<header>',chatStart),headerEnd=index.indexOf('</header>',headerStart)+9,chatHeader=index.slice(headerStart,headerEnd);
-const hangupProbe='(()=>{let call={saved:false},cleaned=0;const $=id=>document.getElementById(id),notice=()=>{},report=()=>{},event=async()=>{};const cleanup=c=>{if(call===c){call=null;cleaned++;$("callPanel").hidden=true}};'+safeAndButton+'\\n'+endCallCode+'\\nbutton("hangup",()=>endCall());window.__hangupProbeState=()=>({active:!!call,cleaned});window.__hangupProbeArm=()=>{call={saved:false};$("callPanel").hidden=false};})();';
+const hangupProbe='(()=>{let call={saved:false},cleaned=0;const $=id=>document.getElementById(id),notice=()=>{},report=()=>{},event=async()=>{};const cleanup=c=>{if(call===c){call=null;cleaned++;$("callPanel").hidden=true}};'+safeAndButton+'\n'+endCallCode+'\\nbutton("hangup",()=>endCall());window.__hangupProbeState=()=>({active:!!call,cleaned});window.__hangupProbeArm=()=>{call={saved:false};$("callPanel").hidden=false};})();';
 const html='<!doctype html><html data-harbor-site="app" data-aurora data-harbor-tone="dark" data-genesis-theme="genesis" data-pack-skin><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'+links+'<body><div id="app" class="chatOpen"><main><section id="chat">'+chatHeader+'</section></main></div>'+dialog+'</section></div><script>const $=id=>document.getElementById(id);'+code+'</script>';
 const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://localhost');if(u.pathname==='/'){res.setHeader('Content-Type','text/html');return res.end(html);}const file=path.resolve(root,'.'+u.pathname);
  if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);return res.end();}
