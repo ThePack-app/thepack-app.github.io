@@ -1,0 +1,78 @@
+/* Forest accent palettes. The saved Make-it-yours accent controls these tokens. */
+html[data-harbor-site="app"][data-pack-skin][data-ng-accent="silver"]{
+ --pack-color-primary:#b7cad3!important;--pack-color-primary-hover:#8ea8b5!important;
+ --pack-color-primary-soft:#263a43!important;--pack-color-secondary:#91aab8!important;
+ --pack-color-on-primary:#102129!important;--pack-color-focus:#dce9ee!important;
+ --forest-leaf:#b7cad3!important;--forest-mint:#dce9ee!important;
+ --nova-premium-blue:#b7cad3!important;--nova-premium-blue-2:#dce9ee!important;
+}
+html[data-harbor-site="app"][data-pack-skin][data-ng-accent="emerald"]{
+ --pack-color-primary:#7fbf94!important;--pack-color-primary-hover:#5e9f75!important;
+ --pack-color-primary-soft:#193b2a!important;--pack-color-secondary:#9bd1a9!important;
+ --pack-color-on-primary:#071a10!important;--pack-color-focus:#a6d8b4!important;
+ --forest-leaf:#7fbf94!important;--forest-mint:#a6d8b4!important;
+ --nova-premium-blue:#7fbf94!important;--nova-premium-blue-2:#a6d8b4!important;
+}
+html[data-harbor-site="app"][data-pack-skin][data-ng-accent="blue"]{
+ --pack-color-primary:#83bdf0!important;--pack-color-primary-hover:#5599d5!important;
+ --pack-color-primary-soft:#1b3850!important;--pack-color-secondary:#9fcdf4!important;
+ --pack-color-on-primary:#091828!important;--pack-color-focus:#b9dbf8!important;
+ --forest-leaf:#83bdf0!important;--forest-mint:#b9dbf8!important;
+ --nova-premium-blue:#83bdf0!important;--nova-premium-blue-2:#b9dbf8!important;
+}
+html[data-harbor-site="app"][data-pack-skin][data-ng-accent="rose"]{
+ --pack-color-primary:#da9db9!important;--pack-color-primary-hover:#bf7898!important;
+ --pack-color-primary-soft:#49303f!important;--pack-color-secondary:#e6b4c9!important;
+ --pack-color-on-primary:#21101b!important;--pack-color-focus:#f0c3d6!important;
+ --forest-leaf:#da9db9!important;--forest-mint:#f0c3d6!important;
+ --nova-premium-blue:#da9db9!important;--nova-premium-blue-2:#f0c3d6!important;
+}
+html[data-harbor-site="app"][data-pack-skin][data-ng-accent="violet"]{
+ --pack-color-primary:#b69fe6!important;--pack-color-primary-hover:#9478cf!important;
+ --pack-color-primary-soft:#3b3153!important;--pack-color-secondary:#c8b6f1!important;
+ --pack-color-on-primary:#160f24!important;--pack-color-focus:#d9c9fb!important;
+ --forest-leaf:#b69fe6!important;--forest-mint:#d9c9fb!important;
+ --nova-premium-blue:#b69fe6!important;--nova-premium-blue-2:#d9c9fb!important;
+}
+html[data-harbor-site="app"][data-pack-skin][data-ng-accent="amber"]{
+ --pack-color-primary:#dfb66f!important;--pack-color-primary-hover:#be944a!important;
+ --pack-color-primary-soft:#4a3a21!important;--pack-color-secondary:#efcf96!important;
+ --pack-color-on-primary:#1d1406!important;--pack-color-focus:#f2d59b!important;
+ --forest-leaf:#dfb66f!important;--forest-mint:#f2d59b!important;
+ --nova-premium-blue:#dfb66f!important;--nova-premium-blue-2:#f2d59b!important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #contacts .contact.selected,
+html[data-harbor-site="app"][data-pack-skin] body #app #contacts .contact[aria-current="true"]{
+ border-color:color-mix(in srgb,var(--pack-color-primary) 36%,transparent)!important;
+ background:linear-gradient(105deg,color-mix(in srgb,var(--pack-color-primary) 18%,transparent),rgba(52,91,56,.10))!important;
+ box-shadow:inset 3px 0 var(--pack-color-primary),0 4px 13px rgba(0,0,0,.12)!important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #contacts .contact .avatar{
+ border-color:color-mix(in srgb,var(--pack-color-primary) 38%,transparent)!important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #contacts .contact .unread{
+ background:linear-gradient(135deg,var(--pack-color-primary),var(--pack-color-primary-hover))!important;
+ color:var(--pack-color-on-primary)!important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #messages .bubbleRow.mine .bubble,
+html[data-harbor-site="app"][data-pack-skin] body #app #messages .mine .bubble{
+ background:linear-gradient(135deg,var(--pack-color-primary-hover),var(--pack-color-primary))!important;
+ border-color:color-mix(in srgb,var(--pack-color-primary) 48%,transparent)!important;
+ color:var(--pack-color-on-primary)!important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app button.primary,
+html[data-harbor-site="app"][data-pack-skin] body #app #messageForm button[type="submit"],
+html[data-harbor-site="app"][data-pack-skin] body #app #groupSend button[type="submit"]{
+ background:linear-gradient(135deg,var(--pack-color-primary),var(--pack-color-primary-hover))!important;
+ border-color:var(--pack-color-primary)!important;
+ color:var(--pack-color-on-primary)!important;
+}
+html[data-harbor-site="app"][data-pack-skin] body :is(dialog,[role="dialog"],.hubDialog,.callWindow,#auroraLauncher,#auroraTheme,#ngToolsDialog,#packDeviceAccounts,#locDialog,#friend50Panel,#survey20Panel,#gc49Panel,.modal,.popup) button.primary,
+html[data-harbor-site="app"][data-pack-skin] body :is(dialog,[role="dialog"],.hubDialog,.callWindow) button.good{
+ background:linear-gradient(135deg,var(--pack-color-primary),var(--pack-color-primary-hover))!important;
+ border-color:var(--pack-color-primary)!important;
+ color:var(--pack-color-on-primary)!important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app :is(#genesisProfileName,#peerName,#me,#auroraName){
+ -webkit-text-fill-color:currentColor;
+}

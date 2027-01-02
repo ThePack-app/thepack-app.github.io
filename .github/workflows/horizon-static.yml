@@ -1,7 +1,7 @@
 name: Horizon static checks
 on:
   push:
-    branches: [project-horizon-1.52, horizon-signature, project-genesis-2.0]
+    branches: [main, project-horizon-1.52, horizon-signature, project-genesis-2.0]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -24,6 +24,8 @@ jobs:
         run: python3 tests/horizon_static.py
       - name: Test performance preferences without network or credentials
         run: node --test tests/horizon_performance.test.cjs tests/genesis_messages.test.cjs tests/genesis_community_ui.test.cjs tests/genesis_profile.test.cjs tests/genesis_notifications.test.cjs tests/genesis_privacy_ui.test.cjs
+      - name: Verify shared profile nickname cache and Forest accent palettes
+        run: node --test tests/pack-profile-names.test.cjs
       - name: Verify Same Room maintenance, account isolation and notification state
         run: |
           node tests/same-room-maintenance.cjs
