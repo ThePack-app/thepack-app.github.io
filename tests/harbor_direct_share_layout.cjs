@@ -59,7 +59,7 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
   assert.equal(await page.locator('#camera').isVisible(),true);
   assert.equal(await page.locator('#remoteVideo').evaluate(e=>getComputedStyle(e).opacity),'0');
   assert.equal(await avatar.isVisible(),true);
-  assert.ok((await stage.boundingBox()).height>s.height,'Meet-style video placeholder keeps the large central stage before the first video frame');
+  const waitingStage=await stage.boundingBox();assert.ok(waitingStage.height>s.height,JSON.stringify({width,height,voiceStage:s.height,videoStage:waitingStage.height}));
   await page.evaluate(async()=>{
     const canvas=document.createElement('canvas');canvas.width=96;canvas.height=64;
     const ctx=canvas.getContext('2d');ctx.fillStyle='#da7345';ctx.fillRect(0,0,96,64);
