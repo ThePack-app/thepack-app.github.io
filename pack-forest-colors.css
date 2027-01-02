@@ -185,3 +185,220 @@ html[data-harbor-site="app"][data-pack-skin] body .packForestAtmosphere :is(.pac
     filter: none;
   }
 }
+
+
+
+/* One Forest token map. The older Aurora / Harbor light surfaces must not
+   leak into the Forest workspace as white panels or electric-blue controls. */
+html[data-harbor-site="app"][data-pack-skin]:is([data-harbor-tone],:not([data-harbor-tone])) {
+  color-scheme: dark !important;
+
+  --harbor-paper: #081b12 !important;
+  --harbor-inbox: #0f291b !important;
+  --harbor-white: #142f20 !important;
+  --harbor-ink: #edf5e9 !important;
+  --harbor-quiet: #a7bba9 !important;
+  --harbor-rule: rgba(182, 211, 177, .16) !important;
+  --harbor-mint: var(--pack-color-primary-soft) !important;
+  --harbor-focus: var(--pack-color-primary) !important;
+  --harbor-rust: var(--pack-color-primary) !important;
+  --harbor-accent-text: var(--pack-color-on-primary) !important;
+  --harbor-link: var(--pack-color-primary) !important;
+  --harbor-soft-pressed: #214b34 !important;
+  --harbor-shade: rgba(2, 12, 8, .78) !important;
+  --harbor-notice: #173627 !important;
+
+  --ps-bg: #081b12 !important;
+  --ps-panel: #10291d !important;
+  --ps-raised: #173627 !important;
+  --ps-hover: #214b34 !important;
+  --ps-line: rgba(182, 211, 177, .16) !important;
+  --ps-text: #edf5e9 !important;
+  --ps-muted: #a7bba9 !important;
+  --ps-green: var(--pack-color-primary) !important;
+  --ps-on: var(--pack-color-on-primary) !important;
+  --ps-danger: #e18478 !important;
+  --ps-danger-bg: #48251f !important;
+  --ps-good-bg: color-mix(in srgb, var(--pack-color-primary) 20%, #10291d) !important;
+  --ps-brand: var(--pack-color-primary) !important;
+  --ps-brand-soft: var(--pack-color-primary-soft) !important;
+  --ps-brand-ink: var(--pack-color-on-primary) !important;
+
+  --au-bg: #081b12 !important;
+  --au-panel: #10291d !important;
+  --au-raised: #173627 !important;
+  --au-text: #edf5e9 !important;
+  --au-muted: #a7bba9 !important;
+  --au-line: rgba(182, 211, 177, .16) !important;
+  --ng-bg: #081b12 !important;
+  --ng-panel: #10291d !important;
+  --ng-raised: #173627 !important;
+  --ng-line: rgba(182, 211, 177, .16) !important;
+  --ng-muted: #a7bba9 !important;
+  --ng-accent: var(--pack-color-primary) !important;
+  --e-accent: var(--pack-color-primary) !important;
+  --accent: var(--pack-color-primary) !important;
+  --border: rgba(182, 211, 177, .16) !important;
+  --bg: #081b12 !important;
+  --panel: #10291d !important;
+  --card: #142f20 !important;
+  --surface: #173627 !important;
+  --text: #edf5e9 !important;
+  --ink: #edf5e9 !important;
+  --muted: #a7bba9 !important;
+  --line: rgba(182, 211, 177, .16) !important;
+}
+
+/* The conversation header, banner, transcript and composer use the same
+   layered pine surfaces on both the Harbor and standard app shells. */
+html[data-harbor-site="app"][data-pack-skin] body #app #chat,
+html[data-harbor-site="app"][data-pack-skin] body #app.harbor #chat {
+  color: #edf5e9 !important;
+  background: #081b12 !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > header,
+html[data-harbor-site="app"][data-pack-skin] body #app.harbor #chat > header {
+  color: #edf5e9 !important;
+  border-bottom: 1px solid rgba(182, 211, 177, .16) !important;
+  background: linear-gradient(180deg, #153523, #10291d) !important;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, .16) !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > header :is(#peerName, .grow strong),
+html[data-harbor-site="app"][data-pack-skin] body #app.harbor #chat > header :is(#peerName, .grow strong) {
+  color: #f0f6e9 !important;
+  -webkit-text-fill-color: #f0f6e9 !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > header :is(#peerPresence, .grow small),
+html[data-harbor-site="app"][data-pack-skin] body #app.harbor #chat > header :is(#peerPresence, .grow small) {
+  color: #a7bba9 !important;
+  -webkit-text-fill-color: #a7bba9 !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > header > button,
+html[data-harbor-site="app"][data-pack-skin] body #app.harbor #chat > header > button {
+  color: #dce9d6 !important;
+  border: 1px solid rgba(182, 211, 177, .20) !important;
+  background: #1a3b29 !important;
+  box-shadow: none !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > header > button:hover,
+html[data-harbor-site="app"][data-pack-skin] body #app.harbor #chat > header > button:hover {
+  color: #f4faed !important;
+  border-color: color-mix(in srgb, var(--pack-color-primary) 55%, transparent) !important;
+  background: #244b34 !important;
+}
+/* Call buttons are accents, not a separate bright-blue theme. */
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > header :is(#voice, #video, #ngContactOpen, #locChatOpen),
+html[data-harbor-site="app"][data-pack-skin] body #app.harbor #chat > header :is(#voice, #video, #ngContactOpen, #locChatOpen) {
+  color: var(--pack-color-on-primary) !important;
+  -webkit-text-fill-color: var(--pack-color-on-primary) !important;
+  border: 1px solid color-mix(in srgb, var(--pack-color-primary) 72%, transparent) !important;
+  background: linear-gradient(135deg, var(--pack-color-primary), var(--pack-color-primary-hover)) !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat > header #peerAvatar,
+html[data-harbor-site="app"][data-pack-skin] body #app.harbor #chat > header #peerAvatar {
+  border-color: color-mix(in srgb, var(--pack-color-primary) 38%, transparent) !important;
+}
+
+/* The location banner is a raised Forest strip, not a different green theme. */
+html[data-harbor-site="app"][data-pack-skin] body #app #locBanner,
+html[data-harbor-site="app"][data-pack-skin] body #app.harbor #locBanner {
+  color: #e4efe0 !important;
+  border-bottom: 1px solid rgba(182, 211, 177, .16) !important;
+  background: #173627 !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #locBanner button,
+html[data-harbor-site="app"][data-pack-skin] body #app.harbor #locBanner button {
+  color: #edf5e9 !important;
+  border: 1px solid rgba(182, 211, 177, .20) !important;
+  background: #214b34 !important;
+}
+
+/* Composer: dark pine tray, deep inset writing field and the selected Forest
+   accent only on Send. Keep the existing flex/grid sizing untouched. */
+html[data-harbor-site="app"][data-pack-skin] body #app #chat #messageForm,
+html[data-harbor-site="app"][data-pack-skin] body #app.harbor #chat #messageForm {
+  color: #edf5e9 !important;
+  border: 1px solid rgba(182, 211, 177, .16) !important;
+  border-top: 1px solid rgba(182, 211, 177, .16) !important;
+  background: linear-gradient(180deg, #142f20, #10291d) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .24) !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat #messageForm > textarea,
+html[data-harbor-site="app"][data-pack-skin] body #app.harbor #chat #messageForm > textarea {
+  color: #edf5e9 !important;
+  -webkit-text-fill-color: #edf5e9 !important;
+  border: 1px solid rgba(182, 211, 177, .12) !important;
+  background: #0b2117 !important;
+  box-shadow: none !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat #messageForm > textarea::placeholder,
+html[data-harbor-site="app"][data-pack-skin] body #app.harbor #chat #messageForm > textarea::placeholder {
+  color: #829b83 !important;
+  -webkit-text-fill-color: #829b83 !important;
+  opacity: 1 !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat #messageForm > textarea:focus,
+html[data-harbor-site="app"][data-pack-skin] body #app.harbor #chat #messageForm > textarea:focus {
+  border-color: color-mix(in srgb, var(--pack-color-primary) 62%, transparent) !important;
+  background: #0c2619 !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pack-color-primary) 15%, transparent) !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat #messageForm > button:not([type="submit"]),
+html[data-harbor-site="app"][data-pack-skin] body #app.harbor #chat #messageForm > button:not([type="submit"]) {
+  color: #dce9d6 !important;
+  -webkit-text-fill-color: #dce9d6 !important;
+  border: 1px solid rgba(182, 211, 177, .18) !important;
+  background: #1a3b29 !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat #messageForm > button[type="submit"],
+html[data-harbor-site="app"][data-pack-skin] body #app.harbor #chat #messageForm > button[type="submit"] {
+  color: var(--pack-color-on-primary) !important;
+  -webkit-text-fill-color: var(--pack-color-on-primary) !important;
+  border: 1px solid var(--pack-color-primary) !important;
+  background: linear-gradient(135deg, var(--pack-color-primary), var(--pack-color-primary-hover)) !important;
+}
+
+/* Transcript and empty states share the same deep-forest canvas. */
+html[data-harbor-site="app"][data-pack-skin] body #app #chat #messages,
+html[data-harbor-site="app"][data-pack-skin] body #app.harbor #chat #messages {
+  color: #edf5e9 !important;
+  background:
+    radial-gradient(ellipse at 17% 12%, rgba(108, 151, 86, .06), transparent 42%),
+    radial-gradient(ellipse at 90% 82%, rgba(156, 179, 103, .045), transparent 40%),
+    #081b12 !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat #messages .bubble,
+html[data-harbor-site="app"][data-pack-skin] body #app.harbor #chat #messages .bubble {
+  color: #e9f2e5 !important;
+  border: 1px solid rgba(189, 215, 177, .12) !important;
+  background: linear-gradient(145deg, #1a3a2a, #153323) !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat #messages .mine .bubble,
+html[data-harbor-site="app"][data-pack-skin] body #app.harbor #chat #messages .mine .bubble {
+  color: var(--pack-color-on-primary) !important;
+  border-color: color-mix(in srgb, var(--pack-color-primary) 50%, transparent) !important;
+  background: linear-gradient(135deg, var(--pack-color-primary), var(--pack-color-primary-hover)) !important;
+}
+
+/* The same token set carries into Communities and mobile/desktop composer bars. */
+html[data-harbor-site="app"][data-pack-skin] body #groupApp,
+html[data-harbor-site="app"][data-pack-skin] body #groupApp :is(#groupChat, #groupMessages) {
+  color: #edf5e9 !important;
+  background: #081b12 !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #groupApp :is(header, #groupSend, .groupTools) {
+  color: #edf5e9 !important;
+  border-color: rgba(182, 211, 177, .16) !important;
+  background: #10291d !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #groupApp #groupSend textarea,
+html[data-harbor-site="app"][data-pack-skin] body #groupApp #groupText {
+  color: #edf5e9 !important;
+  background: #0b2117 !important;
+  border-color: rgba(182, 211, 177, .12) !important;
+}
+html[data-harbor-site="app"][data-pack-skin] body #groupApp #groupSend button[type="submit"] {
+  color: var(--pack-color-on-primary) !important;
+  background: linear-gradient(135deg, var(--pack-color-primary), var(--pack-color-primary-hover)) !important;
+  border-color: var(--pack-color-primary) !important;
+}
