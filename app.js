@@ -704,15 +704,25 @@ function packBindCallLayout(){
 let packCallViewportWatcherInstalled=false;
 function packCallApplyViewportLayout(){
  const panel=$('callPanel');if(!panel)return;
- const video=panel.dataset.packCallMode==='video',stage=panel.querySelector('.stage'),windowEl=panel.querySelector('.callWindow'),buttons=panel.querySelectorAll('.controls button');
+ const video=panel.dataset.packCallMode==='video';
+ const stage=panel.querySelector('.stage'),windowEl=panel.querySelector('.callWindow'),buttons=panel.querySelectorAll('.controls button');
  if(!stage||!windowEl)return;
  const compactViewport=window.innerWidth<=600||window.innerHeight<=450;
  if(compactViewport){
-  const visibleHeight=window.visualViewport?.height||window.innerHeight,stageSize=video?Math.max(132,Math.min(238,Math.round(visibleHeight*.28))):110;
-  windowEl.style.setProperty('padding','12px 10px','important');windowEl.style.setProperty('gap','8px','important');
-  stage.style.setProperty('flex','0 0 '+stageSize+'px','important');stage.style.setProperty('height',stageSize+'px','important');
-  stage.style.setProperty('min-height',stageSize+'px','important');stage.style.setProperty('max-height',stageSize+'px','important');
-  buttons.forEach(button=>{button.style.setProperty('height','auto','important');button.style.setProperty('min-height','48px','important');button.style.setProperty('padding','7px 8px','important');button.style.setProperty('line-height','1.15','important')});
+  const visibleHeight=window.visualViewport?.height||window.innerHeight;
+  const stageSize=video?Math.max(132,Math.min(238,Math.round(visibleHeight*.28))):110;
+  windowEl.style.setProperty('padding','12px 10px','important');
+  windowEl.style.setProperty('gap','8px','important');
+  stage.style.setProperty('flex','0 0 '+stageSize+'px','important');
+  stage.style.setProperty('height',stageSize+'px','important');
+  stage.style.setProperty('min-height',stageSize+'px','important');
+  stage.style.setProperty('max-height',stageSize+'px','important');
+  buttons.forEach(button=>{
+   button.style.setProperty('height','auto','important');
+   button.style.setProperty('min-height','48px','important');
+   button.style.setProperty('padding','7px 8px','important');
+   button.style.setProperty('line-height','1.15','important');
+  });
  }else{
   windowEl.style.removeProperty('padding');windowEl.style.removeProperty('gap');
   ['flex','height','min-height','max-height'].forEach(name=>stage.style.removeProperty(name));
@@ -720,9 +730,11 @@ function packCallApplyViewportLayout(){
  }
 }
 function packCallBindViewportLayout(){
- if(packCallViewportWatcherInstalled)return;packCallViewportWatcherInstalled=true;
+ if(packCallViewportWatcherInstalled)return;
+ packCallViewportWatcherInstalled=true;
  const refresh=()=>{if(typeof call!=='undefined'&&call&&!$('callPanel').hidden)packCallApplyViewportLayout()};
- window.addEventListener('resize',refresh,{passive:true});window.addEventListener('orientationchange',refresh,{passive:true});
+ window.addEventListener('resize',refresh,{passive:true});
+ window.addEventListener('orientationchange',refresh,{passive:true});
  if(window.visualViewport?.addEventListener)window.visualViewport.addEventListener('resize',refresh,{passive:true});
 }
 function packDirectCallPresentation(video){
@@ -739,8 +751,8 @@ function packDirectCallPresentation(video){
  }
  panel.dataset.packCallMode=video?'video':'voice';delete panel.dataset.packRemoteVideo;
  const stage=panel.querySelector('.stage'),windowEl=panel.querySelector('.callWindow'),callButtons=panel.querySelectorAll('.controls button');
- packCallApplyViewportLayout();
- packCallBindViewportLayout();
+ if(typeof packCallApplyViewportLayout==='function')packCallApplyViewportLayout();
+ if(typeof packCallBindViewportLayout==='function')packCallBindViewportLayout();
  details.open=false;details.hidden=false;
  if(stats.parentNode!==details)details.append(stats,status);
  status.setAttribute('aria-live','off');
