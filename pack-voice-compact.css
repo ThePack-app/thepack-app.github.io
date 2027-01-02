@@ -200,3 +200,35 @@ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode] #activ
  html[data-pack-skin] body #callPanel:not(.callMini):not(.packCallInChat) .callWindow{max-height:calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 10px)!important;padding:8px!important}
  html[data-pack-skin] body #callPanel:not(.callMini) .stage{max-height:26svh}
 }
+
+
+/* Final phone override: this file is also loaded after the broader surface sheets. */
+@media(max-width:720px){
+ html[data-pack-skin] body #callPanel:not(.callMini):not(.callFullscreen) .callWindow{
+  width:min(100%,540px)!important;max-width:100%!important;
+  max-height:calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px)!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+ }
+ html[data-pack-skin] body #callPanel:not(.callMini):not(.callFullscreen) .stage{
+  height:clamp(132px,28svh,238px)!important;
+  min-height:132px!important;max-height:238px!important;flex:0 0 auto!important;
+ }
+ html[data-pack-skin] body #callPanel[data-pack-call-mode] #activeControls:not([hidden]){
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px!important;
+ }
+ html[data-pack-skin] body #callPanel[data-pack-call-mode] #activeControls button{
+  min-width:0!important;min-height:48px!important;height:auto!important;
+  padding:7px 6px!important;white-space:normal!important;
+ }
+ html[data-pack-skin] body #callPanel[data-pack-call-mode] #activeControls #hangup{
+  grid-column:1/-1;min-height:48px!important;
+ }
+}
+@media(max-height:450px){
+ html[data-pack-skin] body #callPanel:not(.callMini):not(.callFullscreen) .callWindow{
+  max-height:calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px)!important;
+ }
+ html[data-pack-skin] body #callPanel[data-pack-call-mode] .stage{
+  height:108px!important;min-height:100px!important;max-height:112px!important;flex:0 0 108px!important;
+ }
+}
