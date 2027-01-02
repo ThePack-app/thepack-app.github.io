@@ -1154,3 +1154,11 @@ html[data-harbor-site="app"][data-pack-skin] body #app .packAccountMenu {
     height: 30px !important;
   }
 }
+
+/* Single Conversation tools drawer: message delivery settings live inside the same panel. */
+html[data-harbor-site="app"][data-pack-skin] body #app #chat #genesisChatTools .packComposeOptions{display:block!important;flex:1 1 100%;min-width:0;margin:6px 0 0;padding:8px 0 0!important;border:0!important;border-top:1px solid var(--pack-color-border,rgba(180,210,176,.16))!important;background:transparent!important}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat #genesisChatTools .packComposeOptions>summary{display:none!important}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat #genesisChatTools .packComposeOptions>.chatTools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:0!important;border:0!important;background:transparent!important}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat #genesisChatTools .packComposeOptions label{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin:0;color:var(--pack-color-text,#edf5e8)}
+html[data-harbor-site="app"][data-pack-skin] body #app #chat #genesisChatTools .packComposeOptions select{max-width:170px;min-width:110px}
+@media(max-width:600px){html[data-harbor-site="app"][data-pack-skin] body #app #chat #genesisChatTools .packComposeOptions>.chatTools{display:grid;grid-template-columns:minmax(0,1fr)}html[data-harbor-site="app"][data-pack-skin] body #app #chat #genesisChatTools .packComposeOptions label{justify-content:space-between}}
