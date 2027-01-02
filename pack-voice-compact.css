@@ -291,3 +291,50 @@ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode] #activ
   grid-column:auto!important;
  }
 }
+
+
+/* Meet-style video calls need their own compact grid in short landscape. */
+@media(max-height:450px) and (orientation:landscape){
+ html[data-pack-skin] body #callPanel[data-pack-call-mode=video]:not(.callMini):not(.callFullscreen)>.callWindow{
+  display:grid!important;box-sizing:border-box!important;
+  width:min(100%,960px)!important;height:auto!important;min-height:0!important;
+  max-height:calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px)!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto auto 132px auto auto auto!important;
+  grid-auto-rows:min-content!important;align-content:start!important;align-items:stretch!important;
+  gap:4px!important;padding:4px 10px!important;overflow-x:hidden!important;overflow-y:auto!important;
+ }
+ html[data-pack-skin] body #callPanel[data-pack-call-mode=video]:not(.callMini):not(.callFullscreen) .callTop{grid-column:1!important;grid-row:1!important}
+ html[data-pack-skin] body #callPanel[data-pack-call-mode=video]:not(.callMini):not(.callFullscreen) .callIdentity{grid-column:1!important;grid-row:2!important}
+ html[data-pack-skin] body #callPanel[data-pack-call-mode=video]:not(.callMini):not(.callFullscreen) .stage{
+  grid-column:1!important;grid-row:3!important;
+  height:132px!important;min-height:120px!important;max-height:132px!important;flex:0 0 132px!important;
+ }
+ html[data-pack-skin] body #callPanel[data-pack-call-mode=video]:not(.callMini):not(.callFullscreen) #activeControls:not([hidden]){
+  display:grid!important;position:static!important;grid-column:1!important;grid-row:4!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-auto-rows:minmax(44px,auto)!important;align-content:start!important;align-items:stretch!important;
+  height:auto!important;min-height:0!important;flex:0 0 auto!important;
+  gap:4px!important;margin:4px 0 0!important;padding:0!important;overflow:visible!important;
+ }
+ html[data-pack-skin] body #callPanel[data-pack-call-mode=video]:not(.callMini) #activeControls button{
+  position:static!important;inset:auto!important;transform:none!important;
+  min-width:0!important;min-height:44px!important;height:auto!important;
+  margin:0!important;padding:4px 5px!important;font-size:11px!important;line-height:1.1!important;
+ }
+ html[data-pack-skin] body #callPanel[data-pack-call-mode=video]:not(.callMini) #activeControls #hangup{
+  position:static!important;grid-column:auto!important;grid-row:auto!important;
+  min-width:0!important;min-height:44px!important;margin:0!important;
+ }
+ html[data-pack-skin] body #callPanel[data-pack-call-mode=video]:not(.callMini):not(.callFullscreen) #packVoiceConnectionDetails{
+  grid-column:1!important;grid-row:5!important;margin:0!important;
+ }
+ html[data-pack-skin] body #callPanel[data-pack-call-mode=video]:not(.callMini):not(.callFullscreen) #packCallTools{
+  grid-column:1!important;grid-row:6!important;max-height:20svh!important;
+ }
+ html[data-pack-skin] body #callPanel[data-pack-call-mode=video]:not(.callMini) .callMetrics{
+  display:flex!important;align-items:center;justify-content:center;gap:8px;
+  min-height:16px!important;margin:0!important;padding:0!important;
+  font-size:10px!important;line-height:1.1!important;
+ }
+}
