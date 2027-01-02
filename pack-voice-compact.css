@@ -258,7 +258,7 @@ html[data-pack-skin][data-pack-skin] body #callPanel[data-pack-call-mode] #activ
  html[data-pack-skin] body #callPanel:not(.callMini) .callIdentity :is(h2,p){margin:0!important;line-height:1.1}
  html[data-pack-skin] body #callPanel:not(.callMini) .callMetrics{display:none!important}
  html[data-pack-skin] body #callPanel:not(.callMini) .stage{
-  height:88px!important;min-height:80px!important;max-height:90px!important;flex:0 0 88px!important;
+  height:104px!important;min-height:100px!important;max-height:108px!important;flex:0 0 104px!important;
  }
  html[data-pack-skin] body #callPanel #activeControls:not([hidden]){
   display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
