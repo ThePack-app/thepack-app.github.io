@@ -714,3 +714,15 @@ html[data-harbor-site="app"] body #callPanel[data-pack-call-mode] #activeControl
     grid-column: 5 !important;
   }
 }
+
+
+/* A video call keeps a larger meeting stage than the compact voice portrait,
+   while the surrounding call window remains scroll-safe on short phones. */
+@media (max-width: 600px) and (orientation: portrait) {
+  html[data-harbor-site="app"] body #callPanel[data-pack-call-mode="video"]:not(.callMini) .stage {
+    height: clamp(160px, 32svh, 260px) !important;
+    min-height: 160px !important;
+    max-height: 260px !important;
+    flex: 0 0 auto !important;
+  }
+}
