@@ -61,11 +61,8 @@ function renderLauncher(searchOnly=false){
    box.append(node('h3','Pinned shortcuts'));
    const rows=node('div');rows.className='auroraAppGrid';shortcuts.forEach(c=>rows.append(labelTool(tile(c),c)));box.append(rows);
    if(prefs.pins.length>5)box.append(button(allRoomPins?'Show fewer shortcuts':'Show all shortcuts',()=>{allRoomPins=!allRoomPins;renderLauncher(true);document.querySelector('#auroraApps button')?.focus()}));
-  }
-  for(const group of roomCategories){
-   const items=available.filter(c=>toolGroup(c)===group&&!pinIds.has(c[0]));
-   if(!items.length)continue;
-   box.append(node('h3',group));const grid=node('div');grid.className='auroraAppGrid';items.forEach(c=>grid.append(labelTool(tile(c),c)));box.append(grid);
+  }else{
+   box.append(node('p','Choose a tool category or search to browse your apps.'));
   }
  }else{
   for(const group of roomCategories){
